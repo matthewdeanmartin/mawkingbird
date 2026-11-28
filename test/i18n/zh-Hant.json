@@ -4856,7 +4856,7 @@
     "sample.apiCall.other": "請求",
     "sample.label": "樣本：",
     "sample.optionTitle": "取樣 {{count}} 則嘟文",
-    "sample.paged": "分析這個 {{feedType}} 動態消息（{{query}}）中<strong>抽樣的 {{count}} 則{{posts}}</strong>。期間：{{span}}。收集時間：{{collectedAt}}。API {{callsLabel}}次數：{{calls}}。",
+    "sample.paged": "分析範圍是此 {{feedType}} 動態消息（{{query}}）中<strong>抽樣的 {{count}} 則{{posts}}</strong>。涵蓋期間：{{span}}。資料於 {{collectedAt}} 透過 {{calls}} 次 API {{callsLabel}}收集。",
     "sample.refresh": "收集新樣本",
     "sample.sizeAria": "樣本大小",
     "sample.supplied": "這個 {{feedType}} 動態消息（{{query}}）中<strong>目前已載入的 {{count}} 則{{posts}}</strong>分析。涵蓋 {{span}}。在動態消息中載入更多貼文，即可擴大分析範圍。",

@@ -1420,7 +1420,7 @@
     "connections.hugo.tokenPlaceholder": "github_pat_…",
     "connections.hugo.viewSite": "Vaata saiti ↗",
     "connections.hugo.waitingToPublish": "Avaldamise ootel",
-    "connections.hugo.warning.a": "See token võib failid teie valitud hoidlasse salvestada. Piirake seda oma blogi hoidlaga.",
+    "connections.hugo.warning.a": "Selle pääsuloaga saab failimuudatusi valitud hoidlasse sisse kanda (commit). Piira pääsuloa õigused oma blogi hoidlaga.",
     "connections.intro": "Jälgige oma inimesi kõikjal, kuhu nad postitavad. Mastodon on kodus; iga ühendus lisab ühe konto kusagilt mujalt. Iga kaart ütleb, kas selle võti jääb sellesse brauserisse või sünkroonib Mawkingbird Plusiga.",
     "connections.linkShortener.activePill": "Aktiivne",
     "connections.linkShortener.apiSettingsLink": "sinu API-seaded",
@@ -1880,7 +1880,7 @@
     "i18n.postingLang": "Postitamise keel",
     "i18n.removeLang": "Eemalda {{lang}}",
     "i18n.savePostingLang": "Salvesta postitamise keel",
-    "i18n.skipSame.hint": "Jätta tõlkimata postitused, mis on selgelt juba teie keeles. Ebakindlad postitused tõlgitakse, kui küsite, ja igal postitusel on \"Tõlkige ikkagi?\".",
+    "i18n.skipSame.hint": "Jätab tõlkimata postitused, mis on selgelt juba sinu keeles. Kui keelt ei õnnestu kindlalt tuvastada, tõlgitakse postitus soovi korral. Igal postitusel on valik „Tõlgi siiski?”.",
     "i18n.stopLearning": "Lõpeta keele {{lang}} õppimine",
     "i18n.title": "Rahvusvahelistamine",
     "i18n.translateAll.before": "Tõlgi",
@@ -2296,7 +2296,7 @@
     "privacy.crosslink.link": "Kirjutamine",
     "privacy.hideCollections": "Peida, keda jälgin ja kes mind jälgib",
     "privacy.history": "Ajalugu",
-    "privacy.history.hint": "Hoiab iga konto puhul alles viimased 500 postitust, mille sa siit veebilehitsejast varem kerisid, nii et leiad ühe uuesti rubriigist \"Meeldib\", \"Järjehoidjad\", \"Ajalugu\". Selle väljalülitamine peatab salvestamise; mis on salvestatud, jääb, kuni te selle kustutate.",
+    "privacy.history.hint": "Salvestab iga konto jaoks viimased 500 postitust, millest oled selles brauseris mööda kerinud. Leiad need jaotisest „Meeldimised, järjehoidjad, ajalugu“. Kui lülitad seade välja, uusi postitusi ei salvestata. Varem salvestatud postitused jäävad alles, kuni need kustutad.",
     "privacy.history.label": "Jäta meelde postitused, millest mööda kerin",
     "privacy.history.open": "Ava ajalugu",
     "privacy.language": "Postitamise keel",
@@ -3053,7 +3053,7 @@
     "billing.stripe": "Makseid teeb Stripe. Mawkingbird ei näe kunagi teie kaardi andmeid. Teie konto salvestab teie tellimuse oleku ja arveldusperioodi lõppemise."
   },
   "pollResults": {
-    "method": "Vearibad on 95% Wilsoni usaldusvahemikest. Ranking kasutab rangemaid 95% Hoeffdingi piire; kattuvad piirid ei tõesta viiki. Kontrollides reaalajas küsitlust, muudab need vähem usaldusväärseks."
+    "method": "Veatulbad näitavad Wilsoni 95% usaldusvahemikke. Järjestamisel kasutatakse rangemaid 95% Hoeffdingi piire. Piiride kattumine ei tõenda viiki. Käimasoleva küsitluse korduv kontrollimine vähendab hinnangute usaldusväärsust."
   },
   "posse": {
     "building": "Salvestatud. Oodates, et teie sait taastatakse enne teadete saatmist.",
@@ -3108,6 +3108,6 @@
     "party.temporary": "Nende hashtagidega postitused liituvad vestlusega ainult selle külastuse jaoks."
   },
   "watchParties": {
-    "intro": "Vahipidu on hashtag: inimesed postitavad sama sildi all, kui nad vaatavad sama videot. Valige sild, et näha selle all jagatud videoid, seejärel avage üks Watchis sildi vestlusega selle kõrval."
+    "intro": "Ühisel vaatamisel kasutavad sama videot vaatavad inimesed postitustes üht teemaviidet. Vali teemaviide, et näha sellega jagatud videoid. Ava üks video jaotises „Vaata”. Selle kõrval kuvatakse teemaviitega seotud vestlus."
   }
 }

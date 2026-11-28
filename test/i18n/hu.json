@@ -1420,7 +1420,7 @@
     "connections.hugo.tokenPlaceholder": "github_pat_…",
     "connections.hugo.viewSite": "Webhely megtekintése ↗",
     "connections.hugo.waitingToPublish": "Közzétételre vár",
-    "connections.hugo.warning.a": "Ezzel a hozzáférési tokennel fájlokat írhat a kiválasztott kódtárba. Korlátozza a hozzáférést a blogja kódtárára.",
+    "connections.hugo.warning.a": "Ezzel a hozzáférési tokennel fájlmódosításokat menthet commitként a kiválasztott kódtárba. Korlátozza a hozzáférést a blogja kódtárára.",
     "connections.intro": "Kövesd az embereidet, bárhol is posztolnak. A Mastodon otthon van, minden kapcsolat egy fiókot ad hozzá valahonnan máshonnan. Minden kártya jelzi, hogy a kulcsa ebben a böngészőben marad-e, vagy szinkronizálódik-e a Mawkingbird Plus-szal.",
     "connections.linkShortener.activePill": "Aktív",
     "connections.linkShortener.apiSettingsLink": "API-beállításaid",
@@ -2296,7 +2296,7 @@
     "privacy.crosslink.link": "Írás",
     "privacy.hideCollections": "Követéseim és követőim elrejtése",
     "privacy.history": "Előzmények",
-    "privacy.history.hint": "Megtartja az utolsó 500 bejegyzést, amely mellett ebben a böngészőben görgetett, minden fióknál, így újra megtalálhatja a Kedvelések, könyvjelzők, előzmények csoportban. Ha kikapcsolja, akkor leállítja a rögzítést, a mentés pedig addig marad, amíg nem törli.",
+    "privacy.history.hint": "Fiókonként az utolsó 500 olyan bejegyzést tárolja, amely mellett elgörgetett ebben a böngészőben. Ezeket a „Kedvelések, könyvjelzők, előzmények” részen találja. Kikapcsolás után nem kerülnek bele új bejegyzések. A már mentett bejegyzések törlésig megmaradnak.",
     "privacy.history.label": "Görgetés közben látott bejegyzések megjegyzése",
     "privacy.history.open": "Előzmények megnyitása",
     "privacy.language": "Közzététel nyelve",
@@ -2993,7 +2993,7 @@
   },
   "connectionHelp": {
     "diagnosis": "A böngészőlapon megjelenítheti a tanúsítványfigyelmeztetést, a DNS-hibát vagy a tűzfaloldalt, amelyet az alkalmazás nem tud olvasni. Ha egy nyilvános kiszolgáló tanúsítványfigyelmeztetéssel rendelkezik, kérje meg a rendszergazdáját, hogy javítsa ki.",
-    "finishSteps": "Ha szükséges, indítsa újra a böngészőt, majd nyissa meg a szerver HTTPS-címét. Vissza kell töltődnie tanúsítványfigyelmeztetés nélkül. Térjen vissza a Mawkingbirdbe, válassza ki a HTTPS-kiszolgálót, és próbálja újra. Még mindig nem sikerül? Ellenőrizze az eszköz óráját, és azt, hogy a tanúsítvány megegyezik-e a címmel.",
+    "finishSteps": "Ha szükséges, indítsa újra a böngészőt, majd nyissa meg a kiszolgáló HTTPS-címét. Az oldalnak tanúsítványra vonatkozó figyelmeztetés nélkül kell betöltődnie. Térjen vissza a Mawkingbirdbe, válassza ki a HTTPS-kiszolgálót, és próbálja újra. Ha továbbra sem működik, ellenőrizze az eszköz óráját és azt, hogy a tanúsítvány a megadott címhez tartozik-e.",
     "firewall": "Még mindig nem tud csatlakozni? A Csatlakozáskezelő ellenőrzi, hogy ez a hálózat mely szolgáltatásokat teszi lehetővé.",
     "localNames": "Egyes eszközök nem tudnak .local címeket megnyitni. Kérje el az alaplap IP-címét a tulajdonostól, és nyissa meg a https:// előtaggal, ha a cím szerepel a tanúsítványban. A vendég-Wi-Fi, a VPN és a hálózati elkülönítés megakadályozhatja a hozzáférést.",
     "permission": "Használja ugyanazt a Wi-Fi-t, mint a szerver, majd válassza a Csatlakozás helyi szerverhez lehetőséget. Engedélyezze a helyi hálózati hozzáférést, ha a böngésző kéri. Ha korábban megtagadta, ellenőrizze a webhely engedélyeit, Apple-eszközökön pedig a böngésző Helyi hálózat beállítását.",
@@ -3053,7 +3053,7 @@
     "billing.stripe": "A fizetést a Stripe kezeli. A Mawkingbird soha nem látja a kártya adatait. Fiókjában rögzíti az előfizetés állapotát és a számlázási időszak végét."
   },
   "pollResults": {
-    "method": "A hibasávok 95%-os Wilson-konfidenciaintervallumok. A rangsorolás szigorúbb 95%-os Hoeffding-határokat használ, az átfedésben lévő határok nem jelentik a döntetlent."
+    "method": "A hibasávok 95%-os Wilson-féle konfidenciaintervallumokat jelölnek. A rangsorolás a szigorúbb, 95%-os Hoeffding-féle korlátokon alapul. A korlátok átfedése nem bizonyít döntetlent. Ha egy folyamatban lévő szavazás eredményét többször ellenőrzi, a becslések kevésbé megbízhatóak."
   },
   "posse": {
     "building": "Rögzített. Megvárja, amíg a webhely újjáépül, mielőtt értesítéseket küldene.",

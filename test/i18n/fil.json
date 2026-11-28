@@ -375,7 +375,7 @@
     "waiting": "Naghihintay ng koneksyon"
   },
   "pages": {
-    "algo.filter.calmTitle": "Itago ang mga {{posts}} na nakapagpapainit ng usapan: matitinding salita, mapanuyang quote at mga {{posts}} na mas maraming sagot kaysa pinagsamang like at boost (sinusuri sa device na ito)",
+    "algo.filter.calmTitle": "Itago ang mga {{posts}} na mukhang nakapagpapainit ng usapan, gaya ng matitinding salita, mapanuyang pag-quote at mga {{posts}} na di-karaniwang marami ang sagot kumpara sa ibang reaksyon (sinusuri sa device na ito).",
     "algoPeople.why.reading": "Mga taong fina-follow mo pero hindi ka fina-follow pabalik.",
     "bookmarks.tab.bookmarks": "Mga bookmark",
     "conversations.liveDiag.summary": "{{seconds}} segundo nang hindi makakonekta ang live na pag-update. Ito ang nalalaman ng Mawkingbird. Maaaring hindi pa alam ang dahilan sa server.",
@@ -405,7 +405,7 @@
     "home.feedSource.query": "timeline mo sa Home",
     "home.filters.ariaLabel": "Mga filter ng timeline",
     "home.filters.calm.label": "Calm",
-    "home.filters.calm.title": "Tahimik na mode: itago ang mga {{posts}} na nakapagpapainit ng usapan, gaya ng matitinding salita, mapanuyang quote at mga {{posts}} na mas maraming sagot kaysa pinagsamang like at boost (sinusuri sa device na ito)",
+    "home.filters.calm.title": "Tahimik na mode: itago ang mga {{posts}} na mukhang nakapagpapainit ng usapan, gaya ng matitinding salita, mapanuyang pag-quote at mga {{posts}} na di-karaniwang marami ang sagot kumpara sa ibang reaksyon (sinusuri sa device na ito).",
     "home.filters.origin.all": "Lahat ng server",
     "home.filters.origin.local": "Server na ito",
     "home.filters.origin.remote": "Iba pang server",
@@ -557,18 +557,18 @@
     "observability.connection": "Koneksyon →",
     "observability.connectionTitle": "Koneksyon",
     "observability.cors.note": "Mga request na ipinadala ng browser sa CORS proxy ng ibang provider. Bilang lang ang nire-record.",
-    "observability.diagnostics.note": "Nangyari sa tab na ito: mga ginawa, resulta, babala at error. Bumabagsak sa listahan ang mga pinakalumang tala kapag lumampas sa 1,000.",
+    "observability.diagnostics.note": "Mga ginawa, resulta, babala at error sa tab na ito. Kapag lumampas sa 1,000, inaalis ang mga pinakalumang tala.",
     "observability.intro": "Trapiko at mga error mula sa lahat ng account mo, naitala sa browser na ito at pinangkat ayon sa server.",
     "observability.mawkingbird.note": "Mga request sa mga serbisyo ng Mawkingbird: pag-sign in, pag-sync ng mga setting at CORS proxy. Bilang lang ang nire-record, walang address.",
     "observability.publishing.note": "Bawat pagtatangkang mag-publish sa tab na ito, kasama ang mga muling pagsubok at paggamit ng proxy. Maaaring matagumpay ang tugon kahit hindi tinanggap ng serbisyo ang post.",
-    "observability.route.noteA": "Kung aling mga bahagi ng app ang ginagamit mo, naka-save sa browser na ito. Tinatala ang mga path bilang pattern (",
+    "observability.route.noteA": "Sine-save sa browser na ito kung gaano ka katagal sa bawat bahagi ng app. Tinatala ang mga path bilang pattern (",
     "observability.twitter.note": "Gumagamit ng binili mong credit ang bawat request sa data service ng Twitter. Bilang lang ang nire-record.",
     "plans.devices.footnote1": "Walang limitasyon sa mga ito sa anumang plan. Lahat ng plan ay puwedeng mag-export at mag-import gamit ang file. Awtomatiko ito sa subscription.",
     "plans.devices.intro": "Sa lahat ng plan, naka-save ang setup sa browser kung saan mo ito ginawa. Sa subscription, may kopya rin sa account mo kaya pareho ang setup sa phone at computer.",
     "plans.reading.footnote": "Nagre-reset ang bilang sa hatinggabi ayon sa oras ng computer mo. Libre pa ring buksan ulit ang mga artikulong nabuksan mo na.",
     "plans.reading.intro.a": "Sa anumang plan, puwedeng buksan ang link sa feed sa bagong tab ng browser. Ang limitasyon sa ibaba ay para sa pagbukas ng artikulo",
     "plans.stop.body": "Gumagana ang kinanselang subscription hanggang sa katapusan ng binayarang taon. Pagkatapos noon, mababasa at mae-export pa rin ang mga kopya sa account mo at gagana pa rin ang browser na ito gaya ng dati.",
-    "profile.errors.idOnlyLink": "Numero lang ng account ang laman ng link na ito, kaya gagana lang ito sa server na nagbigay nito. Kasama sa mga bagong link mula rito ang username.",
+    "profile.errors.idOnlyLink": "Numero lang ng account ang laman ng link na ito, kaya gagana lang ito sa server na nagbigay nito. Kasama sa mga bagong link mula rito ang buong handle.",
     "rss.proxyRefreshPaused": "Naka-pause ang pag-refresh ng RSS dahil nagamit na ang limitasyon ng proxy ngayong araw. Narito pa rin ang mga subscription at naka-save na item.",
     "search.accountField.followers": "Mga follower",
     "search.accountField.following": "Bilang ng sinusundan",
@@ -728,7 +728,7 @@
     "search.type.posts": "Mga post",
     "write.board.column.scheduled.hint": "Mga post na ipinagpaliban o naka-iskedyul. Dito mapupunta ang post kapag iniskedyul mo ito.",
     "write.pageNote": "Magkatabi ang mga draft, editor at tala.",
-    "write.scheduleUnavailable": "Mauuna nang ma-publish ang post na ito ngayon. Isang post lang sa Mastodon ang puwedeng iiskedyul."
+    "write.scheduleUnavailable": "Ipa-publish na ngayon ang post na ito. Makakapag-iskedyul lang kapag iisang post sa Mastodon ang ipa-publish."
   },
   "settings": {
     "about.available": "Available na ang bersyon {{version}}.",
@@ -879,7 +879,7 @@
     "blue.theme.auto": "Awtomatiko",
     "blue.theme.dark": "Madilim",
     "blue.theme.light": "Maliwanag",
-    "blue.thoughtful.hint": "“Magsulat” na lang ang makikita sa Home sa halip na “Mabilisang post”. Pang-save lang ang editor. Sa Mga draft ka magpo-post mamaya. Agad na napo-post ang mga sagot, chat at ibinahaging paste.",
+    "blue.thoughtful.hint": "“Magsulat” na lang ang button sa Home at draft lang ang sine-save ng editor. Kapag handa ka na, puwede mong i-publish ito mula sa Mga draft. Agad na napo-post ang mga sagot, mensahe sa chat at mga link ng paste na ibinabahagi mo.",
     "blue.timeline": "Timeline",
     "blue.typography": "Ayos ng teksto sa pagbabasa",
     "blue.weight.bold": "Makapal",
@@ -1182,7 +1182,7 @@
     "connections.doctor.checkAgain": "Suriin ulit",
     "connections.doctor.checkAll": "Suriin ang lahat ng koneksyon",
     "connections.doctor.checking": "Sinusuri…",
-    "connections.doctor.controlFailed": "Nabigo rin ang kontrol na pagsusuri. Malamang na offline ang browser o may humaharang sa lahat ng request. Hindi maaasahan ang iba pang resulta ng page na ito hanggang sa maging berde ang row na iyon.",
+    "connections.doctor.controlFailed": "Nabigo rin ang batayang pagsusuri. Malamang na offline ang browser o may humaharang sa lahat ng request. Huwag munang umasa sa ibang resulta hanggang sa maging berde ang row ng pagsusuring iyon.",
     "connections.doctor.cors.blocked": "Naaabot ang server pero hindi pinapayagan ng patakaran nito na basahin ng app ang tugon. Walang setting sa browser na makakapagpahintulot nito. CORS proxy ang ginagamit ng Mawkingbird sa ganitong sitwasyon. Isang URL lang ang sinusuri rito. Kung gumagana ang mismong koneksyon, iyon ang sundin.",
     "connections.doctor.corsProxyLink": "CORS proxy",
     "connections.doctor.corsSection.noProxy.b": "para direktang kumonekta.",
@@ -1190,7 +1190,7 @@
     "connections.doctor.corsSection.whitelist.a": "Ang tagapamahala lang ng server ang makakapagbago nito. Ang",
     "connections.doctor.corsSection.whitelist.c": "ang magbabasa ng tugon mula sa mga serbisyong ito, para lang sa app na ito.",
     "connections.doctor.differentProxyLink": "Mawkingbird Native",
-    "connections.doctor.explain.more": "Paano gumagana ang Connection Doctor",
+    "connections.doctor.explain.more": "Paano gumagana ang Pagsusuri ng koneksyon",
     "connections.doctor.followup.explain": "Hindi nakuha ng browser ang page sa background. Buksan ito sa tab para makita kung bakit.",
     "connections.doctor.followup.noStatus": "Walang status page ang serbisyong ito, kaya ang pagsusuri sa tab sa itaas lang ang magagamit.",
     "connections.doctor.followup.openLabel": "Buksan",
@@ -1198,7 +1198,7 @@
     "connections.doctor.interpret.blockPage": "Sadyang sinasala ng network mo ang server na ito. Kailangang payagan ito ng tagapamahala ng network.",
     "connections.doctor.interpret.botCheck.jsFailed": "Tumugon ang server, kaya gumagana ang network mo. Hindi makakalampas ang koneksyon sa pagsusuri laban sa bot kahit malampasan mo ito sa tab. Minsan gumagana ito sa CORS proxy.",
     "connections.doctor.interpret.botCheck.worked": "May pagsusuri laban sa bot ang website, pero nakalusot pa rin ang request sa background. Wala kang kailangang gawin.",
-    "connections.doctor.interpret.certWarning": "May sumasagap sa koneksyon, karaniwang filter ng network sa trabaho o page ng pag-sign in sa Wi-Fi. Hindi makakonekta ang app kahit lampasan mo ang babala.",
+    "connections.doctor.interpret.certWarning": "May humaharang sa koneksyon, karaniwang filter ng network sa trabaho o page ng pag-sign in sa Wi-Fi. Hindi makakonekta ang app kahit lampasan mo ang babala.",
     "connections.doctor.interpret.loaded.jsFailed": "Naglo-load ang page pero hindi ito mabasa ng app. Maaabot ang server. Malamang na may patakaran sa CORS, extension ng browser o ad blocker na humaharang.",
     "connections.doctor.interpret.other.worked": "Matagumpay ang request sa background, kaya naaabot ang server. Para lang sa page na iyon ang lumabas sa tab.",
     "connections.doctor.interpret.timedOut": "Pinuputol ang koneksyon, kadalasan ng firewall. Pareho ang resulta kapag mabagal o sobra ang load ng server.",
@@ -1215,7 +1215,7 @@
     "connections.doctor.proxy.notRoutable": "Tanging mga serbisyong sinusuportahan ng {{via}} ang ipinapadaan nito, kaya hindi nasubukan ang serbisyong ito. Pumili ng proxy na gumagana sa kahit anong server.",
     "connections.doctor.proxy.proxyUnreachable": "Hindi talaga maabot ang {{via}}, kaya hindi nasubukan ang server sa pamamagitan nito. Ayusin muna ang proxy.",
     "connections.doctor.proxy.targetRefused": "Gumagana ang {{via}}, pero tinanggihan ng serbisyo ang request mula rito. Maraming serbisyo ang humaharang sa mga data center. Subukan ang ibang proxy o ang sarili mong proxy.",
-    "connections.doctor.proxy.worksDirect": "Gumagana ang koneksyon sa pamamagitan ng {{via}}{{took}}. Kung palpak pa rin ang feature, suriin ang API key, limitasyon ng plan o credit, o pahintulot na hindi pa naibibigay.",
+    "connections.doctor.proxy.worksDirect": "Gumagana ang koneksyon sa pamamagitan ng {{via}}{{took}}. Kung hindi pa rin gumagana ang feature, suriin ang API key, mga limitasyon ng plan o credit, at anumang pahintulot na hindi pa naibibigay.",
     "connections.doctor.proxy.worksIndirect": "Hindi direktang maabot ng browser ang server, pero naabot ito ng {{via}}{{took}}. Gagana ang koneksyon habang gumagana ang proxy.",
     "connections.doctor.proxyRefused.fix.b": ".",
     "connections.doctor.proxyRefused.title": "Mga host na hindi kayang abutin ng proxy mo",
@@ -1612,7 +1612,7 @@
     "connections.twitter.follows.viewOnTwitter": "Tingnan sa Twitter ↗",
     "connections.twitter.getKeyFrom": "Kumuha ng API key mula sa",
     "connections.twitter.honesty.noFreeApi.lead": "Walang libreng API ang Twitter",
-    "connections.twitter.honesty.readOnly.body": "Puwede kang magbasa ng mga post at mag-follow ng mga account nang lokal. Kailangang mag-sign in sa Twitter para mag-like, mag-repost o sumagot.",
+    "connections.twitter.honesty.readOnly.body": "Puwede kang magbasa ng mga post at mag-follow ng mga account sa app na ito. Kailangang mag-sign in sa Twitter para mag-like, mag-repost o sumagot.",
     "connections.twitter.honesty.readOnly.lead": "Para lang ito sa pagbabasa.",
     "connections.twitter.honesty.refuseBrowsers.lead": "Hindi tinatanggap ng mga serbisyong iyon ang mga web browser",
     "connections.twitter.honesty.title": "Basahin muna ito",
@@ -1679,7 +1679,7 @@
     "connections.twitter.title": "🐦 Twitter",
     "content.changeThere": "Baguhin doon",
     "content.everyone": "Lahat",
-    "content.everyone.hint": "Nalalapat sa bawat post ng bawat account, sa Mastodon account na ito lang. Naka-save sa browser na ito.",
+    "content.everyone.hint": "Nalalapat sa lahat ng post mula sa lahat ng account, pero kapag gamit mo lang ang Mastodon account na ito. Naka-save ito sa browser na ito.",
     "content.expandCw": "Awtomatikong buksan ang mga babala sa content",
     "content.flipside.before": "Kabaligtaran ito ng",
     "content.flipside.link": "Mga naka-mute at naka-block",
@@ -1694,7 +1694,7 @@
     "content.off": "naka-off",
     "content.on": "naka-on",
     "content.onServer": "Sa server mo",
-    "content.onServer.after": ". Mababasa ito ng Mawkingbird pero sa page ng mga setting ng server mo ito mababago.",
+    "content.onServer.after": ". Mababasa ito ng Mawkingbird pero hindi nito mababago. Sa page ng mga setting ng server mo ito palitan.",
     "content.revoke": "Bawiin lahat",
     "content.revokeAll": "Bawiin lahat ng pagtitiwala",
     "content.showSensitive": "Awtomatikong ipakita ang sensitibong media",
@@ -2044,7 +2044,7 @@
     "importExport.twitter.readyToSearch": "Twitter handle na maaari nang hanapin ·",
     "importExport.twitter.repliedTo": "mga taong sinagot sa",
     "importExport.twitter.replies": "sagot ·",
-    "importExport.twitter.searchNote": "request na paghahanap ayon sa username ang nagamit. Malamang na tugma ang mga account na may parehong username. Ipinapakita ang tugmang display name o link pabalik sa Twitter profile bilang karagdagang palatandaan.",
+    "importExport.twitter.searchNote": "request sa paghahanap ng username ang nagamit. Malamang na tugma ang mga account na may parehong handle. Ipinapakita ang tugmang display name o link pabalik sa Twitter profile bilang karagdagang palatandaan.",
     "importExport.twitter.seenIn": "mga taong nakita sa",
     "importExport.twitter.title": "Kunin ang mga contact mula sa Twitter",
     "indicators.batch": "Agwat sa pagitan ng mga batch sa minuto",
@@ -2456,7 +2456,7 @@
     "server.rejects.one": "{{count}} server ang sinuri at tinanggihan",
     "server.rejects.other": "{{count}} server ang sinuri at tinanggihan",
     "server.search": "Server para sa paghahanap",
-    "server.search.hint": "Karamihan sa mga server ay hindi naghahanap ng post para sa mga bisitang naka-sign out. Pumili ng server na pumapayag nito. Doon ipapadala ang mga paghahanap.",
+    "server.search.hint": "Karamihan sa mga server ay hindi nagpapahintulot ng paghahanap ng post kapag naka-sign out. Pumili ng server na pumapayag nito. Doon ipapadala ang mga paghahanap.",
     "server.search.none": "Walang hiwalay na server na naka-set up para sa paghahanap.",
     "server.search.own": "Sarili mong server",
     "server.search.useOwn": "Gamitin ang sarili kong server",
@@ -2551,7 +2551,7 @@
     "writing.savePostingDefaults": "I-save ang mga default sa pagpo-post",
     "writing.saveWords": "I-save ang mga salita",
     "writing.switchedOff": "⚠ Iniwanang blangko kaya naka-off:",
-    "writing.thoughtful.hint": "Nangingibabaw ito sa setting sa itaas. Walang “Mabilisang post” sa Home at pang-save lang ang editor. Sa Mga draft ka magpo-post mamaya. Agad na napo-post ang mga sagot, chat at ibinahaging paste.",
+    "writing.thoughtful.hint": "Ito ang masusunod kapag magkaiba ang dalawang setting. Walang “Mabilisang post” sa Home at draft lang ang sine-save ng editor. Kapag handa ka na, puwede mong i-publish ito mula sa Mga draft. Agad na napo-post ang mga sagot, mensahe sa chat at mga link ng paste na ibinabahagi mo.",
     "writing.title": "✍ Pagsusulat",
     "writing.title.plain": "Pagsusulat",
     "writing.warnPkm.hint": "Magkamukha sa editor ang tala para sa sarili at ang post para sa mga follower mo. Nagbibigay ito ng babala bago maipadala ang isang tala bilang post.",
@@ -2976,7 +2976,7 @@
   "accountAnalytics": {
     "audience.explainCta": "Kasama sa bilang ng follower ang lahat ng pumindot na ng Follow. Dito mo makikita kung ilan ang nagpo-post pa. Mas marami itong kailangang request kaysa sa ibang pagsusuri rito, kaya hihingi muna ito ng pahintulot.",
     "help.reach": "Tinatayang bilang ng mga nakakita sa {{count}} thread na ito, batay sa mga follower, boost, quote, like at sagot. Nasa pagitan ito ng bilang ng mga nag-react at ng posibleng naabot.",
-    "languages.explain": "Mabilis na pagtataya mula sa teksto at nakasaad na wika ng bawat post.",
+    "languages.explain": "Tinatayang wika batay sa teksto at nakasaad na wika ng bawat post.",
     "people.explain": "Binilang mula sa mga notification mo sa nakaraang 90 araw: mga paborito, boost, quote, sagot at pagbanggit.",
     "style.help": "Ang unang estilong akma ang gagamitin: tagapili ng nilalaman, mahilig makipag-usap, nagbabahagi ng link, nagsusulat ng thread, o tagapagbalita. Kung walang akma, balanse. Kailangan ng 20 post.",
     "style.rhythmHelp": "Tinitingnan kung regular ang pagitan ng mga post, gaya ng awtomatikong pagpo-post bawat oras. Ang resulta ay gawa ng tao, may ilang naka-iskedyul, o mukhang bot. Kailangan ng 8 post.",
@@ -2994,7 +2994,7 @@
   "connectionHelp": {
     "diagnosis": "Sa tab ng browser, makikita ang babala sa certificate, error sa DNS o page ng firewall na hindi mabasa ng app. Kung may babala sa certificate ang pampublikong server, hilingin sa admin na ayusin ito.",
     "finishSteps": "I-restart ang browser kung kailangan, tapos buksan ang HTTPS address ng server mo. Dapat itong bumukas nang walang babala sa certificate. Bumalik sa Mawkingbird, piliin ang HTTPS server at subukan ulit. Ayaw pa rin? Tingnan ang oras ng device at kung tugma ang certificate sa address.",
-    "firewall": "Hindi pa rin makakonekta? Sinusuri ng Connection Doctor kung aling mga serbisyo ang maaabot mula sa network na ito.",
+    "firewall": "Hindi pa rin makakonekta? Sinusuri ng Pagsusuri ng koneksyon kung aling mga serbisyo ang maaabot mula sa network na ito.",
     "localNames": "May mga device na hindi makapagbukas ng .local na address. Hingin sa may-ari ang IP address ng board at gamitin ito sa https:// kung nakalista ito sa certificate. Maaaring humarang ang Wi-Fi para sa bisita, mga VPN o paghihiwalay ng mga device sa network.",
     "permission": "Kumonekta sa parehong Wi-Fi na gamit ng server, tapos piliin ang “Kumonekta sa lokal na server”. Payagan ang pag-access sa lokal na network kung may hiling ang browser. Kung tinanggihan mo ito dati, tingnan ang mga pahintulot sa site. Sa Apple device, tingnan din ang Local Network sa settings ng browser.",
     "verify": "Mada-download ang CA certificate ng Mastomini sa /trust. Bago i-install, kumpirmahin ang SHA-256 fingerprint sa may-ari sa ibang paraan. Makukuha ito ng may-ari sa make certs."
@@ -3006,7 +3006,7 @@
   "effectiveAudience": {
     "how.zombies": "<strong>Mga zombie</strong>: mga hindi aktibong account na bihira <em>ring</em> mag-post kung titingnan ang buong panahong umiiral ang account.",
     "reading": "Binabasa ang listahan…",
-    "sampled": "Tantiya mula sa {{percent}}% ng sample. Malamang na mas mababa nang kaunti ang tunay na bilang."
+    "sampled": "Tinatayang kabuuang bilang mula sa {{percent}}% na sample. Malamang na mas mababa nang kaunti ang tunay na bilang."
   },
   "engagedAudience": {
     "cta": "Gumagamit ng parehong datos gaya ng “Kailan tumitigil ang mga reaksyon sa post mo?” sa itaas.",
@@ -3014,7 +3014,7 @@
     "help.grid": "Isang oras ng linggo ang bawat kahon. Mas madilim kung mas maraming taong nag-react noon. Isang beses lang binibilang ang bawat tao sa bawat kahon. Subukang mag-post sa oras na maraming nagre-react pero bihira kang mag-post."
   },
   "failWhale": {
-    "notServerHint": "Maaari ding proxy, DNS o extension ng browser ang dahilan. Sinusuri ng Connection Doctor ang bawat isa.",
+    "notServerHint": "Maaaring nasa server ang problema, o sa proxy, DNS o extension ng browser. Sinusuri ng Pagsusuri ng koneksyon ang bawat isa.",
     "offlineNote": "Sabi ng browser, <strong>offline</strong> ang device na ito. Suriin ang koneksyon sa network."
   },
   "feedAnalytics": {
@@ -3071,10 +3071,10 @@
     "explanation": "Mga report na ipinadala mo mula sa browser na ito. Hindi makikita rito ang mas lumang mga report at ang naging resulta ng mga iyon."
   },
   "shortener": {
-    "proxyConsent.bodyCarriesCredential": "Hindi direktang tumutugon ang {{shortener}} sa browser. Para magamit ito rito, dadaan sa CORS proxy ang request at isasama ang {{keyLabel}} mo.",
+    "proxyConsent.bodyCarriesCredential": "Hindi direktang tumutugon ang {{shortener}} sa browser. Para magamit ito rito, dadaan sa CORS proxy mo ang request kasama ang {{keyLabel}} mo.",
     "proxyConsent.bodyNoCredential": "Hindi direktang maabot ng browser ang {{shortener}}. Kapag sinubukan ulit sa {{proxy}}, makikita ng tagapamahala nito ang link na pinaiikli mo.",
-    "proxyConsent.readTermsHint": "Basahin muna ang kanilang mga tuntunin. Nakikita ng proxy ang lahat ng request na ipinapadaan nito, kasama ang key mo.",
-    "proxyConsent.riskReputation": "Gamit ng mga link na ginawa gamit ang key mo ang sarili mong domain. Puwedeng ituro ng mapanlinlang na proxy ang mga iyon kahit saan.",
+    "proxyConsent.readTermsHint": "Basahin muna ang mga tuntunin ng proxy bago magpasya. Nakikita ng proxy ang bawat request na ipinapadaan nito, kasama ang key mo.",
+    "proxyConsent.riskReputation": "Gamit ng mga link na ginawa gamit ang key mo ang domain mo. Kung aabusuhin ng proxy ang key, maaari nitong baguhin ang destinasyon ng mga link.",
     "proxyConsent.scopeIntro": "Ang {{shortener}} key mo lang ang ipinapadaan. Hindi dumadaan sa proxy ang Mastodon session at iba mo pang account. Para sa iyo lang ang key, puwede kang magpatakbo ng",
     "proxyConsent.selfHostedBody": "Ang proxy mo ay <strong>sarili mong server</strong>, kaya sa device lang na pinapatakbo mo ipinapadala ang key."
   },
@@ -3083,7 +3083,7 @@
   },
   "storageDiagnostics": {
     "idbNote": "Nasa lokal na storage ang data ng Mawkingbird, kaya para sa ibang bahagi ng site ang anumang nakalista rito. Sakop ng quota ang <em>lahat</em> ng storage sa browser para sa site na ito.",
-    "intro": "Ano ang naka-save sa device na ito at gaano kalaking espasyo ang ibinibigay ng browser.",
+    "intro": "Data na sine-save ng app sa device na ito, at ang espasyong ibinibigay ng browser.",
     "localNote": "Dito naka-save ang mga setting, feed, listahan at sukat sa diagnostic. Agad na nade-delete ang key at hindi na ito maibabalik."
   },
   "tagBundle": {
@@ -3094,10 +3094,10 @@
     "cta": "Gumagamit ng parehong datos gaya ng “Kailan tumitigil ang mga reaksyon sa post mo?” sa itaas."
   },
   "twitter": {
-    "consent.intro": "Hindi direktang tumutugon ang {{source}} sa browser. Para makabasa rito ng mga tweet, dadaan ang mga request sa CORS proxy at isasama ang API key mo.",
-    "consent.readTermsHint": "Basahin muna ang kanilang mga tuntunin. Nakikita ng proxy ang lahat ng request na ipinapadaan nito, kasama ang key mo.",
+    "consent.intro": "Hindi direktang tumutugon ang {{source}} sa browser. Para makabasa rito ng mga tweet, dadaan ang mga request sa CORS proxy mo kasama ang API key mo.",
+    "consent.readTermsHint": "Basahin muna ang mga tuntunin ng proxy bago magpasya. Nakikita ng proxy ang bawat request na ipinapadaan nito, kasama ang key mo.",
     "consent.riskReadingHistory": "Dahil dumadaan sa proxy ang <em>bawat</em> request sa Twitter, makikita ng tagapamahala nito <strong>kung aling mga account ang binabasa mo at kung ano ang hinahanap mo</strong>.",
-    "consent.riskSpendCredits": "<strong>Gamitin ang credits mo.</strong> Naniningil ang {{source}} kada request, kaya magagamit ang balanse mo ng sinumang may hawak ng key mo.",
+    "consent.riskSpendCredits": "<strong>Maaaring gamitin ang credits mo.</strong> Naniningil ang {{source}} kada request, kaya magagamit ng sinumang may hawak ng key mo ang balanse mo.",
     "consent.scopeBody": "Ang {{source}} key mo at ang nilalamang hinahanap mo sa Twitter lang ang ipinapadaan. Hindi dumadaan sa proxy ang Mastodon, Bluesky at iba mo pang account. Hindi rin kailangan ang password mo sa Twitter.",
     "consent.selfHostedBody": "Ang proxy mo ay <strong>sarili mong server</strong>, kaya sa device lang na pinapatakbo mo ipinapadala ang key at mga request sa pagbabasa."
   },
