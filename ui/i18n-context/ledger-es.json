@@ -16897,7 +16897,7 @@
   },
   "settings.connections.hugo.warning.a": {
     "source": "7d967b033ea3b247ba045f1fa4497294617c8b698fdc460c0f1beb2ddb2db31e",
-    "translation": "4cdc321313dfcb74766be98d06953ee9ec3521287fe0739d6673f61b224485d1"
+    "translation": "7f455542ff3be0aac35d7539b7af59d6b9d4c61cfbceee96b0f5e1daf9f84248"
   },
   "settings.connections.hugo.warning.notHugo": {
     "source": "93b417dc1975ecae115654e7d56c0957c9edb3ab35685d6bd5c76d1622fcab9d",
@@ -24201,7 +24201,7 @@
   },
   "connectionHelp.finishSteps": {
     "source": "098c609dda3624ccd57bfd4583271d72ad937ef6cb89c0853b68f88e9c719aff",
-    "translation": "a22f528353caf66937be6b162134b1694fe7bbc50a4e1b63fc2b7ed3168968ef"
+    "translation": "a0ae0e370f75734f599a01bccfa2d0ccc430008df6f08f99e120de7d7b462cdd"
   },
   "connectionHelp.firewall": {
     "source": "8faee9cd0e66703dd10b17cebbbb56eaf6f3abcc368f39d647c7910649e05d23",
@@ -24353,7 +24353,7 @@
   },
   "settings.privacy.history.hint": {
     "source": "70739a97dc4cec4f2642ebfcccf9a9c3652582961d8f8a6feddba3f44eb65163",
-    "translation": "a7a5ddb3505727291408bfc221c654de6ced930e1d8ae3b838b273dc8ce01402"
+    "translation": "da29b03ddffcb8e8b14b314d9528f2d5b99cffdc1cb4bcb76db8fd2a390b0efd"
   },
   "settings.privacy.origin.hint": {
     "source": "b57226f270c2f59cd4dac1ffc46bf0a9521117328eff0af3788951f25662dcc5",

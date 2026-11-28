@@ -18379,7 +18379,7 @@
   },
   "settings.connections.hugo.warning.a": {
     "source": "7d967b033ea3b247ba045f1fa4497294617c8b698fdc460c0f1beb2ddb2db31e",
-    "translation": "ec39d6b7cad55df84635f7dbe7bd93876fff8122a1d4662c0e08bde61b92528d"
+    "translation": "927ec0509f5bd317235163035f84b57c5d5467271fde1e165d78e2bf5381b2a5"
   },
   "settings.connections.hugo.warning.notHugo": {
     "source": "93b417dc1975ecae115654e7d56c0957c9edb3ab35685d6bd5c76d1622fcab9d",
@@ -20407,7 +20407,7 @@
   },
   "settings.i18n.skipSame.hint": {
     "source": "1cb983a7a022add2329a44f579b3833ba9a2ae3c1d849e1808945b2fa52ba33d",
-    "translation": "d6475d4c7ce03daff017b9ab01113230d05f2f2d2673755095ecd995e6ae7261"
+    "translation": "5867e71a5cfdc94aa946cc4a0e4260cbed0181a67905a455c3d688dc85cce942"
   },
   "settings.i18n.stopLearning": {
     "source": "29ca7092bf9ef606d66f3f6efdce2f126a28df96172f8d6c61074a9ecba1d3b4",
@@ -24767,7 +24767,7 @@
   },
   "twitter.consent.selfHostedBody": {
     "source": "81ab9ec291d1ae86bd444d25fcc76e5e961fd676f17c7d4684eabb4a9ba7bc4d",
-    "translation": "eb09889723192038bb638ffd7ea46b0b2ea82b016b7e479747b5d3a0dc54a0ff"
+    "translation": "dc036eb23b9935b17571394e1839f1f1ded6a949597c841400b3e56830abb954"
   },
   "twitter.consent.theirWebsite": {
     "source": "4213450f93aab943e66066081abb9709806e7918006e9e9a2a59af6afa3955f0",
@@ -26295,7 +26295,7 @@
   },
   "pollResults.method": {
     "source": "11ea6696d52d4f770e3f76d9ef0ff903eb4f8c9c2e82f88396ff5a8645a58ccb",
-    "translation": "c33fc50ee34d91e18ba777e6e12ccf0a3742e0cc92c64e6cc45d6cb0e837c5d2"
+    "translation": "948ccf6fd2d705045fa8a6429bb52c1a2e32f23afdb4bf87ca5d34af3df8baf5"
   },
   "pollResults.multiple": {
     "source": "cbfb464f5ac8905bda643fc635eeaf21a03e9977d31b2085c1509241e6cca597",
@@ -27491,7 +27491,7 @@
   },
   "settings.connections.bluesky.anonymousNoteSignIn": {
     "source": "e280bb1d9b6dd068aaad0ba5201a45b5358d81ce1fbdb444eb4ae1d948c44af3",
-    "translation": "3d7675952f3ddb82d0245a794152e357b7adc57429f2b01f1496de1288b2fbf7"
+    "translation": "69060ed4e69dd9dd89ad22eb67c019f7c52250eabc813f05539e634be54c25dc"
   },
   "settings.connections.bluesky.upgradeNotice": {
     "source": "bda0380ea9c4feee5bca062c2df31060ad6eebd9b22d118c817144e76ab97505",
@@ -27523,7 +27523,7 @@
   },
   "settings.privacy.history.hint": {
     "source": "70739a97dc4cec4f2642ebfcccf9a9c3652582961d8f8a6feddba3f44eb65163",
-    "translation": "ab4724baea6a20cd9e070415ee2240345f0bf43e7bcf9d006236ce14a0c1d9b1"
+    "translation": "ec40fdf132216ea1619b14794e46ad182952334453270561ac2691b2c398a050"
   },
   "settings.privacy.origin.hint": {
     "source": "b57226f270c2f59cd4dac1ffc46bf0a9521117328eff0af3788951f25662dcc5",

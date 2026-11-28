@@ -3924,7 +3924,7 @@
     "connections.hugo.tokenPlaceholder": "github_pat_…",
     "connections.hugo.viewSite": "Website ansehen ↗",
     "connections.hugo.waitingToPublish": "Wartet auf Veröffentlichung",
-    "connections.hugo.warning.a": "Dieser Token kann Dateien ins gewählte Repository schreiben. Beschränke ihn auf das Repository deines Blogs.",
+    "connections.hugo.warning.a": "Mit diesem Token kannst du Dateiänderungen im gewählten Repository committen. Beschränke den Zugriff auf das Repository deines Blogs.",
     "connections.hugo.warning.notHugo": "Im Stammverzeichnis dieses Repositorys wurde keine Hugo-Konfigurationsdatei gefunden. Deine Beiträge werden beim Veröffentlichen trotzdem committet; prüfe aber, ob dies das richtige Repository ist.",
     "connections.intro": "Folge den Menschen, die du liest, egal wo sie posten. Mastodon ist die Basis. Jede Verbindung fügt ein Konto eines anderen Dienstes hinzu. Auf jeder Karte steht, ob der Schlüssel im Browser bleibt oder mit Mawkingbird Plus synchronisiert wird.",
     "connections.linkShortener.activePill": "Aktiv",
@@ -6714,6 +6714,6 @@
     "tools.contacts.reopen": "Um das Adressbuch zu lesen, wähle dein Archiv erneut aus."
   },
   "watchParties": {
-    "intro": "Bei einem gemeinsamen Videoabend posten alle unter demselben Hashtag, während sie dasselbe Video ansehen. Wähle einen Tag, um die damit geteilten Videos zu sehen. Öffne eines unter „Ansehen“, um das Video und die Unterhaltung nebeneinander zu sehen."
+    "intro": "Beim gemeinsamen Anschauen posten alle, die dasselbe Video ansehen, unter demselben Hashtag. Wähle einen Hashtag, um die damit geteilten Videos zu sehen. Öffne eines unter „Ansehen“. Die Unterhaltung zum Hashtag erscheint neben dem Video."
   }
 }

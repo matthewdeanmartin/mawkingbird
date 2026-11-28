@@ -2889,7 +2889,7 @@
   },
   "feedAnalytics.sample.paged": {
     "source": "a507febc86dee85af533a7e8bd706eb09f7a9ce4b03c74ce974351301bb8015c",
-    "translation": "bd7b6cb00f45a17835ea7389c2196d7ccb1322a1231449c86226014def3269a3"
+    "translation": "ed66b6ebc6c80c319d6f8bb5f93b50c6a8377ecaa71a22fb097e742531725ab3"
   },
   "feedAnalytics.sample.refresh": {
     "source": "6874c699c87caba27661c21ebc4e1a469947b52062b2081e2568f3a7e8a1623a",
@@ -16897,7 +16897,7 @@
   },
   "settings.connections.hugo.warning.a": {
     "source": "7d967b033ea3b247ba045f1fa4497294617c8b698fdc460c0f1beb2ddb2db31e",
-    "translation": "8cc1888f0513ca9bd5b7bee47424d62d4ae217b20df44cfd21dbd49b81031af9"
+    "translation": "b53a696965e05c52c8b630a66a0a0adb43f2e81747b109d01fed671ae16fa3b1"
   },
   "settings.connections.hugo.warning.notHugo": {
     "source": "93b417dc1975ecae115654e7d56c0957c9edb3ab35685d6bd5c76d1622fcab9d",
@@ -23285,7 +23285,7 @@
   },
   "twitter.consent.selfHostedBody": {
     "source": "81ab9ec291d1ae86bd444d25fcc76e5e961fd676f17c7d4684eabb4a9ba7bc4d",
-    "translation": "6bd266b61a046c56312a5465b2119b3ab0cf8da9acec0faebd5e07b39108112c"
+    "translation": "3d5a5679463aec3acf828819b98a95166d7ed4cda8f84f693d42d3ee387a13d5"
   },
   "twitter.consent.theirWebsite": {
     "source": "4213450f93aab943e66066081abb9709806e7918006e9e9a2a59af6afa3955f0",
@@ -24265,7 +24265,7 @@
   },
   "pages.home.misskey.noEngine.body": {
     "source": "8f9faa97c98a67dc87d4c07a1fb05f8cce1874df4c89d75f1f14ddc70e4c5b55",
-    "translation": "0688f312dce1f3fc84fa03e7e953997c63dc9e2d73c5bc52609eb34b21e4b4e6"
+    "translation": "a391c1685dc5de41c649e4e07922ceea59e0768bf91ae0c4eb73d4d286cf23cb"
   },
   "pages.homeProfiles.dataIntro": {
     "source": "b340577e3b3507d16ebede2136b591dec8be5e1bf870da0cc0d4d8a39f586b74",
@@ -24301,7 +24301,7 @@
   },
   "pollResults.method": {
     "source": "11ea6696d52d4f770e3f76d9ef0ff903eb4f8c9c2e82f88396ff5a8645a58ccb",
-    "translation": "99147eef41beb20239fb58161cea0b765ca2e7ebac325d68896c55e90acaab46"
+    "translation": "d3bc12f583556890934a539686fb917b9d4859740715cd3ceb6f50d205b69f1f"
   },
   "postAnalytics.help.reach": {
     "source": "ccf24eae9119b907a64ddbe64ac12d7dd8edd00cc2a3616ff9b5e36971c5126f",
@@ -24321,7 +24321,7 @@
   },
   "settings.connections.bluesky.anonymousNoteSignIn": {
     "source": "e280bb1d9b6dd068aaad0ba5201a45b5358d81ce1fbdb444eb4ae1d948c44af3",
-    "translation": "7bd533c7d1e9e26b1b1ee9ad18223876e41df232e8a04eabba8fefb2b1abedda"
+    "translation": "2339b180efdfa33dd7eb03f3d8ef1c071a1d6660f187c3c3a6317fb4b89b2f69"
   },
   "settings.connections.bluesky.upgradeNotice": {
     "source": "bda0380ea9c4feee5bca062c2df31060ad6eebd9b22d118c817144e76ab97505",
@@ -24353,7 +24353,7 @@
   },
   "settings.privacy.history.hint": {
     "source": "70739a97dc4cec4f2642ebfcccf9a9c3652582961d8f8a6feddba3f44eb65163",
-    "translation": "016f6f751f3d522eade0adfdadb64fdc1584e5c643fd4d570cd9ff139341d4ce"
+    "translation": "bbe9600bbba9a0036d1ec46ec6d6c98caf97ac505037570d5b9828772ec4dddb"
   },
   "settings.privacy.origin.hint": {
     "source": "b57226f270c2f59cd4dac1ffc46bf0a9521117328eff0af3788951f25662dcc5",

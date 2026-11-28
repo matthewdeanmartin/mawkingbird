@@ -2889,7 +2889,7 @@
   },
   "feedAnalytics.sample.paged": {
     "source": "a507febc86dee85af533a7e8bd706eb09f7a9ce4b03c74ce974351301bb8015c",
-    "translation": "e612e923b6fb56c90f1e3ff5ee385d8cb77172d5cb5126963a48b9c7bae48487"
+    "translation": "ad6171f9cf617b26cdfc8a98fbebe63db8110bbbef8482ddac3ccfc134721af4"
   },
   "feedAnalytics.sample.refresh": {
     "source": "6874c699c87caba27661c21ebc4e1a469947b52062b2081e2568f3a7e8a1623a",
@@ -16897,7 +16897,7 @@
   },
   "settings.connections.hugo.warning.a": {
     "source": "7d967b033ea3b247ba045f1fa4497294617c8b698fdc460c0f1beb2ddb2db31e",
-    "translation": "7491e076bee66d126c398c1fe0ea5adaeffb726b7d8c5d643dd845f477e0ce58"
+    "translation": "062a93910660202766bdfff4aa77de6ff160a932b456c901d60bb0390ad763ba"
   },
   "settings.connections.hugo.warning.notHugo": {
     "source": "93b417dc1975ecae115654e7d56c0957c9edb3ab35685d6bd5c76d1622fcab9d",
@@ -18925,7 +18925,7 @@
   },
   "settings.i18n.skipSame.hint": {
     "source": "1cb983a7a022add2329a44f579b3833ba9a2ae3c1d849e1808945b2fa52ba33d",
-    "translation": "0b083ebfa23ad345edfc1a6846a898d862d9103da5347c07615e58e8a6dbda8c"
+    "translation": "1c91b14636f6989ed682dc5d7834097f1cc9015314c5d41d4286e93e6031632e"
   },
   "settings.i18n.stopLearning": {
     "source": "29ca7092bf9ef606d66f3f6efdce2f126a28df96172f8d6c61074a9ecba1d3b4",
@@ -23285,7 +23285,7 @@
   },
   "twitter.consent.selfHostedBody": {
     "source": "81ab9ec291d1ae86bd444d25fcc76e5e961fd676f17c7d4684eabb4a9ba7bc4d",
-    "translation": "b4817989100931d745e83b23a57637a03ca6bda2c9ad01c7ca681d2570bfd85d"
+    "translation": "ba09b687a0b7f12735d4b25e915da119a4789084f885827333cc7388f5b97aa1"
   },
   "twitter.consent.theirWebsite": {
     "source": "4213450f93aab943e66066081abb9709806e7918006e9e9a2a59af6afa3955f0",
@@ -24321,7 +24321,7 @@
   },
   "settings.connections.bluesky.anonymousNoteSignIn": {
     "source": "e280bb1d9b6dd068aaad0ba5201a45b5358d81ce1fbdb444eb4ae1d948c44af3",
-    "translation": "b78988f5fd2efb56c6aa1d928706574254ec526ea659e5646eb883bcc18e7264"
+    "translation": "efdfaa8fda4f9bd7b9a11d7166a139befdb734469c7b32acffdb9910d72acd23"
   },
   "settings.connections.bluesky.upgradeNotice": {
     "source": "bda0380ea9c4feee5bca062c2df31060ad6eebd9b22d118c817144e76ab97505",
@@ -24353,11 +24353,11 @@
   },
   "settings.privacy.history.hint": {
     "source": "70739a97dc4cec4f2642ebfcccf9a9c3652582961d8f8a6feddba3f44eb65163",
-    "translation": "d6cdc5d32c6e71acee1268f70e94cbafc9bedc0408da726a71591c42a4ef83ce"
+    "translation": "1458f962918750cfe1b90ada32d940d6b2d5e095282d1d7614b0ebecd7812406"
   },
   "settings.privacy.origin.hint": {
     "source": "b57226f270c2f59cd4dac1ffc46bf0a9521117328eff0af3788951f25662dcc5",
-    "translation": "a18c3d1fd30c56ca897eb280a7683f45d491357a7f40373e157a9c9c1b03cad5"
+    "translation": "24f6362b5113f8d8ba0ed0fde333c8db163a00f3fdf8c3e4c09061740e9ad475"
   },
   "settings.pseudonymity.mediaHint": {
     "source": "51c55f76340c7a8c82491acada0a75a5163f030433ca5af225891a6c2e9572db",

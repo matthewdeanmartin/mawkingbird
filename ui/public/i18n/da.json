@@ -1420,7 +1420,7 @@
     "connections.hugo.tokenPlaceholder": "github_pat_…",
     "connections.hugo.viewSite": "Se websted ↗",
     "connections.hugo.waitingToPublish": "Venter på at udgive",
-    "connections.hugo.warning.a": "Dette token kan skrive filer til det kodearkiv, du vælger. Begræns adgangen til din blogs kodearkiv.",
+    "connections.hugo.warning.a": "Dette token giver adgang til at committe filændringer til det kodearkiv, du vælger. Begræns adgangen til din blogs kodearkiv.",
     "connections.intro": "Mastodon er hjemme; hver forbindelse tilføjer en konto fra et andet sted. Hvert kort fortæller, om nøglen forbliver i denne browser eller synkroniseres med Mawkingbird Plus.",
     "connections.linkShortener.activePill": "Aktiv",
     "connections.linkShortener.apiSettingsLink": "dine API-indstillinger",
@@ -1639,7 +1639,7 @@
     "connections.twitter.intro": "Læs offentlige indlæg fra Twitter, så de personer, der aldrig forlod den, ikke dropper ud af din læsning. Følg konti efter brugernavn, og deres indlæg vises her. Ingen Twitter-konto er nødvendig.",
     "connections.twitter.keyExpiry": "Den fjernes fra denne browser den",
     "connections.twitter.keySaved": "Nøgle gemt",
-    "connections.twitter.limits.intro": "Advarslen giver besked, når du nærmer dig grænsen. Grænsen stopper forbruget, så en opdatering, der er gået i stå, ikke bruger kreditter, mens du er væk. Du vælger selv grænsen.",
+    "connections.twitter.limits.intro": "Advarslen giver besked om forbruget. Forbrugsgrænsen stopper det, så en opdatering, der er gået i stå, ikke fortsætter med at bruge kreditter, mens du er væk. Du vælger selv grænsen.",
     "connections.twitter.limits.reset": "Nulstil tællere",
     "connections.twitter.limits.save": "Gem grænser",
     "connections.twitter.limits.stopAt": "Stop ved",
@@ -3098,8 +3098,8 @@
     "consent.readTermsHint": "Læs deres vilkår, før du beslutter dig. Proxyen ser alle anmodninger, den videresender, inklusive din nøgle.",
     "consent.riskReadingHistory": "Fordi <em>alle</em> Twitter-anmodninger går gennem proxyen, kan dens operatør se <strong>hvilke konti du læser, og hvad du søger efter</strong>.",
     "consent.riskSpendCredits": "<strong>Bruge dine kreditter.</strong> {{source}} opkræver betaling pr. forespørgsel. Enhver med din nøgle kan bruge din saldo.",
-    "consent.scopeBody": "Kun din {{source}}-nøgle og det Twitter-indhold, du slår op. Dine Mastodon-, Bluesky- og andre konti går aldrig gennem en proxy, og der kræves ingen Twitter-adgangskode.",
-    "consent.selfHostedBody": "Proxyen er <strong>din egen server</strong>, så nøglen og forespørgslerne om at læse sendes kun til en maskine, du selv driver."
+    "consent.scopeBody": "Det er kun din {{source}}-nøgle og det Twitter-indhold, du slår op, der går gennem proxyen. Dine Mastodon-, Bluesky- og andre konti går aldrig gennem den. Du behøver ingen Twitter-adgangskode.",
+    "consent.selfHostedBody": "Proxyen er <strong>din egen server</strong>. Nøglen og læseforespørgslerne sendes kun til den maskine, du selv driver."
   },
   "unbird": {
     "tools.contacts.reopen": "Hvis du vil læse adressekartoteket, skal du vælge dit arkiv igen."

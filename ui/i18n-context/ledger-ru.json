@@ -14557,7 +14557,7 @@
   },
   "settings.blue.thoughtful.hint": {
     "source": "5e7069b02f4088d5e2900513461845e2bb8c58740c8e6eef5e1950895261eedf",
-    "translation": "ac29e3b887316c4996daf95e4fc3e61a3e7c016f1dbc1d7c1fb2e7abee116a9b"
+    "translation": "3ee9f84a2d8170955d707adc83d6a4d6c7f8250ceede15f74dba1f4bbdf60a27"
   },
   "settings.blue.timeline": {
     "source": "cef2a88e0bcc05c7cd65ba864cc5aa9b59b6e5f875becfe7ea9238d2fe3506c4",
@@ -16897,7 +16897,7 @@
   },
   "settings.connections.hugo.warning.a": {
     "source": "7d967b033ea3b247ba045f1fa4497294617c8b698fdc460c0f1beb2ddb2db31e",
-    "translation": "e55e9f9696c1552d9f35e5a562915fc69c321c4c18cc48d2a5bd36df24b6455a"
+    "translation": "08cec5cc47758f290f3e24c111d8e8e2317d2be9a819918295b244dfc8388154"
   },
   "settings.connections.hugo.warning.notHugo": {
     "source": "93b417dc1975ecae115654e7d56c0957c9edb3ab35685d6bd5c76d1622fcab9d",
@@ -19025,7 +19025,7 @@
   },
   "settings.rss.opml.hint": {
     "source": "24712b3c004290026d5a5fb13edaaf34da1f945a45a89277299242f927894d99",
-    "translation": "bee670dca3e08d8ac6fede8fefc71752039a5fb8162872dcf08b2d8853dfd02b"
+    "translation": "32a0052c2f8750fb0c49cf57762ce37d2adb7fbacfdd689739c3d38e6afaf705"
   },
   "settings.rss.proxy": {
     "source": "9fb5a7b26bfc54203e256cdc4b950fffefd37b01ecc4f4ca03cecaddbe3de383",
@@ -19509,7 +19509,7 @@
   },
   "settings.writing.thoughtful.hint": {
     "source": "0c621b982aa1e4a607273efa238999a353108ec9b03e21788cf88579c4f34a7f",
-    "translation": "2fb128652448be68298ff3b4206610a3870d55fbf1743dda06d6473bff7d6d67"
+    "translation": "e304ca866829a61af6bde999628521f07762364f630a6d63271e493ce90906d2"
   },
   "settings.writing.title": {
     "source": "ed9745559d22fcbf82ba14dbbebbebec5b1e9a8211096c2d0866a10f1d6f197f",
@@ -21433,7 +21433,7 @@
   },
   "settings.connections.twitter.limits.intro": {
     "source": "b1e75b8669ef87f85f5efa5676e6de89a40005143d98437b4e8cc0706f9e1751",
-    "translation": "5a46d777fc2bf4a65f606f0794c4f66763ad1472826f4b674f917a1e495dae43"
+    "translation": "5dbc58447f55715b12feee63d4c17411313455c16e7d3c73af1442148215987b"
   },
   "settings.connections.twitter.limits.reset": {
     "source": "e2cfc36ce0ddadc977bd68ebed4ff6720eec04ce9dbe389511b4108507c7048b",
@@ -26041,11 +26041,11 @@
   },
   "settings.privacy.history.hint": {
     "source": "70739a97dc4cec4f2642ebfcccf9a9c3652582961d8f8a6feddba3f44eb65163",
-    "translation": "323baa60626924e1348a10ecd560693471fb8b45cdb7c1dfd0f9f5a6d4ef0c66"
+    "translation": "52beb694618dd27fc5e24eaee15629d5409214cc420896a7bdd91be5d5912b4e"
   },
   "settings.privacy.origin.hint": {
     "source": "b57226f270c2f59cd4dac1ffc46bf0a9521117328eff0af3788951f25662dcc5",
-    "translation": "85e999d6394c8314e9f292a0365bcba99b129fd6e4c19bd1ec4b681ea2d6fece"
+    "translation": "bce96eaf50d301c270a24f28796caa3bb1b77cd2d49cd1c2af2bade3652a9a95"
   },
   "settings.pseudonymity.mediaHint": {
     "source": "51c55f76340c7a8c82491acada0a75a5163f030433ca5af225891a6c2e9572db",

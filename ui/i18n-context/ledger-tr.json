@@ -14953,7 +14953,7 @@
   },
   "settings.connections.hugo.warning.a": {
     "source": "7d967b033ea3b247ba045f1fa4497294617c8b698fdc460c0f1beb2ddb2db31e",
-    "translation": "b609532f758c317e7b230be46e5f675f45f3f84828b4f6c5c87ad477b8df3991"
+    "translation": "d0a24ff3f6c4f09b519ad4a2e341bb97384f0edb8648c8e87d61a2d2bd00b7f4"
   },
   "settings.connections.hugo.warning.notHugo": {
     "source": "93b417dc1975ecae115654e7d56c0957c9edb3ab35685d6bd5c76d1622fcab9d",
@@ -17969,7 +17969,7 @@
   },
   "settings.connections.twitter.limits.intro": {
     "source": "b1e75b8669ef87f85f5efa5676e6de89a40005143d98437b4e8cc0706f9e1751",
-    "translation": "1c8dc8285faa715b2b4408aad679cf139ed78bac64559e871605de66fe126016"
+    "translation": "11ef572138b97ddbce4169ed3e6e2b13bd9881960d43c6b07d00ea06f9c4060b"
   },
   "settings.connections.twitter.limits.reset": {
     "source": "e2cfc36ce0ddadc977bd68ebed4ff6720eec04ce9dbe389511b4108507c7048b",
@@ -26033,7 +26033,7 @@
   },
   "settings.connections.openrouter.nativeWarning": {
     "source": "c6354deda3229391e78f939e01e2532f2d99411e034cf8f9d94c6b00788fbbb4",
-    "translation": "865f6206f1703c6df50b7dacc3fcf7f875b7aecff691004c3d32e08559b27ecf"
+    "translation": "428fe86179460a181f82c67ba6373935de434aefa3678af39bf54677346fe777"
   },
   "settings.i18n.browserTranslator.hint": {
     "source": "b09b252c589106dc6370555b14d5a8818f55a8af9b03d44427fd6bb06d72ccc3",
