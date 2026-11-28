@@ -58,6 +58,7 @@ export async function withCopy(page: ToolPage): Promise<FocusedTool> {
   const copy = (await COPY[lang]())[original.id];
   return {
     ...page,
+    ...(copy.pageCopy ? { pageCopy: copy.pageCopy } : {}),
     title: copy.title,
     description: copy.description,
     prerenderCheck: { ...copy.prerenderCheck, tool: original.prerenderCheck.tool },
@@ -79,6 +80,11 @@ export function toolTitle(page: ToolPage): ResolveFn<string> {
 /** A translated tool route's meta description, resolved likewise. */
 export function toolDescription(page: ToolPage): ResolveFn<string> {
   return () => withCopy(page).then((tool) => tool.description);
+}
+
+/** Keeps localized landing content in the same lazy import as the metadata. */
+export function toolLanding(tool: ToolPage): ResolveFn<FocusedTool> {
+  return () => withCopy(tool);
 }
 
 /** A language index route's tools, resolved likewise. */

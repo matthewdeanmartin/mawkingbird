@@ -166,5 +166,92 @@
       "heading": "Mastodon ile İngilizce öğren",
       "copy": "İngilizce hep görünür"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Twitter Arşiv Araçları",
+    "description": "Twitter arşivini tarayıcıda aç. Gönderilerde ve beğenilerde ara, istatistiklerini gör ve gönderilerini web sitesi olarak kaydet.",
+    "prerenderCheck": {
+      "heading": "Twitter arşiv araçları",
+      "copy": "Gönderilerinde ara"
+    },
+    "pageCopy": {
+      "openApp": "Uygulamayı aç",
+      "intro": "Twitter ZIP arşivini tarayıcıda aç. Gönderilerde ve beğenilerde ara, istatistiklerine bak ve gönderilerini web sitesi olarak kaydet. Arşiv cihazında kalır.",
+      "loading": "Arşiv araçları yükleniyor…",
+      "steps": [
+        [
+          "Gönderilerinde ara",
+          "Gönderilerini, ileti dizilerini ve beğenilerini sözcüğe, ifadeye, yıla veya türe göre bul."
+        ],
+        [
+          "İstatistiklerine bak",
+          "En çok beğeni alan gönderilerini, en çok kiminle konuştuğunu ve ne zaman gönderi yayımladığını gör."
+        ],
+        [
+          "Web sitesi olarak kaydet",
+          "Her yıl için bir sayfa ve RSS akışı içeren web sitesini indir."
+        ]
+      ],
+      "questionsTitle": "Sorular",
+      "questions": [
+        [
+          "Tarayıcım hangi dosyaları açar?",
+          "Yalnızca seçtiğin aracın ihtiyaç duyduğu dosyaları okur. Özel mesajların açılmaz."
+        ],
+        [
+          "Twitter’da takip ettiğim kişileri Mastodon’da nasıl bulurum?",
+          "Oturum açtıktan sonra kullanıcı adları Mastodon sunucunda aranır."
+        ]
+      ],
+      "importLink": "Twitter’daki tanıdıklarını Mastodon’da bul"
+    }
+  },
+  "find-interactions": {
+    "title": "İki Mastodon veya Bluesky hesabı arasındaki etkileşimleri bul",
+    "description": "İki Mastodon veya Bluesky hesabı arasındaki yanıtları ve bahsetmeleri bul. Daha eski gönderilerde aramak için oturum aç.",
+    "prerenderCheck": {
+      "heading": "İki hesap arasındaki etkileşimleri bul",
+      "copy": "Aynı ağda iki hesap"
+    },
+    "pageCopy": {
+      "openApp": "Uygulamayı aç",
+      "intro": "İki Mastodon ya da iki Bluesky kullanıcı adı gir. Aralarındaki herkese açık yanıtları ve bahsetmeleri en yeniden başlayarak gör. Daha eski gönderilerde aramak için oturum aç.",
+      "loading": "Yükleniyor…",
+      "steps": [
+        [
+          "Aynı ağda iki hesap",
+          "Mastodon veya başka federe sunuculardan iki hesap ya da Bluesky’dan iki hesap seç."
+        ],
+        [
+          "Yeni ve eski gönderiler",
+          "Yeni gönderiler hesapların sunucularından veya Bluesky’ın açık akışlarından gelir. Oturum açınca daha eski gönderilerde de arayabilirsin."
+        ],
+        [
+          "Yanıtlar ve bahsetmeler",
+          "Her iki hesabın da gönderilerini gör. Gönderileri açabilir veya paylaşabilirsin."
+        ]
+      ],
+      "questionsTitle": "Sorular",
+      "questions": [
+        [
+          "Mastodon araması nasıl çalışır?",
+          "Oturum açınca from: ve to: ile iki yönde arama yapılır. Sonuçlar sunucunun dizine eklediği gönderilere bağlıdır."
+        ],
+        [
+          "Bluesky’da oturum açmadan ne bulabilirim?",
+          "İki hesabın en yeni gönderilerindeki yanıtları ve bahsetmeleri görebilirsin."
+        ],
+        [
+          "Bir Mastodon hesabıyla bir Bluesky hesabını karşılaştırabilir miyim?",
+          "Aynı ağdan iki hesap seç."
+        ],
+        [
+          "Özel gönderiler aramaya dahil mi?",
+          "Arama yalnızca herkese açık gönderileri gösterir."
+        ]
+      ],
+      "signInMastodon": "Mastodon ile oturum aç",
+      "signInBluesky": "Eski gönderiler için Bluesky ile oturum aç"
+    }
   }
 }

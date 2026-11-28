@@ -3314,11 +3314,6 @@
       "nextStep": "Analytics lookup uses Field/Control (one handle input with hint), Button (Show analytics; outline My analytics when signed in to Mastodon) and MbNotice for lookup failures. Preserve the ?acct= query sync, the public-data caveat line, and re-creating AccountAnalytics per account."
     },
     {
-      "file": "ui/src/app/discovery/find-interactions/find-interactions.el.html",
-      "disposition": "adopted scope",
-      "nextStep": "Greek page uses the shared content link, app entry and sign-in buttons with the same deferred workbench."
-    },
-    {
       "file": "ui/src/app/discovery/find-interactions/find-interactions.html",
       "disposition": "adopted scope",
       "nextStep": "Focused tool page: content link, outline Buttons for open-app and the two sign-in choices, deferred workbench. Preserve the sign-in return carrying ?a=&b= and no prerendered workbench."
@@ -3397,11 +3392,6 @@
       "file": "ui/src/app/settings/blog/settings-blog.html",
       "disposition": "adopted scope",
       "nextStep": "Field/Control number inputs with hints and an outline Button for Reset; the Open Blog link is a link-variant Button."
-    },
-    {
-      "file": "ui/src/app/discovery/twitter-archive-tools/twitter-archive-tools.el.html",
-      "disposition": "adopted scope",
-      "nextStep": "Greek page uses shared content links and app entry with the same deferred archive workbench."
     },
     {
       "file": "ui/src/app/discovery/twitter-archive-tools/twitter-archive-tools.html",

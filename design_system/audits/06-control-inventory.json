@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2231,
-  "filesWithCandidates": 750,
+  "filesScanned": 2229,
+  "filesWithCandidates": 748,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -6314,24 +6314,6 @@
       ]
     },
     {
-      "file": "ui/src/app/discovery/find-interactions/find-interactions.el.html",
-      "status": "needs semantic review",
-      "findings": [
-        {
-          "pattern": "shared",
-          "line": 4
-        },
-        {
-          "pattern": "shared",
-          "line": 46
-        },
-        {
-          "pattern": "shared",
-          "line": 49
-        }
-      ]
-    },
-    {
       "file": "ui/src/app/discovery/find-interactions/find-interactions.html",
       "status": "needs semantic review",
       "findings": [
@@ -6341,11 +6323,11 @@
         },
         {
           "pattern": "shared",
-          "line": 45
+          "line": 35
         },
         {
           "pattern": "shared",
-          "line": 48
+          "line": 38
         }
       ]
     },
@@ -8640,20 +8622,6 @@
       ]
     },
     {
-      "file": "ui/src/app/discovery/twitter-archive-tools/twitter-archive-tools.el.html",
-      "status": "needs semantic review",
-      "findings": [
-        {
-          "pattern": "shared",
-          "line": 4
-        },
-        {
-          "pattern": "shared",
-          "line": 56
-        }
-      ]
-    },
-    {
       "file": "ui/src/app/discovery/twitter-archive-tools/twitter-archive-tools.html",
       "status": "needs semantic review",
       "findings": [
@@ -8663,7 +8631,7 @@
         },
         {
           "pattern": "shared",
-          "line": 68
+          "line": 46
         }
       ]
     },

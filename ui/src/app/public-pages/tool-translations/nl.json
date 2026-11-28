@@ -166,5 +166,92 @@
       "heading": "Leer Engels met Mastodon",
       "copy": "Engels blijft altijd zichtbaar"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Hulpmiddelen voor je Twitter-archief",
+    "description": "Doorzoek je tweets en vind-ik-leuks, bekijk statistieken en sla je berichten op als website. Je Twitter-archief blijft op je apparaat.",
+    "prerenderCheck": {
+      "heading": "Hulpmiddelen voor je Twitter-archief",
+      "copy": "Je berichten doorzoeken"
+    },
+    "pageCopy": {
+      "openApp": "App openen",
+      "intro": "Open het ZIP-bestand in je browser. Doorzoek je tweets en vind-ik-leuks, bekijk je statistieken en sla je berichten op als website. Je archief blijft op je apparaat.",
+      "loading": "Laden…",
+      "steps": [
+        [
+          "Je berichten doorzoeken",
+          "Vind tweets, gesprekken en vind-ik-leuks op woord, woordgroep, jaar of berichttype."
+        ],
+        [
+          "Je statistieken",
+          "Bekijk wat je populairste berichten waren, met wie je het meest sprak en wanneer je berichten plaatste."
+        ],
+        [
+          "Opslaan als website",
+          "Download je berichten als website met een pagina per jaar en een RSS-feed."
+        ]
+      ],
+      "questionsTitle": "Veelgestelde vragen",
+      "questions": [
+        [
+          "Welke bestanden opent mijn browser?",
+          "Je browser opent alleen de bestanden die het hulpmiddel nodig heeft. Privéberichten blijven gesloten."
+        ],
+        [
+          "Hoe vind ik op Mastodon wie ik op Twitter volgde?",
+          "Gebruik hetzelfde archief. Nadat je je hebt aangemeld, zoekt je Mastodon-server naar de accountnamen."
+        ]
+      ],
+      "importLink": "Vind je Twitter-contacten op Mastodon"
+    }
+  },
+  "find-interactions": {
+    "title": "Zoek interacties tussen twee accounts op Mastodon of Bluesky",
+    "description": "Vind openbare antwoorden en vermeldingen tussen twee accounts op Mastodon of Bluesky. Meld je aan om ook oudere berichten te doorzoeken.",
+    "prerenderCheck": {
+      "heading": "Interacties tussen twee accounts zoeken",
+      "copy": "Twee accounts op hetzelfde netwerk"
+    },
+    "pageCopy": {
+      "openApp": "App openen",
+      "intro": "Vul twee accountnamen van Mastodon of twee van Bluesky in. Je ziet de openbare antwoorden en vermeldingen tussen de accounts, met de nieuwste bovenaan. Meld je aan om ook oudere berichten te doorzoeken.",
+      "loading": "Laden…",
+      "steps": [
+        [
+          "Twee accounts op hetzelfde netwerk",
+          "Kies twee accounts op het Mastodon-netwerk of twee op Bluesky."
+        ],
+        [
+          "Recente en oudere berichten",
+          "Recente berichten komen van de servers van de accounts of uit openbare feeds op Bluesky. Meld je aan om ook oudere berichten te doorzoeken."
+        ],
+        [
+          "Antwoorden en vermeldingen",
+          "Bekijk de berichten in beide richtingen. Je kunt ze openen en delen."
+        ]
+      ],
+      "questionsTitle": "Veelgestelde vragen",
+      "questions": [
+        [
+          "Hoe werkt zoeken op Mastodon?",
+          "Na aanmelding zoekt je server in beide richtingen met from: en to:. De resultaten hangen af van de berichten die je server heeft geïndexeerd."
+        ],
+        [
+          "Wat vind ik op Bluesky zonder me aan te melden?",
+          "Je kunt antwoorden en vermeldingen zien in de recente berichten van beide accounts."
+        ],
+        [
+          "Kan ik een Mastodon-account vergelijken met een Bluesky-account?",
+          "Kies twee accounts op hetzelfde netwerk."
+        ],
+        [
+          "Worden privéberichten getoond?",
+          "De zoekfunctie toont alleen openbare berichten."
+        ]
+      ],
+      "signInMastodon": "Aanmelden met Mastodon",
+      "signInBluesky": "Aanmelden met Bluesky voor oudere berichten"
+    }
   }
 }

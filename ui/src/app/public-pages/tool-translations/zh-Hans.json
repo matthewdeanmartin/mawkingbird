@@ -14,5 +14,92 @@
       "heading": "用 Mastodon 学英语",
       "copy": "译文显示在原文下方"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Twitter 归档工具",
+    "description": "在浏览器中打开 Twitter 归档，搜索帖子和点赞、查看统计，或将帖子保存为小型网站。",
+    "prerenderCheck": {
+      "heading": "Twitter 归档工具",
+      "copy": "搜索帖子"
+    },
+    "pageCopy": {
+      "openApp": "打开应用",
+      "intro": "打开 Twitter 的 ZIP 文件，即可搜索帖子和点赞、查看统计，并将帖子保存为网站。归档保留在你的设备上。",
+      "loading": "正在加载归档工具…",
+      "steps": [
+        [
+          "搜索帖子",
+          "按关键词、短语、年份或类型查找推文、讨论串和点赞的帖子。"
+        ],
+        [
+          "查看统计",
+          "查看最受欢迎的帖子、最常交流的账号和最常发帖的时段。"
+        ],
+        [
+          "保存为网站",
+          "下载带有各年份页面和 RSS 订阅源的小型网站。"
+        ]
+      ],
+      "questionsTitle": "常见问题",
+      "questions": [
+        [
+          "归档会上传吗？",
+          "归档保留在设备上，浏览器只会打开工具需要的文件。私信等数据不会被读取。"
+        ],
+        [
+          "在哪里能找到我在 Twitter 关注过的账号？",
+          "可以用同一份归档在 Mastodon 上查找。"
+        ]
+      ],
+      "importLink": "用同一份归档查找关注的账号"
+    }
+  },
+  "find-interactions": {
+    "title": "搜索 Mastodon 或 Bluesky 上两个账号的互动",
+    "description": "查找两个 Mastodon 或 Bluesky 账号之间的回复和提及。登录后可以搜索更早的公开帖子。",
+    "prerenderCheck": {
+      "heading": "搜索两个账号之间的互动",
+      "copy": "输入同一网络上的两个账号"
+    },
+    "pageCopy": {
+      "openApp": "打开应用",
+      "intro": "输入同属 Mastodon 或 Bluesky 的两个账号，按时间从新到旧查看双方的公开回复和提及。",
+      "loading": "正在加载…",
+      "steps": [
+        [
+          "输入同一网络上的两个账号",
+          "请选择两个 Mastodon 等联邦网络账号，或两个 Bluesky 账号。"
+        ],
+        [
+          "搜索公开帖子",
+          "从账号所在的服务器或 Bluesky 的公开动态中读取近期帖子。登录后还可以使用帖子搜索。"
+        ],
+        [
+          "查看回复和提及",
+          "可以打开或分享双方往来的公开帖子。"
+        ]
+      ],
+      "questionsTitle": "常见问题",
+      "questions": [
+        [
+          "在 Mastodon 上如何搜索？",
+          "登录后会使用 from: 和 to: 进行双向搜索。结果取决于服务器已编入索引的帖子。"
+        ],
+        [
+          "登录 Bluesky 后能做什么？",
+          "登录后可以搜索更早的互动。"
+        ],
+        [
+          "可以比较不同网络的账号吗？",
+          "请在同一个网络上选择两个账号。"
+        ],
+        [
+          "会显示非公开帖子吗？",
+          "只显示所有人都能看到的公开帖子。"
+        ]
+      ],
+      "signInMastodon": "使用 Mastodon 登录",
+      "signInBluesky": "使用 Bluesky 登录以搜索更早的帖子"
+    }
   }
 }

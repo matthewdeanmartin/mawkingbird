@@ -57,6 +57,7 @@ export interface ToolPage {
 
 /** A tool page with its words: what a page title, meta tags and lists need. */
 export interface FocusedTool extends ToolPage {
+  pageCopy?: ToolLandingCopy;
   /** Route title and prerendered `<title>` ("… · Mawkingbird"). */
   title: string;
   /** Meta description, identical in the browser and the prerender. */
@@ -67,9 +68,25 @@ export interface FocusedTool extends ToolPage {
 
 /** A translation's own words (`tool-translations/<lang>.json`, by English id). */
 export interface ToolCopy {
+  pageCopy?: ToolLandingCopy;
   title: string;
   description: string;
   prerenderCheck: { heading: string; copy: string };
+}
+
+/** Public copy for a tool whose template is shared by its translations. */
+export interface ToolLandingCopy {
+  readonly eyebrow?: string;
+  readonly openApp: string;
+  readonly intro: string;
+  readonly loading: string;
+  readonly steps: readonly (readonly string[])[];
+  readonly questionsTitle: string;
+  readonly questions: readonly (readonly string[])[];
+  readonly importLink?: string;
+  readonly importLinkAfter?: string;
+  readonly signInMastodon?: string;
+  readonly signInBluesky?: string;
 }
 
 /** Languages a public page can be written in. */

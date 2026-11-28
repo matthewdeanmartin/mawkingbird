@@ -59,6 +59,11 @@ Replace `de` below with the target locale and give this prompt to the bot:
 For a brand-new locale, also add its native-language name (an endonym, such as `Deutsch`) to
 `LOCALE_ENDONYMS` in `src/app/i18n/locale.ts`.
 
+## Sampling translation quality
+
+See the [translation quality sampling runbook](../I18N_QUALITY_SAMPLE_RUNBOOK.md)
+for the two-round review and reporting workflow.
+
 ## Derived labels and early errors
 
 Use `translatedComputed` from `src/app/i18n/translated.ts` for derived labels

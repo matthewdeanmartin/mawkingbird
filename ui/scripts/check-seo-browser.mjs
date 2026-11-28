@@ -1011,7 +1011,7 @@ try {
     await page
       .getByRole('heading', { name: 'Безкоштовні інструменти для Mastodon і Bluesky', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(ukrainianPaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'Українська', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="uk"][aria-current="page"]').count(), 1);
@@ -1076,7 +1076,7 @@ try {
     await page
       .getByRole('heading', { name: 'Mastodon और Bluesky के लिए मुफ़्त टूल', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(hindiPaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'हिन्दी', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="hi"][aria-current="page"]').count(), 1);
@@ -1141,7 +1141,7 @@ try {
     await page
       .getByRole('heading', { name: 'Gratis tools voor Mastodon en Bluesky', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(dutchPaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'Nederlands', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="nl"][aria-current="page"]').count(), 1);
@@ -1206,7 +1206,7 @@ try {
     await page
       .getByRole('heading', { name: 'Alat gratis untuk Mastodon dan Bluesky', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(indonesianPaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'Bahasa Indonesia', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="id"][aria-current="page"]').count(), 1);
@@ -1271,7 +1271,7 @@ try {
     await page
       .getByRole('heading', { name: 'Бесплатные инструменты для Mastodon и Bluesky', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(russianPaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'Русский', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="ru"][aria-current="page"]').count(), 1);
@@ -1336,7 +1336,7 @@ try {
     await page
       .getByRole('heading', { name: 'Gratis verktyg för Mastodon och Bluesky', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(swedishPaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'Svenska', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="sv"][aria-current="page"]').count(), 1);
@@ -1401,7 +1401,7 @@ try {
     await page
       .getByRole('heading', { name: 'Công cụ miễn phí cho Mastodon và Bluesky', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(vietnamesePaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'Tiếng Việt', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="vi"][aria-current="page"]').count(), 1);
@@ -1466,7 +1466,7 @@ try {
     await page
       .getByRole('heading', { name: 'Mastodon ve Bluesky için ücretsiz araçlar', exact: true })
       .waitFor();
-    assert.equal(await page.locator('.tool-list a').count(), 21);
+    assert.equal(await page.locator('.tool-list a').count(), Object.keys(turkishPaths).length);
     if (javaScriptEnabled) {
       await page.getByRole('button', { name: 'Türkçe', exact: true }).click();
       assert.equal(await page.locator('a[hreflang="tr"][aria-current="page"]').count(), 1);
@@ -1476,6 +1476,39 @@ try {
       fullPage: true,
     });
     assert.deepEqual(errors, [], 'Turkish pages have no runtime errors');
+    await context.close();
+  }
+  // The Arabic tools use the same components as English and pin the language of deferred controls.
+  const arabicCopy = JSON.parse(
+    await readFile(
+      new URL('../src/app/public-pages/tool-translations/ar.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  for (const javaScriptEnabled of [false, true]) {
+    const context = await browser.newContext({
+      javaScriptEnabled,
+      locale: 'en-US',
+      viewport: { width: 375, height: 900 },
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    for (const [id, controlLabel] of [
+      ['twitter-archive-tools', 'أفلِت أرشيف Twitter هنا'],
+      ['find-interactions', 'الحساب الأول'],
+    ]) {
+      await page.goto(`${origin}/ar/${id}/`);
+      await page
+        .getByRole('heading', { name: arabicCopy[id].prerenderCheck.heading, exact: true })
+        .waitFor();
+      if (javaScriptEnabled)
+        await page.locator('main').getByText(controlLabel, { exact: true }).waitFor();
+      assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
+      assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+    }
+    assert.deepEqual(errors, [], 'Arabic tool pages have no runtime errors');
     await context.close();
   }
   console.log(

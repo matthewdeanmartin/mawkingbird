@@ -14,5 +14,88 @@
       "heading": "Opi englantia Mastodonissa",
       "copy": "Käännös alkuperäisen tekstin alla"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Twitter-arkiston työkalut",
+    "description": "Avaa Twitter-arkistosi selaimessa. Hae julkaisuista ja tykkäyksistä, katso tilastoja ja tallenna julkaisusi verkkosivustoksi.",
+    "prerenderCheck": {
+      "heading": "Twitter-arkiston työkalut",
+      "copy": "Hae Twitter-julkaisuistasi"
+    },
+    "pageCopy": {
+      "openApp": "Avaa sovellus",
+      "intro": "Avaa Twitter-arkistosi selaimessa. Hae julkaisuista ja tykkäyksistä, katso tilastoja ja tallenna julkaisusi verkkosivustoksi.",
+      "loading": "Ladataan arkistotyökaluja…",
+      "steps": [
+        [
+          "Hae Twitter-julkaisuistasi",
+          "Etsi julkaisuja, ketjuja ja tykkäämiäsi julkaisuja sanan, ilmauksen, vuoden tai tyypin perusteella."
+        ],
+        [
+          "Katso tilastojasi",
+          "Katso tykkätyimmät julkaisusi, julkaisuajankohtasi ja tilit, joiden kanssa keskustelit eniten."
+        ],
+        [
+          "Tallenna sivustoksi",
+          "Lataa julkaisusi sivustona, jossa on oma sivu jokaiselle vuodelle ja RSS-syöte."
+        ]
+      ],
+      "questionsTitle": "Kysymyksiä",
+      "questions": [
+        [
+          "Lähetetäänkö arkistoni palvelimelle?",
+          "Selain avaa .zip-tiedoston laitteellasi. Kun haet julkaisuista, yksityisviestejä ja yhteystietoja ei lueta."
+        ],
+        [
+          "Miten löydän Twitterissä seuraamani tilit?",
+          "Voit etsiä tilejä Mastodonista saman arkiston avulla. Kirjautumisen jälkeen haut lähetetään Mastodon-palvelimellesi."
+        ]
+      ],
+      "importLink": "Löydä Twitter-tuttusi Mastodonista"
+    }
+  },
+  "find-interactions": {
+    "title": "Etsi kahden tilin välistä vuorovaikutusta",
+    "description": "Etsi vastauksia ja mainintoja kahden Mastodon- tai Bluesky-tilin välillä. Kirjaudu sisään, niin voit hakea vanhempia julkisia julkaisuja.",
+    "prerenderCheck": {
+      "heading": "Etsi kahden tilin välistä vuorovaikutusta",
+      "copy": "Kaksi tiliä samassa verkossa"
+    },
+    "pageCopy": {
+      "openApp": "Avaa sovellus",
+      "intro": "Etsi vastauksia ja mainintoja kahden Mastodon- tai Bluesky-tilin välillä. Kirjaudu sisään, niin voit hakea vanhempia julkisia julkaisuja.",
+      "loading": "Ladataan…",
+      "steps": [
+        [
+          "Kaksi tiliä samassa verkossa",
+          "Anna kaksi Mastodon-tunnusta tai kaksi Bluesky-tunnusta."
+        ],
+        [
+          "Hae julkisista julkaisuista",
+          "Työkalu lukee molempien tilien uusimmat julkaisut. Kirjaudu sisään, niin voit hakea vanhempia."
+        ],
+        [
+          "Katso vastaukset ja maininnat",
+          "Katso molempien tilien julkaisut uusimmasta alkaen. Voit avata tai jakaa julkaisun luettelosta."
+        ]
+      ],
+      "questionsTitle": "Kysymyksiä",
+      "questions": [
+        [
+          "Miten haku toimii Mastodonissa?",
+          "Kun kirjaudut sisään, palvelimeltasi haetaan molempiin suuntiin from:- ja to:-ehdoilla. Tulokset riippuvat palvelimen indeksoimista julkaisuista."
+        ],
+        [
+          "Mitä näen Blueskyssa kirjautumatta?",
+          "Tilien uusimpien julkisten julkaisujen vastaukset ja maininnat."
+        ],
+        [
+          "Näytetäänkö yksityisiä julkaisuja?",
+          "Työkalu lukee vain julkisia julkaisuja."
+        ]
+      ],
+      "signInMastodon": "Kirjaudu Mastodonilla",
+      "signInBluesky": "Kirjaudu Blueskylla ja hae vanhempia julkaisuja"
+    }
   }
 }

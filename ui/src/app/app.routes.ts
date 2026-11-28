@@ -52,7 +52,7 @@ import {
   toolComponentName,
   toolLanguage,
 } from './public-pages/focused-tools';
-import { toolDescription, toolTitle, toolsResolver } from './public-pages/tool-copy';
+import { toolDescription, toolLanding, toolTitle, toolsResolver } from './public-pages/tool-copy';
 import { audienceRoutes } from './public-pages/features/audience-routes';
 import { podcastRoutes } from './public-pages/podcasts/podcast-routes';
 import { youtuberRoutes } from './public-pages/youtubers/youtuber-routes';
@@ -105,6 +105,7 @@ function focusedAppRoutes(app: {
   seoTitleLead?: string;
   seoKeywordTitle?: string;
   seoDescription: string | ResolveFn<string>;
+  landing?: ReturnType<typeof toolLanding>;
   /** The language the page is written in (focused-tools.json `lang`). */
   lang: string;
   /** Its other language versions, for `hreflang`. */
@@ -112,6 +113,7 @@ function focusedAppRoutes(app: {
   match: CanMatchFn;
   page: NonNullable<Route['loadComponent']>;
 }): Routes {
+  const landing = app.landing ? { toolLanding: app.landing } : {};
   return [
     {
       path: app.path,
@@ -124,6 +126,7 @@ function focusedAppRoutes(app: {
           path: '',
           title: app.title,
           data: { inShell: true, lang: app.lang },
+          resolve: landing,
           loadComponent: app.page,
         },
         {
@@ -148,9 +151,10 @@ function focusedAppRoutes(app: {
         lang: app.lang,
         seoAlternates: app.alternates,
       },
-      ...(typeof app.seoDescription === 'string'
-        ? {}
-        : { resolve: { seoDescription: app.seoDescription } }),
+      resolve: {
+        ...landing,
+        ...(typeof app.seoDescription === 'string' ? {} : { seoDescription: app.seoDescription }),
+      },
       loadComponent: app.page,
     },
     { path: `${app.path}/invite`, redirectTo: app.path },
@@ -173,6 +177,7 @@ export const TOOL_PAGE_MODULES: Record<string, ToolPageModule> = {
   'twitter-archive-tools': {
     load: () => import('./discovery/twitter-archive-tools/twitter-archive-tools'),
     component: 'TwitterArchiveTools',
+    oneForAll: true,
   },
   crosspost: { load: () => import('./publishing/crosspost/crosspost'), component: 'Crosspost' },
   'mastodon-analytics': {
@@ -182,6 +187,7 @@ export const TOOL_PAGE_MODULES: Record<string, ToolPageModule> = {
   'find-interactions': {
     load: () => import('./discovery/find-interactions/find-interactions'),
     component: 'FindInteractions',
+    oneForAll: true,
   },
   'github-to-mastodon': {
     load: () => import('./publishing/github-to-mastodon/github-to-mastodon'),
@@ -543,6 +549,10 @@ export const routes: Routes = [
       seoTitleLead: english && TOOL_TITLE_LEADS[english.id],
       seoKeywordTitle: english?.title,
       seoDescription: english?.description ?? toolDescription(tool),
+      landing:
+        tool.translationOf === 'twitter-archive-tools' || tool.translationOf === 'find-interactions'
+          ? toolLanding(tool)
+          : undefined,
       lang: toolLanguage(tool),
       alternates: toolAlternates(tool),
       match: tool.signIn === 'any' ? signedInMatch : mastodonSignedInMatch,

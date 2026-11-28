@@ -166,5 +166,88 @@
       "heading": "Lär dig engelska med Mastodon",
       "copy": "Engelska syns alltid"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Verktyg för Twitter-arkivet",
+    "description": "Öppna ditt Twitter-arkiv i webbläsaren. Sök bland inlägg och gilla-markeringar, se statistik och spara dina inlägg som en webbplats.",
+    "prerenderCheck": {
+      "heading": "Verktyg för Twitter-arkivet",
+      "copy": "Sök i dina Twitter-inlägg"
+    },
+    "pageCopy": {
+      "openApp": "Öppna appen",
+      "intro": "Öppna ditt Twitter-arkiv i webbläsaren. Sök bland inlägg och gilla-markeringar, se statistik och spara dina inlägg som en webbplats.",
+      "loading": "Laddar arkivverktygen…",
+      "steps": [
+        [
+          "Sök i dina Twitter-inlägg",
+          "Sök på ord, fras, år eller typ för att hitta inlägg, trådar och gilla-markeringar."
+        ],
+        [
+          "Se din statistik",
+          "Se dina mest gillade inlägg, när du publicerade och vilka du pratade mest med."
+        ],
+        [
+          "Spara som webbplats",
+          "Ladda ner dina inlägg som en webbplats med en sida per år och ett RSS-flöde."
+        ]
+      ],
+      "questionsTitle": "Frågor",
+      "questions": [
+        [
+          "Laddas mitt arkiv upp?",
+          "Webbläsaren öppnar zip-filen på din enhet. Direktmeddelanden och kontaktuppgifter läses inte när du söker bland inläggen."
+        ],
+        [
+          "Hur hittar jag dem jag följde på Twitter?",
+          "Du kan använda samma arkiv för att hitta konton på Mastodon. När du loggar in går sökningarna till din Mastodon-server."
+        ]
+      ],
+      "importLink": "Hitta dina Twitter-kontakter på Mastodon"
+    }
+  },
+  "find-interactions": {
+    "title": "Hitta interaktioner mellan två konton",
+    "description": "Hitta svar och omnämnanden mellan två konton på Mastodon eller Bluesky. Logga in för att söka bland äldre offentliga inlägg.",
+    "prerenderCheck": {
+      "heading": "Hitta interaktioner mellan två konton",
+      "copy": "Två konton på samma nätverk"
+    },
+    "pageCopy": {
+      "openApp": "Öppna appen",
+      "intro": "Hitta svar och omnämnanden mellan två konton på Mastodon eller Bluesky. Logga in för att söka bland äldre offentliga inlägg.",
+      "loading": "Laddar…",
+      "steps": [
+        [
+          "Två konton på samma nätverk",
+          "Ange två användarnamn från Mastodon eller två från Bluesky."
+        ],
+        [
+          "Sök bland offentliga inlägg",
+          "Verktyget läser de senaste inläggen från båda kontona. Om du loggar in kan du söka längre tillbaka."
+        ],
+        [
+          "Se svar och omnämnanden",
+          "Se inlägg åt båda hållen med de nyaste först. Öppna eller dela ett inlägg från listan."
+        ]
+      ],
+      "questionsTitle": "Frågor",
+      "questions": [
+        [
+          "Hur fungerar sökningen på Mastodon?",
+          "När du loggar in söker servern med from: och to: åt båda hållen. Resultaten beror på vad servern har indexerat."
+        ],
+        [
+          "Vad visas på Bluesky utan inloggning?",
+          "Svar och omnämnanden i kontonas senaste offentliga inlägg."
+        ],
+        [
+          "Ingår privata inlägg?",
+          "Verktyget läser bara offentliga inlägg."
+        ]
+      ],
+      "signInMastodon": "Logga in med Mastodon",
+      "signInBluesky": "Logga in med Bluesky för att söka längre tillbaka"
+    }
   }
 }

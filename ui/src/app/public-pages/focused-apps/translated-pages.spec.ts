@@ -39,7 +39,7 @@ describe('Translated tool pages', () => {
             provide: ActivatedRoute,
             useValue: {
               snapshot: {
-                data: { lang: toolLanguage(tool), inShell: false },
+                data: { lang: toolLanguage(tool), inShell: false, toolLanding: tool },
                 pathFromRoot: [{ routeConfig: null }, { routeConfig: { path: tool.path } }],
                 queryParamMap: convertToParamMap({}),
                 paramMap: convertToParamMap({}),

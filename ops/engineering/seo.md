@@ -557,7 +557,11 @@ Japanese sites usually do, since romanised Japanese or pinyin is not what anyone
   `toolModules` (`main.server.ts`) list each English page once, and
   `toolComponentName()` adds the language (`zh-Hant` → `ZhHant`). Pages that
   keep a copy file instead (`download-mastodon-images.copy.ts`,
-  `language-landing.copy.ts`) are `oneForAll`: one class, every language. The
+  `language-landing.copy.ts`) are `oneForAll`: one class, every language. Twitter
+  Archive Tools and Find Interactions also share their templates. Their localized
+  `pageCopy` is loaded with the route metadata and supplied to the shared component
+  in the public route, signed-in route and prerender. Both tools have an edition
+  for every supported app locale. The
   Bluesky ⇄ Mastodon and search pages pick their direction or network, and
   their own root, from the registry (`toolPageAt`, `originalPath`): whichever
   English page this one translates.

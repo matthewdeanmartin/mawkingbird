@@ -158,5 +158,92 @@
       "heading": "Mastodon auf Deutsch",
       "copy": "Nur Sprachen, die du liest"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Werkzeuge für dein Twitter-Archiv",
+    "description": "Durchsuche Tweets und Likes, sieh deine Statistiken und speichere deine Beiträge als Website. Dein Twitter-Archiv bleibt auf deinem Gerät.",
+    "prerenderCheck": {
+      "heading": "Werkzeuge für dein Twitter-Archiv",
+      "copy": "Deine Beiträge durchsuchen"
+    },
+    "pageCopy": {
+      "openApp": "App öffnen",
+      "intro": "Öffne die ZIP-Datei im Browser. Durchsuche Tweets und Likes, sieh deine Statistiken und speichere deine Beiträge als Website. Dein Archiv bleibt auf deinem Gerät.",
+      "loading": "Archivwerkzeuge werden geladen …",
+      "steps": [
+        [
+          "Deine Beiträge durchsuchen",
+          "Finde Tweets, Threads und Likes nach Wörtern, Wortfolgen, Jahr oder Beitragsart."
+        ],
+        [
+          "Deine Statistik",
+          "Sieh, welche Beiträge am beliebtesten waren, mit wem du am meisten gesprochen hast und wann du gepostet hast."
+        ],
+        [
+          "Als Website speichern",
+          "Lade deine Beiträge als Website mit einer Seite pro Jahr und RSS-Feed herunter."
+        ]
+      ],
+      "questionsTitle": "Häufige Fragen",
+      "questions": [
+        [
+          "Welche Dateien öffnet mein Browser?",
+          "Der Browser öffnet nur Dateien, die das jeweilige Werkzeug braucht. Direktnachrichten bleiben geschlossen."
+        ],
+        [
+          "Wie finde ich auf Mastodon die Konten, denen ich auf Twitter gefolgt bin?",
+          "Dafür kannst du dasselbe Archiv verwenden. Nach der Anmeldung sucht dein Mastodon-Server nach den Handles."
+        ]
+      ],
+      "importLink": "Deine Twitter-Kontakte auf Mastodon finden"
+    }
+  },
+  "find-interactions": {
+    "title": "Interaktionen zwischen zwei Konten auf Mastodon oder Bluesky finden",
+    "description": "Finde öffentliche Antworten und Erwähnungen zwischen zwei Mastodon- oder Bluesky-Konten. Melde dich an, um auch ältere Beiträge zu durchsuchen.",
+    "prerenderCheck": {
+      "heading": "Interaktionen zwischen zwei Konten finden",
+      "copy": "Zwei Konten im selben Netzwerk"
+    },
+    "pageCopy": {
+      "openApp": "App öffnen",
+      "intro": "Gib zwei Handles von Mastodon oder zwei von Bluesky ein. Die öffentlichen Antworten und Erwähnungen zwischen den Konten erscheinen in zeitlicher Reihenfolge, die neuesten zuerst. Mit Anmeldung kannst du auch ältere Beiträge durchsuchen.",
+      "loading": "Archivwerkzeuge werden geladen …",
+      "steps": [
+        [
+          "Zwei Konten im selben Netzwerk",
+          "Wähle zwei Konten im Mastodon-Netzwerk oder zwei auf Bluesky."
+        ],
+        [
+          "Neue und ältere Beiträge",
+          "Neue Beiträge kommen von den Servern der Konten oder aus öffentlichen Bluesky-Feeds. Mit Anmeldung kannst du auch ältere Beiträge durchsuchen."
+        ],
+        [
+          "Antworten und Erwähnungen",
+          "Sieh die Beiträge aus beiden Richtungen. Du kannst sie öffnen und teilen."
+        ]
+      ],
+      "questionsTitle": "Häufige Fragen",
+      "questions": [
+        [
+          "Wie funktioniert die Suche auf Mastodon?",
+          "Melde dich an, um auf deinem Server mit from: und to: in beide Richtungen zu suchen. Die Ergebnisse hängen davon ab, welche Beiträge dein Server im Suchindex hat."
+        ],
+        [
+          "Was finde ich auf Bluesky ohne Anmeldung?",
+          "Du kannst Antworten und Erwähnungen in den neuesten Beiträgen beider Konten sehen."
+        ],
+        [
+          "Kann ich ein Mastodon-Konto mit einem Bluesky-Konto vergleichen?",
+          "Wähle zwei Konten im selben Netzwerk."
+        ],
+        [
+          "Werden private Beiträge angezeigt?",
+          "Die Suche zeigt nur öffentliche Beiträge."
+        ]
+      ],
+      "signInMastodon": "Mit Mastodon anmelden",
+      "signInBluesky": "Mit Bluesky anmelden und ältere Beiträge durchsuchen"
+    }
   }
 }

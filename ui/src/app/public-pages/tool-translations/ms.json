@@ -14,5 +14,88 @@
       "heading": "Belajar bahasa Inggeris dengan Mastodon",
       "copy": "Terjemahan di bawah teks asal"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Alat untuk arkib Twitter",
+    "description": "Buka arkib Twitter dalam pelayar. Cari siaran dan tanda suka, lihat statistik dan simpan siaran anda sebagai laman web.",
+    "prerenderCheck": {
+      "heading": "Alat untuk arkib Twitter",
+      "copy": "Cari dalam siaran Twitter anda"
+    },
+    "pageCopy": {
+      "openApp": "Buka aplikasi",
+      "intro": "Buka arkib Twitter dalam pelayar. Cari siaran dan tanda suka, lihat statistik dan simpan siaran anda sebagai laman web.",
+      "loading": "Memuatkan alat arkib…",
+      "steps": [
+        [
+          "Cari dalam siaran Twitter anda",
+          "Cari siaran, bebenang dan tanda suka mengikut perkataan, frasa, tahun atau jenis."
+        ],
+        [
+          "Lihat statistik anda",
+          "Lihat siaran dengan tanda suka terbanyak, waktu anda menyiarkan dan akaun yang paling kerap anda hubungi."
+        ],
+        [
+          "Simpan sebagai laman web",
+          "Muat turun siaran sebagai laman web dengan satu halaman setiap tahun dan suapan RSS."
+        ]
+      ],
+      "questionsTitle": "Soalan",
+      "questions": [
+        [
+          "Adakah arkib saya dimuat naik?",
+          "Pelayar membuka fail .zip pada peranti anda. Mesej langsung dan butiran hubungan tidak dibaca ketika anda mencari siaran."
+        ],
+        [
+          "Bagaimana cara mencari akaun Twitter yang saya ikuti?",
+          "Gunakan arkib yang sama untuk mencari akaun itu di Mastodon. Selepas log masuk, carian dihantar ke pelayan Mastodon anda."
+        ]
+      ],
+      "importLink": "Cari kenalan Twitter di Mastodon"
+    }
+  },
+  "find-interactions": {
+    "title": "Cari interaksi antara dua akaun",
+    "description": "Cari balasan dan sebutan antara dua akaun Mastodon atau Bluesky. Log masuk untuk mencari siaran awam yang lebih lama.",
+    "prerenderCheck": {
+      "heading": "Cari interaksi antara dua akaun",
+      "copy": "Dua akaun dalam rangkaian yang sama"
+    },
+    "pageCopy": {
+      "openApp": "Buka aplikasi",
+      "intro": "Cari balasan dan sebutan antara dua akaun Mastodon atau Bluesky. Log masuk untuk mencari siaran awam yang lebih lama.",
+      "loading": "Memuatkan…",
+      "steps": [
+        [
+          "Dua akaun dalam rangkaian yang sama",
+          "Masukkan dua nama akaun Mastodon atau dua nama akaun Bluesky."
+        ],
+        [
+          "Cari dalam siaran awam",
+          "Alat ini membaca siaran terbaharu kedua-dua akaun. Log masuk untuk mencari siaran yang lebih lama."
+        ],
+        [
+          "Lihat balasan dan sebutan",
+          "Lihat siaran dalam kedua-dua arah, bermula dengan yang terbaharu. Buka atau kongsi siaran daripada senarai."
+        ]
+      ],
+      "questionsTitle": "Soalan",
+      "questions": [
+        [
+          "Bagaimana carian berfungsi di Mastodon?",
+          "Selepas log masuk, carian pada pelayan anda menggunakan from: dan to: dalam kedua-dua arah. Hasilnya bergantung pada siaran yang diindeks."
+        ],
+        [
+          "Apakah yang boleh saya lihat di Bluesky tanpa log masuk?",
+          "Balasan dan sebutan dalam siaran awam terbaharu kedua-dua akaun."
+        ],
+        [
+          "Adakah siaran peribadi disertakan?",
+          "Alat ini hanya membaca siaran awam."
+        ]
+      ],
+      "signInMastodon": "Log masuk dengan Mastodon",
+      "signInBluesky": "Log masuk dengan Bluesky untuk mencari siaran lama"
+    }
   }
 }

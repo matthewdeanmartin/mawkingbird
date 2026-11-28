@@ -8,6 +8,7 @@ import {
   toolLanguage,
   toolVersions,
 } from './focused-tools';
+import { IN_PROGRESS_LOCALES, PRODUCTION_LOCALES } from '../i18n/locale';
 import { FOCUSED_TOOLS, TOOL_COPY } from './focused-tools-all';
 import { withCopy } from './tool-copy';
 
@@ -81,6 +82,25 @@ describe('FOCUSED_TOOLS', () => {
       expect(await withCopy(page), page.path).toEqual(
         FOCUSED_TOOLS.find((tool) => tool.path === page.path),
       );
+  });
+
+  it('covers every app language for Archive Tools and Find Interactions', () => {
+    for (const id of ['twitter-archive-tools', 'find-interactions']) {
+      const pages = FOCUSED_TOOLS.filter((page) => (page.translationOf ?? page.id) === id);
+      expect(pages.map(toolLanguage).sort(), id).toEqual(
+        [...PRODUCTION_LOCALES, ...IN_PROGRESS_LOCALES].sort(),
+      );
+      for (const page of pages.filter((entry) => entry.translationOf)) {
+        expect(page.pageCopy?.steps, page.path).toHaveLength(3);
+        expect(page.pageCopy?.questions.length, page.path).toBeGreaterThan(1);
+        if (id === 'twitter-archive-tools')
+          expect(page.pageCopy?.importLink, page.path).toBeTruthy();
+        else {
+          expect(page.pageCopy?.signInMastodon, page.path).toBeTruthy();
+          expect(page.pageCopy?.signInBluesky, page.path).toBeTruthy();
+        }
+      }
+    }
   });
 
   it('files every tool under a /tools heading', () => {

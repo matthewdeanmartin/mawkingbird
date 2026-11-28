@@ -166,5 +166,92 @@
       "heading": "Belajar bahasa Inggris dengan Mastodon",
       "copy": "Bahasa Inggris selalu terlihat"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Alat untuk arsip Twittermu",
+    "description": "Cari cuitan dan suka, lihat statistik, lalu simpan postinganmu sebagai situs web. Arsip Twitter tetap di perangkatmu.",
+    "prerenderCheck": {
+      "heading": "Alat untuk arsip Twittermu",
+      "copy": "Cari dalam postinganmu"
+    },
+    "pageCopy": {
+      "openApp": "Buka aplikasi",
+      "intro": "Buka berkas ZIP di browser. Cari cuitan dan suka, lihat statistik, dan simpan postinganmu sebagai situs web. Arsip tetap di perangkatmu.",
+      "loading": "Memuat…",
+      "steps": [
+        [
+          "Cari dalam postinganmu",
+          "Temukan cuitan, utas, dan suka berdasarkan kata, frasa, tahun, atau jenis postingan."
+        ],
+        [
+          "Statistikmu",
+          "Lihat postingan terpopuler, akun yang paling sering kamu ajak bicara, dan waktu kamu memposting."
+        ],
+        [
+          "Simpan sebagai situs web",
+          "Unduh postinganmu sebagai situs web dengan satu halaman per tahun dan feed RSS."
+        ]
+      ],
+      "questionsTitle": "Pertanyaan umum",
+      "questions": [
+        [
+          "Berkas apa yang dibuka browser?",
+          "Browser hanya membuka berkas yang dibutuhkan alat yang kamu pakai. Pesan langsung tetap tertutup."
+        ],
+        [
+          "Bagaimana cara menemukan akun yang dulu saya ikuti di Twitter di Mastodon?",
+          "Gunakan arsip yang sama. Setelah kamu masuk, server Mastodonmu mencari nama-nama akun itu."
+        ]
+      ],
+      "importLink": "Temukan kontak Twittermu di Mastodon"
+    }
+  },
+  "find-interactions": {
+    "title": "Cari interaksi antara dua akun Mastodon atau Bluesky",
+    "description": "Temukan balasan dan sebutan publik antara dua akun Mastodon atau Bluesky. Masuk untuk mencari postingan yang lebih lama.",
+    "prerenderCheck": {
+      "heading": "Cari interaksi antara dua akun",
+      "copy": "Dua akun di jaringan yang sama"
+    },
+    "pageCopy": {
+      "openApp": "Buka aplikasi",
+      "intro": "Masukkan dua nama akun Mastodon atau dua nama akun Bluesky. Lihat balasan dan sebutan publik antara keduanya, mulai dari yang terbaru. Masuk untuk mencari lebih jauh.",
+      "loading": "Memuat…",
+      "steps": [
+        [
+          "Dua akun di jaringan yang sama",
+          "Pilih dua akun di jaringan Mastodon atau dua akun di Bluesky."
+        ],
+        [
+          "Postingan terbaru dan lama",
+          "Postingan terbaru diambil dari server akun atau feed publik Bluesky. Masuk untuk mencari postingan yang lebih lama."
+        ],
+        [
+          "Balasan dan sebutan",
+          "Lihat postingan dari kedua arah. Kamu bisa membuka dan membagikannya."
+        ]
+      ],
+      "questionsTitle": "Pertanyaan umum",
+      "questions": [
+        [
+          "Bagaimana pencarian di Mastodon bekerja?",
+          "Setelah kamu masuk, pencarian memakai from: dan to: dalam dua arah. Hasilnya bergantung pada postingan yang diindeks servermu."
+        ],
+        [
+          "Apa yang bisa ditemukan di Bluesky tanpa masuk?",
+          "Kamu bisa melihat balasan dan sebutan dalam postingan terbaru kedua akun."
+        ],
+        [
+          "Bisakah saya membandingkan akun Mastodon dengan akun Bluesky?",
+          "Pilih dua akun di jaringan yang sama."
+        ],
+        [
+          "Apakah postingan privat ditampilkan?",
+          "Pencarian hanya menampilkan postingan publik."
+        ]
+      ],
+      "signInMastodon": "Masuk dengan Mastodon",
+      "signInBluesky": "Masuk dengan Bluesky untuk mencari postingan lama"
+    }
   }
 }

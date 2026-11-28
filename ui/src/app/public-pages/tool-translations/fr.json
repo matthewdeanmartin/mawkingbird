@@ -166,5 +166,92 @@
       "heading": "Apprendre l’anglais avec Mastodon",
       "copy": "Les messages en anglais restent visibles"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Outils pour ton archive Twitter",
+    "description": "Recherche des tweets et des mentions J’aime, consulte tes statistiques et enregistre tes posts sous forme de site web. Ton archive Twitter reste sur ton appareil.",
+    "prerenderCheck": {
+      "heading": "Outils pour ton archive Twitter",
+      "copy": "Rechercher dans tes posts"
+    },
+    "pageCopy": {
+      "openApp": "Ouvrir l’application",
+      "intro": "Ouvre le fichier ZIP dans ton navigateur. Recherche des tweets et des mentions J’aime, consulte tes statistiques et enregistre tes posts sous forme de site web. Ton archive reste sur ton appareil.",
+      "loading": "Chargement…",
+      "steps": [
+        [
+          "Rechercher dans tes posts",
+          "Retrouve des tweets, des fils et des mentions J’aime par mot, expression, année ou type de post."
+        ],
+        [
+          "Tes statistiques",
+          "Découvre tes posts les plus aimés, tes interlocuteurs les plus fréquents et tes horaires de publication."
+        ],
+        [
+          "Enregistrer comme site web",
+          "Télécharge tes posts sous forme de site avec une page par année et un flux RSS."
+        ]
+      ],
+      "questionsTitle": "Questions fréquentes",
+      "questions": [
+        [
+          "Quels fichiers mon navigateur ouvre-t-il ?",
+          "Le navigateur ouvre uniquement les fichiers nécessaires à l’outil. Tes messages privés restent fermés."
+        ],
+        [
+          "Comment retrouver sur Mastodon les comptes que je suivais sur Twitter ?",
+          "Utilise la même archive. Une fois connecté, ton serveur Mastodon recherche les identifiants."
+        ]
+      ],
+      "importLink": "Retrouver tes contacts Twitter sur Mastodon"
+    }
+  },
+  "find-interactions": {
+    "title": "Rechercher les interactions entre deux comptes Mastodon ou Bluesky",
+    "description": "Retrouve les réponses et les mentions publiques entre deux comptes Mastodon ou Bluesky. Connecte-toi pour rechercher des posts plus anciens.",
+    "prerenderCheck": {
+      "heading": "Rechercher les interactions entre deux comptes",
+      "copy": "Deux comptes sur le même réseau"
+    },
+    "pageCopy": {
+      "openApp": "Ouvrir l’application",
+      "intro": "Saisis deux identifiants Mastodon ou deux identifiants Bluesky. Consulte les réponses et les mentions publiques entre ces comptes, des plus récentes aux plus anciennes. Connecte-toi pour chercher plus loin.",
+      "loading": "Chargement…",
+      "steps": [
+        [
+          "Deux comptes sur le même réseau",
+          "Choisis deux comptes sur le réseau Mastodon ou deux sur Bluesky."
+        ],
+        [
+          "Posts récents et anciens",
+          "Les posts récents viennent des serveurs de ces comptes ou des flux publics de Bluesky. Connecte-toi pour rechercher des posts plus anciens."
+        ],
+        [
+          "Réponses et mentions",
+          "Consulte les posts dans les deux sens. Tu peux les ouvrir et les partager."
+        ]
+      ],
+      "questionsTitle": "Questions fréquentes",
+      "questions": [
+        [
+          "Comment fonctionne la recherche sur Mastodon ?",
+          "Connecte-toi pour lancer la recherche sur ton serveur avec from: et to: dans les deux sens. Les résultats dépendent des posts que ton serveur a indexés."
+        ],
+        [
+          "Que puis-je trouver sur Bluesky sans me connecter ?",
+          "Tu peux voir les réponses et mentions dans les posts récents des deux comptes."
+        ],
+        [
+          "Puis-je comparer un compte Mastodon à un compte Bluesky ?",
+          "Choisis deux comptes sur le même réseau."
+        ],
+        [
+          "Est-ce que la recherche trouve les posts privés ?",
+          "Elle affiche uniquement les posts publics."
+        ]
+      ],
+      "signInMastodon": "Se connecter avec Mastodon",
+      "signInBluesky": "Se connecter avec Bluesky pour chercher des posts plus anciens"
+    }
   }
 }

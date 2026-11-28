@@ -166,5 +166,92 @@
       "heading": "Học tiếng Anh với Mastodon",
       "copy": "Luôn hiện tiếng Anh"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Công cụ mở tệp lưu trữ Twitter",
+    "description": "Mở tệp lưu trữ Twitter trong trình duyệt. Tìm bài đăng và lượt thích, xem thống kê và lưu bài đăng của bạn thành trang web.",
+    "prerenderCheck": {
+      "heading": "Công cụ cho tệp lưu trữ Twitter",
+      "copy": "Tìm trong bài đăng của bạn"
+    },
+    "pageCopy": {
+      "openApp": "Mở ứng dụng",
+      "intro": "Mở tệp ZIP Twitter ngay trong trình duyệt. Tìm bài đăng và lượt thích, xem thống kê hoặc lưu bài đăng thành trang web. Tệp lưu trữ nằm trên thiết bị của bạn.",
+      "loading": "Đang tải công cụ lưu trữ…",
+      "steps": [
+        [
+          "Tìm trong bài đăng của bạn",
+          "Tìm bài đăng, chuỗi thảo luận và lượt thích theo từ, cụm từ, năm hoặc loại."
+        ],
+        [
+          "Xem số liệu",
+          "Xem bài được thích nhiều nhất, những người bạn trò chuyện nhiều nhất và thời gian bạn thường đăng."
+        ],
+        [
+          "Lưu thành trang web",
+          "Tải xuống trang web có một trang mỗi năm và nguồn cấp RSS."
+        ]
+      ],
+      "questionsTitle": "Câu hỏi thường gặp",
+      "questions": [
+        [
+          "Trình duyệt mở những tệp nào?",
+          "Trình duyệt chỉ đọc những tệp công cụ bạn chọn cần dùng. Tin nhắn riêng tư vẫn đóng."
+        ],
+        [
+          "Làm sao tìm những người tôi từng theo dõi trên Twitter ở Mastodon?",
+          "Sau khi đăng nhập, công cụ tìm tên người dùng trên máy chủ Mastodon của bạn."
+        ]
+      ],
+      "importLink": "Tìm người quen từ Twitter trên Mastodon"
+    }
+  },
+  "find-interactions": {
+    "title": "Tìm tương tác giữa hai tài khoản Mastodon hoặc Bluesky",
+    "description": "Tìm phản hồi và lượt nhắc giữa hai tài khoản Mastodon hoặc Bluesky. Đăng nhập để tìm cả bài đăng cũ hơn.",
+    "prerenderCheck": {
+      "heading": "Tìm tương tác giữa hai tài khoản",
+      "copy": "Hai tài khoản cùng mạng"
+    },
+    "pageCopy": {
+      "openApp": "Mở ứng dụng",
+      "intro": "Nhập hai tên người dùng Mastodon hoặc hai tên Bluesky. Xem phản hồi và lượt nhắc công khai giữa hai tài khoản, bắt đầu từ mới nhất. Đăng nhập để tìm cả bài cũ hơn.",
+      "loading": "Đang tải…",
+      "steps": [
+        [
+          "Hai tài khoản cùng mạng",
+          "Chọn hai tài khoản Mastodon hoặc máy chủ liên hợp khác, hoặc hai tài khoản Bluesky."
+        ],
+        [
+          "Bài đăng mới và cũ",
+          "Bài đăng mới đến từ máy chủ của hai tài khoản hoặc bảng tin công khai Bluesky. Khi đăng nhập, bạn cũng có thể tìm bài cũ."
+        ],
+        [
+          "Phản hồi và lượt nhắc",
+          "Xem bài đăng từ cả hai phía. Bạn có thể mở hoặc chia sẻ từng bài."
+        ]
+      ],
+      "questionsTitle": "Câu hỏi thường gặp",
+      "questions": [
+        [
+          "Tìm kiếm trên Mastodon hoạt động thế nào?",
+          "Khi bạn đăng nhập, máy chủ tìm kiếm bằng from: và to: theo cả hai chiều. Kết quả phụ thuộc vào các bài máy chủ đã lập chỉ mục."
+        ],
+        [
+          "Có thể tìm gì trên Bluesky khi chưa đăng nhập?",
+          "Bạn có thể xem phản hồi và lượt nhắc trong các bài đăng gần đây của cả hai tài khoản."
+        ],
+        [
+          "Có thể so sánh tài khoản Mastodon với tài khoản Bluesky không?",
+          "Hãy chọn hai tài khoản cùng mạng."
+        ],
+        [
+          "Công cụ có đọc bài đăng riêng tư không?",
+          "Kết quả chỉ có bài đăng công khai."
+        ]
+      ],
+      "signInMastodon": "Đăng nhập bằng Mastodon",
+      "signInBluesky": "Đăng nhập bằng Bluesky để tìm bài cũ"
+    }
   }
 }

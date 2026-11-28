@@ -1,5 +1,12 @@
 # Sprint 6 opening consolidation audit
 
+## Shared archive and interaction tool pages
+
+Twitter Archive Tools and Find Interactions each render every language through
+one template. Two candidates disappear as the Greek templates fold into the
+shared ones. App entry, sign-in, content links and workbenches use the same
+controls.
+
 ## Language landing pages and Greek tools, 2026-11-28
 
 The 30 landing pages reuse the existing language checklist and sign-in link.

@@ -166,5 +166,92 @@
       "heading": "Nauka angielskiego z Mastodonem",
       "copy": "Angielski zawsze widoczny"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Narzędzia do archiwum Twittera",
+    "description": "Otwórz archiwum Twittera w przeglądarce. Przeszukuj wpisy i polubienia, sprawdzaj statystyki i zapisuj swoje wpisy jako witrynę.",
+    "prerenderCheck": {
+      "heading": "Narzędzia do archiwum Twittera",
+      "copy": "Przeszukaj swoje wpisy"
+    },
+    "pageCopy": {
+      "openApp": "Otwórz aplikację",
+      "intro": "Otwórz plik ZIP z Twittera w przeglądarce, bez rozpakowywania. Przeszukuj wpisy i polubienia, sprawdzaj statystyki lub zapisz swoje wpisy jako witrynę. Archiwum pozostaje na Twoim urządzeniu.",
+      "loading": "Wczytywanie narzędzi archiwum…",
+      "steps": [
+        [
+          "Przeszukaj swoje wpisy",
+          "Znajdź wpisy, wątki i polubienia według słów, fraz, roku lub typu."
+        ],
+        [
+          "Sprawdź statystyki",
+          "Zobacz najpopularniejsze wpisy, najczęstszych rozmówców i pory publikowania."
+        ],
+        [
+          "Zapisz wpisy jako witrynę",
+          "Pobierz witrynę z osobną stroną dla każdego roku i kanałem RSS."
+        ]
+      ],
+      "questionsTitle": "Pytania",
+      "questions": [
+        [
+          "Które pliki otwiera przeglądarka?",
+          "Przeglądarka czyta tylko pliki potrzebne wybranemu narzędziu. Prywatne wiadomości pozostają nieotwarte."
+        ],
+        [
+          "Jak znaleźć na Mastodonie konta obserwowane na Twitterze?",
+          "Po zalogowaniu nazwy użytkowników są wyszukiwane na Twoim serwerze Mastodona."
+        ]
+      ],
+      "importLink": "Znajdź znajomych z Twittera na Mastodonie"
+    }
+  },
+  "find-interactions": {
+    "title": "Znajdź interakcje między dwoma kontami Mastodona lub Bluesky",
+    "description": "Wyszukuj odpowiedzi i wzmianki między dwoma kontami Mastodona lub Bluesky. Po zalogowaniu możesz sprawdzić także starsze wpisy.",
+    "prerenderCheck": {
+      "heading": "Znajdź interakcje między dwoma kontami",
+      "copy": "Dwa konta z tej samej sieci"
+    },
+    "pageCopy": {
+      "openApp": "Otwórz aplikację",
+      "intro": "Podaj dwie nazwy użytkowników Mastodona lub dwie nazwy Bluesky. Zobacz publiczne odpowiedzi i wzmianki między nimi, od najnowszych. Zaloguj się, by sprawdzić też starsze wpisy.",
+      "loading": "Wczytywanie…",
+      "steps": [
+        [
+          "Dwa konta z tej samej sieci",
+          "Wybierz dwa konta Mastodona lub innego serwera fediwersum albo dwa konta Bluesky."
+        ],
+        [
+          "Najnowsze i starsze wpisy",
+          "Najnowsze wpisy pochodzą z serwerów kont lub z publicznych kanałów Bluesky. Zaloguj się, by szukać w starszych wpisach."
+        ],
+        [
+          "Odpowiedzi i wzmianki",
+          "Zobacz wpisy obu kont. Możesz je otwierać i udostępniać."
+        ]
+      ],
+      "questionsTitle": "Pytania",
+      "questions": [
+        [
+          "Jak działa wyszukiwanie na Mastodonie?",
+          "Po zalogowaniu narzędzie używa from: i to: w obie strony. W wynikach pojawiają się wpisy zindeksowane przez Twój serwer."
+        ],
+        [
+          "Co można znaleźć w Bluesky bez logowania?",
+          "W najnowszych wpisach obu kont możesz znaleźć odpowiedzi i wzmianki."
+        ],
+        [
+          "Czy można porównać konto z Mastodona z kontem Bluesky?",
+          "Wybierz dwa konta z tej samej sieci."
+        ],
+        [
+          "Czy wyszukiwanie obejmuje prywatne wpisy?",
+          "Wyniki obejmują wyłącznie publiczne wpisy."
+        ]
+      ],
+      "signInMastodon": "Zaloguj się przez Mastodona",
+      "signInBluesky": "Zaloguj się przez Bluesky, by wyszukać starsze wpisy"
+    }
   }
 }

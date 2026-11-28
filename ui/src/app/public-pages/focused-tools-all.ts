@@ -86,6 +86,7 @@ export const FOCUSED_TOOLS: readonly FocusedTool[] = TOOL_PAGES.map((page) => {
   const copy = TOOL_COPY[lang][original.id];
   return {
     ...page,
+    ...(copy.pageCopy ? { pageCopy: copy.pageCopy } : {}),
     title: copy.title,
     description: copy.description,
     prerenderCheck: { ...copy.prerenderCheck, tool: original.prerenderCheck.tool },

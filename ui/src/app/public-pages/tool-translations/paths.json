@@ -19,7 +19,9 @@
     "bluesky-search": "de/bluesky-suche",
     "download-media": "de/mastodon-bilder-herunterladen",
     "similar-hashtags": "de/aehnliche-hashtags-mastodon",
-    "language-en": "de/mastodon-auf-deutsch"
+    "language-en": "de/mastodon-auf-deutsch",
+    "twitter-archive-tools": "de/twitter-archiv-werkzeuge",
+    "find-interactions": "de/interaktionen-finden"
   },
   "es": {
     "twitter-import": "es/de-twitter-a-mastodon",
@@ -42,7 +44,9 @@
     "download-media": "es/descargar-imagenes-de-mastodon",
     "similar-hashtags": "es/hashtags-similares-mastodon",
     "language-en": "es/mastodon-en-espanol",
-    "learn-english": "es/aprender-ingles-con-mastodon"
+    "learn-english": "es/aprender-ingles-con-mastodon",
+    "twitter-archive-tools": "es/herramientas-archivo-twitter",
+    "find-interactions": "es/buscar-interacciones"
   },
   "fr": {
     "twitter-import": "fr/twitter-vers-mastodon",
@@ -65,7 +69,9 @@
     "download-media": "fr/telecharger-images-mastodon",
     "similar-hashtags": "fr/hashtags-similaires-mastodon",
     "language-en": "fr/mastodon-en-francais",
-    "learn-english": "fr/apprendre-l-anglais-avec-mastodon"
+    "learn-english": "fr/apprendre-l-anglais-avec-mastodon",
+    "twitter-archive-tools": "fr/outils-archive-twitter",
+    "find-interactions": "fr/trouver-interactions"
   },
   "it": {
     "twitter-import": "it/da-twitter-a-mastodon",
@@ -88,7 +94,9 @@
     "download-media": "it/scaricare-immagini-da-mastodon",
     "similar-hashtags": "it/hashtag-simili-mastodon",
     "language-en": "it/mastodon-in-italiano",
-    "learn-english": "it/imparare-inglese-con-mastodon"
+    "learn-english": "it/imparare-inglese-con-mastodon",
+    "twitter-archive-tools": "it/strumenti-archivio-twitter",
+    "find-interactions": "it/trova-interazioni"
   },
   "ja": {
     "twitter-import": "ja/twitter-to-mastodon",
@@ -111,7 +119,9 @@
     "download-media": "ja/download-mastodon-images",
     "similar-hashtags": "ja/mastodon-similar-hashtags",
     "language-en": "ja/mastodon-in-japanese",
-    "learn-english": "ja/learn-english-with-mastodon"
+    "learn-english": "ja/learn-english-with-mastodon",
+    "twitter-archive-tools": "ja/twitter-archive-tools",
+    "find-interactions": "ja/find-interactions"
   },
   "ko": {
     "twitter-import": "ko/twitter-to-mastodon",
@@ -134,7 +144,9 @@
     "download-media": "ko/download-mastodon-images",
     "similar-hashtags": "ko/mastodon-similar-hashtags",
     "language-en": "ko/mastodon-in-korean",
-    "learn-english": "ko/learn-english-with-mastodon"
+    "learn-english": "ko/learn-english-with-mastodon",
+    "twitter-archive-tools": "ko/twitter-archive-tools",
+    "find-interactions": "ko/find-interactions"
   },
   "pl": {
     "twitter-import": "pl/z-twittera-na-mastodona",
@@ -157,7 +169,9 @@
     "download-media": "pl/pobierz-obrazy-z-mastodona",
     "similar-hashtags": "pl/podobne-hashtagi-mastodon",
     "language-en": "pl/mastodon-po-polsku",
-    "learn-english": "pl/nauka-angielskiego-z-mastodonem"
+    "learn-english": "pl/nauka-angielskiego-z-mastodonem",
+    "twitter-archive-tools": "pl/narzedzia-archiwum-twitter",
+    "find-interactions": "pl/znajdz-interakcje"
   },
   "pt": {
     "twitter-import": "pt/do-twitter-para-o-mastodon",
@@ -180,7 +194,9 @@
     "download-media": "pt/baixar-imagens-do-mastodon",
     "similar-hashtags": "pt/hashtags-semelhantes-mastodon",
     "language-en": "pt/mastodon-em-portugues",
-    "learn-english": "pt/aprender-ingles-com-mastodon"
+    "learn-english": "pt/aprender-ingles-com-mastodon",
+    "twitter-archive-tools": "pt/ferramentas-arquivo-twitter",
+    "find-interactions": "pt/encontrar-interacoes"
   },
   "uk": {
     "twitter-import": "uk/twitter-to-mastodon",
@@ -203,7 +219,9 @@
     "download-media": "uk/download-mastodon-images",
     "similar-hashtags": "uk/mastodon-similar-hashtags",
     "language-en": "uk/mastodon-in-ukrainian",
-    "learn-english": "uk/learn-english-with-mastodon"
+    "learn-english": "uk/learn-english-with-mastodon",
+    "twitter-archive-tools": "uk/twitter-archive-tools",
+    "find-interactions": "uk/find-interactions"
   },
   "zh-Hant": {
     "twitter-import": "zh-hant/twitter-to-mastodon",
@@ -226,7 +244,9 @@
     "download-media": "zh-hant/download-mastodon-images",
     "similar-hashtags": "zh-hant/mastodon-similar-hashtags",
     "language-en": "zh-hant/mastodon-in-chinese",
-    "learn-english": "zh-hant/learn-english-with-mastodon"
+    "learn-english": "zh-hant/learn-english-with-mastodon",
+    "twitter-archive-tools": "zh-hant/twitter-archive-tools",
+    "find-interactions": "zh-hant/find-interactions"
   },
   "hi": {
     "twitter-import": "hi/twitter-to-mastodon",
@@ -249,7 +269,9 @@
     "download-media": "hi/download-mastodon-images",
     "similar-hashtags": "hi/mastodon-similar-hashtags",
     "language-en": "hi/mastodon-in-hindi",
-    "learn-english": "hi/learn-english-with-mastodon"
+    "learn-english": "hi/learn-english-with-mastodon",
+    "twitter-archive-tools": "hi/twitter-archive-tools",
+    "find-interactions": "hi/find-interactions"
   },
   "nl": {
     "twitter-import": "nl/twitter-contacten-naar-mastodon",
@@ -272,7 +294,9 @@
     "download-media": "nl/mastodon-afbeeldingen-downloaden",
     "similar-hashtags": "nl/vergelijkbare-mastodon-hashtags",
     "language-en": "nl/mastodon-in-het-nederlands",
-    "learn-english": "nl/engels-leren-met-mastodon"
+    "learn-english": "nl/engels-leren-met-mastodon",
+    "twitter-archive-tools": "nl/twitter-archief-gereedschap",
+    "find-interactions": "nl/interacties-zoeken"
   },
   "id": {
     "twitter-import": "id/twitter-ke-mastodon",
@@ -295,7 +319,9 @@
     "download-media": "id/unduh-gambar-mastodon",
     "similar-hashtags": "id/tagar-serupa-mastodon",
     "language-en": "id/mastodon-dalam-bahasa-indonesia",
-    "learn-english": "id/belajar-bahasa-inggris-dengan-mastodon"
+    "learn-english": "id/belajar-bahasa-inggris-dengan-mastodon",
+    "twitter-archive-tools": "id/alat-arsip-twitter",
+    "find-interactions": "id/cari-interaksi"
   },
   "ru": {
     "twitter-import": "ru/twitter-to-mastodon",
@@ -318,7 +344,9 @@
     "download-media": "ru/download-mastodon-images",
     "similar-hashtags": "ru/mastodon-similar-hashtags",
     "language-en": "ru/mastodon-in-russian",
-    "learn-english": "ru/learn-english-with-mastodon"
+    "learn-english": "ru/learn-english-with-mastodon",
+    "twitter-archive-tools": "ru/twitter-archive-tools",
+    "find-interactions": "ru/find-interactions"
   },
   "sv": {
     "twitter-import": "sv/twitter-till-mastodon",
@@ -341,7 +369,9 @@
     "download-media": "sv/ladda-ner-mastodon-bilder",
     "similar-hashtags": "sv/liknande-mastodon-hashtaggar",
     "language-en": "sv/mastodon-pa-svenska",
-    "learn-english": "sv/lar-dig-engelska-med-mastodon"
+    "learn-english": "sv/lar-dig-engelska-med-mastodon",
+    "twitter-archive-tools": "sv/twitter-arkivverktyg",
+    "find-interactions": "sv/hitta-interaktioner"
   },
   "vi": {
     "twitter-import": "vi/twitter-to-mastodon",
@@ -364,7 +394,9 @@
     "download-media": "vi/download-mastodon-images",
     "similar-hashtags": "vi/mastodon-similar-hashtags",
     "language-en": "vi/mastodon-in-vietnamese",
-    "learn-english": "vi/learn-english-with-mastodon"
+    "learn-english": "vi/learn-english-with-mastodon",
+    "twitter-archive-tools": "vi/twitter-archive-tools",
+    "find-interactions": "vi/find-interactions"
   },
   "tr": {
     "twitter-import": "tr/twitterdan-mastodona",
@@ -387,23 +419,33 @@
     "download-media": "tr/mastodon-gorsel-indir",
     "similar-hashtags": "tr/mastodon-benzer-etiketler",
     "language-en": "tr/turkce-mastodon",
-    "learn-english": "tr/mastodonla-ingilizce-ogren"
+    "learn-english": "tr/mastodonla-ingilizce-ogren",
+    "twitter-archive-tools": "tr/twitter-arsiv-araclari",
+    "find-interactions": "tr/etkilesimleri-bul"
   },
   "ms": {
     "language-en": "ms/mastodon-dalam-bahasa-melayu",
-    "learn-english": "ms/belajar-bahasa-inggeris-dengan-mastodon"
+    "learn-english": "ms/belajar-bahasa-inggeris-dengan-mastodon",
+    "twitter-archive-tools": "ms/alat-arkib-twitter",
+    "find-interactions": "ms/cari-interaksi"
   },
   "zh-Hans": {
     "language-en": "zh-hans/mastodon-in-simplified-chinese",
-    "learn-english": "zh-hans/learn-english-with-mastodon"
+    "learn-english": "zh-hans/learn-english-with-mastodon",
+    "twitter-archive-tools": "zh-hans/twitter-archive-tools",
+    "find-interactions": "zh-hans/find-interactions"
   },
   "ro": {
     "language-en": "ro/mastodon-in-romana",
-    "learn-english": "ro/invata-engleza-cu-mastodon"
+    "learn-english": "ro/invata-engleza-cu-mastodon",
+    "twitter-archive-tools": "ro/instrumente-arhiva-twitter",
+    "find-interactions": "ro/cauta-interactiuni"
   },
   "da": {
     "language-en": "da/mastodon-paa-dansk",
-    "learn-english": "da/laer-engelsk-med-mastodon"
+    "learn-english": "da/laer-engelsk-med-mastodon",
+    "twitter-archive-tools": "da/vaerktoejer-til-twitter-arkivet",
+    "find-interactions": "da/find-interaktioner"
   },
   "el": {
     "language-en": "el/mastodon-sta-ellinika",
@@ -413,42 +455,62 @@
   },
   "lv": {
     "language-en": "lv/mastodon-latviski",
-    "learn-english": "lv/macies-anglu-valodu-ar-mastodon"
+    "learn-english": "lv/macies-anglu-valodu-ar-mastodon",
+    "twitter-archive-tools": "lv/twitter-arhiva-riki",
+    "find-interactions": "lv/atrast-mijiedarbibu"
   },
   "lt": {
     "language-en": "lt/mastodon-lietuviskai",
-    "learn-english": "lt/mokykis-anglu-kalbos-su-mastodon"
+    "learn-english": "lt/mokykis-anglu-kalbos-su-mastodon",
+    "twitter-archive-tools": "lt/twitter-archyvo-irankiai",
+    "find-interactions": "lt/rasti-saveikas"
   },
   "et": {
     "language-en": "et/mastodon-eesti-keeles",
-    "learn-english": "et/opi-mastodoniga-inglise-keelt"
+    "learn-english": "et/opi-mastodoniga-inglise-keelt",
+    "twitter-archive-tools": "et/twitteri-arhiivi-tooriistad",
+    "find-interactions": "et/leia-suhtlus"
   },
   "hu": {
     "language-en": "hu/mastodon-magyarul",
-    "learn-english": "hu/tanulj-angolul-a-mastodonnal"
+    "learn-english": "hu/tanulj-angolul-a-mastodonnal",
+    "twitter-archive-tools": "hu/twitter-archivum-eszkozok",
+    "find-interactions": "hu/interakciok-keresese"
   },
   "fi": {
     "language-en": "fi/mastodon-suomeksi",
-    "learn-english": "fi/opi-englantia-mastodonissa"
+    "learn-english": "fi/opi-englantia-mastodonissa",
+    "twitter-archive-tools": "fi/twitter-arkiston-tyokalut",
+    "find-interactions": "fi/etsi-vuorovaikutuksia"
   },
   "cs": {
     "language-en": "cs/mastodon-cesky",
-    "learn-english": "cs/uc-se-anglicky-s-mastodonem"
+    "learn-english": "cs/uc-se-anglicky-s-mastodonem",
+    "twitter-archive-tools": "cs/nastroje-pro-archiv-twitteru",
+    "find-interactions": "cs/najdi-interakce"
   },
   "nb": {
     "language-en": "nb/mastodon-paa-norsk-bokmaal",
-    "learn-english": "nb/laer-engelsk-paa-mastodon"
+    "learn-english": "nb/laer-engelsk-paa-mastodon",
+    "twitter-archive-tools": "nb/verktoy-for-twitter-arkivet",
+    "find-interactions": "nb/finn-interaksjoner"
   },
   "th": {
     "language-en": "th/mastodon-in-thai",
-    "learn-english": "th/learn-english-with-mastodon"
+    "learn-english": "th/learn-english-with-mastodon",
+    "twitter-archive-tools": "th/twitter-archive-tools",
+    "find-interactions": "th/find-interactions"
   },
   "ar": {
     "language-en": "ar/mastodon-in-arabic",
-    "learn-english": "ar/learn-english-with-mastodon"
+    "learn-english": "ar/learn-english-with-mastodon",
+    "twitter-archive-tools": "ar/twitter-archive-tools",
+    "find-interactions": "ar/find-interactions"
   },
   "fil": {
     "language-en": "fil/mastodon-sa-filipino",
-    "learn-english": "fil/matuto-ng-ingles-sa-mastodon"
+    "learn-english": "fil/matuto-ng-ingles-sa-mastodon",
+    "twitter-archive-tools": "fil/mga-tool-sa-archive-ng-twitter",
+    "find-interactions": "fil/hanapin-ang-interaksiyon"
   }
 }

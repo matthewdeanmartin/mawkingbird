@@ -14,5 +14,92 @@
       "heading": "Matuto ng Ingles sa Mastodon",
       "copy": "Salin sa ilalim ng orihinal"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Mga tool sa archive ng Twitter",
+    "description": "Buksan ang archive ng Twitter sa browser para maghanap ng mga tweet at like, tingnan ang stats, at i-save ang mga post bilang website.",
+    "prerenderCheck": {
+      "heading": "Mga tool sa archive ng Twitter",
+      "copy": "Hanapin ang mga tweet mo"
+    },
+    "pageCopy": {
+      "openApp": "Buksan ang app",
+      "intro": "Buksan ang ZIP ng Twitter para maghanap ng mga tweet at like, tingnan ang stats, at gawing website ang mga post mo. Mananatili sa device mo ang archive.",
+      "loading": "Nilo-load ang mga tool sa archive…",
+      "steps": [
+        [
+          "Hanapin ang mga tweet mo",
+          "Gumamit ng salita, parirala, taon o uri para maghanap ng mga tweet, thread at like."
+        ],
+        [
+          "Tingnan ang stats mo",
+          "Alamin kung aling mga post ang pinakamaraming like, kung sino ang madalas mong kausap, at kung kailan ka madalas mag-post."
+        ],
+        [
+          "I-save bilang website",
+          "Mag-download ng maliit na website na may pahina para sa bawat taon at isang RSS feed."
+        ]
+      ],
+      "questionsTitle": "Mga karaniwang tanong",
+      "questions": [
+        [
+          "Ina-upload ba ang archive ko?",
+          "Mananatili sa device mo ang archive. Bubuksan lang ng browser ang mga file na kailangan ng mga tool. Hindi nito binubuksan ang mga direct message."
+        ],
+        [
+          "Saan ko mahahanap ang mga fina-follow ko sa Twitter?",
+          "Magagamit mo ang parehong archive para hanapin sila sa Mastodon."
+        ]
+      ],
+      "importLink": "Hanapin ang mga fina-follow mo gamit ang parehong archive"
+    }
+  },
+  "find-interactions": {
+    "title": "Hanapin ang interaksiyon ng dalawang account sa Mastodon o Bluesky",
+    "description": "Hanapin ang mga sagot at mention sa pagitan ng dalawang Mastodon o Bluesky account. Mag-sign in para makapaghanap ng mas lumang pampublikong post.",
+    "prerenderCheck": {
+      "heading": "Hanapin ang interaksiyon ng dalawang account",
+      "copy": "Ilagay ang dalawang account sa iisang network"
+    },
+    "pageCopy": {
+      "openApp": "Buksan ang app",
+      "intro": "Ilagay ang handle ng dalawang Mastodon o dalawang Bluesky account para makita ang pampublikong sagot at mention nila sa isa’t isa, mula sa pinakabago.",
+      "loading": "Nilo-load…",
+      "steps": [
+        [
+          "Ilagay ang dalawang account sa iisang network",
+          "Pumili ng dalawang account sa Mastodon o mga server na konektado rito, o dalawang account sa Bluesky."
+        ],
+        [
+          "Maghanap sa mga pampublikong post",
+          "Galing sa server ng bawat account o sa mga pampublikong feed ng Bluesky ang mga bagong post. Mag-sign in para makapaghanap din sa mga post."
+        ],
+        [
+          "Tingnan ang mga sagot at mention",
+          "Makikita mo ang palitan nila ng mga post. Puwede mong buksan o ibahagi ang bawat resulta."
+        ]
+      ],
+      "questionsTitle": "Mga karaniwang tanong",
+      "questions": [
+        [
+          "Paano gumagana ang paghahanap sa Mastodon?",
+          "Kapag naka-sign in ka, ginagamit ang from: at to: para hanapin ang palitan sa parehong direksiyon. Depende ang mga resulta sa mga post na na-index ng server mo."
+        ],
+        [
+          "Bakit mag-sign in sa Bluesky?",
+          "Makakagamit ka ng paghahanap sa mga post para makita ang mas lumang palitan."
+        ],
+        [
+          "Puwede bang pagsamahin ang Mastodon at Bluesky account?",
+          "Pumili ng dalawang account sa iisang network."
+        ],
+        [
+          "Kasama ba ang mga pribadong post?",
+          "Pampublikong post lang na makikita ng kahit sino ang kasama."
+        ]
+      ],
+      "signInMastodon": "Mag-sign in gamit ang Mastodon",
+      "signInBluesky": "Mag-sign in gamit ang Bluesky para maghanap ng mas lumang post"
+    }
   }
 }

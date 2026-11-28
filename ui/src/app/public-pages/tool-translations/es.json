@@ -166,5 +166,92 @@
       "heading": "Aprender inglés con Mastodon",
       "copy": "El inglés siempre se ve"
     }
+  },
+  "twitter-archive-tools": {
+    "title": "Herramientas para tu archivo de Twitter",
+    "description": "Busca tuits y Me gusta, consulta tus estadísticas y guarda tus publicaciones como sitio web. Tu archivo de Twitter se queda en tu dispositivo.",
+    "prerenderCheck": {
+      "heading": "Herramientas para tu archivo de Twitter",
+      "copy": "Buscar en tus publicaciones"
+    },
+    "pageCopy": {
+      "openApp": "Abrir la aplicación",
+      "intro": "Abre el ZIP en tu navegador. Busca tuits y Me gusta, consulta tus estadísticas y guarda tus publicaciones como sitio web. Tu archivo se queda en tu dispositivo.",
+      "loading": "Cargando…",
+      "steps": [
+        [
+          "Buscar en tus publicaciones",
+          "Encuentra tuits, hilos y Me gusta por palabra, frase, año o tipo de publicación."
+        ],
+        [
+          "Tus estadísticas",
+          "Mira qué publicaciones gustaron más, con quién hablaste más y cuándo publicabas."
+        ],
+        [
+          "Guardar como sitio web",
+          "Descarga tus publicaciones como sitio web, con una página por año y un feed RSS."
+        ]
+      ],
+      "questionsTitle": "Preguntas frecuentes",
+      "questions": [
+        [
+          "¿Qué archivos abre mi navegador?",
+          "El navegador solo abre los archivos que necesita la herramienta elegida. Tus mensajes directos quedan sin abrir."
+        ],
+        [
+          "¿Cómo encuentro en Mastodon a las cuentas que seguía en Twitter?",
+          "Usa el mismo archivo. Después de iniciar sesión, tu servidor de Mastodon busca esos identificadores."
+        ]
+      ],
+      "importLink": "Encuentra a tus contactos de Twitter en Mastodon"
+    }
+  },
+  "find-interactions": {
+    "title": "Buscar interacciones entre dos cuentas de Mastodon o Bluesky",
+    "description": "Encuentra respuestas y menciones públicas entre dos cuentas de Mastodon o Bluesky. Inicia sesión para buscar publicaciones más antiguas.",
+    "prerenderCheck": {
+      "heading": "Buscar interacciones entre dos cuentas",
+      "copy": "Dos cuentas de la misma red"
+    },
+    "pageCopy": {
+      "openApp": "Abrir la aplicación",
+      "intro": "Escribe dos identificadores de Mastodon o dos de Bluesky. Verás sus respuestas y menciones públicas, de las más recientes a las más antiguas. Inicia sesión para ampliar la búsqueda.",
+      "loading": "Cargando…",
+      "steps": [
+        [
+          "Dos cuentas de la misma red",
+          "Elige dos cuentas de la red de Mastodon o dos de Bluesky."
+        ],
+        [
+          "Publicaciones recientes y antiguas",
+          "Las publicaciones recientes proceden de los servidores de las cuentas o de las fuentes públicas de Bluesky. Inicia sesión para buscar publicaciones más antiguas."
+        ],
+        [
+          "Respuestas y menciones",
+          "Consulta las publicaciones de ambas cuentas. Puedes abrirlas y compartirlas."
+        ]
+      ],
+      "questionsTitle": "Preguntas frecuentes",
+      "questions": [
+        [
+          "¿Cómo funciona la búsqueda en Mastodon?",
+          "Si inicias sesión, se usan from: y to: en ambos sentidos. Los resultados dependen de las publicaciones que tu servidor haya indexado."
+        ],
+        [
+          "¿Qué puedo encontrar en Bluesky sin iniciar sesión?",
+          "Puedes ver respuestas y menciones en las publicaciones recientes de ambas cuentas."
+        ],
+        [
+          "¿Puedo comparar una cuenta de Mastodon con una de Bluesky?",
+          "Elige dos cuentas de la misma red."
+        ],
+        [
+          "¿Se incluyen publicaciones privadas?",
+          "La búsqueda solo muestra publicaciones públicas."
+        ]
+      ],
+      "signInMastodon": "Iniciar sesión con Mastodon",
+      "signInBluesky": "Iniciar sesión con Bluesky para ampliar la búsqueda"
+    }
   }
 }

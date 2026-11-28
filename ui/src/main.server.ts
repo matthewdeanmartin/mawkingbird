@@ -98,8 +98,16 @@ const toolModules: Record<string, { module: unknown; component: string; oneForAl
   'twitter-to-mastodon': { module: twitterToMastodonPage, component: 'TwitterToMastodon' },
   crosspost: { module: crosspostPage, component: 'Crosspost' },
   'mastodon-analytics': { module: mastodonAnalyticsPage, component: 'MastodonAnalytics' },
-  'find-interactions': { module: findInteractionsPage, component: 'FindInteractions' },
-  'twitter-archive-tools': { module: twitterArchiveToolsPage, component: 'TwitterArchiveTools' },
+  'find-interactions': {
+    module: findInteractionsPage,
+    component: 'FindInteractions',
+    oneForAll: true,
+  },
+  'twitter-archive-tools': {
+    module: twitterArchiveToolsPage,
+    component: 'TwitterArchiveTools',
+    oneForAll: true,
+  },
   'github-to-mastodon': { module: githubToMastodonPage, component: 'GithubToMastodon' },
   'schedule-mastodon-posts': {
     module: scheduleMastodonPostsPage,
@@ -182,6 +190,7 @@ const tools = FOCUSED_TOOLS.map((tool) => ({
   lang: toolLanguage(tool),
   alternates: toolAlternates(tool),
   component: toolComponent(tool),
+  toolLanding: tool.pageCopy ? tool : undefined,
 }));
 
 const publicRoutes: Route[] = [
@@ -232,7 +241,7 @@ const publicRoutes: Route[] = [
     },
     resolve: { tools: toolsResolver(lang) },
   })),
-  ...tools.map(({ id, path, title, description, lang, alternates, component }) => ({
+  ...tools.map(({ id, path, title, description, lang, alternates, component, toolLanding }) => ({
     path,
     component,
     title,
@@ -242,6 +251,7 @@ const publicRoutes: Route[] = [
       seoKeywordTitle: lang === 'en' ? title : TOOLS_INDEXES[lang as ToolsIndexLanguage]?.title,
       seoImage: 'tools',
       seoDescription: description,
+      toolLanding,
       lang,
       seoAlternates: alternates,
     },
