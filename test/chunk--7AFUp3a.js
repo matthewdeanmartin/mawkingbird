@@ -1,0 +1,1 @@
+import{Mc as ee,ks as Jo}from"./main-TPFEJE72.js";var t=class n{component=Jo(null);static ɵfac=function(a){return new(a||n)};static ɵprov=ee({token:n,factory:n.ɵfac,providedIn:`root`})};export{t};
