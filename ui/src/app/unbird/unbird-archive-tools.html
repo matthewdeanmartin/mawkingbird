@@ -66,7 +66,7 @@
               <!-- Your own old tweet into an unsent draft on Home: you edit and
                    post it yourself. Likes are other people's words, so not there. -->
               <a routerLink="/share" [queryParams]="{ text: tweet.text }" data-post-this>{{
-                'unbird.tools.search.postThis' | transloco: { post: words().Post }
+                'unbird.tools.search.postThis' | transloco: { post: postLabel() }
               }}</a>
             </mb-metadata>
             <p class="text">{{ tweet.text }}</p>

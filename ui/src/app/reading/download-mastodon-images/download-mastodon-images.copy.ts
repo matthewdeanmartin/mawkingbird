@@ -22,7 +22,7 @@ export interface DownloadImagesCopy {
   questions: { q: string; a: string }[];
 }
 
-export const DOWNLOAD_IMAGES_COPY: Record<ToolLanguage, DownloadImagesCopy> = {
+export const DOWNLOAD_IMAGES_COPY = {
   en: {
     path: '/download-mastodon-images',
     openApp: 'Open the app',
@@ -869,4 +869,4 @@ export const DOWNLOAD_IMAGES_COPY: Record<ToolLanguage, DownloadImagesCopy> = {
       },
     ],
   },
-};
+} satisfies Partial<Record<ToolLanguage, DownloadImagesCopy>>;

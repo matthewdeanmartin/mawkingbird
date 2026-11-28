@@ -19,13 +19,12 @@ import {
   TOOLS_DESCRIPTION,
   TOOLS_INDEX_ALTERNATES,
   TOOLS_INDEXES,
-  TOOLS_INDEX_LEADS,
+  ToolsIndexLanguage,
   TOOL_TITLE_LEADS,
 } from './app/public-pages/seo';
 import { Type } from '@angular/core';
 import {
   FocusedTool,
-  TranslatedLanguage,
   languageFolder,
   toolAlternates,
   toolComponentName,
@@ -215,7 +214,7 @@ const publicRoutes: Route[] = [
       seoAlternates: TOOLS_INDEX_ALTERNATES,
     },
   },
-  ...(Object.keys(TOOLS_INDEXES) as TranslatedLanguage[]).map((lang): Route => ({
+  ...(Object.keys(TOOLS_INDEXES) as ToolsIndexLanguage[]).map((lang): Route => ({
     path: languageFolder(lang),
     pathMatch: 'full',
     component: (toolsIndexPage as Record<string, Type<unknown>>)[
@@ -224,7 +223,7 @@ const publicRoutes: Route[] = [
     title: TOOLS_INDEXES[lang].title,
     data: {
       seoIndexable: true,
-      seoTitleLead: TOOLS_INDEX_LEADS[lang],
+      seoTitleLead: TOOLS_INDEXES[lang].lead,
       seoKeywordTitle: TOOLS_INDEXES[lang].title,
       seoImage: 'tools',
       seoDescription: TOOLS_INDEXES[lang].description,
@@ -240,7 +239,7 @@ const publicRoutes: Route[] = [
     data: {
       seoIndexable: true,
       seoTitleLead: lang === 'en' ? TOOL_TITLE_LEADS[id] : undefined,
-      seoKeywordTitle: lang === 'en' ? title : TOOLS_INDEXES[lang as TranslatedLanguage].title,
+      seoKeywordTitle: lang === 'en' ? title : TOOLS_INDEXES[lang as ToolsIndexLanguage]?.title,
       seoImage: 'tools',
       seoDescription: description,
       lang,
@@ -293,7 +292,7 @@ export default (context: BootstrapContext) =>
             { path: '', renderMode: RenderMode.Client },
             { path: 'features', renderMode: RenderMode.Prerender },
             { path: 'tools', renderMode: RenderMode.Prerender },
-            ...(Object.keys(TOOLS_INDEXES) as TranslatedLanguage[]).map((lang) => ({
+            ...(Object.keys(TOOLS_INDEXES) as ToolsIndexLanguage[]).map((lang) => ({
               path: languageFolder(lang),
               renderMode: RenderMode.Prerender as const,
             })),

@@ -1,4 +1,4 @@
-<main class="focused-page" [attr.lang]="copy.lang">
+<main class="focused-page" [attr.lang]="copy.lang" [attr.dir]="copy.lang === 'ar' ? 'rtl' : null">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
@@ -8,7 +8,9 @@
   }
 
   <div class="intro">
-    <p class="eyebrow">{{ copy.eyebrow }}</p>
+    @if (copy.eyebrow; as eyebrow) {
+      <p class="eyebrow">{{ eyebrow }}</p>
+    }
     <h1>{{ copy.heading }}</h1>
     <p>{{ copy.intro }}</p>
   </div>

@@ -388,5 +388,67 @@
     "similar-hashtags": "tr/mastodon-benzer-etiketler",
     "language-en": "tr/turkce-mastodon",
     "learn-english": "tr/mastodonla-ingilizce-ogren"
+  },
+  "ms": {
+    "language-en": "ms/mastodon-dalam-bahasa-melayu",
+    "learn-english": "ms/belajar-bahasa-inggeris-dengan-mastodon"
+  },
+  "zh-Hans": {
+    "language-en": "zh-hans/mastodon-in-simplified-chinese",
+    "learn-english": "zh-hans/learn-english-with-mastodon"
+  },
+  "ro": {
+    "language-en": "ro/mastodon-in-romana",
+    "learn-english": "ro/invata-engleza-cu-mastodon"
+  },
+  "da": {
+    "language-en": "da/mastodon-paa-dansk",
+    "learn-english": "da/laer-engelsk-med-mastodon"
+  },
+  "el": {
+    "language-en": "el/mastodon-sta-ellinika",
+    "learn-english": "el/mathe-anglika-me-mastodon",
+    "twitter-archive-tools": "el/ergaleia-archeiou-twitter",
+    "find-interactions": "el/evresi-allilepidraseon"
+  },
+  "lv": {
+    "language-en": "lv/mastodon-latviski",
+    "learn-english": "lv/macies-anglu-valodu-ar-mastodon"
+  },
+  "lt": {
+    "language-en": "lt/mastodon-lietuviskai",
+    "learn-english": "lt/mokykis-anglu-kalbos-su-mastodon"
+  },
+  "et": {
+    "language-en": "et/mastodon-eesti-keeles",
+    "learn-english": "et/opi-mastodoniga-inglise-keelt"
+  },
+  "hu": {
+    "language-en": "hu/mastodon-magyarul",
+    "learn-english": "hu/tanulj-angolul-a-mastodonnal"
+  },
+  "fi": {
+    "language-en": "fi/mastodon-suomeksi",
+    "learn-english": "fi/opi-englantia-mastodonissa"
+  },
+  "cs": {
+    "language-en": "cs/mastodon-cesky",
+    "learn-english": "cs/uc-se-anglicky-s-mastodonem"
+  },
+  "nb": {
+    "language-en": "nb/mastodon-paa-norsk-bokmaal",
+    "learn-english": "nb/laer-engelsk-paa-mastodon"
+  },
+  "th": {
+    "language-en": "th/mastodon-in-thai",
+    "learn-english": "th/learn-english-with-mastodon"
+  },
+  "ar": {
+    "language-en": "ar/mastodon-in-arabic",
+    "learn-english": "ar/learn-english-with-mastodon"
+  },
+  "fil": {
+    "language-en": "fil/mastodon-sa-filipino",
+    "learn-english": "fil/matuto-ng-ingles-sa-mastodon"
   }
 }

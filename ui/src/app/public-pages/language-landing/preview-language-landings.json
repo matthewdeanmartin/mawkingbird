@@ -1,0 +1,812 @@
+{
+  "ms": {
+    "local": {
+      "heading": "Mastodon dalam bahasa Melayu",
+      "intro": "Baca dan tulis dalam bahasa Melayu di Mastodon. Gunakan Mawkingbird, klien dalam pelayar, untuk menetapkan bahasa bacaan dan siaran anda.",
+      "question": {
+        "q": "Bilakah tetapan berubah?",
+        "a": "Tetapan disimpan apabila anda memilih Guna. Antara muka bahasa Melayu Mawkingbird masih dalam pratonton."
+      }
+    },
+    "english": {
+      "heading": "Belajar bahasa Inggeris dengan Mastodon",
+      "intro": "Biasakan diri dengan bahasa Inggeris melalui siaran harian di Mastodon. Mawkingbird boleh memaparkan terjemahan di bawah teks asal.",
+      "question": {
+        "q": "Adakah bahasa aplikasi berubah?",
+        "a": "Bahasa aplikasi kekal sama apabila anda menambah bahasa Inggeris sebagai bahasa pembelajaran."
+      }
+    },
+    "reading": {
+      "title": "Bahasa bacaan",
+      "body": "Sembunyikan siaran dalam bahasa yang tidak anda baca daripada suapan utama dan Algo. Bahasa yang tidak dapat dikenal pasti masih dipaparkan."
+    },
+    "posting": {
+      "title": "Bahasa siaran",
+      "body": "Tetapkan bahasa Melayu sebagai bahasa lalai untuk siaran baharu di pelayan Mastodon anda."
+    },
+    "translation": {
+      "title": "Terjemahan di bawah teks asal",
+      "body": "Siaran bahasa Inggeris kekal dalam suapan anda. Terjemahan tersedia jika pelayan menyokongnya atau anda menggunakan kunci OpenRouter sendiri."
+    },
+    "openApp": "Buka aplikasi",
+    "loading": "Memuatkan…",
+    "signIn": "Log masuk dengan Mastodon",
+    "questionsTitle": "Soalan",
+    "checklist": {
+      "title": "Tetapan bahasa",
+      "intro": "Pilih tetapan yang ingin anda gunakan.",
+      "known": "Saya membaca bahasa Melayu",
+      "posting": "Saya menulis dalam bahasa Melayu",
+      "hideForeign": "Sembunyikan bahasa yang tidak saya baca",
+      "learning": "Saya sedang belajar bahasa Inggeris",
+      "where": {
+        "browser": "pelayar ini",
+        "server": "pelayan anda"
+      },
+      "apply": "Guna",
+      "applying": "Sedang menggunakan tetapan…",
+      "failed": "Tetapan tidak dapat disimpan sepenuhnya.",
+      "doneTitle": "Selesai",
+      "doneNothing": "Tiada perubahan dibuat.",
+      "home": "Buka suapan utama",
+      "starterPacks": "Pek permulaan",
+      "settingsLink": "Semua tetapan bahasa"
+    }
+  },
+  "zh-Hans": {
+    "local": {
+      "heading": "简体中文 Mastodon",
+      "intro": "在 Mastodon 上用简体中文阅读和发帖。通过浏览器客户端 Mawkingbird 设置你阅读的语言和默认发帖语言。",
+      "question": {
+        "q": "设置什么时候生效？",
+        "a": "点击“应用”后才会保存设置。Mawkingbird 的简体中文界面仍在预览阶段。"
+      }
+    },
+    "english": {
+      "heading": "用 Mastodon 学英语",
+      "intro": "用 Mastodon 上的日常帖子练习英语。Mawkingbird 可以把译文显示在原文下方。",
+      "question": {
+        "q": "应用的界面语言会改变吗？",
+        "a": "添加英语作为学习语言后，应用仍会使用原来的界面语言。"
+      }
+    },
+    "reading": {
+      "title": "阅读语言",
+      "body": "在首页时间线和 Algo 中隐藏你不阅读的语言。无法识别语言的帖子仍会显示。"
+    },
+    "posting": {
+      "title": "发帖语言",
+      "body": "在你的 Mastodon 服务器上把中文设为新帖子的默认语言。"
+    },
+    "translation": {
+      "title": "译文显示在原文下方",
+      "body": "英语帖子会保留在时间线里。如果服务器支持翻译，或者你使用自己的 OpenRouter 密钥，就可以查看译文。"
+    },
+    "openApp": "打开应用",
+    "loading": "正在加载…",
+    "signIn": "使用 Mastodon 登录",
+    "questionsTitle": "常见问题",
+    "checklist": {
+      "title": "语言设置",
+      "intro": "选择你要应用的设置。",
+      "known": "我阅读中文",
+      "posting": "我用中文发帖",
+      "hideForeign": "隐藏我不阅读的语言",
+      "learning": "我在学英语",
+      "where": {
+        "browser": "此浏览器",
+        "server": "你的服务器"
+      },
+      "apply": "应用",
+      "applying": "正在应用…",
+      "failed": "部分设置未能保存。",
+      "doneTitle": "完成",
+      "doneNothing": "没有更改。",
+      "home": "打开首页时间线",
+      "starterPacks": "入门包",
+      "settingsLink": "所有语言设置"
+    }
+  },
+  "ro": {
+    "local": {
+      "heading": "Mastodon în română",
+      "intro": "Citește și scrie în română pe Mastodon. În Mawkingbird, clientul din browser, poți alege limbile în care citești și publici.",
+      "question": {
+        "q": "Când se salvează setările?",
+        "a": "Setările se salvează când apeși Aplică. Interfața Mawkingbird în română este disponibilă în versiune de previzualizare."
+      }
+    },
+    "english": {
+      "heading": "Învață engleză cu Mastodon",
+      "intro": "Exersează engleza cu postări de zi cu zi pe Mastodon. Mawkingbird poate afișa traducerea sub textul original.",
+      "question": {
+        "q": "Se schimbă limba aplicației?",
+        "a": "Când adaugi engleza ca limbă de învățare, interfața rămâne în limba aleasă."
+      }
+    },
+    "reading": {
+      "title": "Limbile în care citești",
+      "body": "Ascunde din fluxul principal și din Algo postările în alte limbi. Postările cu limbă necunoscută rămân vizibile."
+    },
+    "posting": {
+      "title": "Limba postărilor",
+      "body": "Alege româna ca limbă implicită pentru postările noi pe serverul tău Mastodon."
+    },
+    "translation": {
+      "title": "Traducerea sub original",
+      "body": "Postările în engleză rămân în flux. Traducerea este disponibilă dacă serverul o acceptă sau dacă folosești propria cheie OpenRouter."
+    },
+    "openApp": "Deschide aplicația",
+    "loading": "Se încarcă…",
+    "signIn": "Conectează-te cu Mastodon",
+    "questionsTitle": "Întrebări",
+    "checklist": {
+      "title": "Setări de limbă",
+      "intro": "Alege setările pe care vrei să le aplici.",
+      "known": "Citesc în română",
+      "posting": "Scriu în română",
+      "hideForeign": "Ascunde limbile în care nu citesc",
+      "learning": "Învăț engleză",
+      "where": {
+        "browser": "acest browser",
+        "server": "serverul tău"
+      },
+      "apply": "Aplică",
+      "applying": "Se aplică…",
+      "failed": "Unele setări nu au putut fi salvate.",
+      "doneTitle": "Gata",
+      "doneNothing": "Nu s-a schimbat nimic.",
+      "home": "Deschide fluxul principal",
+      "starterPacks": "Pachete de început",
+      "settingsLink": "Toate setările de limbă"
+    }
+  },
+  "da": {
+    "local": {
+      "heading": "Mastodon på dansk",
+      "intro": "Læs og skriv på dansk på Mastodon. Vælg dit læse- og opslagssprog i Mawkingbird, din klient i browseren.",
+      "question": {
+        "q": "Hvornår gemmes indstillingerne?",
+        "a": "De gemmes, når du vælger Anvend. Den danske brugerflade i Mawkingbird er stadig i prøveversion."
+      }
+    },
+    "english": {
+      "heading": "Lær engelsk med Mastodon",
+      "intro": "Øv engelsk med hverdagsopslag på Mastodon. Mawkingbird kan vise en oversættelse under originalen.",
+      "question": {
+        "q": "Skifter appen sprog?",
+        "a": "Appen beholder sit sprog, når du tilføjer engelsk som et sprog, du lærer."
+      }
+    },
+    "reading": {
+      "title": "Sprog, du læser",
+      "body": "Skjul opslag på andre sprog fra dit startfeed og Algo. Opslag med ukendt sprog bliver stadig vist."
+    },
+    "posting": {
+      "title": "Sprog for nye opslag",
+      "body": "Vælg dansk som standardsprog for nye opslag på din Mastodon-server."
+    },
+    "translation": {
+      "title": "Oversættelse under originalen",
+      "body": "Engelske opslag bliver i dit feed. Du kan få dem oversat, hvis serveren understøtter det, eller du bruger din egen OpenRouter-nøgle."
+    },
+    "openApp": "Åbn appen",
+    "loading": "Indlæser…",
+    "signIn": "Log ind med Mastodon",
+    "questionsTitle": "Spørgsmål",
+    "checklist": {
+      "title": "Sprogindstillinger",
+      "intro": "Vælg de indstillinger, du vil anvende.",
+      "known": "Jeg læser dansk",
+      "posting": "Jeg skriver på dansk",
+      "hideForeign": "Skjul sprog, jeg ikke læser",
+      "learning": "Jeg lærer engelsk",
+      "where": {
+        "browser": "denne browser",
+        "server": "din server"
+      },
+      "apply": "Anvend",
+      "applying": "Anvender…",
+      "failed": "Nogle indstillinger kunne ikke gemmes.",
+      "doneTitle": "Færdig",
+      "doneNothing": "Ingen ændringer.",
+      "home": "Åbn dit startfeed",
+      "starterPacks": "Startpakker",
+      "settingsLink": "Alle sprogindstillinger"
+    }
+  },
+  "el": {
+    "local": {
+      "heading": "Mastodon στα ελληνικά",
+      "intro": "Διάβασε και γράψε στα ελληνικά στο Mastodon. Στο Mawkingbird, την εφαρμογή που ανοίγει στον περιηγητή σου, μπορείς να ορίσεις τις γλώσσες ανάγνωσης και δημοσίευσης.",
+      "question": {
+        "q": "Πότε αποθηκεύονται οι ρυθμίσεις;",
+        "a": "Οι ρυθμίσεις αποθηκεύονται όταν επιλέξεις Εφαρμογή. Η ελληνική διεπαφή του Mawkingbird βρίσκεται ακόμη σε προεπισκόπηση."
+      }
+    },
+    "english": {
+      "heading": "Μάθε αγγλικά με το Mastodon",
+      "intro": "Εξασκήσου στα αγγλικά με καθημερινές αναρτήσεις στο Mastodon. Το Mawkingbird μπορεί να εμφανίζει τη μετάφραση κάτω από το πρωτότυπο.",
+      "question": {
+        "q": "Αλλάζει η γλώσσα της εφαρμογής;",
+        "a": "Η διεπαφή κρατά τη γλώσσα της όταν προσθέτεις τα αγγλικά ως γλώσσα εκμάθησης."
+      }
+    },
+    "reading": {
+      "title": "Γλώσσες που διαβάζεις",
+      "body": "Κρύψε αναρτήσεις σε άλλες γλώσσες από την αρχική ροή και τον Αλγόριθμο. Οι αναρτήσεις άγνωστης γλώσσας παραμένουν ορατές."
+    },
+    "posting": {
+      "title": "Γλώσσα δημοσίευσης",
+      "body": "Όρισε τα ελληνικά ως προεπιλεγμένη γλώσσα για νέες αναρτήσεις στον διακομιστή Mastodon σου."
+    },
+    "translation": {
+      "title": "Μετάφραση κάτω από το πρωτότυπο",
+      "body": "Οι αγγλικές αναρτήσεις μένουν στη ροή σου. Η μετάφραση είναι διαθέσιμη αν την υποστηρίζει ο διακομιστής σου ή αν χρησιμοποιείς δικό σου κλειδί OpenRouter."
+    },
+    "openApp": "Άνοιγμα εφαρμογής",
+    "loading": "Φόρτωση…",
+    "signIn": "Σύνδεση με Mastodon",
+    "questionsTitle": "Ερωτήσεις",
+    "checklist": {
+      "title": "Ρυθμίσεις γλώσσας",
+      "intro": "Διάλεξε ποιες ρυθμίσεις θέλεις να εφαρμόσεις.",
+      "known": "Διαβάζω ελληνικά",
+      "posting": "Γράφω στα ελληνικά",
+      "hideForeign": "Απόκρυψη γλωσσών που δεν διαβάζω",
+      "learning": "Μαθαίνω αγγλικά",
+      "where": {
+        "browser": "αυτός ο περιηγητής",
+        "server": "διακομιστής σου"
+      },
+      "apply": "Εφαρμογή",
+      "applying": "Εφαρμογή ρυθμίσεων…",
+      "failed": "Ορισμένες ρυθμίσεις δεν αποθηκεύτηκαν.",
+      "doneTitle": "Ολοκληρώθηκε",
+      "doneNothing": "Δεν έγιναν αλλαγές.",
+      "home": "Άνοιγμα αρχικής ροής",
+      "starterPacks": "Πακέτα εκκίνησης",
+      "settingsLink": "Όλες οι ρυθμίσεις γλώσσας"
+    }
+  },
+  "lv": {
+    "local": {
+      "heading": "Mastodon latviski",
+      "intro": "Lasi un raksti latviski Mastodon. Pārlūka lietotnē Mawkingbird vari izvēlēties lasīšanas valodas un valodu saviem ierakstiem.",
+      "question": {
+        "q": "Kad iestatījumi tiek saglabāti?",
+        "a": "Iestatījumi tiek saglabāti, kad nospied Lietot. Mawkingbird saskarne latviešu valodā vēl ir priekšskatījumā."
+      }
+    },
+    "english": {
+      "heading": "Mācies angļu valodu ar Mastodon",
+      "intro": "Trenējies angļu valodā, lasot ikdienas ierakstus Mastodon. Mawkingbird var parādīt tulkojumu zem oriģinālteksta.",
+      "question": {
+        "q": "Vai mainīsies lietotnes valoda?",
+        "a": "Lietotnes valoda paliek tā pati, kad pievieno angļu valodu kā apgūstamo valodu."
+      }
+    },
+    "reading": {
+      "title": "Valodas, kurās lasi",
+      "body": "Sākuma plūsmā un Algo paslēp ierakstus valodās, kurās nelasi. Ieraksti nezināmā valodā paliek redzami."
+    },
+    "posting": {
+      "title": "Ierakstu valoda",
+      "body": "Iestati latviešu valodu kā noklusējumu jauniem ierakstiem savā Mastodon serverī."
+    },
+    "translation": {
+      "title": "Tulkojums zem oriģināla",
+      "body": "Ieraksti angļu valodā paliek tavā plūsmā. Tulkojums ir pieejams, ja to atbalsta serveris vai ja izmanto savu OpenRouter atslēgu."
+    },
+    "openApp": "Atvērt lietotni",
+    "loading": "Ielādē…",
+    "signIn": "Pieslēgties ar Mastodon",
+    "questionsTitle": "Jautājumi",
+    "checklist": {
+      "title": "Valodas iestatījumi",
+      "intro": "Izvēlies iestatījumus, kurus vēlies lietot.",
+      "known": "Es lasu latviski",
+      "posting": "Es rakstu latviski",
+      "hideForeign": "Paslēpt valodas, kurās nelasu",
+      "learning": "Es mācos angļu valodu",
+      "where": {
+        "browser": "šī pārlūkprogramma",
+        "server": "tavs serveris"
+      },
+      "apply": "Lietot",
+      "applying": "Lieto iestatījumus…",
+      "failed": "Dažus iestatījumus neizdevās saglabāt.",
+      "doneTitle": "Gatavs",
+      "doneNothing": "Izmaiņu nav.",
+      "home": "Atvērt sākuma plūsmu",
+      "starterPacks": "Sākuma komplekti",
+      "settingsLink": "Visi valodas iestatījumi"
+    }
+  },
+  "lt": {
+    "local": {
+      "heading": "Mastodon lietuviškai",
+      "intro": "Skaityk ir rašyk lietuviškai per Mastodon. Naršyklės programėlėje Mawkingbird gali pasirinkti, kokiomis kalbomis skaitai ir rašai.",
+      "question": {
+        "q": "Kada išsaugomos nuostatos?",
+        "a": "Nuostatos išsaugomos pasirinkus Taikyti. Lietuviška Mawkingbird sąsaja dar peržiūros versijoje."
+      }
+    },
+    "english": {
+      "heading": "Mokykis anglų kalbos su Mastodon",
+      "intro": "Lavink anglų kalbą skaitydamas kasdienius Mastodon įrašus. Mawkingbird gali rodyti vertimą po originalu.",
+      "question": {
+        "q": "Ar pasikeis programėlės kalba?",
+        "a": "Pridėjus anglų kalbą prie mokomų kalbų programėlės kalba lieka ta pati."
+      }
+    },
+    "reading": {
+      "title": "Kalbos, kuriomis skaitai",
+      "body": "Pagrindiniame sraute ir Algo paslėpk įrašus kalbomis, kuriomis neskaitai. Neatpažintos kalbos įrašai lieka matomi."
+    },
+    "posting": {
+      "title": "Įrašų kalba",
+      "body": "Nustatyk lietuvių kalbą kaip numatytąją naujiems įrašams savo Mastodon serveryje."
+    },
+    "translation": {
+      "title": "Vertimas po originalu",
+      "body": "Angliški įrašai lieka tavo sraute. Vertimas galimas, jei jį palaiko serveris arba naudoji savo OpenRouter raktą."
+    },
+    "openApp": "Atverti programėlę",
+    "loading": "Įkeliama…",
+    "signIn": "Prisijungti su Mastodon",
+    "questionsTitle": "Klausimai",
+    "checklist": {
+      "title": "Kalbos nuostatos",
+      "intro": "Pasirink, kurias nuostatas nori pritaikyti.",
+      "known": "Skaitau lietuviškai",
+      "posting": "Rašau lietuviškai",
+      "hideForeign": "Slėpti kalbas, kuriomis neskaitau",
+      "learning": "Mokausi anglų kalbos",
+      "where": {
+        "browser": "ši naršyklė",
+        "server": "tavo serveris"
+      },
+      "apply": "Taikyti",
+      "applying": "Taikoma…",
+      "failed": "Kai kurių nuostatų nepavyko išsaugoti.",
+      "doneTitle": "Atlikta",
+      "doneNothing": "Pakeitimų nėra.",
+      "home": "Atverti pagrindinį srautą",
+      "starterPacks": "Pradiniai rinkiniai",
+      "settingsLink": "Visos kalbos nuostatos"
+    }
+  },
+  "et": {
+    "local": {
+      "heading": "Mastodon eesti keeles",
+      "intro": "Loe ja kirjuta Mastodonis eesti keeles. Brauserirakenduses Mawkingbird saad valida lugemiskeeled ja uute postituste keele.",
+      "question": {
+        "q": "Millal seaded salvestatakse?",
+        "a": "Seaded salvestatakse, kui valid Rakenda. Mawkingbirdi eestikeelne kasutajaliides on veel eelvaates."
+      }
+    },
+    "english": {
+      "heading": "Õpi Mastodoniga inglise keelt",
+      "intro": "Harjuta inglise keelt Mastodoni igapäevaseid postitusi lugedes. Mawkingbird saab näidata tõlget algteksti all.",
+      "question": {
+        "q": "Kas rakenduse keel muutub?",
+        "a": "Rakenduse keel jääb samaks, kui lisad inglise keele õpitavaks keeleks."
+      }
+    },
+    "reading": {
+      "title": "Keeled, milles loed",
+      "body": "Peida avalehe voost ja Algo voost postitused keeltes, milles sa ei loe. Tundmatus keeles postitused jäävad nähtavale."
+    },
+    "posting": {
+      "title": "Postituste keel",
+      "body": "Määra oma Mastodoni serveris uute postituste vaikekeeleks eesti keel."
+    },
+    "translation": {
+      "title": "Tõlge algteksti all",
+      "body": "Ingliskeelsed postitused jäävad voogu. Tõlge on saadaval, kui sinu server seda toetab või kasutad oma OpenRouteri võtit."
+    },
+    "openApp": "Ava rakendus",
+    "loading": "Laadimine…",
+    "signIn": "Logi Mastodoniga sisse",
+    "questionsTitle": "Küsimused",
+    "checklist": {
+      "title": "Keeleseaded",
+      "intro": "Vali seaded, mida tahad rakendada.",
+      "known": "Loen eesti keeles",
+      "posting": "Kirjutan eesti keeles",
+      "hideForeign": "Peida keeled, milles ma ei loe",
+      "learning": "Õpin inglise keelt",
+      "where": {
+        "browser": "see brauser",
+        "server": "sinu server"
+      },
+      "apply": "Rakenda",
+      "applying": "Rakendamine…",
+      "failed": "Osa seadeid ei saanud salvestada.",
+      "doneTitle": "Valmis",
+      "doneNothing": "Muudatusi pole.",
+      "home": "Ava avalehe voog",
+      "starterPacks": "Stardipaketid",
+      "settingsLink": "Kõik keeleseaded"
+    }
+  },
+  "hu": {
+    "local": {
+      "heading": "Mastodon magyarul",
+      "intro": "Olvass és írj magyarul a Mastodonon. A böngészőben futó Mawkingbirdben beállíthatod az olvasás és a bejegyzések nyelvét.",
+      "question": {
+        "q": "Mikor menti az alkalmazás a beállításokat?",
+        "a": "A beállítások az Alkalmaz gombra kattintva lépnek életbe. A Mawkingbird magyar felülete még előnézeti változat."
+      }
+    },
+    "english": {
+      "heading": "Tanulj angolul a Mastodonnal",
+      "intro": "Gyakorold az angolt mindennapi Mastodon-bejegyzésekkel. A Mawkingbird az eredeti szöveg alatt is meg tudja jeleníteni a fordítást.",
+      "question": {
+        "q": "Megváltozik az alkalmazás nyelve?",
+        "a": "Az alkalmazás nyelve megmarad, amikor hozzáadod az angolt a tanult nyelvekhez."
+      }
+    },
+    "reading": {
+      "title": "Nyelvek, amelyeken olvasol",
+      "body": "A kezdő hírfolyamban és az Algo nézetben rejtsd el a többi nyelvű bejegyzést. Az ismeretlen nyelvű bejegyzések láthatók maradnak."
+    },
+    "posting": {
+      "title": "A bejegyzések nyelve",
+      "body": "A Mastodon-szervereden állítsd be a magyart az új bejegyzések alapértelmezett nyelveként."
+    },
+    "translation": {
+      "title": "Fordítás az eredeti alatt",
+      "body": "Az angol bejegyzések a hírfolyamban maradnak. A fordítás akkor érhető el, ha a szervered támogatja, vagy saját OpenRouter-kulcsot használsz."
+    },
+    "openApp": "Alkalmazás megnyitása",
+    "loading": "Betöltés…",
+    "signIn": "Bejelentkezés Mastodonnal",
+    "questionsTitle": "Kérdések",
+    "checklist": {
+      "title": "Nyelvi beállítások",
+      "intro": "Válaszd ki az alkalmazni kívánt beállításokat.",
+      "known": "Olvasok magyarul",
+      "posting": "Magyarul írok",
+      "hideForeign": "A többi nyelv elrejtése",
+      "learning": "Angolul tanulok",
+      "where": {
+        "browser": "ez a böngésző",
+        "server": "a szervered"
+      },
+      "apply": "Alkalmaz",
+      "applying": "Alkalmazás folyamatban…",
+      "failed": "Néhány beállítást nem sikerült menteni.",
+      "doneTitle": "Kész",
+      "doneNothing": "Nem történt változás.",
+      "home": "Kezdő hírfolyam megnyitása",
+      "starterPacks": "Kezdőcsomagok",
+      "settingsLink": "Összes nyelvi beállítás"
+    }
+  },
+  "fi": {
+    "local": {
+      "heading": "Mastodon suomeksi",
+      "intro": "Lue ja kirjoita suomeksi Mastodonissa. Valitse lukemasi kielet ja julkaisujesi kieli selainohjelma Mawkingbirdissä.",
+      "question": {
+        "q": "Milloin asetukset tallentuvat?",
+        "a": "Asetukset tallentuvat, kun valitset Käytä. Mawkingbirdin suomenkielinen käyttöliittymä on vielä esikatselussa."
+      }
+    },
+    "english": {
+      "heading": "Opi englantia Mastodonissa",
+      "intro": "Harjoittele englantia lukemalla Mastodonin arkisia julkaisuja. Mawkingbird voi näyttää käännöksen alkuperäisen tekstin alla.",
+      "question": {
+        "q": "Muuttuuko sovelluksen kieli?",
+        "a": "Sovelluksen kieli pysyy ennallaan, kun lisäät englannin opiskeltavaksi kieleksi."
+      }
+    },
+    "reading": {
+      "title": "Kielet, joita luet",
+      "body": "Piilota muunkieliset julkaisut kotisyötteestä ja Algosta. Julkaisut, joiden kieltä ei tunnisteta, jäävät näkyviin."
+    },
+    "posting": {
+      "title": "Julkaisujen kieli",
+      "body": "Aseta suomi uusien julkaisujen oletuskieleksi Mastodon-palvelimellasi."
+    },
+    "translation": {
+      "title": "Käännös alkuperäisen tekstin alla",
+      "body": "Englanninkieliset julkaisut pysyvät syötteessäsi. Käännös toimii, jos palvelimesi tukee sitä tai käytät omaa OpenRouter-avainta."
+    },
+    "openApp": "Avaa sovellus",
+    "loading": "Ladataan…",
+    "signIn": "Kirjaudu Mastodonilla",
+    "questionsTitle": "Kysymyksiä",
+    "checklist": {
+      "title": "Kieliasetukset",
+      "intro": "Valitse asetukset, jotka haluat ottaa käyttöön.",
+      "known": "Luen suomeksi",
+      "posting": "Kirjoitan suomeksi",
+      "hideForeign": "Piilota kielet, joita en lue",
+      "learning": "Opiskelen englantia",
+      "where": {
+        "browser": "tämä selain",
+        "server": "palvelimesi"
+      },
+      "apply": "Käytä",
+      "applying": "Otetaan käyttöön…",
+      "failed": "Kaikkia asetuksia ei voitu tallentaa.",
+      "doneTitle": "Valmis",
+      "doneNothing": "Ei muutoksia.",
+      "home": "Avaa kotisyöte",
+      "starterPacks": "Aloituspaketit",
+      "settingsLink": "Kaikki kieliasetukset"
+    }
+  },
+  "cs": {
+    "local": {
+      "heading": "Mastodon česky",
+      "intro": "Čti a piš na Mastodonu česky. V Mawkingbirdu, klientu pro prohlížeč, si nastavíš jazyky pro čtení i psaní příspěvků.",
+      "question": {
+        "q": "Kdy se nastavení uloží?",
+        "a": "Nastavení se uloží po zvolení Použít. České rozhraní Mawkingbirdu je zatím v náhledu."
+      }
+    },
+    "english": {
+      "heading": "Uč se anglicky s Mastodonem",
+      "intro": "Procvičuj si angličtinu na každodenních příspěvcích z Mastodonu. Mawkingbird může zobrazit překlad pod původním textem.",
+      "question": {
+        "q": "Změní se jazyk aplikace?",
+        "a": "Jazyk aplikace zůstane stejný, když přidáš angličtinu jako jazyk, který se učíš."
+      }
+    },
+    "reading": {
+      "title": "Jazyky, ve kterých čteš",
+      "body": "Skryj z domovského kanálu a z Algo příspěvky v jiných jazycích. Příspěvky s nerozpoznaným jazykem zůstanou viditelné."
+    },
+    "posting": {
+      "title": "Jazyk příspěvků",
+      "body": "Nastav češtinu jako výchozí jazyk nových příspěvků na svém serveru Mastodon."
+    },
+    "translation": {
+      "title": "Překlad pod originálem",
+      "body": "Anglické příspěvky zůstanou v kanálu. Překlad je dostupný, pokud ho server podporuje nebo používáš vlastní klíč OpenRouter."
+    },
+    "openApp": "Otevřít aplikaci",
+    "loading": "Načítání…",
+    "signIn": "Přihlásit se přes Mastodon",
+    "questionsTitle": "Otázky",
+    "checklist": {
+      "title": "Jazyková nastavení",
+      "intro": "Vyber, která nastavení chceš použít.",
+      "known": "Čtu česky",
+      "posting": "Píšu česky",
+      "hideForeign": "Skrýt jazyky, ve kterých nečtu",
+      "learning": "Učím se anglicky",
+      "where": {
+        "browser": "tento prohlížeč",
+        "server": "tvůj server"
+      },
+      "apply": "Použít",
+      "applying": "Ukládání nastavení…",
+      "failed": "Některá nastavení se nepodařilo uložit.",
+      "doneTitle": "Hotovo",
+      "doneNothing": "Žádné změny.",
+      "home": "Otevřít domovský kanál",
+      "starterPacks": "Startovací balíčky",
+      "settingsLink": "Všechna jazyková nastavení"
+    }
+  },
+  "nb": {
+    "local": {
+      "heading": "Mastodon på norsk bokmål",
+      "intro": "Les og skriv på norsk på Mastodon. I Mawkingbird, en klient du åpner i nettleseren, kan du velge lese- og innleggsspråk.",
+      "question": {
+        "q": "Når lagres innstillingene?",
+        "a": "De lagres når du velger Bruk. Det norske grensesnittet i Mawkingbird er fortsatt i forhåndsvisning."
+      }
+    },
+    "english": {
+      "heading": "Lær engelsk på Mastodon",
+      "intro": "Øv på engelsk med hverdagsinnlegg på Mastodon. Mawkingbird kan vise oversettelsen under originalteksten.",
+      "question": {
+        "q": "Endres språket i appen?",
+        "a": "Appen beholder språket sitt når du legger til engelsk som et språk du lærer."
+      }
+    },
+    "reading": {
+      "title": "Språk du leser",
+      "body": "Skjul innlegg på andre språk fra hjemmestrømmen og Algo. Innlegg med ukjent språk vises fortsatt."
+    },
+    "posting": {
+      "title": "Språk for nye innlegg",
+      "body": "Velg norsk bokmål som standardspråk for nye innlegg på Mastodon-serveren din."
+    },
+    "translation": {
+      "title": "Oversettelse under originalen",
+      "body": "Innlegg på engelsk blir værende i strømmen. Oversettelse er tilgjengelig hvis serveren støtter det, eller du bruker din egen OpenRouter-nøkkel."
+    },
+    "openApp": "Åpne appen",
+    "loading": "Laster…",
+    "signIn": "Logg inn med Mastodon",
+    "questionsTitle": "Spørsmål",
+    "checklist": {
+      "title": "Språkinnstillinger",
+      "intro": "Velg innstillingene du vil bruke.",
+      "known": "Jeg leser norsk bokmål",
+      "posting": "Jeg skriver på norsk bokmål",
+      "hideForeign": "Skjul språk jeg ikke leser",
+      "learning": "Jeg lærer engelsk",
+      "where": {
+        "browser": "denne nettleseren",
+        "server": "serveren din"
+      },
+      "apply": "Bruk",
+      "applying": "Tar i bruk…",
+      "failed": "Noen innstillinger kunne ikke lagres.",
+      "doneTitle": "Ferdig",
+      "doneNothing": "Ingen endringer.",
+      "home": "Åpne hjemmestrømmen",
+      "starterPacks": "Startpakker",
+      "settingsLink": "Alle språkinnstillinger"
+    }
+  },
+  "th": {
+    "local": {
+      "heading": "Mastodon ภาษาไทย",
+      "intro": "อ่านและเขียนภาษาไทยบน Mastodon ตั้งค่าภาษาที่อ่านและภาษาของโพสต์ใน Mawkingbird ซึ่งใช้งานผ่านเบราว์เซอร์ได้",
+      "question": {
+        "q": "บันทึกการตั้งค่าเมื่อไร?",
+        "a": "ระบบจะบันทึกเมื่อเลือกนำไปใช้ ส่วนติดต่อภาษาไทยของ Mawkingbird ยังเป็นรุ่นทดลอง"
+      }
+    },
+    "english": {
+      "heading": "เรียนภาษาอังกฤษกับ Mastodon",
+      "intro": "ฝึกภาษาอังกฤษจากโพสต์ประจำวันบน Mastodon โดยให้ Mawkingbird แสดงคำแปลใต้ข้อความต้นฉบับ",
+      "question": {
+        "q": "ภาษาของแอปจะเปลี่ยนไหม?",
+        "a": "ภาษาของแอปจะเหมือนเดิมเมื่อเพิ่มภาษาอังกฤษเป็นภาษาที่กำลังเรียน"
+      }
+    },
+    "reading": {
+      "title": "ภาษาที่อ่าน",
+      "body": "ซ่อนโพสต์ในภาษาอื่นจากฟีดหน้าหลักและ Algo โพสต์ที่ระบุภาษาไม่ได้จะยังแสดงอยู่"
+    },
+    "posting": {
+      "title": "ภาษาของโพสต์",
+      "body": "ตั้งภาษาไทยเป็นภาษาเริ่มต้นสำหรับโพสต์ใหม่บนเซิร์ฟเวอร์ Mastodon ของคุณ"
+    },
+    "translation": {
+      "title": "คำแปลใต้ต้นฉบับ",
+      "body": "โพสต์ภาษาอังกฤษยังอยู่ในฟีด แปลได้เมื่อเซิร์ฟเวอร์รองรับหรือใช้คีย์ OpenRouter ของคุณเอง"
+    },
+    "openApp": "เปิดแอป",
+    "loading": "กำลังโหลด…",
+    "signIn": "เข้าสู่ระบบด้วย Mastodon",
+    "questionsTitle": "คำถามที่พบบ่อย",
+    "checklist": {
+      "title": "การตั้งค่าภาษา",
+      "intro": "เลือกการตั้งค่าที่ต้องการใช้",
+      "known": "อ่านภาษาไทย",
+      "posting": "เขียนภาษาไทย",
+      "hideForeign": "ซ่อนภาษาที่ไม่ได้อ่าน",
+      "learning": "กำลังเรียนภาษาอังกฤษ",
+      "where": {
+        "browser": "เบราว์เซอร์นี้",
+        "server": "เซิร์ฟเวอร์ของคุณ"
+      },
+      "apply": "นำไปใช้",
+      "applying": "กำลังใช้การตั้งค่า…",
+      "failed": "บันทึกการตั้งค่าบางรายการไม่ได้",
+      "doneTitle": "เสร็จแล้ว",
+      "doneNothing": "ไม่มีการเปลี่ยนแปลง",
+      "home": "เปิดฟีดหน้าหลัก",
+      "starterPacks": "ชุดเริ่มต้น",
+      "settingsLink": "การตั้งค่าภาษาทั้งหมด"
+    }
+  },
+  "ar": {
+    "local": {
+      "heading": "ماستودون بالعربية",
+      "intro": "اقرأ واكتب بالعربية على Mastodon. يمكنك اختيار لغات القراءة والنشر في Mawkingbird، تطبيق يعمل في المتصفح.",
+      "question": {
+        "q": "متى تُحفظ الإعدادات؟",
+        "a": "تُحفظ الإعدادات عند اختيار «تطبيق». واجهة Mawkingbird العربية متاحة حاليًا للمعاينة."
+      }
+    },
+    "english": {
+      "heading": "تعلّم الإنجليزية مع ماستودون",
+      "intro": "تدرّب على الإنجليزية بقراءة منشورات يومية على Mastodon. يمكن لتطبيق Mawkingbird عرض الترجمة تحت النص الأصلي.",
+      "question": {
+        "q": "هل تتغيّر لغة التطبيق؟",
+        "a": "تبقى لغة التطبيق كما هي عند إضافة الإنجليزية كلغة تتعلّمها."
+      }
+    },
+    "reading": {
+      "title": "اللغات التي تقرؤها",
+      "body": "أخفِ المنشورات باللغات الأخرى من الموجز الرئيسي وموجز Algo. تظل المنشورات التي لم تُحدّد لغتها ظاهرة."
+    },
+    "posting": {
+      "title": "لغة النشر",
+      "body": "اجعل العربية اللغة الافتراضية للمنشورات الجديدة على خادم Mastodon الخاص بك."
+    },
+    "translation": {
+      "title": "الترجمة تحت النص الأصلي",
+      "body": "تبقى المنشورات الإنجليزية في موجزك. تتوفر الترجمة إذا كان خادمك يدعمها أو إذا استخدمت مفتاح OpenRouter الخاص بك."
+    },
+    "openApp": "فتح التطبيق",
+    "loading": "جارٍ التحميل…",
+    "signIn": "تسجيل الدخول عبر Mastodon",
+    "questionsTitle": "أسئلة",
+    "checklist": {
+      "title": "إعدادات اللغة",
+      "intro": "اختر الإعدادات التي تريد تطبيقها.",
+      "known": "أقرأ بالعربية",
+      "posting": "أكتب بالعربية",
+      "hideForeign": "إخفاء اللغات التي لا أقرؤها",
+      "learning": "أتعلّم الإنجليزية",
+      "where": {
+        "browser": "هذا المتصفح",
+        "server": "خادمك"
+      },
+      "apply": "تطبيق",
+      "applying": "جارٍ تطبيق الإعدادات…",
+      "failed": "تعذّر حفظ بعض الإعدادات.",
+      "doneTitle": "تم",
+      "doneNothing": "لم تتغيّر أي إعدادات.",
+      "home": "فتح الموجز الرئيسي",
+      "starterPacks": "حزم البداية",
+      "settingsLink": "جميع إعدادات اللغة"
+    }
+  },
+  "fil": {
+    "local": {
+      "heading": "Mastodon sa Filipino",
+      "intro": "Magbasa at magsulat sa Filipino sa Mastodon. Sa Mawkingbird, isang app sa browser, puwede mong piliin ang mga wikang binabasa mo at ang wika ng mga post mo.",
+      "question": {
+        "q": "Kailan mase-save ang mga setting?",
+        "a": "Mase-save ang mga ito kapag pinili mo ang Ilapat. Nasa preview pa ang Filipino na interface ng Mawkingbird."
+      }
+    },
+    "english": {
+      "heading": "Matuto ng Ingles sa Mastodon",
+      "intro": "Magsanay sa Ingles gamit ang mga pang-araw-araw na post sa Mastodon. Puwedeng ipakita ng Mawkingbird ang salin sa ilalim ng orihinal.",
+      "question": {
+        "q": "Magbabago ba ang wika ng app?",
+        "a": "Mananatili ang wika ng app kapag idinagdag mo ang Ingles bilang wikang pinag-aaralan mo."
+      }
+    },
+    "reading": {
+      "title": "Mga wikang binabasa mo",
+      "body": "Itago sa home feed at Algo ang mga post sa ibang wika. Makikita pa rin ang mga post na hindi matukoy ang wika."
+    },
+    "posting": {
+      "title": "Wika ng mga post",
+      "body": "Itakda ang Filipino bilang default na wika ng mga bagong post sa Mastodon server mo."
+    },
+    "translation": {
+      "title": "Salin sa ilalim ng orihinal",
+      "body": "Mananatili sa feed mo ang mga post sa Ingles. May salin kung sinusuportahan ito ng server mo o kung gamit mo ang sarili mong OpenRouter key."
+    },
+    "openApp": "Buksan ang app",
+    "loading": "Naglo-load…",
+    "signIn": "Mag-sign in gamit ang Mastodon",
+    "questionsTitle": "Mga tanong",
+    "checklist": {
+      "title": "Mga setting ng wika",
+      "intro": "Piliin ang mga setting na gusto mong gamitin.",
+      "known": "Nagbabasa ako sa Filipino",
+      "posting": "Nagsusulat ako sa Filipino",
+      "hideForeign": "Itago ang mga wikang hindi ko binabasa",
+      "learning": "Nag-aaral ako ng Ingles",
+      "where": {
+        "browser": "browser na ito",
+        "server": "server mo"
+      },
+      "apply": "Ilapat",
+      "applying": "Inilalapat ang mga setting…",
+      "failed": "Hindi na-save ang ilang setting.",
+      "doneTitle": "Tapos na",
+      "doneNothing": "Walang nabago.",
+      "home": "Buksan ang home feed",
+      "starterPacks": "Mga starter pack",
+      "settingsLink": "Lahat ng setting ng wika"
+    }
+  }
+}

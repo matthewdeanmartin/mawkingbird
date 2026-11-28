@@ -4,7 +4,8 @@ import { Meta } from '@angular/platform-browser';
 import { RouterStateSnapshot } from '@angular/router';
 import { PageLanguageState } from '../i18n/page-language';
 import { languageFolder } from './focused-tools';
-import type { PageAlternate, TranslatedLanguage } from './focused-tools';
+import type { PageAlternate } from './focused-tools';
+import TOOLS_INDEXES from './tools/tools-index-metadata.json';
 
 export const SITE_ORIGIN = 'https://mawkingbird.com';
 // Client first, a few headline features after. Google replaced the vaguer
@@ -52,117 +53,13 @@ export const TOOLS_DESCRIPTION =
  * (/de/, /fr/, …): title and meta description. Its component is
  * `ToolsIndex<Lang>` (tools-index.ts); routes and prerender come from here.
  */
-export const TOOLS_INDEXES: Record<TranslatedLanguage, { title: string; description: string }> = {
-  de: {
-    title: 'Kostenlose Werkzeuge für Mastodon und Bluesky',
-    description:
-      'Kostenlose Werkzeuge für Mastodon und Bluesky auf Deutsch: Twitter-Follows mitnehmen, Beiträge planen, Bilder herunterladen, ähnliche Hashtags finden und mehr. Alles im Browser.',
-  },
-  es: {
-    title: 'Herramientas gratis para Mastodon y Bluesky',
-    description:
-      'Herramientas gratis para Mastodon y Bluesky en español: lleva a tus seguidos de Twitter, programa publicaciones, descarga imágenes, encuentra hashtags similares y más. Todo en el navegador.',
-  },
-  fr: {
-    title: 'Outils gratuits pour Mastodon et Bluesky',
-    description:
-      'Outils gratuits pour Mastodon et Bluesky en français : retrouver ses abonnements Twitter, programmer des posts, télécharger des images, trouver des hashtags similaires et plus. Tout dans le navigateur.',
-  },
-  ko: {
-    title: 'Mastodon·Bluesky 무료 도구',
-    description:
-      'Mastodon과 Bluesky를 위한 무료 한국어 도구: Twitter 팔로우 옮기기, 게시물 예약, 이미지 일괄 다운로드, 비슷한 해시태그 찾기 등. 모두 브라우저에서 작동합니다.',
-  },
-  pl: {
-    title: 'Darmowe narzędzia do Mastodona i Bluesky',
-    description:
-      'Darmowe narzędzia do Mastodona i Bluesky po polsku: przenieś obserwowanych z Twittera, planuj wpisy, pobieraj obrazy, znajdź podobne hashtagi i więcej. Wszystko w przeglądarce.',
-  },
-  pt: {
-    title: 'Ferramentas grátis para Mastodon e Bluesky',
-    description:
-      'Ferramentas grátis para Mastodon e Bluesky em português: leve quem você segue no Twitter, agende publicações, baixe imagens, encontre hashtags semelhantes e mais. Tudo no navegador.',
-  },
-  tr: {
-    title: 'Mastodon ve Bluesky için ücretsiz araçlar',
-    description:
-      'Türkçe Mastodon ve Bluesky araçları: Twitter arkadaşlarını bul, gönderi zamanla, görsel indir ve benzer etiketleri keşfet. Hepsi tarayıcında çalışır.',
-  },
-  vi: {
-    title: 'Công cụ miễn phí cho Mastodon và Bluesky',
-    description:
-      'Công cụ Mastodon và Bluesky bằng tiếng Việt: tìm bạn bè từ Twitter, lên lịch bài đăng, tải ảnh và tìm hashtag tương tự. Chạy ngay trong trình duyệt.',
-  },
-  sv: {
-    title: 'Gratis verktyg för Mastodon och Bluesky',
-    description:
-      'Mastodon- och Bluesky-verktyg på svenska: hitta vänner från Twitter, schemalägg inlägg, ladda ner bilder och hitta liknande hashtaggar. Direkt i webbläsaren.',
-  },
-  ru: {
-    title: 'Бесплатные инструменты для Mastodon и Bluesky',
-    description:
-      'Инструменты Mastodon и Bluesky на русском: найди знакомых из Twitter, планируй посты, скачивай изображения и ищи похожие хештеги. Всё в браузере.',
-  },
-  id: {
-    title: 'Alat gratis untuk Mastodon dan Bluesky',
-    description:
-      'Alat Mastodon dan Bluesky dalam bahasa Indonesia: temukan teman dari Twitter, jadwalkan postingan, unduh gambar, dan cari tagar serupa. Langsung di browser.',
-  },
-  nl: {
-    title: 'Gratis tools voor Mastodon en Bluesky',
-    description:
-      'Gratis Mastodon- en Bluesky-tools in het Nederlands: Twitter-volgers terugvinden, berichten plannen, afbeeldingen downloaden en vergelijkbare hashtags zoeken. In je browser.',
-  },
-  hi: {
-    title: 'Mastodon और Bluesky के लिए मुफ़्त टूल',
-    description:
-      'Mastodon और Bluesky के टूल हिन्दी में: Twitter फ़ॉलो आयात करें, पोस्ट शेड्यूल करें, तस्वीरें डाउनलोड करें, मिलते-जुलते हैशटैग खोजें। सीधे आपके ब्राउज़र में।',
-  },
-  uk: {
-    title: 'Безкоштовні інструменти для Mastodon і Bluesky',
-    description:
-      'Безкоштовні інструменти для Mastodon і Bluesky українською: перенесіть підписки з Twitter, плануйте дописи, завантажуйте зображення, знаходьте схожі хештеги та інше. Усе в браузері.',
-  },
-  'zh-Hant': {
-    title: 'Mastodon 與 Bluesky 免費工具',
-    description:
-      'Mastodon 與 Bluesky 的免費中文工具：把 Twitter 的跟隨帶過來、排程發嘟、下載圖片、找相似的主題標籤等等。全部在瀏覽器裡完成。',
-  },
-  it: {
-    title: 'Strumenti gratuiti per Mastodon e Bluesky',
-    description:
-      'Strumenti gratuiti per Mastodon e Bluesky in italiano: porta con te chi seguivi su Twitter, programma i post, scarica le immagini, trova hashtag simili e altro. Tutto nel browser.',
-  },
-  ja: {
-    title: 'Mastodon と Bluesky の無料ツール',
-    description:
-      'Mastodon と Bluesky の無料ツール集：Twitter のフォローの引き継ぎ、投稿の予約、画像の一括ダウンロード、似ているハッシュタグ探しなど。すべてブラウザーで動きます。',
-  },
-};
-/** Short native-language openings for each translated tools index. */
-export const TOOLS_INDEX_LEADS: Record<TranslatedLanguage, string> = {
-  de: 'Kleine Aufgaben, nützliche Werkzeuge',
-  es: 'Pequeñas tareas, herramientas útiles',
-  fr: 'De petits outils bien utiles',
-  ko: '작은 작업을 위한 유용한 도구',
-  pl: 'Małe zadania, przydatne narzędzia',
-  pt: 'Pequenas tarefas, ferramentas úteis',
-  tr: 'Küçük işler için kullanışlı araçlar',
-  vi: 'Công cụ hữu ích cho việc nhỏ',
-  sv: 'Små uppgifter, användbara verktyg',
-  ru: 'Полезные инструменты для небольших задач',
-  id: 'Alat praktis untuk tugas kecil',
-  nl: 'Kleine klussen, handige tools',
-  hi: 'छोटे कामों के लिए उपयोगी टूल',
-  uk: 'Корисні інструменти для невеликих завдань',
-  'zh-Hant': '小任務也有好工具',
-  it: 'Piccoli compiti, strumenti utili',
-  ja: 'ちょっとした作業に便利なツール',
-};
+export { TOOLS_INDEXES };
+export type ToolsIndexLanguage = keyof typeof TOOLS_INDEXES;
+
 /** /tools and every language's index are one page in several languages. */
 export const TOOLS_INDEX_ALTERNATES: PageAlternate[] = [
   { lang: 'en', path: 'tools' },
-  ...(Object.keys(TOOLS_INDEXES) as TranslatedLanguage[]).map((lang) => ({
+  ...(Object.keys(TOOLS_INDEXES) as ToolsIndexLanguage[]).map((lang) => ({
     lang,
     path: languageFolder(lang),
   })),
@@ -251,7 +148,10 @@ export class Seo {
     // signed-in shell (not indexable) keeps the interface language.
     const pageLang = indexable ? (lang ?? null) : null;
     this.pageLanguage.lang.set(pageLang);
-    if (pageLang) this.document.documentElement.lang = pageLang;
+    if (pageLang) {
+      this.document.documentElement.lang = pageLang;
+      this.document.documentElement.dir = pageLang === 'ar' ? 'rtl' : 'ltr';
+    }
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({
       name: 'robots',

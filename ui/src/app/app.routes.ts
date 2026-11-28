@@ -48,7 +48,6 @@ import {
   ToolPage,
   ToolPageModule,
   languageFolder,
-  TranslatedLanguage,
   toolAlternates,
   toolComponentName,
   toolLanguage,
@@ -72,7 +71,7 @@ import {
   TOOLS_DESCRIPTION,
   TOOLS_INDEX_ALTERNATES,
   TOOLS_INDEXES,
-  TOOLS_INDEX_LEADS,
+  ToolsIndexLanguage,
   TOOL_TITLE_LEADS,
 } from './public-pages/seo';
 
@@ -142,7 +141,8 @@ function focusedAppRoutes(app: {
       data: {
         seoIndexable: true,
         seoTitleLead: app.seoTitleLead,
-        seoKeywordTitle: app.seoKeywordTitle ?? TOOLS_INDEXES[app.lang as TranslatedLanguage].title,
+        seoKeywordTitle:
+          app.seoKeywordTitle ?? TOOLS_INDEXES[app.lang as ToolsIndexLanguage]?.title,
         seoImage: 'tools',
         ...(typeof app.seoDescription === 'string' ? { seoDescription: app.seoDescription } : {}),
         lang: app.lang,
@@ -324,13 +324,13 @@ export const routes: Routes = [
     loadComponent: () => import('./public-pages/tools/tools-index').then((m) => m.ToolsIndex),
   },
   // Each language's index, which is also its folder's own page (/de/, /fr/, …).
-  ...(Object.keys(TOOLS_INDEXES) as TranslatedLanguage[]).map((lang): Route => ({
+  ...(Object.keys(TOOLS_INDEXES) as ToolsIndexLanguage[]).map((lang): Route => ({
     path: languageFolder(lang),
     pathMatch: 'full',
     title: TOOLS_INDEXES[lang].title,
     data: {
       seoIndexable: true,
-      seoTitleLead: TOOLS_INDEX_LEADS[lang],
+      seoTitleLead: TOOLS_INDEXES[lang].lead,
       seoKeywordTitle: TOOLS_INDEXES[lang].title,
       seoImage: 'tools',
       seoDescription: TOOLS_INDEXES[lang].description,

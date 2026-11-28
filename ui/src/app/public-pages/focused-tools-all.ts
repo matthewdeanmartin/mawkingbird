@@ -6,6 +6,21 @@ import {
   TranslatedLanguage,
   toolLanguage,
 } from './focused-tools';
+import ms from './tool-translations/ms.json';
+import zhHans from './tool-translations/zh-Hans.json';
+import ro from './tool-translations/ro.json';
+import da from './tool-translations/da.json';
+import el from './tool-translations/el.json';
+import lv from './tool-translations/lv.json';
+import lt from './tool-translations/lt.json';
+import et from './tool-translations/et.json';
+import hu from './tool-translations/hu.json';
+import fi from './tool-translations/fi.json';
+import cs from './tool-translations/cs.json';
+import nb from './tool-translations/nb.json';
+import th from './tool-translations/th.json';
+import ar from './tool-translations/ar.json';
+import fil from './tool-translations/fil.json';
 import de from './tool-translations/de.json';
 import es from './tool-translations/es.json';
 import fr from './tool-translations/fr.json';
@@ -30,6 +45,21 @@ import zhHant from './tool-translations/zh-Hant.json';
  * The browser loads one language's words at a time (`tool-copy.ts`).
  */
 export const TOOL_COPY: Record<TranslatedLanguage, Record<string, ToolCopy>> = {
+  ms,
+  'zh-Hans': zhHans,
+  ro,
+  da,
+  el,
+  lv,
+  lt,
+  et,
+  hu,
+  fi,
+  cs,
+  nb,
+  th,
+  ar,
+  fil,
   de,
   es,
   fr,

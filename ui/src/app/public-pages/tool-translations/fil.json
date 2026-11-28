@@ -1,0 +1,18 @@
+{
+  "language-en": {
+    "title": "Mastodon sa Filipino",
+    "description": "Magbasa at magsulat sa Filipino sa Mastodon. Sa Mawkingbird, isang app sa browser, puwede mong piliin ang mga wikang binabasa mo at ang wika ng mga post mo.",
+    "prerenderCheck": {
+      "heading": "Mastodon sa Filipino",
+      "copy": "Mga wikang binabasa mo"
+    }
+  },
+  "learn-english": {
+    "title": "Matuto ng Ingles sa Mastodon",
+    "description": "Magsanay sa Ingles gamit ang mga pang-araw-araw na post sa Mastodon. Puwedeng ipakita ng Mawkingbird ang salin sa ilalim ng orihinal.",
+    "prerenderCheck": {
+      "heading": "Matuto ng Ingles sa Mastodon",
+      "copy": "Salin sa ilalim ng orihinal"
+    }
+  }
+}

@@ -8,6 +8,7 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { routeLanguage, routeTranslate } from '../i18n/page-language';
 import { Terminology } from '../i18n/terminology';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -72,6 +73,7 @@ import { websiteZip } from './website-export';
 // i18n unbird.tools.numbers.private: Just for you: nothing here leaves this device.
 // i18n unbird.tools.website.lead: Save your tweets as a small website (a page per year, an RSS feed) that you can put on any web host, or just keep.
 // i18n unbird.tools.website.title: Site title
+// i18n unbird.tools.website.defaultTitle: My tweets
 // i18n unbird.tools.website.baseUrl: Where it will live (optional, for the RSS feed)
 // i18n unbird.tools.website.replies: Include replies to other people
 // i18n unbird.tools.website.note: Retweets and likes are other people's words and are left out. Photos stay in your original archive.
@@ -113,8 +115,12 @@ import { websiteZip } from './website-export';
   styleUrl: './unbird-archive-tools.css',
 })
 export class UnbirdArchiveTools implements OnInit {
-  /** post/tweet/florp vocabulary, for "Post this". */
-  protected readonly words = inject(Terminology).words;
+  private readonly language = routeLanguage();
+  private readonly words = inject(Terminology).words;
+  private readonly defaultSiteTitle = routeTranslate('unbird.tools.website.defaultTitle');
+  protected readonly postLabel = this.language
+    ? routeTranslate('shell.menu.write')
+    : computed(() => this.words().Post);
   protected readonly matcher = inject(UnbirdMatcher);
   protected readonly archive = this.matcher.archive;
 
@@ -191,11 +197,11 @@ export class UnbirdArchiveTools implements OnInit {
   protected readonly tweetUrl = tweetUrl;
 
   protected fmt(count: number): string {
-    return count.toLocaleString();
+    return count.toLocaleString(this.language);
   }
 
   protected date(iso: string | null): string {
-    return iso ? new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' }) : '';
+    return iso ? new Date(iso).toLocaleDateString(this.language, { dateStyle: 'medium' }) : '';
   }
 
   protected year4(iso: string | null): string {
@@ -205,19 +211,19 @@ export class UnbirdArchiveTools implements OnInit {
   protected day(index: number | null): string {
     if (index === null) return '';
     // 2023-01-01 was a Sunday: offset into a known week for the localized name.
-    return new Date(Date.UTC(2023, 0, 1 + index, 12)).toLocaleDateString(undefined, {
+    return new Date(Date.UTC(2023, 0, 1 + index, 12)).toLocaleDateString(this.language, {
       weekday: 'long',
     });
   }
 
   protected hour(value: number | null): string {
     if (value === null) return '';
-    return new Date(2023, 0, 1, value).toLocaleTimeString(undefined, { hour: 'numeric' });
+    return new Date(2023, 0, 1, value).toLocaleTimeString(this.language, { hour: 'numeric' });
   }
 
   protected defaultTitle(): string {
     const owner = this.archive()?.owner;
-    return owner?.displayName || (owner?.userName ? `@${owner.userName}` : 'My tweets');
+    return owner?.displayName || (owner?.userName ? `@${owner.userName}` : this.defaultSiteTitle());
   }
 
   protected downloadSite(): void {

@@ -6,7 +6,7 @@ import {
   languageFolder,
   loadFocusedTools,
   registrySources,
-  translatedLanguages,
+  toolIndexLanguages,
 } from './focused-tools-registry.mjs';
 
 // Angular's static output names its client-rendered entry index.csr.html.
@@ -183,7 +183,7 @@ const sitemapUrl = new URL('sitemap.xml', root);
 // /tools/ and every language's index (/de/, /fr/, …) are one page in several languages.
 const indexPair = [
   ['en', 'tools'],
-  ...(await translatedLanguages()).map((lang) => [lang, languageFolder(lang)]),
+  ...(await toolIndexLanguages()).map((lang) => [lang, languageFolder(lang)]),
 ];
 const indexPages = indexPair.map(([, path]) => `${path}/`);
 const alternateLinks = (pairs) =>

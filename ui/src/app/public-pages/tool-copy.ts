@@ -15,6 +15,21 @@ import {
  * than with the app (see focused-tools.ts). One line per language.
  */
 const COPY: Record<TranslatedLanguage, () => Promise<Record<string, ToolCopy>>> = {
+  ms: () => import('./tool-translations/ms.json').then((m) => m.default),
+  'zh-Hans': () => import('./tool-translations/zh-Hans.json').then((m) => m.default),
+  ro: () => import('./tool-translations/ro.json').then((m) => m.default),
+  da: () => import('./tool-translations/da.json').then((m) => m.default),
+  el: () => import('./tool-translations/el.json').then((m) => m.default),
+  lv: () => import('./tool-translations/lv.json').then((m) => m.default),
+  lt: () => import('./tool-translations/lt.json').then((m) => m.default),
+  et: () => import('./tool-translations/et.json').then((m) => m.default),
+  hu: () => import('./tool-translations/hu.json').then((m) => m.default),
+  fi: () => import('./tool-translations/fi.json').then((m) => m.default),
+  cs: () => import('./tool-translations/cs.json').then((m) => m.default),
+  nb: () => import('./tool-translations/nb.json').then((m) => m.default),
+  th: () => import('./tool-translations/th.json').then((m) => m.default),
+  ar: () => import('./tool-translations/ar.json').then((m) => m.default),
+  fil: () => import('./tool-translations/fil.json').then((m) => m.default),
   de: () => import('./tool-translations/de.json').then((m) => m.default),
   es: () => import('./tool-translations/es.json').then((m) => m.default),
   fr: () => import('./tool-translations/fr.json').then((m) => m.default),

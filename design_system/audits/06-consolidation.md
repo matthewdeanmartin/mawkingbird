@@ -1,5 +1,12 @@
 # Sprint 6 opening consolidation audit
 
+## Language landing pages and Greek tools, 2026-11-28
+
+The 30 landing pages reuse the existing language checklist and sign-in link.
+The two Greek tool templates reuse MbContentLink, OpenApp and, on Find
+Interactions, the shared sign-in buttons. The two templates account for the
+new inventory candidates. Existing workbenches and controls are shared.
+
 ## OAuth isolation, 2026-11-26
 
 Reviewed regenerated inventory: 2222 to 2224 scanned files, all 745 control

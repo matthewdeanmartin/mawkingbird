@@ -17,7 +17,17 @@ import { AppOnlyLinkRel } from '../public-page-urls';
 
 /** Each language named in itself, so a reader finds their own. */
 const ENDONYMS: Record<PageLanguage, string> = {
+  ar: 'العربية',
+  cs: 'Čeština',
+  da: 'Dansk',
   el: 'Ελληνικά',
+  et: 'Eesti',
+  fi: 'Suomi',
+  fil: 'Filipino',
+  nb: 'Norsk bokmål',
+  ro: 'Română',
+  th: 'ไทย',
+  'zh-Hans': '简体中文',
   hu: 'Magyar',
   lt: 'Lietuvių',
   lv: 'Latviešu',

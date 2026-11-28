@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2228,
-  "filesWithCandidates": 748,
+  "filesScanned": 2231,
+  "filesWithCandidates": 750,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -6314,6 +6314,24 @@
       ]
     },
     {
+      "file": "ui/src/app/discovery/find-interactions/find-interactions.el.html",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 4
+        },
+        {
+          "pattern": "shared",
+          "line": 46
+        },
+        {
+          "pattern": "shared",
+          "line": 49
+        }
+      ]
+    },
+    {
       "file": "ui/src/app/discovery/find-interactions/find-interactions.html",
       "status": "needs semantic review",
       "findings": [
@@ -8618,6 +8636,20 @@
         {
           "pattern": "legacyPills",
           "line": 116
+        }
+      ]
+    },
+    {
+      "file": "ui/src/app/discovery/twitter-archive-tools/twitter-archive-tools.el.html",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 4
+        },
+        {
+          "pattern": "shared",
+          "line": 56
         }
       ]
     },
@@ -15487,7 +15519,7 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 67
+          "line": 77
         }
       ]
     },
@@ -15549,11 +15581,11 @@
         },
         {
           "pattern": "shared",
-          "line": 37
+          "line": 39
         },
         {
           "pattern": "shared",
-          "line": 48
+          "line": 50
         }
       ]
     },

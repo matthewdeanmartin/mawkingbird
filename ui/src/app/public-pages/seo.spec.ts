@@ -40,7 +40,13 @@ describe('route SEO metadata', () => {
             path: 'tools',
             component: Page,
             title: 'Tools',
-            data: { seoIndexable: true, seoImage: 'tools' },
+            data: { seoIndexable: true, seoImage: 'tools', lang: 'en' },
+          },
+          {
+            path: 'ar/mastodon-in-arabic',
+            component: Page,
+            title: 'ماستودون بالعربية',
+            data: { seoIndexable: true, lang: 'ar' },
           },
           { path: 'login', component: Page, title: 'Sign in' },
           {
@@ -86,6 +92,17 @@ describe('route SEO metadata', () => {
       'https://mawkingbird.com/og/default.png',
     );
     expect(meta.getTag('name="twitter:image:alt"')?.content).toBe(SHARE_IMAGES.default);
+  });
+
+  it('sets Arabic page direction during prerender and restores direction on an English page', async () => {
+    const router = TestBed.inject(Router);
+    const doc = TestBed.inject(DOCUMENT);
+    await router.navigateByUrl('/ar/mastodon-in-arabic');
+    expect(doc.documentElement.lang).toBe('ar');
+    expect(doc.documentElement.dir).toBe('rtl');
+    await router.navigateByUrl('/tools');
+    expect(doc.documentElement.lang).toBe('en');
+    expect(doc.documentElement.dir).toBe('ltr');
   });
 
   it('clears public canonicals and descriptions when navigating to a utility route', async () => {

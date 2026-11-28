@@ -1,0 +1,18 @@
+{
+  "language-en": {
+    "title": "Mastodon på norsk bokmål",
+    "description": "Les og skriv på norsk på Mastodon. I Mawkingbird, en klient du åpner i nettleseren, kan du velge lese- og innleggsspråk.",
+    "prerenderCheck": {
+      "heading": "Mastodon på norsk bokmål",
+      "copy": "Språk du leser"
+    }
+  },
+  "learn-english": {
+    "title": "Lær engelsk på Mastodon",
+    "description": "Øv på engelsk med hverdagsinnlegg på Mastodon. Mawkingbird kan vise oversettelsen under originalteksten.",
+    "prerenderCheck": {
+      "heading": "Lær engelsk på Mastodon",
+      "copy": "Oversettelse under originalen"
+    }
+  }
+}

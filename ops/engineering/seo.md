@@ -601,7 +601,8 @@ Japanese sites usually do, since romanised Japanese or pinyin is not what anyone
   `xhtml:link`. `check-seo-build.mjs` asserts both, plus `<html lang>`.
 - /tools and the features page list English pages only. Each language's
   index is its folder's own page (`/de/`, `/fr/`, `/ja/`): its title and
-  description are `TOOLS_INDEXES` (`seo.ts`), its component
+  description are in `tools/tools-index-metadata.json`, exposed as
+  `TOOLS_INDEXES` by `seo.ts`. Its component
   `ToolsIndex<Lang>` with its own template and headings, and routes,
   prerender, sitemap and SEO checks come from that table and `paths.json`.
   All of them and /tools are one `hreflang` set. Every tool page and index carries `LanguageVersions` in its header: one compact menu (a shared `MbPopover`) whose button names the current language and whose panel links every version, the current one marked. Tool pages read their versions from the registry, indexes from `TOOLS_INDEX_ALTERNATES`, so a new language needs no header edits. The links stay in the document while the menu is closed, so the prerender keeps a crawlable link to each version.
@@ -633,7 +634,11 @@ copy, checklist included, is in `language-landing.copy.ts`.
    (generate them with the same pattern as the existing ones), and the
    language's entries in `download-mastodon-images.copy.ts` and
    `language-landing.copy.ts`.
-4. The index: a `TOOLS_INDEXES` entry (`seo.ts`), `ToolsIndex<Lang>` with its headings and `tools-index.<lang>.html`.
+4. For a complete tools edition, add the index metadata in
+   `tools/tools-index-metadata.json` and a `ToolsIndex<Lang>` with its headings and
+   `tools-index.<lang>.html`. Individual landing pages and tools can be published
+   before a language gets a tools index. Those pages are discoverable from their
+   English counterparts and the sitemap.
 5. The tools' strings in `public/i18n/<lang>.json` (the `focusedTools`,
    `downloadImages`, `mediaDownload`, `focusedNextSteps` groups and the app
    parts the tools embed), then `npm run i18n:extract` and `check:i18n`.

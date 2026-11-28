@@ -43,9 +43,9 @@ export async function registrySources() {
   ];
 }
 
-/** The languages tool pages are translated into; each has an index at /<lang>/. */
-export async function translatedLanguages() {
-  return Object.keys(await readJson(new URL('public-pages/tool-translations/paths.json', app)));
+/** Languages with a tools index at /<lang>/. */
+export async function toolIndexLanguages() {
+  return Object.keys(await readJson(new URL('public-pages/tools/tools-index-metadata.json', app)));
 }
 
 /** A language's folder in URLs: its code in lower case (zh-Hant -> zh-hant). */

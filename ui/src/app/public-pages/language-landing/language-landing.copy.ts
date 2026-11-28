@@ -1,4 +1,5 @@
 import { PageLanguage } from '../focused-tools';
+import { previewLanguageLandings } from './preview-language-landings';
 
 /** One setting the signed-in checklist can apply. */
 export type LanguageSetting =
@@ -15,52 +16,16 @@ export interface LanguageLandingCopy {
   /** The language the page is written in. */
   lang: PageLanguage;
   /** The language the page sets the reader up for (interface, known, posting). */
-  target:
-    | 'de'
-    | 'en'
-    | 'es'
-    | 'fr'
-    | 'hi'
-    | 'id'
-    | 'it'
-    | 'ja'
-    | 'ko'
-    | 'nl'
-    | 'pl'
-    | 'pt'
-    | 'ru'
-    | 'sv'
-    | 'vi'
-    | 'tr'
-    | 'uk'
-    | 'zh-Hant';
+  target: PageLanguage;
   /**
    * The code posts and the language filters use for it, when not `target`:
    * Mastodon tags Chinese posts `zh`, while the interface locale is `zh-Hant`.
    */
   content?: string;
   /** A language offered as "learning", when the page has one. */
-  learning?:
-    | 'de'
-    | 'en'
-    | 'es'
-    | 'fr'
-    | 'hi'
-    | 'id'
-    | 'it'
-    | 'ja'
-    | 'ko'
-    | 'nl'
-    | 'pl'
-    | 'pt'
-    | 'ru'
-    | 'sv'
-    | 'vi'
-    | 'tr'
-    | 'uk'
-    | 'zh-Hant';
+  learning?: PageLanguage;
   openApp: string;
-  eyebrow: string;
+  eyebrow?: string;
   heading: string;
   intro: string;
   loading: string;
@@ -83,12 +48,14 @@ export interface LanguageLandingCopy {
     home: string;
     starterPacks: string;
     settingsLink: string;
+    showNextSteps?: false;
   };
 }
 
 const COMPATIBILITY_HELP = '/help/connections/mastodon-compatibility/';
 
 export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
+  ...previewLanguageLandings,
   'de/mastodon-auf-deutsch': {
     path: 'de/mastodon-auf-deutsch',
     lang: 'de',

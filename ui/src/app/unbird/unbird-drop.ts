@@ -7,6 +7,7 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { routeLanguage } from '../i18n/page-language';
 import { MbButton } from '../design-system/button/button';
 import { MbDisclosure } from '../design-system/disclosure/disclosure';
 import { MbFileDrop, MbPickedFile } from '../design-system/file-drop/file-drop';
@@ -59,6 +60,7 @@ import { UnbirdMatcher } from './unbird-matcher';
   styleUrl: './unbird-drop.css',
 })
 export class UnbirdDrop {
+  private readonly language = routeLanguage();
   protected readonly matcher = inject(UnbirdMatcher);
   protected readonly readFiles = READ_FILES;
   protected readonly step = signal<'opening' | 'reading' | 'sorting' | null>(null);
@@ -74,7 +76,7 @@ export class UnbirdDrop {
   protected readonly showTarget = computed(() => !this.archive() || this.replacing());
 
   protected fmt(count: number | undefined): string {
-    return (count ?? 0).toLocaleString();
+    return (count ?? 0).toLocaleString(this.language);
   }
 
   protected onFiles(files: readonly MbPickedFile[]): void {

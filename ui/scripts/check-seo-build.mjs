@@ -2,16 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { JSDOM } from 'jsdom';
-import {
-  languageFolder,
-  loadFocusedTools,
-  translatedLanguages,
-} from './focused-tools-registry.mjs';
+import { languageFolder, loadFocusedTools, toolIndexLanguages } from './focused-tools-registry.mjs';
 
 const root = path.resolve(import.meta.dirname, '../dist-mockingbird/browser');
 const focusedTools = await loadFocusedTools();
 // Each translated language's index, at /<lang>/.
-const LANGUAGE_INDEXES = await translatedLanguages();
+const LANGUAGE_INDEXES = await toolIndexLanguages();
 // The language whose index lives at this folder, if any.
 const indexLanguage = (page) => LANGUAGE_INDEXES.find((lang) => languageFolder(lang) === page);
 const pages = [
@@ -425,6 +421,7 @@ for (const page of pages) {
     // A page written in one language says so, and links its other versions.
     const entry = toolEntries.get(page);
     assert.equal(doc.documentElement.lang, languageOf(entry), `${page} <html lang>`);
+    if (entry.lang === 'ar') assert.equal(doc.documentElement.dir, 'rtl', `${page} <html dir>`);
     assert.deepEqual(
       [...doc.querySelectorAll('link[rel="alternate"][hreflang]')]
         .map((link) => `${link.getAttribute('hreflang')} ${link.getAttribute('href')}`)

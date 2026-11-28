@@ -78,7 +78,9 @@ import { AppOnlyLinkRel } from '../public-page-urls';
           }}</a>
         </div>
       </section>
-      <app-focused-next-steps [inviteLink]="'/' + copy().path + '/invite'" />
+      @if (copy().checklist.showNextSteps !== false) {
+        <app-focused-next-steps [inviteLink]="'/' + copy().path + '/invite'" />
+      }
     }
   `,
   styleUrl: '../focused-apps/focused-page.css',

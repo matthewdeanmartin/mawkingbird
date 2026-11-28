@@ -1,0 +1,18 @@
+{
+  "language-en": {
+    "title": "Mastodon lietuviškai",
+    "description": "Skaityk ir rašyk lietuviškai per Mastodon. Naršyklės programėlėje Mawkingbird gali pasirinkti, kokiomis kalbomis skaitai ir rašai.",
+    "prerenderCheck": {
+      "heading": "Mastodon lietuviškai",
+      "copy": "Kalbos, kuriomis skaitai"
+    }
+  },
+  "learn-english": {
+    "title": "Mokykis anglų kalbos su Mastodon",
+    "description": "Lavink anglų kalbą skaitydamas kasdienius Mastodon įrašus. Mawkingbird gali rodyti vertimą po originalu.",
+    "prerenderCheck": {
+      "heading": "Mokykis anglų kalbos su Mastodon",
+      "copy": "Vertimas po originalu"
+    }
+  }
+}

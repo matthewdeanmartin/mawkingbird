@@ -1,0 +1,18 @@
+{
+  "language-en": {
+    "title": "Mastodon ภาษาไทย",
+    "description": "อ่านและเขียนภาษาไทยบน Mastodon ตั้งค่าภาษาที่อ่านและภาษาของโพสต์ใน Mawkingbird ซึ่งใช้งานผ่านเบราว์เซอร์ได้",
+    "prerenderCheck": {
+      "heading": "Mastodon ภาษาไทย",
+      "copy": "ภาษาที่อ่าน"
+    }
+  },
+  "learn-english": {
+    "title": "เรียนภาษาอังกฤษกับ Mastodon",
+    "description": "ฝึกภาษาอังกฤษจากโพสต์ประจำวันบน Mastodon โดยให้ Mawkingbird แสดงคำแปลใต้ข้อความต้นฉบับ",
+    "prerenderCheck": {
+      "heading": "เรียนภาษาอังกฤษกับ Mastodon",
+      "copy": "คำแปลใต้ต้นฉบับ"
+    }
+  }
+}
