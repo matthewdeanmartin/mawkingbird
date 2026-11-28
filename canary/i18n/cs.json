@@ -1099,7 +1099,7 @@
     "connections.blogger.signOut": "Odhlásit se",
     "connections.blogger.title": "✍️ Blog (Blogger)",
     "connections.blogger.unverified": "Google může říci, že <strong>“Google tuto aplikaci neověřil”</strong>. Pokračujte přes <em>Pokročilé</em>. Pomocí vlastního projektu Google níže varování odstraníte.",
-    "connections.bluesky.anonymousNoteSignIn": "Funguje při anonymním prohlížení; schvalujete přístup na Bluesky. Vaše příspěvky Bluesky se sloučí do domovské stránky a můžete odpovídat, lajkovat a znovu zveřejňovat. Bluesky DM potřebují chat, který anonymní relace nemají.",
+    "connections.bluesky.anonymousNoteSignIn": "Funguje i při anonymním prohlížení. Přístup schválíte v Bluesky. Vaše příspěvky z Bluesky se přidají na domovskou stránku, kde na ně můžete odpovídat, označovat je jako oblíbené a znovu je sdílet. Soukromé zprávy vyžadují chat Bluesky, který v anonymní relaci není dostupný.",
     "connections.bluesky.continueWithBluesky": "Pokračovat přes Bluesky",
     "connections.bluesky.handleContinue": "Pokračovat",
     "connections.bluesky.handlePlaceholder": "you.bsky.social",
@@ -1420,7 +1420,7 @@
     "connections.hugo.tokenPlaceholder": "github_pat_…",
     "connections.hugo.viewSite": "Zobrazit web ↗",
     "connections.hugo.waitingToPublish": "Čeká na zveřejnění",
-    "connections.hugo.warning.a": "Tento token umožňuje zapisovat soubory do vybraného repozitáře. Omezte jeho přístup na repozitář svého blogu.",
+    "connections.hugo.warning.a": "Tento token umožňuje ukládat změny souborů jako commity do vybraného repozitáře. Omezte jeho přístup na repozitář svého blogu.",
     "connections.intro": "Sledujte své lidi, ať už zveřejňují příspěvky, kamkoli zveřejňují příspěvky. Mastodon je doma, každé připojení přidává jeden účet odjinud. Každá karta říká, zda její klíč zůstane v tomto prohlížeči, nebo se synchronizuje s Mawkingbird Plus.",
     "connections.linkShortener.activePill": "Aktivní",
     "connections.linkShortener.apiSettingsLink": "nastavení API",
@@ -1880,7 +1880,7 @@
     "i18n.postingLang": "Jazyk příspěvků",
     "i18n.removeLang": "Odebrat jazyk {{lang}}",
     "i18n.savePostingLang": "Uložit jazyk příspěvků",
-    "i18n.skipSame.hint": "Přeskočí překlad příspěvků, které jsou zjevně již ve vašem jazyce. Nejisté příspěvky jsou přeloženy na požádání a každý příspěvek má \"Přeložit přesto?\".",
+    "i18n.skipSame.hint": "Příspěvky, které jsou zjevně už ve vašem jazyce, se nepřekládají. Pokud jazyk není jistý, příspěvek se přeloží na vyžádání. U každého příspěvku je možnost „Přesto přeložit?“.",
     "i18n.stopLearning": "Přestat se učit jazyk {{lang}}",
     "i18n.title": "Jazyky a překlady",
     "i18n.translateAll.before": "Překládat",
@@ -2296,7 +2296,7 @@
     "privacy.crosslink.link": "Psaní",
     "privacy.hideCollections": "Skrýt, koho sleduji a kdo sleduje mě",
     "privacy.history": "Historie",
-    "privacy.history.hint": "Uchovává posledních 500 příspěvků, které jste v tomto prohlížeči prošli, pro každý účet, takže jeden můžete znovu najít v části To se mi líbí, záložky, historie. Vypnutím této funkce se nahrávání zastaví; uložené zůstane, dokud to nevymažete.",
+    "privacy.history.hint": "Pro každý účet uchovává posledních 500 příspěvků, kolem kterých jste v tomto prohlížeči prošli při posouvání. Najdete je v části „To se mi líbí, záložky, historie“. Po vypnutí se nové příspěvky přestanou zaznamenávat. Ty uložené zůstanou, dokud je nesmažete.",
     "privacy.history.label": "Pamatovat si příspěvky, kolem kterých projdu",
     "privacy.history.open": "Otevřít historii",
     "privacy.language": "Jazyk příspěvků",
@@ -3053,7 +3053,7 @@
     "billing.stripe": "Platbu zpracovává společnost Stripe. Mawkingbird nikdy nevidí údaje o vaší kartě. Váš účet zaznamenává stav vašeho předplatného a konec fakturačního období."
   },
   "pollResults": {
-    "method": "Chybové úsečky jsou 95% Wilsonovy intervaly spolehlivosti. Hodnocení používá přísnější 95% Hoeffdingovy hranice; překrývající se hranice nedokazují remízu. Opakovaná kontrola živého hlasování je činí méně spolehlivými."
+    "method": "Chybové úsečky znázorňují 95% Wilsonovy intervaly spolehlivosti. Pořadí se určuje podle přísnějších 95% Hoeffdingových mezí. Překryv mezí sám o sobě remízu nedokazuje. Opakovaná kontrola probíhající ankety snižuje spolehlivost odhadů."
   },
   "posse": {
     "building": "Čekání na opětovné vytvoření webu před odesláním oznámení.",
