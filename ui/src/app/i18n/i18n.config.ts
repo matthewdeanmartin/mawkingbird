@@ -21,6 +21,7 @@ import {
   Injectable,
   isDevMode,
   provideAppInitializer,
+  Type,
 } from '@angular/core';
 import {
   provideTransloco,
@@ -70,7 +71,9 @@ export class HttpTranslocoLoader implements TranslocoLoader {
   }
 }
 
-export function provideI18n(): EnvironmentProviders[] {
+export function provideI18n(
+  loader: Type<TranslocoLoader> = HttpTranslocoLoader,
+): EnvironmentProviders[] {
   return provideTransloco({
     config: translocoConfig({
       // Recognize shipped preview dictionaries for explicitly pinned public pages.
@@ -98,7 +101,7 @@ export function provideI18n(): EnvironmentProviders[] {
         allowEmpty: false,
       },
     }),
-    loader: HttpTranslocoLoader,
+    loader,
   });
 }
 
