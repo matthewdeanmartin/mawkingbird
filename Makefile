@@ -8,12 +8,15 @@ MOCKINGBIRD_HOME_SERVER ?=
 # bytecode use ui/scripts/artifacts.mjs (OS temp or $MAWKINGBIRD_ARTIFACTS).
 export PYTHONPYCACHEPREFIX ?= $(shell node ui/scripts/artifacts.mjs pycache)
 .PHONY: help install dev mockingbird help-site help-site-test news news-check news-link test test-integration check
+.PHONY: help-site-check help-link-report markdown-check
 help:
 	@echo "make install | dev | mockingbird | test | test-integration | check"
 	@echo "Override MOCKINGBIRD_BASE_HREF for subpath builds. Use Git Bash on Windows."
 	@echo "Set MOCKINGBIRD_SEO=true to prerender public pages for production publishing."
 	@echo "Set MOCKINGBIRD_HOME_SERVER=https://your.instance to build for one Mastodon server."
 	@echo "make help-site | help-site-test   Static /help/ pages from docs/ (uv, wheels only)"
+	@echo "make help-site-check | help-link-report   Offline quality gate or live outbound link report"
+	@echo "make markdown-check   Check Markdown changed since MARKDOWN_BASE (default HEAD)"
 	@echo "make native-changelog | native-changelog-check   Copy NATIVE_CHANGELOG.md to the private Native repo"
 	@echo "make news | news-check | news-link   Static /news/ blog from news/posts (fediblog engine)"
 install:
@@ -34,6 +37,13 @@ help-site:
 	uv run --locked --no-build scripts/build_help.py --out "$(HELP_OUT)" $(HELP_ARGS)
 help-site-test:
 	uv run --locked --no-build scripts/test_build_help.py
+help-site-check:
+	uv run --locked --no-build scripts/build_help.py --check
+help-link-report:
+	uv run --locked --no-build scripts/build_help.py --link-report ops/HELP_EXTERNAL_LINKS.md
+MARKDOWN_BASE ?= HEAD
+markdown-check:
+	python -B -X utf8 scripts/lint_markdown.py --base "$(MARKDOWN_BASE)"
 # News is a static blog built by fediblog (a separate MIT package, vendored as
 # news/vendor/*.tgz and pinned by news/package-lock.json) from news/posts. Its
 # comments are Mastodon replies. See spec/news-blog-engine.md and news/README.md.

@@ -150,7 +150,7 @@ report remote membership changes.
 Edit Markdown under `docs/` and add new pages to `mkdocs.yml`. From the repository root, test and build the canonical help site:
 
 ```bash
-PYTHONUTF8=1 make help-site-test help-site
+PYTHONUTF8=1 make help-site-test help-site-check help-site
 ```
 
 The help build writes static pages to `ui/dist-mockingbird/browser/help`. GitHub Pages serves the canonical copy at mawkingbird.com/help/. Read the Docs serves a second copy from the same Markdown and navigation.

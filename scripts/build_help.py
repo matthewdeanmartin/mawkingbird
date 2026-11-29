@@ -41,6 +41,8 @@ from ruamel.yaml import YAML
 from markdown.extensions import Extension
 from markdown.treeprocessors import Treeprocessor
 
+import help_quality
+
 REPO = Path(__file__).resolve().parent.parent
 DOCS = REPO / "docs"
 MKDOCS = REPO / "mkdocs.yml"
@@ -97,13 +99,14 @@ def last_commit_dates(docs: Path, pages: list[Page]) -> None:
 
     def git(*args: str) -> str:
         try:
-            result = subprocess.run(["git", *args], cwd=docs, capture_output=True, text=True, check=False)
+            result = subprocess.run(
+                ["git", *args], cwd=docs, capture_output=True, encoding="utf-8", check=False
+            )
         except OSError:
             return ""
         return result.stdout.strip() if result.returncode == 0 else ""
 
     if git("rev-parse", "--is-shallow-repository") != "false":
-        print("help site: no full git history; sitemap has no lastmod", file=sys.stderr)
         return
     today = datetime.date.today().isoformat()
     for page in pages:
@@ -156,7 +159,7 @@ class _LinkRewriter(Treeprocessor):
             image.set("src", self.builder.base + asset)
         for anchor in root.iter("a"):
             href = anchor.get("href", "")
-            if re.match(r"^[a-z][a-z0-9+.-]*:|^//|^#", href, re.IGNORECASE):
+            if re.match(r"^[a-z][a-z0-9+.-]*:|^/|^#", href, re.IGNORECASE):
                 if href.startswith(("http://", "https://")) and not href.startswith(SITE_ORIGIN):
                     anchor.set("rel", "noopener")
                 continue
@@ -237,7 +240,7 @@ class HelpBuilder:
         for page in self.pages:
             self.current = page
             md = markdown.Markdown(
-                extensions=["attr_list", "tables", "toc", _LinkExtension(self)],
+                extensions=["attr_list", "fenced_code", "tables", "toc", _LinkExtension(self)],
                 extension_configs={"toc": {"permalink": "#", "permalink_title": "Link to this section"}},
                 output_format="html",
             )
@@ -346,7 +349,7 @@ class HelpBuilder:
 <link rel="stylesheet" href="{self.base}help.css">
 <link rel="stylesheet" href="{self.base}assets/screenshots.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#guide">Skip to guide</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="{app}"><img class="brand-mark" src="{app}mockingbird_hand_104.png" width="36" height="36" alt="">Mawkingbird</a>
@@ -426,8 +429,7 @@ class HelpBuilder:
             (out / "sitemap.xml").write_text(self.sitemap(), encoding="utf-8", newline="\n")
 
 
-def build(out: Path, base: str = "/help/", noindex: bool = False, docs: Path = DOCS,
-          mkdocs_file: Path = MKDOCS) -> list[Page]:
+def prepare(base: str, noindex: bool, docs: Path, mkdocs_file: Path) -> HelpBuilder:
     if not (base.startswith("/") and base.endswith("/")):
         raise BuildError(f"--base must start and end with '/': {base}")
     builder = HelpBuilder(docs, load_nav(mkdocs_file), base, noindex)
@@ -436,17 +438,46 @@ def build(out: Path, base: str = "/help/", noindex: bool = False, docs: Path = D
     titles = [page.title for page in builder.pages]
     if duplicates := sorted({t for t in titles if titles.count(t) > 1}):
         raise BuildError(f"guides must have distinct titles: {duplicates}")
+    return builder
+
+
+def build(out: Path, base: str = "/help/", noindex: bool = False, docs: Path = DOCS,
+          mkdocs_file: Path = MKDOCS) -> list[Page]:
+    builder = prepare(base, noindex, docs, mkdocs_file)
     builder.write(out)
     return builder.pages
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--out", type=Path, required=True, help="output directory (replaced)")
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--out", type=Path, help="output directory (replaced)")
+    action.add_argument("--check", action="store_true", help="check markup and links without network access")
+    action.add_argument("--link-report", type=Path, help="write the outbound link inventory and probe results")
     parser.add_argument("--base", default="/help/", help="public path of the help root")
     parser.add_argument("--noindex", action="store_true", help="for preview deployments")
     args = parser.parse_args(argv)
     try:
+        if args.check or args.link_report:
+            builder = prepare("/help/", False, DOCS, MKDOCS)
+            if args.check:
+                errors = help_quality.audit(REPO, [
+                    (page.slug, f"docs/{page.source}", builder.render_page(index))
+                    for index, page in enumerate(builder.pages)
+                ])
+                if errors:
+                    print("\n".join(errors[:20]), file=sys.stderr)
+                    if len(errors) > 20:
+                        print(f"help check: {len(errors) - 20} more errors", file=sys.stderr)
+                    return 1
+                print(f"help check: {len(builder.pages)} guides, markup and local links OK")
+            else:
+                count = help_quality.write_link_report(
+                    args.link_report,
+                    [(f"docs/{page.source}", page.body) for page in builder.pages],
+                )
+                print(f"help links: {count} outbound URLs in {args.link_report}")
+            return 0
         pages = build(args.out, args.base, args.noindex)
     except BuildError as error:
         print(f"help site: {error}", file=sys.stderr)

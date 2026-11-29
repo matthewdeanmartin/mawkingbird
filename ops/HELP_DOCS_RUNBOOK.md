@@ -22,17 +22,32 @@ For each warning, ask what the reader would do differently. “Continue only if 
 
 Keep inaccurate in-app copy in the handoff if the request is for help pages only. When the owner asks to change UI copy, use the [UI copy runbook](COPYEDIT_RUNBOOK.md).
 
-## Validate the pages
+## Regular docs checks
 
 Run these from the repository root in Git Bash:
 
 ```bash
 export PYTHONUTF8=1
 L=$(node ui/scripts/artifacts.mjs logs)
-make -s help-site-test help-site > "$L/help-docs.log" 2>&1
+make -s markdown-check help-site-test help-site-check help-site > "$L/help-docs.log" 2>&1
 ```
 
-The builder catches missing nav entries, missing guide targets, duplicate titles, and missing local images. Open the generated HTML for each new page and check its navigation, incoming links, and heading fragments. The builder rewrites fragments without verifying that the target heading exists. To build into a scratch directory, set `HELP_OUT` to a dedicated path. The builder replaces the output directory.
+The builder catches missing nav entries, missing guides, duplicate titles, and missing local images. The offline quality gate checks rendered heading IDs, image alt attributes, one H1 per guide, and local links in both directions. It reads literal Help URLs in app templates and TypeScript, and checks Help links against app route declarations and page registries. The gate reports concrete failures and prints one line on success.
+
+Open the generated HTML for new pages to check how the navigation and content read on the page. To build into a scratch directory, set `HELP_OUT` to a dedicated path. The builder replaces the output directory.
+
+The Markdown check reads changed `.md` files across the repo, including local untracked files. It catches unclosed top-level code fences, conflict markers outside fenced examples, and invalid UTF-8. CI compares the PR or push against its base and skips the linter when no Markdown changed. Locally, set `MARKDOWN_BASE` to a branch or commit to check changes since that point.
+
+## Occasional docs checks
+
+Before a major release or a docs reorganization, build the Read the Docs variant with MkDocs and check its diagnostics separately. Its config warns about missing navigation files and broken links or anchors. For a strict local check in Git Bash, use a scratch output directory:
+
+```bash
+PYTHONUTF8=1 uv run --no-project --no-build --with-requirements docs/requirements.txt \
+  mkdocs build --strict --site-dir "$(mktemp -d)"
+```
+
+Run `make -s help-link-report` to refresh the [outbound link inventory](HELP_EXTERNAL_LINKS.md). It records the HTTP result, redirect destination when one is returned, and the guides that use each URL. Open questionable destinations to verify the content and any linked heading. The snapshot stays in the repository and live requests run outside the CI gate.
 
 Report which pages you added, the most consequential corrections, and which behavior you verified from code or tested in a live app. Follow the repository’s heavy-gate and publishing rules.
 

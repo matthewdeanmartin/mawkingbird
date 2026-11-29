@@ -13,10 +13,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_help  # noqa: E402
+import help_quality  # noqa: E402
 
 MKDOCS = """\
 site_url: !ENV [READTHEDOCS_CANONICAL_URL, "https://example.invalid/"]
@@ -50,6 +52,56 @@ class BuildHelpTest(unittest.TestCase):
 
     def read(self, relative: str) -> str:
         return (self.out / relative).read_text(encoding="utf-8")
+
+    def test_offline_quality_checks_links_and_markup(self) -> None:
+        app = self.tmp / "ui/src"
+        app.mkdir(parents=True)
+        (app / "view.html").write_text(
+            '<a href="help/guide/#kept">Valid</a>\n'
+            '<a href="/canary/help/guide/#gone">Stale</a>\n'
+            '<a href="https://elsewhere.example/help/missing/">External</a>',
+            encoding="utf-8",
+        )
+        rendered = [
+            ("", "docs/index.md", '<h1>Help</h1><a href="#gone">Local</a>'
+             '<a href="/help/guide/#gone">Guide</a><a href="/gone/">App</a>'
+             '<a href="/settings/connections/doctor?x=1">Nested route</a>'
+             '<a href="https://elsewhere.example/gone/">External</a>'),
+            ("guide", "docs/guide.md", '<h1 id="kept">Guide</h1><h1>Extra</h1>'
+             '<span id="kept"></span><img src="photo.png"><img src="decorative.png" alt="">'),
+        ]
+        with patch.object(help_quality, "app_paths", return_value={"settings/connections/doctor"}):
+            errors = help_quality.audit(self.tmp, rendered)
+        self.assertEqual(errors, [
+            "docs/guide.md: duplicate ID 'kept'",
+            "docs/guide.md: expected one H1, found 2",
+            "docs/guide.md: image needs an alt attribute: photo.png",
+            "docs/index.md: missing app route /gone/",
+            "docs/index.md: missing help anchor #gone",
+            "docs/index.md: missing help anchor /help/guide/#gone",
+            "ui/src/view.html:2: missing help anchor /canary/help/guide/#gone",
+        ])
+
+    def test_app_paths_include_real_nested_and_registered_routes(self) -> None:
+        paths = help_quality.app_paths(build_help.REPO)
+        self.assertTrue({"settings/connections/doctor", "communities", "crosspost",
+                         "science-fiction-on-mastodon", "compare/mastodon-vs-bluesky"} <= paths)
+        self.assertFalse(help_quality.route_exists("settings/missing/doctor", paths))
+
+    def test_link_report_deduplicates_probes_and_lists_guide_sources(self) -> None:
+        out = self.tmp / "report.md"
+        guides = [
+            ("docs/index.md", '<a href="https://example.org/#start">Start</a>'),
+            ("docs/other.md", '<a href="https://example.org/#start">Start</a>'
+             '<a href="https://example.org/#end">End</a>'
+             '<a href="https://mawkingbird.com/home">Home</a>'),
+        ]
+        with patch.object(help_quality, "probe", return_value="OK 200") as probe:
+            self.assertEqual(help_quality.write_link_report(out, guides), 2)
+            probe.assert_called_once_with("https://example.org/")
+        report = out.read_text(encoding="utf-8")
+        self.assertIn("OK 200 | [`docs/index.md`](../docs/index.md), [`docs/other.md`](../docs/other.md)", report)
+        self.assertNotIn("mawkingbird.com/home", report)
 
     def test_pretty_urls_and_rewritten_links(self) -> None:
         self.build()

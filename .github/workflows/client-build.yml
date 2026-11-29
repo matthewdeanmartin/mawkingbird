@@ -50,10 +50,24 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
-      - run: make help-site-test
-      - run: make help-site HELP_OUT=.help-site
+      - name: Check changed Markdown
+        env:
+          MARKDOWN_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          base="$MARKDOWN_BASE"
+          if [[ -z "${base//0/}" ]]; then
+            base=$(git mktree </dev/null)
+          elif ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            git fetch --quiet --no-tags --depth=1 origin "$base"
+          fi
+          if ! git diff --quiet --ignore-submodules "$base" HEAD -- ':(glob,icase)**/*.md'; then
+            make -s markdown-check MARKDOWN_BASE="$base"
+          fi
+      - run: make -s help-site-test help-site-check
+      - run: make -s help-site HELP_OUT=.help-site
 
   # /news/: the fediblog engine (vendored in news/vendor, locked) and the posts.
   news-site:
