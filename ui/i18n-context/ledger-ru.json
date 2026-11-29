@@ -31610,5 +31610,9 @@
   "shell.modeNav.similarTags.find": {
     "source": "74cca9d6bc2aaa3600423bd75a37ea3176e1e73bee42701a77147cc43c5ee7b7",
     "translation": "79944cb116980dab573868905592ae1e6f27d3053d9a72ca31fca7df1f602704"
+  },
+  "pages.search.writtenIn": {
+    "source": "353c695d16981d4c55169b164359e5932567643020bed99a43c0b4748c9530ae",
+    "translation": "02f57afbf09c5831dc84ae17220ef910f7617e1106d210dda601d1818ceefb18"
   }
 }

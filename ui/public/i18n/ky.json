@@ -2300,6 +2300,7 @@
     "search.webDropped.note.other": "{{engine}} «{{criteria}}» шарттары боюнча чыпкалай албайт, ошондуктан алар алынды.",
     "search.webDropped.repliesOnly": "жооптор гана",
     "search.webDropped.sensitiveOnly": "сезимтал жазмалар гана",
+    "search.writtenIn": "Жарыянын тили",
     "tag.addToBundle": "Топтомго кошуу",
     "tag.createAndAdd": "Түзүп кошуу",
     "tag.feature": "Өзгөчөлөө",

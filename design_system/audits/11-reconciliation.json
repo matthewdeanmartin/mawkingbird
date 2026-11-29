@@ -3603,7 +3603,7 @@
     {
       "file": "ui/src/app/lite/lite-pages.ts",
       "disposition": "adopted scope",
-      "nextStep": "Thin Lite pages (home, notifications, thread, profile, search, lists, bookmarks, DMs) around the shared StatusCard, MbButton and MbNotice; the Lite search box is a plain labelled input matching the page's single-field form. The nativeButtons findings are mbButton hosts."
+      "nextStep": "Lite pages reuse StatusCard and MbButton. Search pairs a labelled input with a native original-language select and a separate loaded-post facet select."
     },
     {
       "file": "ui/src/app/lite/lite-media.ts",
@@ -3611,9 +3611,19 @@
       "nextStep": "Lite radio and videos: MbButton for Play/Pause/Next/Stop and the queue's Play/Open the post, plus the shared lazy video player host. The nativeButtons findings are mbButton hosts."
     },
     {
+      "file": "ui/src/app/lite/lite-settings.ts",
+      "disposition": "adopted scope",
+      "nextStep": "The lazy settings page reuses LocalePicker, LanguageSelect, LiteBar and the shared pseudonymity controls. Removing a known language uses MbButton."
+    },
+    {
+      "file": "ui/src/app/settings/pseudonymity/pseudonymity-controls.html",
+      "disposition": "partial adoption",
+      "nextStep": "Lite and full Settings share the labelled account privacy checkboxes. Preserve independent options and rollback on storage failure when adopting shared fields."
+    },
+    {
       "file": "ui/src/app/lite/lite-shell.ts",
       "disposition": "adopted scope",
-      "nextStep": "Minimal /m/ shell: MbButton (Refresh, Full app) and the shared connection chip. Its nav is a plain row of links using the full app's short names (no icons, no More menu); the nativeButtons findings are mbButton hosts."
+      "nextStep": "Lite header uses MbButton for Refresh, Full app and the accessible Settings gear, alongside the connection chip. The navigation row keeps its short text links."
     },
     {
       "file": "ui/src/app/lite/lite-status.ts",

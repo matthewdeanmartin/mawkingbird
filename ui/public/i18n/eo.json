@@ -2566,6 +2566,7 @@
     "search.webDropped.note.other": "{{engine}} ne povas filtri laŭ {{criteria}}, do tiuj kriterioj estis forlasitaj.",
     "search.webDropped.repliesOnly": "nur respondoj",
     "search.webDropped.sensitiveOnly": "nur sentemaj afiŝoj",
+    "search.writtenIn": "Lingvo de la afiŝo",
     "tag.addToBundle": "Aldoni al fasko",
     "tag.createAndAdd": "Krei kaj aldoni",
     "tag.feature": "Elstarigi",

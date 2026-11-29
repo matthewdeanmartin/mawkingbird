@@ -2117,6 +2117,7 @@
     "search.webDropped.note.other": "{{engine}} ne more filtrirati po {{criteria}}, zato so ti pogoji izpuščeni.",
     "search.webDropped.repliesOnly": "samo odgovori",
     "search.webDropped.sensitiveOnly": "samo občutljive objave",
+    "search.writtenIn": "Jezik objave",
     "tag.addToBundle": "Dodaj v paket",
     "tag.createAndAdd": "Ustvari in dodaj",
     "tag.feature": "Izpostavi",

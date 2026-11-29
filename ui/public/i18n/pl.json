@@ -3862,6 +3862,7 @@
     "search.webDropped.note.other": "{{engine}} nie może filtrować według tych kryteriów: {{criteria}}. Zostały pominięte.",
     "search.webDropped.repliesOnly": "tylko odpowiedzi",
     "search.webDropped.sensitiveOnly": "tylko wrażliwe wpisy",
+    "search.writtenIn": "Język wpisu",
     "tag.addToBundle": "Dodaj do pakietu",
     "tag.createAndAdd": "Utwórz i dodaj",
     "tag.feature": "Wyróżnij",

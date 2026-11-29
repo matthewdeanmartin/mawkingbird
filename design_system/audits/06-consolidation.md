@@ -3877,3 +3877,10 @@ remain partial adoption. No controls or capabilities were removed.
 Validation: writing-page subset, scoped ESLint, static checks, inventory check,
 and rendered fixture review at desktop and narrow widths. Full builds and browser
 suites remain for Actions.
+
+### Lite search and Settings · 2026-11-29
+
+Lite Search adds two labelled native selects for original language and loaded
+results. The Settings gear uses a shared Button link. The lazy Settings page
+reuses the language pickers and Lite bar. Both settings screens now share
+the same four pseudonymity checkboxes and save-failure feedback.

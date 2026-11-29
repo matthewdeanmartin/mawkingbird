@@ -97,6 +97,17 @@ test.beforeAll(async () => {
       let body = [];
       if (url.pathname.endsWith('/verify_credentials') || url.pathname === '/api/v1/accounts/1') {
         body = { ...owner, url: `${base}/@${owner.username}` };
+      } else if (url.pathname === '/api/v2/search') {
+        const spanish =
+          url.searchParams.get('type') === 'statuses' &&
+          url.searchParams.get('q') === 'aves language:es';
+        body = {
+          accounts: [],
+          hashtags: [],
+          statuses: spanish
+            ? [{ ...post(71), content: '<p>🦜</p>', language: 'es' }]
+            : [{ ...post(70), language: 'en' }],
+        };
       } else if (url.pathname.endsWith('/context')) {
         if (failContext) {
           res.statusCode = 503;
@@ -167,6 +178,37 @@ async function openHome(page) {
   await page.goto(`${base}/m/home`);
   await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(20);
 }
+
+test('Lite Settings changes the interface language and Back restores the original-language search', async ({
+  page,
+}) => {
+  await page.goto(`${base}/m/search?q=aves`);
+  const gear = page.locator('header a[href="/m/settings"]');
+  const written = page.locator('select[name="written"]');
+  const facet = page.locator('.lite-facet select');
+  await gear.click();
+  await page.locator('app-language-select .language-trigger').click();
+  await page.locator('app-language-select button[data-value="es"]').click();
+  await page.goBack();
+  await written.selectOption('es');
+  await page.locator('.lite-search button[type="submit"]').click();
+  await expect(page.locator('app-lite-search app-status-card')).toContainText('🦜');
+  const searchCount = () => requests.filter((path) => path.startsWith('/api/v2/search?')).length;
+  const beforeFacet = searchCount();
+  await facet.selectOption('es');
+  await expect(page).toHaveURL(/facet=es/);
+  expect(searchCount()).toBe(beforeFacet);
+
+  await gear.click();
+  await page.locator('app-locale-picker .language-trigger').click();
+  await page.locator('app-locale-picker button[data-value="ar"]').click();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.goBack();
+  await expect(written).toHaveValue('es');
+  await expect(facet).toHaveValue('es');
+  await expect(page.locator('.lite-search input')).toHaveValue('aves');
+  await expect(page.locator('app-lite-search app-status-card')).toContainText('🦜');
+});
 
 async function waitForOfflineCopy(page) {
   await expect

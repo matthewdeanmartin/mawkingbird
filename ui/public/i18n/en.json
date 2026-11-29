@@ -5951,6 +5951,7 @@
     "search.webDropped.note.other": "{{engine}} can't filter by {{criteria}}, so they were left out.",
     "search.webDropped.repliesOnly": "replies only",
     "search.webDropped.sensitiveOnly": "sensitive posts only",
+    "search.writtenIn": "Written in",
     "tag.addToBundle": "Add to bundle",
     "tag.createAndAdd": "Create & add",
     "tag.feature": "Feature",

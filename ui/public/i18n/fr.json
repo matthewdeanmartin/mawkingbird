@@ -3046,6 +3046,7 @@
     "search.webDropped.note.other": "{{engine}} ne peut pas filtrer sur ces critères, {{criteria}}. Ils ont été ignorés.",
     "search.webDropped.repliesOnly": "réponses uniquement",
     "search.webDropped.sensitiveOnly": "posts sensibles uniquement",
+    "search.writtenIn": "Langue de rédaction",
     "tag.addToBundle": "Ajouter au groupe",
     "tag.createAndAdd": "Créer &amp; ajouter",
     "tag.feature": "Mettre en vedette",

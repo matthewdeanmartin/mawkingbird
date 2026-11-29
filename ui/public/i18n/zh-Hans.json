@@ -4511,6 +4511,7 @@
     "search.webDropped.note.other": "{{engine}} 无法按「{{criteria}}」筛选，因此已省略这些条件。",
     "search.webDropped.repliesOnly": "仅限回复",
     "search.webDropped.sensitiveOnly": "仅限敏感帖子",
+    "search.writtenIn": "帖子语言",
     "tag.addToBundle": "添加至套组",
     "tag.createAndAdd": "创建 &amp; 添加",
     "tag.feature": "设为精选",

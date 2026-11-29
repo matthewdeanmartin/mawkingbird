@@ -5,6 +5,7 @@ import {
   computed,
   effect,
   inject,
+  linkedSignal,
   signal,
   untracked,
   ChangeDetectionStrategy,
@@ -12,8 +13,13 @@ import {
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
-import { Observable, catchError, map, of, switchMap, throwError } from 'rxjs';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { Observable, catchError, forkJoin, map, of, switchMap, throwError } from 'rxjs';
+import { serializeMastodonQuery } from '../discovery/search/mastodon-query-serializer';
+import { UiLocale } from '../i18n/locale';
+import { MS_ID, postLanguage } from '../language/account-language';
+import { languageName } from '../language/language-catalog';
+import { KnownLanguages } from '../language/trend-language-filter';
 import { qualifiedHandle } from '../accounts/account-handle';
 import { accountProfilePath, parseAccountRoute } from '../accounts/account-route';
 import { MbButton } from '../design-system/button/button';
@@ -532,7 +538,7 @@ export class LiteProfile {
   }
 }
 
-/** One search request; posts render as cards, people and tags as links. */
+// i18n pages.search.writtenIn: Written in
 @Component({
   selector: 'app-lite-search',
   imports: [FormsModule, LiteStatus, MbButton, RouterLink, StatusCard, TranslocoPipe],
@@ -546,6 +552,15 @@ export class LiteProfile {
         [(ngModel)]="query"
       />
       <button mbButton type="submit">{{ 'lite.searchButton' | transloco }}</button>
+      <label>
+        {{ 'pages.search.writtenIn' | transloco }}
+        <select name="written" [(ngModel)]="written">
+          <option value="">{{ 'feedLanguagePicker.allLanguages' | transloco }}</option>
+          @for (code of choices(); track code) {
+            <option [value]="code">{{ name(code) }}</option>
+          }
+        </select>
+      </label>
     </form>
     @if (q()) {
       @let s = results()();
@@ -582,10 +597,25 @@ export class LiteProfile {
             }
           </ul>
         }
-        @if (r.statuses.length) {
+        @if (r.statuses.length || facet() || language()) {
           <h2 class="lite-subtitle">{{ 'lite.posts' | transloco }}</h2>
-          @for (p of r.statuses; track p.id) {
+          @if (r.statuses.length || facet()) {
+            <label class="lite-facet">
+              {{ 'pages.search.refine.filterLoadedResults' | transloco }}
+              <select [ngModel]="facet()" (ngModelChange)="setFacet($event)">
+                <option value="">{{ 'feedLanguagePicker.allLanguages' | transloco }}</option>
+                @for (entry of facets(); track entry.code) {
+                  <option [value]="entry.code">
+                    {{ facetName(entry.code) }} ({{ entry.count }})
+                  </option>
+                }
+              </select>
+            </label>
+          }
+          @for (p of visiblePosts(); track p.id) {
             <app-status-card [status]="p" filterContext="public" />
+          } @empty {
+            <p class="lite-intro muted">{{ 'pages.profile.posts.noMatchesFilters' | transloco }}</p>
           }
         }
       }
@@ -594,8 +624,16 @@ export class LiteProfile {
   styles: `
     .lite-search {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       padding: 0 16px 12px;
+    }
+    .lite-search label {
+      flex-basis: 100%;
+    }
+    .lite-facet {
+      display: block;
+      margin: 0 16px 8px;
     }
     .lite-search input {
       flex: 1;
@@ -611,33 +649,86 @@ export class LiteProfile {
 })
 export class LiteSearch {
   protected readonly q = queryParam('q');
+  private readonly langParam = queryParam('lang');
+  protected readonly language = computed(() =>
+    /^[a-z]{2,3}$/i.test(this.langParam()) ? this.langParam().toLowerCase() : '',
+  );
+  protected readonly facet = queryParam('facet');
+  protected readonly query = linkedSignal(this.q);
+  protected readonly written = linkedSignal(this.language);
+  private readonly known = inject(KnownLanguages);
+  private readonly locale = inject(UiLocale);
+  private readonly i18n = inject(TranslocoService);
+  protected readonly choices = computed(() =>
+    [...new Set([...this.known.codes(), this.language()])].filter(Boolean),
+  );
+  protected name(code: string): string {
+    return languageName(code, this.locale.active());
+  }
+  protected facetName(code: string): string {
+    if (code === 'und') return this.i18n.translate('pages.search.facet.languageUnknown');
+    if (code === MS_ID) return this.i18n.translate('pages.search.facet.malayOrIndonesian');
+    return this.name(code);
+  }
   protected profileLink(account: Account): (string | number)[] {
     return ['/m/accounts', ...accountProfilePath(account).slice(1)];
   }
   private readonly api = inject(Api);
   private readonly router = inject(Router);
   private readonly store = inject(LiteStore);
-  protected query = this.q();
-  private readonly fetch = (key: string): Observable<SearchResults> => {
-    const q = key.slice('search:'.length);
-    return q
-      ? this.api.search(q, undefined, { resolve: true, limit: 10 })
-      : of({ accounts: [], hashtags: [], statuses: [] });
-  };
-  protected readonly results = heldValue(
-    computed(() => `search:${this.q().trim()}`),
-    this.fetch,
+  private readonly key = computed(
+    () => 'search:' + new URLSearchParams({ q: this.q().trim(), lang: this.language() }).toString(),
   );
+  private readonly fetch = (key: string): Observable<SearchResults> => {
+    const params = new URLSearchParams(key.slice('search:'.length));
+    const q = params.get('q');
+    if (!q) return of({ accounts: [], hashtags: [], statuses: [] });
+    const mixed = this.api.search(q, undefined, { resolve: true, limit: 10 });
+    const language = params.get('lang');
+    if (!language) return mixed;
+    const postQuery = q + ' ' + serializeMastodonQuery({ language });
+    return forkJoin([mixed, this.api.search(postQuery, 'statuses', { limit: 10 })]).pipe(
+      map(([all, posts]) => ({ ...all, statuses: posts.statuses })),
+    );
+  };
+  protected readonly results = heldValue(this.key, this.fetch);
+  private readonly rows = computed(() =>
+    (this.results()().value?.statuses ?? []).map((post) => ({
+      post,
+      code: postLanguage(post.reblog ?? post) ?? 'und',
+    })),
+  );
+  protected readonly facets = computed(() => {
+    const counts = new Map<string, number>();
+    for (const { code } of this.rows()) counts.set(code, (counts.get(code) ?? 0) + 1);
+    if (this.facet() && !counts.has(this.facet())) counts.set(this.facet(), 0);
+    return [...counts].map(([code, count]) => ({ code, count }));
+  });
+  protected readonly visiblePosts = computed(() =>
+    this.rows()
+      .filter((row) => !this.facet() || row.code === this.facet())
+      .map((row) => row.post),
+  );
+
+  protected setFacet(facet: string): void {
+    void this.router.navigate(['/m/search'], {
+      queryParamsHandling: 'merge',
+      queryParams: { facet: facet || null },
+    });
+  }
 
   /** The query lives in the address, so a search can be shared, reloaded and held. */
   protected submit(event: Event): void {
     event.preventDefault();
-    const q = this.query.trim();
-    if (q) void this.router.navigate(['/m/search'], { queryParams: { q } });
+    const q = this.query().trim();
+    if (q)
+      void this.router.navigate(['/m/search'], {
+        queryParams: { q, lang: this.written() || null },
+      });
   }
 
   protected retry(): void {
-    const key = `search:${this.q().trim()}`;
+    const key = this.key();
     this.store.fetchValue(this.results(), () => this.fetch(key));
   }
 }

@@ -2151,6 +2151,7 @@
     "search.webDropped.note.other": "{{engine}} не поддържа филтрите {{criteria}}, затова те са пропуснати.",
     "search.webDropped.repliesOnly": "само отговори",
     "search.webDropped.sensitiveOnly": "само чувствителни публикации",
+    "search.writtenIn": "Език на публикацията",
     "tag.feature": "На преден план",
     "tag.featured": "Подбрани",
     "tag.follow": "Последвай",

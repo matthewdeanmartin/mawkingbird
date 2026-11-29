@@ -1,0 +1,51 @@
+@if (handle(); as handle) {
+  <p>
+    <strong>{{ handle }}</strong>
+  </p>
+}
+<label class="checkline">
+  <input
+    type="checkbox"
+    name="pseudonymity"
+    [checked]="pseudonymity.enabled()"
+    (change)="save('setEnabled', $event)"
+  />
+  {{ 'settings.pseudonymity.enabled' | transloco }}
+</label>
+@if (pseudonymity.enabled()) {
+  <label class="checkline">
+    <input
+      type="checkbox"
+      name="pseudonymity-reminder"
+      [checked]="pseudonymity.reminder()"
+      (change)="save('setReminder', $event)"
+    />
+    {{ 'settings.pseudonymity.reminder' | transloco }}
+  </label>
+  <p class="hint">{{ 'settings.pseudonymity.reminderHint' | transloco }}</p>
+  <label class="checkline">
+    <input
+      type="checkbox"
+      name="pseudonymity-links"
+      [checked]="pseudonymity.cleanLinks()"
+      (change)="save('setCleanLinks', $event)"
+    />
+    {{ 'settings.pseudonymity.cleanLinks' | transloco }}
+  </label>
+  <p class="hint">{{ 'settings.pseudonymity.linksHint' | transloco }}</p>
+  <label class="checkline">
+    <input
+      type="checkbox"
+      name="pseudonymity-media"
+      [checked]="pseudonymity.cleanMedia()"
+      (change)="save('setCleanMedia', $event)"
+    />
+    {{ 'settings.pseudonymity.cleanMedia' | transloco }}
+  </label>
+  <p class="hint">{{ 'settings.pseudonymity.mediaHint' | transloco }}</p>
+}
+@if (saveFailed()) {
+  <p role="alert">{{ 'settings.pseudonymity.saveFailed' | transloco }}</p>
+}
+<p class="hint">{{ 'settings.pseudonymity.local' | transloco }}</p>
+<p class="hint">{{ 'settings.pseudonymity.limits' | transloco }}</p>

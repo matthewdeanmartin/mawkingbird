@@ -4,57 +4,7 @@
 </div>
 <div class="spage-body">
   <div class="ssection">
-    @if (auth.account(); as account) {
-      <p>
-        <strong>{{ account.acct }}</strong>
-      </p>
-    }
-    <label class="checkline">
-      <input
-        type="checkbox"
-        name="pseudonymity"
-        [ngModel]="pseudonymity.enabled()"
-        (ngModelChange)="setEnabled($event)"
-      />
-      {{ 'settings.pseudonymity.enabled' | transloco }}
-    </label>
-    @if (pseudonymity.enabled()) {
-      <label class="checkline">
-        <input
-          type="checkbox"
-          name="pseudonymity-reminder"
-          [ngModel]="pseudonymity.reminder()"
-          (ngModelChange)="setReminder($event)"
-        />
-        {{ 'settings.pseudonymity.reminder' | transloco }}
-      </label>
-      <p class="hint">{{ 'settings.pseudonymity.reminderHint' | transloco }}</p>
-      <label class="checkline">
-        <input
-          type="checkbox"
-          name="pseudonymity-links"
-          [ngModel]="pseudonymity.cleanLinks()"
-          (ngModelChange)="setCleanLinks($event)"
-        />
-        {{ 'settings.pseudonymity.cleanLinks' | transloco }}
-      </label>
-      <p class="hint">{{ 'settings.pseudonymity.linksHint' | transloco }}</p>
-      <label class="checkline">
-        <input
-          type="checkbox"
-          name="pseudonymity-media"
-          [ngModel]="pseudonymity.cleanMedia()"
-          (ngModelChange)="setCleanMedia($event)"
-        />
-        {{ 'settings.pseudonymity.cleanMedia' | transloco }}
-      </label>
-      <p class="hint">{{ 'settings.pseudonymity.mediaHint' | transloco }}</p>
-    }
-    @if (saveFailed()) {
-      <p role="alert">{{ 'settings.pseudonymity.saveFailed' | transloco }}</p>
-    }
-    <p class="hint">{{ 'settings.pseudonymity.local' | transloco }}</p>
-    <p class="hint">{{ 'settings.pseudonymity.limits' | transloco }}</p>
+    <app-pseudonymity-controls />
   </div>
   <div class="ssection">
     <h2>{{ 'settings.pseudonymity.privateLists' | transloco }}</h2>
@@ -120,4 +70,7 @@
       <p class="hint">{{ 'settings.pseudonymity.likesEmpty' | transloco }}</p>
     }
   </div>
+  @if (saveFailed()) {
+    <p role="alert">{{ 'settings.pseudonymity.saveFailed' | transloco }}</p>
+  }
 </div>

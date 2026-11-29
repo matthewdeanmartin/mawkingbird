@@ -3539,6 +3539,7 @@
     "search.webDropped.note.other": "{{engine}} не може фільтрувати за умовами «{{criteria}}», тому їх пропущено.",
     "search.webDropped.repliesOnly": "лише відповіді",
     "search.webDropped.sensitiveOnly": "лише чутливі дописи",
+    "search.writtenIn": "Мова допису",
     "tag.addToBundle": "Додати до добірки",
     "tag.createAndAdd": "Створити &amp; додати",
     "tag.feature": "Рекомендувати",

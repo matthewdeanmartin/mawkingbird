@@ -2300,6 +2300,7 @@
     "search.webDropped.note.other": "{{engine}} мына шарттармен сүзе алмайды, сондықтан олар алынып тасталды: {{criteria}}.",
     "search.webDropped.repliesOnly": "тек жауаптар",
     "search.webDropped.sensitiveOnly": "тек сезімтал жазбалар",
+    "search.writtenIn": "Жазба тілі",
     "tag.addToBundle": "Жинаққа қосу",
     "tag.createAndAdd": "Жасау және қосу",
     "tag.feature": "Таңдаулыға қосу",

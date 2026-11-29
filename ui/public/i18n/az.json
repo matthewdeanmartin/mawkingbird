@@ -2300,6 +2300,7 @@
     "search.webDropped.note.other": "{{engine}} bu meyarlara görə süzə bilmir, ona görə meyarlar çıxarıldı: {{criteria}}.",
     "search.webDropped.repliesOnly": "yalnız cavablar",
     "search.webDropped.sensitiveOnly": "yalnız həssas paylaşımlar",
+    "search.writtenIn": "Paylaşımın dili",
     "tag.addToBundle": "Dəstə əlavə etmək",
     "tag.createAndAdd": "Yaradıb əlavə etmək",
     "tag.feature": "Seçilmişlərə əlavə etmək",

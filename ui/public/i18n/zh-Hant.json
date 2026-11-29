@@ -4349,6 +4349,7 @@
     "search.webDropped.note.other": "{{engine}} 無法依「{{criteria}}」篩選，所以略過這些條件。",
     "search.webDropped.repliesOnly": "僅限回覆",
     "search.webDropped.sensitiveOnly": "僅限敏感貼文",
+    "search.writtenIn": "貼文語言",
     "tag.addToBundle": "新增至套組",
     "tag.createAndAdd": "建立 &amp; 新增",
     "tag.feature": "設為精選",

@@ -35572,5 +35572,9 @@
   "offlineBanner.serverSavedDevice": {
     "source": "8569f306a49455ac61a87b3fc790d050fb63e62d7b76ec9f294751fb85ef4497",
     "translation": "6b3603cb1afff8a87ef7660330affe47a33a9e7bb4fcd7e3e500f6a9c98adab5"
+  },
+  "pages.search.writtenIn": {
+    "source": "353c695d16981d4c55169b164359e5932567643020bed99a43c0b4748c9530ae",
+    "translation": "f47916f38a90cf44bbc229421fc42e6f95ab4098792823e013843d9376831860"
   }
 }

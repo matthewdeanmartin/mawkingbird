@@ -29962,5 +29962,9 @@
   "settings.profile.tabs.row": {
     "source": "cf0193d2f944402c69d7edccf913034d740023e28b045fd57f6fcba53209c679",
     "translation": "0517366f6fb02838738c5372e045e99bdf330f849e88815d8a75f6db85cd6dcc"
+  },
+  "pages.search.writtenIn": {
+    "source": "353c695d16981d4c55169b164359e5932567643020bed99a43c0b4748c9530ae",
+    "translation": "04a90514bc560e2b93ed60beaef824342b81a28459b8f8a5f108a2be789c48d0"
   }
 }

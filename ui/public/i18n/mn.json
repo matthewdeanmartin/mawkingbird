@@ -2300,6 +2300,7 @@
     "search.webDropped.note.other": "{{engine}} «{{criteria}}» шалгуураар шүүх боломжгүй тул тэдгээрийг хаслаа.",
     "search.webDropped.repliesOnly": "зөвхөн хариулт",
     "search.webDropped.sensitiveOnly": "зөвхөн эмзэг нийтлэл",
+    "search.writtenIn": "Нийтлэлийн хэл",
     "tag.addToBundle": "Багцад нэмэх",
     "tag.createAndAdd": "Үүсгээд нэмэх",
     "tag.feature": "Онцлох",

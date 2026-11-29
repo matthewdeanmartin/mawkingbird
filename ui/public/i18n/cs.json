@@ -2131,6 +2131,7 @@
     "search.webDropped.note.other": "{{engine}} neumí filtrovat podle {{criteria}}, proto se filtry vynechaly.",
     "search.webDropped.repliesOnly": "jen odpovědi",
     "search.webDropped.sensitiveOnly": "jen citlivé příspěvky",
+    "search.writtenIn": "Jazyk příspěvku",
     "tag.follow": "Sledovat",
     "tag.loadMore": "Načíst další",
     "tag.refine.apply": "Použít",

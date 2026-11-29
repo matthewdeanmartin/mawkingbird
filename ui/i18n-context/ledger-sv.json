@@ -33085,5 +33085,9 @@
   "pages.write.wordCount.one": {
     "source": "933e9926fd87e380356a3c1ea6543c36fd634d5d198188c4dc5d09d84ca9c2be",
     "translation": "19cc4353aed07c375a1ca8e4c94c7a13b7d146ab66dc5b5c1a7bd97496a6c092"
+  },
+  "pages.search.writtenIn": {
+    "source": "353c695d16981d4c55169b164359e5932567643020bed99a43c0b4748c9530ae",
+    "translation": "d23a48e1077e4713587f83c4cd39028aa87d63c761b3c2f3eba077602b8704ad"
   }
 }

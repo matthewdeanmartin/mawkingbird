@@ -29890,5 +29890,9 @@
   "pages.profile.zoomHeader": {
     "source": "8557b909c780706455f0c6814e0e5a40e8810299122ffa3d2f82a6ec0ff2b803",
     "translation": "5f0c4ab5355e1c0678385fcd631849585f296a9f811efc5996b7cd31600fe030"
+  },
+  "pages.search.writtenIn": {
+    "source": "353c695d16981d4c55169b164359e5932567643020bed99a43c0b4748c9530ae",
+    "translation": "2a5fa64c668b5a2f64e7b4ecbd511238ff9e7d888da790c9773b21e190268f11"
   }
 }

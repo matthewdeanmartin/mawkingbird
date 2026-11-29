@@ -2404,6 +2404,7 @@
     "search.webDropped.note.other": "{{engine}} {{criteria}} দিয়ে বাছাই করতে পারে না, তাই শর্তগুলো বাদ গেছে।",
     "search.webDropped.repliesOnly": "শুধু উত্তর",
     "search.webDropped.sensitiveOnly": "শুধু সংবেদনশীল পোস্ট",
+    "search.writtenIn": "পোস্টের ভাষা",
     "tag.follow": "অনুসরণ করুন",
     "tag.following": "অনুসরণ করছেন",
     "tag.loading": "লোড হচ্ছে…",

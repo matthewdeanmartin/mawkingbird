@@ -91,6 +91,11 @@ export const LITE_ROUTES: Routes = [
   },
   { path: 'compose', redirectTo: 'write' },
   {
+    path: 'settings',
+    title: 'Settings',
+    loadComponent: () => import('./lite-settings').then((m) => m.LiteSettings),
+  },
+  {
     // Posts written offline, shown with Lite's chrome (the full app's page, unchanged).
     path: 'outbox',
     title: 'Outbox',

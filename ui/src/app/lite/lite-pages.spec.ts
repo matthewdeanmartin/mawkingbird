@@ -16,6 +16,11 @@ import { LiteStore } from './lite-store';
 import { Auth } from '../platform/session/auth';
 import { LiteHome, LiteNotifications, LiteProfile, LiteSearch, LiteThread } from './lite-pages';
 import { LitePrefs } from './lite-prefs';
+import { LiteSettings } from './lite-settings';
+import { ClientPrefs } from '../platform/storage/client-prefs';
+import { UiLocale } from '../i18n/locale';
+import { LanguageSelect } from '../language/language-select/language-select';
+import { By } from '@angular/platform-browser';
 import { LiteShell } from './lite-shell';
 import { LITE_ROUTES } from './lite.routes';
 import { WritePage } from '../publishing/write/write-page';
@@ -353,6 +358,39 @@ describe('Lite pages', () => {
     expect(links).toContain('/m/tags/birds');
   });
 
+  it('restores the search fields and facets without querying again on Back', async () => {
+    const search = (r: HttpRequest<unknown>) => r.url === '/api/v2/search';
+    query.next(convertToParamMap({ q: 'aves', lang: 'es' }));
+    const f = render(LiteSearch);
+    const el = f.nativeElement as HTMLElement;
+    const posts = [{ ...status('4', '#aves'), language: 'es' }, status('5', '🐦')];
+    (await request((r) => search(r) && !r.params.has('type'))).flush({
+      accounts: [status('x').account],
+      hashtags: [],
+      statuses: [],
+    });
+    const restricted = await request((r) => search(r) && r.params.get('type') === 'statuses');
+    expect(restricted.request.params.get('q')).toBe('aves language:es');
+    restricted.flush({ accounts: [], hashtags: [], statuses: posts });
+    f.detectChanges();
+    expect(el.querySelectorAll('app-status-card')).toHaveLength(2);
+    query.next(convertToParamMap({ q: 'aves', lang: 'es', facet: 'und' }));
+    f.detectChanges();
+    expect(el.querySelectorAll('app-status-card')).toHaveLength(1);
+    httpMock.expectNone(search);
+    query.next(convertToParamMap({ q: 'trenes' }));
+    f.detectChanges();
+    (await request(search)).flush({ accounts: [], hashtags: [], statuses: [] });
+    query.next(convertToParamMap({ q: 'aves', lang: 'es', facet: 'und' }));
+    f.detectChanges();
+    await f.whenStable();
+    expect(el.querySelector('input')?.value).toBe('aves');
+    expect(el.querySelector<HTMLSelectElement>('[name="written"]')?.value).toBe('es');
+    expect(el.querySelector<HTMLSelectElement>('.lite-facet select')?.value).toBe('und');
+    expect(el.querySelector('a[href="/m/accounts/a1"]')).not.toBeNull();
+    httpMock.expectNone(search);
+  });
+
   it('The shell names every destination with the full app’s short names, no More menu', () => {
     const f = render(LiteShell);
     const el = f.nativeElement as HTMLElement;
@@ -375,5 +413,31 @@ describe('Lite pages', () => {
     TestBed.inject(Auth).kind.set(null);
     const f = render(LiteShell);
     expect((f.nativeElement as HTMLElement).textContent).toContain('signed-in Mastodon account');
+  });
+
+  it('opens Lite Settings from the gear and shares reading and media choices', async () => {
+    const shell = render(LiteShell);
+    expect(
+      shell.nativeElement.querySelector('header a[href="/m/settings"]')?.getAttribute('aria-label'),
+    ).toBe('Settings');
+    const route = LITE_ROUTES.find((r) => r.path === 'settings')!;
+    expect(await (route.loadComponent as () => Promise<unknown>)()).toBe(LiteSettings);
+    const f = render(LiteSettings);
+    const el = f.nativeElement as HTMLElement;
+    expect(el.querySelector('app-locale-picker')).not.toBeNull();
+    const picker = f.debugElement.query(By.directive(LanguageSelect))
+      .componentInstance as LanguageSelect;
+    picker.valueChange.emit('ja');
+    f.detectChanges();
+    expect(TestBed.inject(ClientPrefs).knownLanguages()).toContain('ja');
+    const remove = el.querySelector('li button') as HTMLButtonElement;
+    remove.click();
+    expect(TestBed.inject(ClientPrefs).knownLanguages()).not.toContain('ja');
+    const avatars = el.querySelector('app-lite-bar input') as HTMLInputElement;
+    avatars.click();
+    expect(TestBed.inject(LitePrefs).value().avatars).toBe(avatars.checked);
+    expect(el.querySelector('input[name="pseudonymity"]')).not.toBeNull();
+    TestBed.inject(UiLocale).choose('ar');
+    expect(TestBed.inject(UiLocale).active()).toBe('ar');
   });
 });

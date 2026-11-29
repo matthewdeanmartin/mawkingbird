@@ -2125,6 +2125,7 @@
     "search.webDropped.note.other": "لا يدعم {{engine}} التصفية حسب {{criteria}}، لذا استُبعدت هذه المعايير.",
     "search.webDropped.repliesOnly": "الردود فقط",
     "search.webDropped.sensitiveOnly": "المنشورات الحساسة فقط",
+    "search.writtenIn": "لغة المنشور",
     "tag.loading": "جارٍ التحميل…",
     "tag.loadMore": "تحميل المزيد",
     "tag.retry": "إعادة المحاولة",

@@ -75,6 +75,18 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
         <a class="lite-brand" routerLink="/m/home">{{ 'lite.brand' | transloco }}</a>
         <span class="lite-bar-end">
           <app-connection-chip />
+          <a
+            mbButton
+            variant="link"
+            size="small"
+            routerLink="/m/settings"
+            routerLinkActive="active"
+            #settingsLink="routerLinkActive"
+            ariaCurrentWhenActive="page"
+            [attr.aria-label]="'shell.menu.settings' | transloco"
+            [title]="'shell.menu.settings' | transloco"
+            ><span aria-hidden="true">⚙</span></a
+          >
           <button mbButton variant="outline" size="small" type="button" (click)="store.refresh()">
             {{ (store.busy() ? 'lite.refreshing' : 'lite.refresh') | transloco }}
           </button>
@@ -98,7 +110,9 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
           >
         }
       </nav>
-      <app-lite-bar />
+      @if (!settingsLink.isActive) {
+        <app-lite-bar />
+      }
       <main class="lite-main" id="main" tabindex="-1">
         @if (mastodon()) {
           <router-outlet />
@@ -162,6 +176,15 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .lite-bar-end a {
+      min-inline-size: 40px;
+      min-block-size: 40px;
+      display: inline-grid;
+      place-items: center;
+      font-size: 1.25rem;
     }
     .lite-nav {
       display: flex;

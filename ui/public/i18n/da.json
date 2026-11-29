@@ -2070,6 +2070,7 @@
     "search.webDropped.note.other": "{{engine}} kan ikke filtrere efter {{criteria}}, så filtrene blev udeladt.",
     "search.webDropped.repliesOnly": "kun svar",
     "search.webDropped.sensitiveOnly": "kun følsomme opslag",
+    "search.writtenIn": "Skrevet på",
     "tag.follow": "Følg",
     "tag.loading": "Indlæser…",
     "tag.loadMore": "Indlæs flere",

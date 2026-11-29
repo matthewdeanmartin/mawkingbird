@@ -1953,6 +1953,7 @@
     "search.webDropped.note.other": "{{engine}} kan nie volgens {{criteria}} filter nie, dus is hulle uitgelaat.",
     "search.webDropped.repliesOnly": "net antwoorde",
     "search.webDropped.sensitiveOnly": "net sensitiewe plasings",
+    "search.writtenIn": "Geskryf in",
     "tag.follow": "Volg",
     "tag.following": "Volg reeds",
     "tag.loading": "Laai tans…",

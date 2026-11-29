@@ -29962,5 +29962,9 @@
   "pages.write.wordCount.one": {
     "source": "933e9926fd87e380356a3c1ea6543c36fd634d5d198188c4dc5d09d84ca9c2be",
     "translation": "450fd0688e04a9c80733c84a3be4bed40d59aef3a169e08013af7330dc59aba6"
+  },
+  "pages.search.writtenIn": {
+    "source": "353c695d16981d4c55169b164359e5932567643020bed99a43c0b4748c9530ae",
+    "translation": "13bac5e39b7a4e62542a629dad4b5bcc271c64df12474f33b0c5416a101b512e"
   }
 }

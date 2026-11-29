@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2239,
-  "filesWithCandidates": 751,
+  "filesScanned": 2242,
+  "filesWithCandidates": 753,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -12225,27 +12225,49 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 297
+          "line": 303
         },
         {
           "pattern": "shared",
-          "line": 548
+          "line": 554
         },
         {
           "pattern": "shared",
-          "line": 674
+          "line": 765
         },
         {
           "pattern": "nativeButtons",
-          "line": 297
+          "line": 303
         },
         {
           "pattern": "nativeButtons",
-          "line": 548
+          "line": 554
         },
         {
           "pattern": "nativeButtons",
-          "line": 674
+          "line": 765
+        },
+        {
+          "pattern": "selects",
+          "line": 557
+        },
+        {
+          "pattern": "selects",
+          "line": 605
+        }
+      ]
+    },
+    {
+      "file": "ui/src/app/lite/lite-settings.ts",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 30
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 29
         }
       ]
     },
@@ -12255,19 +12277,23 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 78
+          "line": 79
         },
         {
           "pattern": "shared",
-          "line": 81
+          "line": 90
+        },
+        {
+          "pattern": "shared",
+          "line": 93
         },
         {
           "pattern": "nativeButtons",
-          "line": 78
+          "line": 90
         },
         {
           "pattern": "nativeButtons",
-          "line": 81
+          "line": 93
         }
       ]
     },
@@ -28310,40 +28336,46 @@
       ]
     },
     {
+      "file": "ui/src/app/settings/pseudonymity/pseudonymity-controls.html",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "checkboxes",
+          "line": 8
+        },
+        {
+          "pattern": "checkboxes",
+          "line": 18
+        },
+        {
+          "pattern": "checkboxes",
+          "line": 28
+        },
+        {
+          "pattern": "checkboxes",
+          "line": 38
+        }
+      ]
+    },
+    {
       "file": "ui/src/app/settings/pseudonymity/settings-pseudonymity.html",
       "status": "needs semantic review",
       "findings": [
         {
           "pattern": "nativeButtons",
-          "line": 79
+          "line": 29
         },
         {
           "pattern": "nativeButtons",
-          "line": 108
-        },
-        {
-          "pattern": "checkboxes",
-          "line": 14
-        },
-        {
-          "pattern": "checkboxes",
-          "line": 24
-        },
-        {
-          "pattern": "checkboxes",
-          "line": 34
-        },
-        {
-          "pattern": "checkboxes",
-          "line": 44
+          "line": 58
         },
         {
           "pattern": "legacyPills",
-          "line": 80
+          "line": 30
         },
         {
           "pattern": "legacyPills",
-          "line": 109
+          "line": 59
         }
       ]
     },

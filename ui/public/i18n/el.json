@@ -2142,6 +2142,7 @@
     "search.webDropped.note.other": "Το {{engine}} δεν μπορεί να φιλτράρει κατά {{criteria}}, οπότε τα φίλτρα παραλείφθηκαν.",
     "search.webDropped.repliesOnly": "μόνο απαντήσεις",
     "search.webDropped.sensitiveOnly": "μόνο ευαίσθητες αναρτήσεις",
+    "search.writtenIn": "Γλώσσα ανάρτησης",
     "tag.loading": "Φόρτωση…",
     "tag.loadMore": "Φόρτωση περισσότερων",
     "tag.refine.apply": "Εφαρμογή",

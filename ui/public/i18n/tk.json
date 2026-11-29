@@ -2180,6 +2180,7 @@
     "search.webDropped.note.other": "{{engine}} {{criteria}} boýunça süzüp bilmeýär. Şonuň üçin bu şertler aýryldy.",
     "search.webDropped.repliesOnly": "diňe jogaplar",
     "search.webDropped.sensitiveOnly": "diňe duýgur ýazgylar",
+    "search.writtenIn": "Ýazgynyň dili",
     "tag.follow": "Yzarla",
     "tag.following": "Yzarlaýanlar",
     "tag.loading": "Ýüklenýär…",

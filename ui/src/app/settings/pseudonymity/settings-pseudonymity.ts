@@ -1,10 +1,8 @@
 import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { PseudonymityControls } from './pseudonymity-controls';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Auth } from '../../platform/session/auth';
 import { ClientLists } from '../../feeds/lists/client-lists';
-import { Pseudonymity } from '../../accounts/pseudonymity';
 import { PrivateFollows } from '../../accounts/private-follows';
 import { PrivateLikes, PRIVATE_LIKE_LIMIT } from '../../accounts/private-likes';
 import {
@@ -40,13 +38,11 @@ import {
 // i18n settings.pseudonymity.saveFailed: This setting could not be saved in your browser. Free some local storage and try again.
 @Component({
   selector: 'app-settings-pseudonymity',
-  imports: [FormsModule, RouterLink, TranslocoPipe],
+  imports: [PseudonymityControls, RouterLink, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './settings-pseudonymity.html',
 })
 export class SettingsPseudonymity {
-  protected auth = inject(Auth);
-  protected pseudonymity = inject(Pseudonymity);
   protected lists = inject(ClientLists);
   protected follows = inject(PrivateFollows);
   protected likes = inject(PrivateLikes);
@@ -54,20 +50,6 @@ export class SettingsPseudonymity {
   protected followLimit = ANONYMOUS_FOLLOW_LIMIT;
   protected saveFailed = signal(false);
 
-  protected setEnabled(enabled: boolean): void {
-    this.save(() => this.pseudonymity.setEnabled(enabled));
-  }
-
-  protected setReminder(reminder: boolean): void {
-    this.save(() => this.pseudonymity.setReminder(reminder));
-  }
-
-  protected setCleanLinks(value: boolean): void {
-    this.save(() => this.pseudonymity.setCleanLinks(value));
-  }
-  protected setCleanMedia(value: boolean): void {
-    this.save(() => this.pseudonymity.setCleanMedia(value));
-  }
   protected removeLike(url: string): void {
     this.save(() => this.likes.current()?.remove(url));
   }
