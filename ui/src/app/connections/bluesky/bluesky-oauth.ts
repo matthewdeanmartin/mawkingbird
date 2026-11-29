@@ -4,6 +4,7 @@ import { BlueskySignInRequiredError } from './bluesky-auth-error';
 import type { OAuthClient, OAuthSession } from '@atproto/oauth-client-browser';
 import {
   blueskyOAuthClientMetadata,
+  blueskyLoopbackClientId,
   blueskyOAuthRedirectUri,
   isBlueskyOAuthLoopback,
 } from './bluesky-oauth-config';
@@ -166,28 +167,16 @@ export class BlueskyOAuth {
       this.clientValue = Promise.all([
         import('@atproto/oauth-client-browser'),
         import('./bluesky-oauth-client'),
-      ]).then(
-        ([
-          { buildLoopbackClientId, atprotoLoopbackClientMetadata },
-          { createBlueskyOAuthClient },
-        ]) => {
-          const callback = new URL(blueskyOAuthRedirectUri());
-          const clientMetadata = isBlueskyOAuthLoopback()
-            ? atprotoLoopbackClientMetadata(
-                buildLoopbackClientId({
-                  hostname: location.hostname,
-                  port: location.port,
-                  pathname: callback.pathname,
-                }),
-              )
-            : blueskyOAuthClientMetadata();
-          return createBlueskyOAuthClient({
-            ...this.sessionHooks,
-            handleResolver: HANDLE_RESOLVER,
-            clientMetadata,
-          });
-        },
-      );
+      ]).then(([{ atprotoLoopbackClientMetadata }, { createBlueskyOAuthClient }]) => {
+        const clientMetadata = isBlueskyOAuthLoopback()
+          ? atprotoLoopbackClientMetadata(blueskyLoopbackClientId())
+          : blueskyOAuthClientMetadata();
+        return createBlueskyOAuthClient({
+          ...this.sessionHooks,
+          handleResolver: HANDLE_RESOLVER,
+          clientMetadata,
+        });
+      });
     }
     return this.clientValue;
   }

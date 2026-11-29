@@ -519,6 +519,13 @@ describe('StatusCard', () => {
     },
   );
 
+  async function waitForShare(f: ComponentFixture<StatusCard>): Promise<void> {
+    await vi.waitFor(() => {
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-share-dialog')).toBeTruthy();
+    });
+  }
+
   function setUp(status = makeStatus()): ComponentFixture<StatusCard> {
     const fixture = TestBed.createComponent(StatusCard);
     fixture.componentRef.setInput('status', status);
@@ -585,7 +592,7 @@ describe('StatusCard', () => {
 
   const awaitRequest = (url: string) => vi.waitFor(() => httpMock.expectOne(url));
 
-  it('offers Embed post and Read aloud in the ••• menu of a public post', () => {
+  it('offers Embed post and Read aloud in the ••• menu of a public post', async () => {
     const reader = TestBed.inject(SpeechReader);
     Object.defineProperty(reader, 'supported', { value: true });
     const speak = vi.spyOn(reader, 'speak').mockImplementation(() => undefined);
@@ -603,7 +610,10 @@ describe('StatusCard', () => {
     expect(speak).toHaveBeenCalledWith('1', 'Hello there', undefined);
     item('Embed post…')!.click();
     fixture.detectChanges();
-    expect(el.querySelector('app-post-embed-dialog')).not.toBeNull();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(el.querySelector('app-post-embed-dialog')).not.toBeNull();
+    });
   });
 
   it('offers no Embed post for a followers-only post', () => {
@@ -1329,7 +1339,7 @@ describe('StatusCard', () => {
     expect(link?.getAttribute('href')).toContain('99');
   });
 
-  it('opens the share-elsewhere dialog from the Anonymous boost button', () => {
+  it('opens the share-elsewhere dialog from the Anonymous boost button', async () => {
     TestBed.inject(Auth).enterAnonymous();
     const f = setUp(makeStatus({ url: 'https://social.example/@alice/1' }));
     const share = (f.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
@@ -1339,6 +1349,7 @@ describe('StatusCard', () => {
     share.click();
     f.detectChanges();
 
+    await waitForShare(f);
     expect((f.nativeElement as HTMLElement).querySelector('app-share-dialog')).not.toBeNull();
     expect((f.nativeElement as HTMLElement).textContent).toContain('Share elsewhere');
   });
@@ -1357,19 +1368,19 @@ describe('StatusCard', () => {
         ),
       ];
     }
-    function open(f: ComponentFixture<StatusCard>): void {
+    async function open(f: ComponentFixture<StatusCard>): Promise<void> {
       trigger(f).click();
-      f.detectChanges();
+      await waitForShare(f);
     }
 
-    it('puts one 🔁 on a Mastodon post, which opens a dialog rather than boosting', () => {
+    it('puts one 🔁 on a Mastodon post, which opens a dialog rather than boosting', async () => {
       const f = setUp(mastodonPost());
       const element = f.nativeElement as HTMLElement;
       expect(trigger(f).getAttribute('aria-haspopup')).toBe('dialog');
       // Quote moved into the dialog; there is no separate ❝ button any more.
       expect(element.querySelector('button[title="Quote"]')).toBeNull();
 
-      open(f);
+      await open(f);
       httpMock.expectNone('/api/v1/statuses/1/reblog');
       expect(choices(f).map((c) => c.querySelector('strong')?.textContent?.trim())).toEqual([
         'Boost',
@@ -1378,9 +1389,9 @@ describe('StatusCard', () => {
       ]);
     });
 
-    it('boosts from the dialog through the ordinary boost path, then closes it', () => {
+    it('boosts from the dialog through the ordinary boost path, then closes it', async () => {
       const f = setUp(mastodonPost());
-      open(f);
+      await open(f);
       choices(f)[0].click();
       f.detectChanges();
       httpMock.expectOne('/api/v1/statuses/1/reblog').flush(makeStatus({ reblogged: true }));
@@ -1388,18 +1399,18 @@ describe('StatusCard', () => {
       expect((f.nativeElement as HTMLElement).querySelector('app-share-dialog')).toBeNull();
     });
 
-    it('offers Undo first when already boosted, and undoes through the same path', () => {
+    it('offers Undo first when already boosted, and undoes through the same path', async () => {
       const f = setUp(makeStatus({ url: 'https://social.example/@alice/1', reblogged: true }));
-      open(f);
+      await open(f);
       expect(choices(f)[0].querySelector('strong')?.textContent?.trim()).toBe('Undo boost');
       choices(f)[0].click();
       f.detectChanges();
       httpMock.expectOne('/api/v1/statuses/1/unreblog').flush(makeStatus({ reblogged: false }));
     });
 
-    it('hands Quote to the existing quote dialog', () => {
+    it('hands Quote to the existing quote dialog', async () => {
       const f = setUp(mastodonPost());
-      open(f);
+      await open(f);
       choices(f)[1].click();
       f.detectChanges();
       const element = f.nativeElement as HTMLElement;
@@ -1446,7 +1457,7 @@ describe('StatusCard', () => {
     });
   });
 
-  it('loads public edit history from the post server in Anonymous', () => {
+  it('loads public edit history from the post server in Anonymous', async () => {
     TestBed.inject(Auth).enterAnonymous('https://home.example');
     const f = setUp(
       makeStatus({
@@ -1466,6 +1477,10 @@ describe('StatusCard', () => {
       .click();
     f.detectChanges();
 
+    await vi.waitFor(() => {
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-history-dialog')).not.toBeNull();
+    });
     const req = httpMock.expectOne('https://social.example/api/v1/statuses/100/history');
     expect(req.request.method).toBe('GET');
     expect(req.request.headers.has('Authorization')).toBe(false);
@@ -1750,7 +1765,7 @@ describe('StatusCard', () => {
     } as Partial<Status>);
   }
 
-  it('offers a record-only like, and the blog as a share destination, on an RSS item', () => {
+  it('offers a record-only like, and the blog as a share destination, on an RSS item', async () => {
     enablePosse();
     const f = setUp(rssStatus());
     const element = f.nativeElement as HTMLElement;
@@ -1762,6 +1777,7 @@ describe('StatusCard', () => {
 
     element.querySelector<HTMLButtonElement>('button[aria-label="Share this article"]')!.click();
     f.detectChanges();
+    await waitForShare(f);
     const destinations = [
       ...element.querySelectorAll<HTMLButtonElement>('app-share-dialog .destination'),
     ].map((b) => b.textContent?.trim());
@@ -1779,7 +1795,7 @@ describe('StatusCard', () => {
     expect(recycles.length).toBe(1);
   });
 
-  it('goes straight to the share destinations on an RSS item, with no page 1', () => {
+  it('goes straight to the share destinations on an RSS item, with no page 1', async () => {
     // Boost and quote are both impossible on a feed item, so page 1 would hold
     // only "Cross-platform…": an extra click between the reader and the
     // destinations they already asked for.
@@ -1794,6 +1810,7 @@ describe('StatusCard', () => {
     button.click();
     f.detectChanges();
 
+    await waitForShare(f);
     expect(element.querySelector('app-share-dialog .choices')).toBeNull();
     expect(element.querySelector('app-share-dialog .destinations')).not.toBeNull();
   });
@@ -3642,7 +3659,7 @@ describe('StatusCard', () => {
       expect(el.textContent).toContain('💬');
     });
 
-    it('Bluesky posts get reply/boost/favourite plus Open original, but no Mastodon extras', () => {
+    it('Bluesky posts get reply/boost/favourite plus Open original, but no Mastodon extras', async () => {
       seedBskySession({
         service: 'https://bsky.social',
         handle: 'me.bsky.social',
@@ -3672,6 +3689,7 @@ describe('StatusCard', () => {
       expect(share).toBeTruthy();
       share!.click();
       f.detectChanges();
+      await waitForShare(f);
       expect(el.querySelector('app-share-dialog .choices')?.textContent).toContain('Boost');
       expect(el.querySelector('app-share-dialog .choices')?.textContent).toContain('Quote');
       expect(el.querySelector('button[title="Favourite"]')).toBeTruthy();

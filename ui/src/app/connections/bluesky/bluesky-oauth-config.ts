@@ -49,6 +49,15 @@ export function blueskyOAuthClientMetadata(
   };
 }
 
+// Loopback client IDs have no path. The registered redirect carries the deployment path.
+export function blueskyLoopbackClientId(baseUri: string = document.baseURI): string {
+  const query = new URLSearchParams({
+    redirect_uri: blueskyOAuthRedirectUri(baseUri),
+    scope: BSKY_OAUTH_SCOPE,
+  });
+  return 'http://localhost?' + query.toString();
+}
+
 /** ATProto has special non-discoverable metadata for loopback development. */
 export function isBlueskyOAuthLoopback(hostname: string = location.hostname): boolean {
   return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';

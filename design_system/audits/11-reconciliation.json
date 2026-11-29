@@ -3611,6 +3611,11 @@
       "nextStep": "Lite timeline list: shared StatusCard for posts, MbButton (Load more outline, Try again link) and MbNotice for failures. The nativeButtons findings are those mbButton hosts."
     },
     {
+      "file": "ui/src/app/lite/lite-bluesky-chat.ts",
+      "disposition": "adopted scope",
+      "nextStep": "Bluesky Chat uses labelled recipient and private message fields, shared Buttons for sending, paging and retry, and a link to restore chat permission. The editor shows the sender, other conversation members and direct audience before sending."
+    },
+    {
       "file": "ui/src/app/lite/lite-chat-editor.ts",
       "disposition": "adopted scope",
       "nextStep": "A labelled handle field and shared Button open the shared Composer. The sender, recipients and private audience are shown above the editor."

@@ -405,7 +405,7 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
   const sdk = await build({
     stdin: {
       contents:
-        "export {BlueskyOAuthDatabase} from './src/app/connections/bluesky/bluesky-oauth-client'; export {WebcryptoKey, buildLoopbackClientId} from '@atproto/oauth-client-browser';",
+        "export {BlueskyOAuthDatabase} from './src/app/connections/bluesky/bluesky-oauth-client'; export {blueskyLoopbackClientId} from './src/app/connections/bluesky/bluesky-oauth-config'; export {WebcryptoKey} from '@atproto/oauth-client-browser';",
       resolveDir: path.resolve(import.meta.dirname, '..'),
     },
     bundle: true,
@@ -420,6 +420,7 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
     route.fulfill({
       json: {
         issuer,
+        client_id_metadata_document_supported: true,
         authorization_endpoint: issuer + '/authorize',
         token_endpoint: issuer + '/token',
         pushed_authorization_request_endpoint: issuer + '/par',
@@ -433,40 +434,39 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
     }),
   );
   await page.evaluate(
-    async ({ me, buildPath, issuer }) => {
-      const id = oauthFixture.buildLoopbackClientId({
-        hostname: location.hostname,
-        port: location.port,
-        pathname: buildPath + 'oauth/bluesky/callback',
-      });
-      await new oauthFixture.BlueskyOAuthDatabase(id).store('session').set(me.did, {
-        dpopKey: await oauthFixture.WebcryptoKey.generate(['ES256']),
-        authMethod: { method: 'none' },
-        tokenSet: {
-          sub: me.did,
-          iss: issuer,
-          aud: 'https://fixture.bsky.test',
-          scope: 'atproto',
-          token_type: 'DPoP',
-          access_token: 'fixture-access',
-          expires_at: new Date(Date.now() + 3600000).toISOString(),
-        },
-      });
+    async ({ me, alice, buildPath, issuer }) => {
+      const id = oauthFixture.blueskyLoopbackClientId(new URL(buildPath, location.origin).href);
+      const sessions = new oauthFixture.BlueskyOAuthDatabase(id).store('session');
+      const profiles = {},
+        credentials = {};
+      for (const account of [me, alice]) {
+        await sessions.set(account.did, {
+          dpopKey: await oauthFixture.WebcryptoKey.generate(['ES256']),
+          authMethod: { method: 'none' },
+          tokenSet: {
+            sub: account.did,
+            iss: issuer,
+            aud: 'https://fixture.bsky.test',
+            scope: 'atproto transition:generic transition:chat.bsky',
+            token_type: 'DPoP',
+            access_token: 'fixture-' + account.handle,
+            expires_at: new Date(Date.now() + 3600000).toISOString(),
+          },
+        });
+        profiles[account.did] = {
+          ...account,
+          service: 'https://fixture.bsky.test',
+          pdsUrl: 'https://fixture.bsky.test',
+        };
+        credentials[account.did] = { authMethod: 'oauth', connectedAt: Date.now() };
+      }
       localStorage.clear();
       localStorage.setItem('mastodon_mock_account_mode', 'bluesky');
       localStorage.setItem('mockingbird_bsky_active_identity_did', me.did);
-      localStorage.setItem(
-        'mockingbird_bsky_identity_profile',
-        JSON.stringify({
-          [me.did]: { ...me, service: 'https://bsky.social', pdsUrl: 'https://fixture.bsky.test' },
-        }),
-      );
-      localStorage.setItem(
-        'mockingbird_bsky_identity_credentials',
-        JSON.stringify({ [me.did]: { authMethod: 'oauth', connectedAt: Date.now() } }),
-      );
+      localStorage.setItem('mockingbird_bsky_identity_profile', JSON.stringify(profiles));
+      localStorage.setItem('mockingbird_bsky_identity_credentials', JSON.stringify(credentials));
     },
-    { me, buildPath, issuer },
+    { me, alice, buildPath, issuer },
   );
   page.on('request', (r) => {
     const u = new URL(r.url());
@@ -480,6 +480,10 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
     let data = {};
     switch (method) {
       case 'app.bsky.feed.getTimeline':
+        if (req.headers()['authorization'] === 'DPoP fixture-' + alice.handle) {
+          data = { feed: [{ post: makePost('Second account Home', uri + '3') }] };
+          break;
+        }
         timeline.push(q.get('cursor'));
         data = q.has('cursor')
           ? { feed: [{ post: makePost('Página dos', uri + '2') }] }
@@ -575,7 +579,10 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
   expect(searches.at(-1)).toEqual(['aves', 'es']);
   const before = searches.length;
   await page.locator('.lite-facet select').selectOption('es');
-  await page.locator('app-lite-search a').filter({ hasText: 'Alice' }).click();
+  await page
+    .locator('app-lite-search li')
+    .getByRole('link', { name: 'Alice', exact: true })
+    .click();
   await expect(page.locator('app-lite-profile')).toContainText('Community librarian');
   await page.getByRole('button', { name: 'Follow', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Unfollow', exact: true })).toBeVisible();
@@ -585,6 +592,17 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
   await page.locator('a[href$="/m/notifications"]').first().click();
   await page.locator('app-lite-notifications').getByRole('link', { name: 'Open thread' }).click();
   await expect(page.locator('app-lite-thread .focus')).toContainText('Aves del bosque');
+  const focus = page.locator('app-lite-thread .focus');
+  await focus.getByRole('button', { name: 'Reply', exact: true }).click();
+  const reply = focus.locator('app-bsky-reply');
+  await reply.locator('textarea').fill('Reply from Bluesky Lite');
+  await reply.locator('.compose-submit').click();
+  await expect
+    .poll(
+      () =>
+        records.find((r) => r.record.text === 'Reply from Bluesky Lite')?.record.reply?.parent?.uri,
+    )
+    .toBe(uri);
   await page.locator('a[href$="/m/conversations"]').first().click();
   await page.getByRole('link', { name: 'New message' }).click();
   await page.locator('app-lite-bluesky-chat form input').fill('@alice.bsky.test');
@@ -596,6 +614,14 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
   await expect(chat.locator('article')).toContainText('Only in Bluesky chat');
   expect(sent.map((m) => m.text)).toEqual(['Only in Bluesky chat']);
   expect(records.some((r) => r.record.text === 'Only in Bluesky chat')).toBe(false);
+  await page.locator('.lite-account-link').click();
+  await page
+    .locator('app-lite-accounts')
+    .getByRole('button', { name: /alice.bsky.test/ })
+    .click();
+  await expect(page.locator('.lite-account-link')).toContainText('@alice.bsky.test');
+  await expect(page.locator('app-lite-feed')).toContainText('Second account Home');
+  await expect(page).toHaveURL(lite + 'home');
   expect(mastodon).toEqual([]);
 });
 

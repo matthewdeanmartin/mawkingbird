@@ -179,12 +179,9 @@ import { AnonymousProviderRef } from '../../accounts/anonymous/anonymous-mastodo
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
 import { isElizaId } from '../../chat/eliza/eliza-identity';
 import { LocalCompose } from '../../chat/eliza/local-compose';
-import {
-  ComposeShareRequest,
-  isFeedItem,
-  RepostOptions,
-  ShareDialog,
-} from '../share-dialog/share-dialog';
+import type { ComposeShareRequest, RepostOptions } from '../share-dialog/share-dialog';
+import { ShareDialog } from '../share-dialog/share-dialog';
+import { isFeedItem } from '../share-dialog/share-targets';
 import { CopyLinkDialog } from '../copy-link/copy-link-dialog';
 import { ShareComposeDialog } from '../share-dialog/share-compose-dialog';
 import { accountDeepLink, homeServerFor, postDeepLink, serverHost } from '../copy-link/deep-links';

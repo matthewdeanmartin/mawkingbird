@@ -3,7 +3,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { MbDialog } from '../../design-system/dialog/dialog';
 import { Status } from '../../platform/api/models';
 import { Compose } from '../../publishing/compose/compose';
-import { ComposeShareRequest, POST_TARGET_LABEL_KEYS } from './share-dialog';
+import type { ComposeShareRequest } from './share-dialog';
+import { POST_TARGET_LABEL_KEYS } from './share-targets';
 
 // i18n shareCompose.title: Share to {{destination}}
 // i18n shareCompose.close: Close

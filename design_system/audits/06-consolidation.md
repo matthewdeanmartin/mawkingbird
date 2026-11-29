@@ -3901,3 +3901,7 @@ follow-request success and retry feedback on the affected row. Chat uses a
 labelled recipient field and the shared Composer with direct visibility.
 The lightbox and quotes dialog load on demand. Their error states use the same
 Close button as the report dialog.
+
+### Bluesky-first Lite on a phone · 2026-11-29
+
+The Lite account chooser identifies a Bluesky session by its handle. Profiles use the existing follow and moderation Buttons. Bluesky Chat uses a labelled recipient field, a private message textarea and shared Buttons. On a conversation deep link, the recipient list loads before the editor opens. Post tools and composer dialogs load when opened and retain a Close action on failure.

@@ -28,6 +28,8 @@ M5 and M6 are live on Canary at commit `4d4edc712f`. Profiles offer relationship
 | 2 | M4 · Account switching | Identify the active account and switch safely from a phone. |
 | 3 | M5 · Profiles | Read a bio, follow someone or take a safety action directly from their profile. |
 | 3 | M6 · Inbox and Chat | Act on a follow request, reply to a mention or start a direct conversation. |
+| 4 | B1 · Bluesky-first reading | Enter Lite with a Bluesky account, switch accounts, page Home, search by original language and open a thread. |
+| 4 | B2 · Bluesky-first interactions | Publish and reply, act on a profile, open a mention and send a private Bluesky Chat message. |
 | Final | M7 · Interface translations | Translate the epic’s new and changed interface strings into all shipped UI languages. |
 
 The Settings scope is language, existing everyday reading and data controls, and basic pseudonymity for the current account. Connector setup and bulk management are outside the epic. Search takes one original-language criterion per request. Combined language searches and a new exhaustive language catalogue are outside scope.

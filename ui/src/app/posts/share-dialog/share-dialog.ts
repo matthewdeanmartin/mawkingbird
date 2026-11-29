@@ -15,7 +15,7 @@ import { Status } from '../../platform/api/models';
 import { FocusTrap } from '../../shell/a11y/focus-trap';
 import { PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
 import { shareBody } from './share-selection';
-import { homeNetworkOf, intentIdsFor, postTargetsFor } from './share-targets';
+import { homeNetworkOf, intentIdsFor, postTargetsFor, isFeedItem, POST_TARGET_LABEL_KEYS } from './share-targets';
 import { HugoSettings } from '../../connections/hugo/hugo-settings';
 import { PosseQueue } from '../../connections/hugo/posse-queue';
 import { canPosseOnly } from '../../connections/provider';
@@ -32,16 +32,6 @@ export interface ShareDestination {
   labelKey: string;
   buildUrl(context: ShareContext): string;
 }
-
-export const POST_TARGET_LABEL_KEYS: Record<PostTarget, string> = {
-  fedi: 'shareDialog.destinations.mastodon',
-  bsky: 'shareDialog.destinations.bluesky',
-  both: 'shareDialog.destinations.mastodonAndBluesky',
-  paste: 'shareDialog.destinations.pasteService',
-  blog: 'shareDialog.destinations.mataroaBlog',
-  blogger: 'shareDialog.destinations.blogger',
-  hugo: 'shareDialog.destinations.hugoSite',
-};
 
 /** Page 1 of the repost dialog: what the post's own network allows. */
 export interface RepostOptions {
@@ -95,18 +85,6 @@ export function shareableContentLinks(status: Status): string[] {
     })
     .filter((url): url is string => !!url && url !== ownUrl);
   return [...new Set(links)];
-}
-
-/**
- * Whether this status came from a feed rather than an account.
- *
- * The adapter builds RSS ids and account handles as `rss:<feedUrl>`, so the
- * account is synthetic. It has no `@handle` worth showing a human, and its
- * "post" is an article on somebody's site — both of which change what a share
- * should say.
- */
-export function isFeedItem(status: Status): boolean {
-  return status.id.startsWith('rss:') || (status.account.acct ?? '').startsWith('rss:');
 }
 
 export function shareContext(status: Status, url: string, quote = ''): ShareContext {

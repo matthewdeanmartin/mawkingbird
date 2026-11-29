@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BSKY_OAUTH_SCOPE,
+  blueskyLoopbackClientId,
   blueskyOAuthClientMetadata,
   blueskyOAuthRedirectUri,
   isBlueskyOAuthLoopback,
@@ -27,6 +28,15 @@ describe('Bluesky OAuth deployment configuration', () => {
         'https://matthewdeanmartin.github.io/mawkingbird/canary/index.html',
       ).client_id,
     ).toBe('https://matthewdeanmartin.github.io/mawkingbird/canary/oauth-client-metadata.json');
+  });
+
+  it('puts the Canary callback and chat scope in the loopback client query', async () => {
+    const { atprotoLoopbackClientMetadata } = await import('@atproto/oauth-client-browser');
+    const metadata = atprotoLoopbackClientMetadata(
+      blueskyLoopbackClientId('http://localhost:4200/canary/'),
+    );
+    expect(metadata.redirect_uris).toContain('http://127.0.0.1:4200/canary/oauth/bluesky/callback');
+    expect(metadata.scope).toBe(BSKY_OAUTH_SCOPE);
   });
 
   it('uses the ATProto-required IP address for localhost callbacks', () => {

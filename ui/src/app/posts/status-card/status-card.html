@@ -2004,13 +2004,22 @@
   }
 
   @if (bskyControls(); as value) {
-    <app-bluesky-post-controls-dialog
-      [initial]="value"
-      [busy]="bskyControlsBusy()"
-      [error]="bskyControlsError()"
-      (closed)="bskyControls.set(null)"
-      (saved)="saveBskyControls($event)"
-    />
+    @defer (on immediate) {
+      <app-bluesky-post-controls-dialog
+        [initial]="value"
+        [busy]="bskyControlsBusy()"
+        [error]="bskyControlsError()"
+        (closed)="bskyControls.set(null)"
+        (saved)="saveBskyControls($event)"
+      />
+    } @loading {
+      <p role="status">{{ 'common.loading' | transloco }}</p>
+    } @error {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="bskyControls.set(null)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
 
   @if (accountListMode(); as mode) {
@@ -2083,15 +2092,24 @@
   }
 
   @if (showShare()) {
-    <app-share-dialog
-      [status]="display"
-      [quote]="shareQuote()"
-      [repost]="repostOptions()"
-      (boost)="onRepostBoost()"
-      (quoteRequested)="onRepostQuote()"
-      (compose)="onShareCompose($event)"
-      (closed)="showShare.set(false)"
-    />
+    @defer (on immediate) {
+      <app-share-dialog
+        [status]="display"
+        [quote]="shareQuote()"
+        [repost]="repostOptions()"
+        (boost)="onRepostBoost()"
+        (quoteRequested)="onRepostQuote()"
+        (compose)="onShareCompose($event)"
+        (closed)="showShare.set(false)"
+      />
+    } @loading {
+      <p role="status">{{ 'common.loading' | transloco }}</p>
+    } @error {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="showShare.set(false)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
 
   @if (showBookmarkProviders()) {

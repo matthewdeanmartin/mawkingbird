@@ -7,7 +7,7 @@
       "area": "Mobile web",
       "status": "Unfinished",
       "summary": "The mobile_for_i8n epic covers original-language search, Lite Settings, an explicit reading choice and everyday account actions.",
-      "remaining": "M1–M6 are live on Canary. Actions measured 2,130.54 of 2,140 kB for Lite. M7 covers the remaining epic translations, multilingual review and final comprehensive checks.",
+      "remaining": "M1–M6 are live on Canary. B1 and B2 extend Lite reading, search, posting, Inbox and private Chat to Bluesky-first accounts. Verify on Canary with two test accounts. M7 covers the remaining epic translations, multilingual review and final comprehensive checks.",
       "documents": [
         "mobile_for_i8n.md",
         "sprint/mobile_for_i8n.md"

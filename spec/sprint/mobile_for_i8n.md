@@ -48,6 +48,19 @@ The production phone fixture searches for a locked account, reads its bio, reque
 
 The same phone fixture approves a follow request, opens a mention, then starts and replies to an Arabic direct message. It checks the sender, recipients, direct visibility and reply ID on the production Canary build. Focused tests cover a declined request after an error, restoring the row receipt on Back, and excluding unrelated private and public branches from a conversation.
 
+## B1 · Bluesky-first reading
+
+- Keep Bluesky-first sessions in Lite when entering from poor-connection prompts or switching supported identities.
+- Use AT Protocol for the Home timeline, author feeds, lists, tags, saved posts and threads. Preserve opaque pagination cursors when restoring saved reading.
+- Send the original-language prefilter to Bluesky Search. Facet returned posts on the device and restore the selection on Back.
+
+## B2 · Bluesky-first interactions
+
+- Publish to Bluesky and reply under the original post. Offer follow, mute and block actions for the active Bluesky identity.
+- Open a Bluesky Inbox mention in its thread. Open or start a private Bluesky Chat, show the sender and recipients, and send using the Chat API.
+- Exercise the two sprints at phone width with a Bluesky-only OAuth fixture. Check for Mastodon requests throughout the journey. Verify the production Lite bundle against the existing 2,140 kB limit.
+- [Live phone retest with two Bluesky accounts](../../test_plans/bluesky-first-lite.md)
+
 ## M7 · Translate the epic
 
 - [ ] Inventory the epic’s interface strings, including accessible labels, empty states and failures. Use an LLM to translate them in context for every shipped UI locale. Google Translate and other free translation services are excluded from this localization work.

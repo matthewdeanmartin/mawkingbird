@@ -1131,9 +1131,18 @@
 }
 
 @if (bskyControlsOpen()) {
-  <app-bluesky-post-controls-dialog
+    @defer (on immediate) {
+      <app-bluesky-post-controls-dialog
     [initial]="bskyPostControls()"
     (closed)="bskyControlsOpen.set(false)"
     (saved)="bskyPostControls.set($event); bskyControlsOpen.set(false)"
   />
+    } @loading {
+      <p role="status">{{ 'common.loading' | transloco }}</p>
+    } @error {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="bskyControlsOpen.set(false)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
 }

@@ -1,5 +1,5 @@
 import { PostTarget } from '../../publishing/compose/compose';
-import { ProviderId } from '../../platform/api/models';
+import type { ProviderId, Status } from '../../platform/api/models';
 import { isTargetUsable, TargetAvailability } from '../../publishing/compose/post-targets';
 
 /**
@@ -98,3 +98,26 @@ export function homeNetworkOf(provider: ProviderId | undefined): {
       return { target: null, intent: null };
   }
 }
+
+export const POST_TARGET_LABEL_KEYS: Record<PostTarget, string> = {
+  fedi: 'shareDialog.destinations.mastodon',
+  bsky: 'shareDialog.destinations.bluesky',
+  both: 'shareDialog.destinations.mastodonAndBluesky',
+  paste: 'shareDialog.destinations.pasteService',
+  blog: 'shareDialog.destinations.mataroaBlog',
+  blogger: 'shareDialog.destinations.blogger',
+  hugo: 'shareDialog.destinations.hugoSite',
+};
+
+/**
+ * Whether this status came from a feed rather than an account.
+ *
+ * The adapter builds RSS ids and account handles as `rss:<feedUrl>`, so the
+ * account is synthetic. It has no `@handle` worth showing a human, and its
+ * "post" is an article on somebody's site — both of which change what a share
+ * should say.
+ */
+export function isFeedItem(status: Status): boolean {
+  return status.id.startsWith('rss:') || (status.account.acct ?? '').startsWith('rss:');
+}
+
