@@ -12,9 +12,7 @@ reset at midnight UTC. Each batch member counts as a request; cached responses
 and failed upstream attempts also count. Testing the proxy uses a request.
 
 Other destinations require Mawkingbird Plus.
-The Video feeds reader is a narrow exception: public YouTube channel resolution
-and channel RSS reads are free, with per-minute limits and caching instead of
-the daily sample. YouTube search requires Plus. See [Video feeds](video-feeds.md).
+Public YouTube channel subscriptions on the website use a separate free allowance with per-minute limits. See [where YouTube search is available](video-feeds.md).
 
 When the free allowance is used up,
 Mawkingbird offers account creation, Plus signup when available, or **Quietly
@@ -32,7 +30,7 @@ do not need to unsubscribe.
 
 The proxy can see every address sent through it and the information returned.
 
-Use it only for public information. Never use it for a private feed address containing a secret key. Mawkingbird refuses to send signed-in accounts through a proxy, but a secret embedded in an address would still be exposed.
+Use the proxy for public feeds. If a private feed has a key in its address, the proxy can see that key.
 
 ## Turn it on and test it
 

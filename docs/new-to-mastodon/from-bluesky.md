@@ -30,7 +30,7 @@ When both accounts are connected, the writing box offers three destinations: **F
 - The text must fit the shorter of the two limits.
 - Images go to both; video and audio may go only to Mastodon.
 - Polls and content warnings appear only on the Mastodon copy.
-- The Bluesky copy is always public. Do not use **Both** for a followers-only or direct post.
+- The Bluesky copy is public. Choose **Fedi** alone for a followers-only or direct post.
 - Scheduling is not available for **Both**.
 
 One copy can succeed while the other fails. Check both profiles before retrying. See [Choose where a post is published](../posting/destinations.md).

@@ -1,10 +1,10 @@
 # Fix, edit, or delete a post
 
-Act carefully when correcting a published post. Editing preserves the post; deleting removes it. Not every connected network offers the same choices.
+On Fedi, you can edit a post in place. On Bluesky, Mawkingbird publishes a replacement with a new link.
 
 ## Catch a mistake before it is sent
 
-If Mawkingbird shows a **Posting in 30s** countdown, choose **Cancel**. Your text remains available to edit. Choose **Publish now** only when you are sure.
+If Mawkingbird shows a **Posting in 30s** countdown, choose **Cancel** to return to your text or **Publish now** to send it immediately.
 
 The countdown appears when delayed sending is enabled in your preferences.
 
@@ -36,8 +36,6 @@ Deletion asks the connected network to remove the post. Copies, screenshots, not
 ## Delete and redraft
 
 Fedi posts may offer **Delete and redraft**. This removes the original first, then opens its text for changes and reposting.
-
-Use it only when you are ready to continue immediately. If you cancel after the deletion, the original is already gone. Copy important text elsewhere before using this action.
 
 ## Check every destination
 

@@ -70,9 +70,10 @@ describe('Consent dialog adoption', () => {
       );
       if (scenario.twitter && !scenario.own) {
         expect(dialog.textContent).toContain('Spend your credits');
-        expect(dialog.textContent).toContain('reading history');
+        expect(dialog.textContent).toContain('which accounts you read and what you search for');
       }
-      if (!scenario.credential) expect(dialog.textContent).toContain('destination URL');
+      if (!scenario.credential)
+        expect(dialog.textContent).toContain("see the link you're shortening");
       dialog.dispatchEvent(new Event('cancel', { cancelable: true }));
       expect(cancelled).toHaveBeenCalledOnce();
       expect(accepted).not.toHaveBeenCalled();

@@ -22,6 +22,8 @@ import {
 // to prevent accumulated unnoticed for as long as the comment stayed wrong. If
 // you move where it runs, fix this sentence in the same commit.
 
+import { STORAGE_KEY_NOTES } from './storage-registry-notes';
+
 describe('storage registry', () => {
   it('lists no duplicate key bases', () => {
     const bases = STORAGE_KEYS.map((spec) => spec.base);
@@ -29,8 +31,11 @@ describe('storage registry', () => {
   });
 
   it('gives every entry a note explaining the classification', () => {
+    expect(Object.keys(STORAGE_KEY_NOTES).sort()).toEqual(
+      STORAGE_KEYS.map((spec) => spec.base).sort(),
+    );
     for (const spec of STORAGE_KEYS) {
-      expect(spec.note.length, `${spec.base} needs a note`).toBeGreaterThan(10);
+      expect(STORAGE_KEY_NOTES[spec.base]?.length, `${spec.base} needs a note`).toBeGreaterThan(10);
     }
   });
 });

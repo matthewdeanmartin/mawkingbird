@@ -52,6 +52,21 @@ test('refuses an unrecognized build rather than reporting zero bytes', () => {
   assert.throws(() => summarizeBundle({ outputs: {} }), /No application entry/);
 });
 
+test('keeps Lite reading and storage audit notes out of the default startup', () => {
+  const stats = fixture();
+  stats.outputs['main.js'].inputs['src/app/lite/lite-mode.ts'] = { bytesInOutput: 10 };
+  stats.outputs['kits.js'].inputs['src/app/lite/lite-reading-cache.ts'] = { bytesInOutput: 20 };
+  assert.deepEqual(summarizeBundle(stats).violations, []);
+  stats.outputs['shared.js'].inputs['src/app/lite/lite-reading-cache.ts'] = { bytesInOutput: 20 };
+  stats.outputs['shared.js'].inputs['src/app/platform/storage/storage-registry-notes.ts'] = {
+    bytesInOutput: 30,
+  };
+  assert.deepEqual(summarizeBundle(stats).violations, [
+    'src/app/platform/storage/storage-registry-notes.ts',
+    'src/app/lite/lite-reading-cache.ts',
+  ]);
+});
+
 test('measures what Lite loads beyond startup and flags full pages it pulls in', async () => {
   const { summarizeLite, LITE_TOTAL_BUDGET_BYTES } = await import('./report-bundle.mjs');
   const stats = {

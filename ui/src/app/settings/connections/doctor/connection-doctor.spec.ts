@@ -431,19 +431,21 @@ describe('timingHint', () => {
     // 50-350ms. Calling that "an extension blocked it" sends the reader after
     // software that is not there.
     for (const ms of [68, 83, 342]) {
-      expect(timingHint(result('failed', 'unknown', ms), translate)).toContain('one round trip');
+      expect(timingHint(result('failed', 'unknown', ms), translate)).toContain(
+        'something answered and refused it',
+      );
     }
   });
 
   it('reads a slow failure as something along the path refusing', () => {
     expect(timingHint(result('failed', 'unknown', 800), translate)).toContain(
-      'reached something that refused it',
+      'something answered and refused it',
     );
   });
 
   it('reads a timeout as silent discard', () => {
     expect(timingHint(result('timeout', 'unknown', 8000), translate)).toContain(
-      'discarded silently',
+      'A firewall is probably discarding the traffic',
     );
   });
 
@@ -744,7 +746,7 @@ describe('a host reachable only through the proxy', () => {
       translate,
     );
 
-    expect(hint).toContain('could not reach this host directly');
+    expect(hint).toContain("couldn't reach this host directly");
     expect(hint).not.toContain('Everything between you and this service is fine');
   });
 

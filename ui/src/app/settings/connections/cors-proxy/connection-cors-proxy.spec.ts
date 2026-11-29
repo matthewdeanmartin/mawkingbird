@@ -123,8 +123,8 @@ describe('ConnectionCorsProxy', () => {
       httpMock.expectOne(() => true).flush('no', { status: 403, statusText: 'Forbidden' });
       fixture.detectChanges();
 
-      expect(text()).toContain('403');
-      expect(text()).toMatch(/datacentre|datacenter/i);
+      expect(text()).toContain('The proxy or the test feed refused the request');
+      expect(text()).toContain('Some sites refuse all proxies');
     });
   });
 

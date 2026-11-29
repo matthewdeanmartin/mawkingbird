@@ -138,8 +138,8 @@ describe('ConnectionBluesky', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     expect(el.querySelector('form.bsky-form')).not.toBeNull();
-    expect(el.textContent).toContain('while you');
-    expect(el.textContent).toContain("doesn't involve a Mastodon account");
+    expect(el.textContent).toContain('Works while browsing anonymously');
+    expect(el.textContent).toContain('you approve access on Bluesky');
   });
 });
 

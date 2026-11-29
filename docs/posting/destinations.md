@@ -20,7 +20,7 @@ Mawkingbird uses the lower text limit so the message can fit both networks. Thre
 
 Supported images go to both destinations, but video and audio may go only to Fedi. Polls and content warnings go only to the Fedi copy.
 
-The visibility choice applies to the Fedi copy. The Bluesky copy is public. Never choose **Both** for a post intended to be followers-only or direct.
+The Bluesky copy is public. Choose **Fedi** alone for a followers-only or direct post.
 
 Scheduling is not available for Both.
 

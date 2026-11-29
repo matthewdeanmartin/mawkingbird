@@ -180,10 +180,9 @@ describe('ConnectionDoctorPage', () => {
     expect(text).toContain('About "just disable CORS"');
     // The specific host is named, since "which domains?" is the question asked.
     expect(el(fixture).querySelector('.doc-cors-list')?.textContent).toContain('openrouter.ai');
-    // And the answer to it: there is nothing to whitelist, because the refusal
-    // is made on their server.
-    expect(text).toContain('nothing to whitelist');
-    expect(text).toContain('bank and your webmail');
+    // The host controls permission; a proxy provides access for this app.
+    expect(text).toContain('Only the host can change this');
+    expect(text).toContain('reads these services for you, and only for this app');
   });
 
   it('keeps the CORS advice off the page when nothing is CORS-blocked', async () => {
@@ -322,7 +321,7 @@ describe('ConnectionDoctorPage', () => {
     await check(fixture);
 
     expect(rowFor(fixture, 'is.gd').querySelector('.doc-followup-status')?.textContent).toContain(
-      'publishes no status page',
+      'This service has no status page',
     );
   });
 

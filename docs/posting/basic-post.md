@@ -12,7 +12,7 @@ Make sure you are using the intended account. If you have more than one account 
 2. Choose **Quick post**.
 3. Write your message in the text box.
 4. Check the destination below the box. For example, it may show Fedi, Bluesky, or both.
-5. Check the visibility beside the destination. If you are unsure, stop and learn what the offered choice means before publishing.
+5. Choose [who can see the post](visibility.md).
 6. Choose **Post**.
 
 Mawkingbird may give you a short countdown before sending. Choose **Cancel** if you notice a mistake, or **Publish now** if you do not want to wait.
@@ -26,10 +26,8 @@ Your writing preference may be set to a more deliberate mode.
 1. Choose **Write**.
 2. Write your message.
 3. Save it.
-4. Open **More → Drafts**.
+4. Choose **Manage** on the Write page to find your [draft](drafts.md).
 5. Review the draft and publish it when ready.
-
-In this mode, saving is not the same as publishing. The draft remains private until you deliberately publish it.
 
 ## If the Post button is unavailable
 
@@ -46,11 +44,9 @@ Mawkingbird normally explains the specific problem beside the composer.
 
 ## If posting fails
 
-Your text stays in the composer. Read the **Not posted** message, correct the problem it names, and try again. Do not repeatedly press Post while the first attempt is still working.
+Read the **Not posted** message, correct the problem it names, and try again. If Mawkingbird queues a Mastodon post while you are offline, you’ll find it in the [Outbox](outbox.md).
 
 ## Next steps
-
-Keep this first post simple. When you need another feature, use one focused guide:
 
 - [Choose who can see a post](visibility.md)
 - [Reply, mention, or quote](replies-mentions-quotes.md)

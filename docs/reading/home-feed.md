@@ -48,9 +48,9 @@ If you do follow people but expected more posts:
 
 1. Check whether replies, reposts, Calm, languages, or the time range are hiding them.
 2. Choose **Load more** or **Load older posts** at the end of the feed when offered.
-3. Use **Feed Doctor** when Mawkingbird offers it at the end of the feed.
+3. Run a [Feed Checkup](feed-checkup.md) to see what limited the posts Home loaded.
 
-If Bluesky fails to load, Home shows the failure details and a retry button. A failed request does not mean that nobody has posted.
+If Bluesky fails to load, use the retry button in the Home feed.
 
 If Bluesky is your primary account and its saved session is missing or no longer valid, Home offers **Sign in to Bluesky again** or **Cancel**. Confirming starts OAuth for the same account without logging out. You can cancel and reopen the dialog from the feed warning. App-password accounts use the Bluesky sign-in form without the logout detour. For Bluesky linked under another primary account, the warning instead points to **Settings → Connections → Bluesky**.
 

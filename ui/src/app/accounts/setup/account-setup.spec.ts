@@ -3,6 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { of } from 'rxjs';
+import { Api } from '../../platform/api/api';
 import { scopeSuffixForMastodonAccount } from '../../platform/session/account-scope';
 import { Auth } from '../../platform/session/auth';
 import { Server } from '../../platform/http/server';
@@ -14,6 +16,7 @@ import { armSetup, readSetup } from './setup-store';
 class HomeStub {}
 
 const SERVER = 'https://mastodon.example';
+const ACCOUNT = { id: '42', username: 'alice', acct: 'alice' };
 
 describe('AccountSetup page', () => {
   let harness: RouterTestingHarness;
@@ -23,7 +26,7 @@ describe('AccountSetup page', () => {
     TestBed.inject(Server).setBaseUrl(SERVER);
     const auth = TestBed.inject(Auth);
     auth.setToken('alice-token');
-    auth.setAccount({ id: '42', username: 'alice', acct: 'alice' } as never);
+    auth.setAccount(ACCOUNT as never);
     localStorage.removeItem(
       `mockingbird_onboarding_account${scopeSuffixForMastodonAccount('42', SERVER)}`,
     );
@@ -34,6 +37,8 @@ describe('AccountSetup page', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
+        // Routing and progress tests must not wait on a real server verification.
+        { provide: Api, useValue: { verifyCredentials: () => of(ACCOUNT) } },
         provideRouter([
           { path: 'home', component: HomeStub },
           { path: 'crosspost', component: HomeStub },

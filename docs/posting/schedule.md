@@ -12,23 +12,21 @@ Scheduling gives a Fedi server a post now and asks it to publish at a future tim
 
 Choose a time at least ten minutes in the future. A server may publish a time less than about five minutes away immediately instead of scheduling it.
 
-Mawkingbird confirms the scheduled time and lists the post under **More → Drafts → Scheduled**.
+Mawkingbird confirms the scheduled time. To see it again, open **More → Scheduled posts** and look under **Already scheduled**. You can also schedule several posts from this page.
 
 ## Cancel a scheduled post
 
-1. Open **More → Drafts**.
-2. Find the item under **Scheduled**.
+1. Open **More → Scheduled posts**.
+2. Find the item under **Already scheduled**.
 3. Choose **Cancel**.
-4. Confirm the cancellation.
+4. Choose **Cancel post** to confirm.
 
-Cancellation deletes the scheduled item from the server, and it will not publish. Copy any text you want to keep before cancelling.
+Copy any text you want to keep before cancelling. A successful cancellation removes the scheduled item from the server.
 
 ## Limits
 
 Scheduling is Fedi-only. It is unavailable when the destination includes Bluesky.
 
 A scheduled item must be one new post. Replies, quotes, and threads cannot be scheduled from Mawkingbird. Blog and paste destinations also do not use this scheduling control.
-
-A scheduled post is not an ordinary draft: it will publish automatically unless you cancel it.
 
 Next: [Save and return to a draft](drafts.md).

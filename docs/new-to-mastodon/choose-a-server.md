@@ -1,10 +1,10 @@
 # Choose a Mastodon server
 
-Picking a server is the one decision Mastodon asks of you that X and Bluesky do not. You can follow people on every server from any of them, and you can move your account later, so the first choice is not permanent.
+Your Mastodon server hosts your account. You can follow people on other servers when the servers can exchange posts.
 
 ## If you just want to start
 
-Choose a large, general-purpose server such as `mastodon.social`. It is run by the Mastodon project, open to anyone, and you can follow people everywhere from it.
+For a general-purpose server, start by checking `mastodon.social` and its sign-up page.
 
 You can stop reading here and [create an account](create-an-account.md).
 
@@ -14,7 +14,7 @@ A smaller server can feel more like a community. Your server's local timeline sh
 
 - **Language and region.** A server in your language makes its local timeline and rules easier to read.
 - **A topic you care about.** There are servers for scientists, artists, writers, journalists, programmers, gamers and many other groups.
-- **Rules you agree with.** Every server publishes its rules. Read them before joining.
+- **Rules you agree with.** Read the server’s rules before joining.
 - **Active moderation.** A server's about page usually names its administrators and says how to report problems.
 - **Sign-up policy.** Some servers are open; others review each request, which can take a day or more.
 

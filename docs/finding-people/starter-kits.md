@@ -2,8 +2,6 @@
 
 A Mawkingbird Starter Kit is a ready-made set of social accounts. It gives a new or empty Home feed something useful to show without requiring you to know account names first.
 
-The catalog will grow over time. Subjects, kit sizes, and members may change, so choose from the descriptions Mawkingbird currently offers.
-
 ## Open the catalog
 
 1. Open **More → Find Friends**.
@@ -16,9 +14,7 @@ The kit page lists its accounts. Choose a name or handle to inspect that person'
 
 Choose **Follow all** to add every account in the kit. Mawkingbird shows its progress and reports accounts it could not find or follow.
 
-You do not have to follow the whole set. To choose people individually, open their profiles and use **Follow** there.
-
-Following a kit does not permanently join you to a group. It follows the accounts one by one. You can unfollow any of them later.
+To follow people individually, open their profiles and choose **Follow**.
 
 ## Before choosing Follow all
 

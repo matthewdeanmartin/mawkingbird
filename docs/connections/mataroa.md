@@ -11,7 +11,7 @@ You need:
 - the [Mawkingbird proxy](cors-proxy.md), or a
   [self-hosted proxy](../contributing.md#related-services-and-self-hosting).
 
-The proxy can read the Mataroa key and the posts sent through it. Continue only if you are comfortable with that.
+The proxy you choose can read the Mataroa key and the posts you send through it.
 
 ## Connect
 

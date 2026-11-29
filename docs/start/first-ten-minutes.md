@@ -31,7 +31,7 @@ See [Understand your Home feed](../reading/home-feed.md) when you want to change
 3. Check the destination and visibility shown below the writing box.
 4. Choose **Post**.
 
-If **Quick post** is not available, choose **Write**. Your writing is saved as a draft first; open **More → Drafts** when you are ready to publish it.
+If **Quick post** is unavailable, choose **Write**. To pick up a saved draft, choose **Manage** on the Write page.
 
 See [Write and publish a basic post](../posting/basic-post.md) for a careful explanation.
 

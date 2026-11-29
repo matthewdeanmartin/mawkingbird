@@ -2,18 +2,16 @@
 
 RSS lets a website publish a stream of new articles or updates. Subscribing in Mawkingbird adds that stream to its RSS reader. It does not follow a social account or notify the publisher.
 
-The RSS Starter Kit catalog will continue to expand. Kits and their feed membership may change, so choose from the descriptions and publishers currently shown in Mawkingbird.
-
 ## Add an RSS Starter Kit
 
-1. Choose **RSS** in the main navigation.
+1. Choose **Apps → RSS**.
 2. Choose **Starter kits**.
 3. Review a kit's description and listed publications.
 4. Choose **Add**.
 
 Mawkingbird subscribes to the kit's feeds and files them in a folder named for the kit. You can install more than one kit and remove individual feeds later through **Manage RSS feeds**.
 
-If a kit is larger than your remaining subscription slots, Mawkingbird offers to raise the limit enough to fit it.
+If a kit is larger than your remaining subscription slots, Mawkingbird offers to raise the limit.
 
 One failing feed does not prevent every other feed in the kit from being added. Read the installation report to see what succeeded.
 

@@ -42,7 +42,7 @@ Bluesky direct messages appear in **Chat** beside your other conversations.
 - **Mute or leave:** use the ••• menu at the top of a conversation. Muting stops its notifications. Leaving removes it from your chats; it comes back if the other person writes again.
 - **Delete for me:** use a message's ••• menu. The message is removed from your view only; the other person keeps their copy.
 
-Group chats and sending photos in chat are not available, because Bluesky does not offer them to other apps.
+When **New Bluesky group** is available in **Chat**, choose it, enter a group name and the Bluesky handles of the people to add, then choose **Create group**. You can also open a group join link from the same dialog.
 
 ## Unlink
 

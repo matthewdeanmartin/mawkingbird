@@ -56,6 +56,7 @@ nav:
       - Find your Twitter follows on Mastodon: unbird/people.md
   - RSS:
       - RSS reader: rss/index.md
+      - Import or export RSS subscriptions: rss/opml.md
       - Find sites to read with RSS: finding-people/rss-discovery.md
       - RSS feeds for Mastodon and Bluesky accounts: reading/mastodon-bluesky-rss.md
   - Video:
@@ -76,8 +77,11 @@ nav:
           - Sign in: start/sign-in.md
           - Your first ten minutes: start/first-ten-minutes.md
           - A quick tour of the screen: start/screen-tour.md
+          - Use keyboard shortcuts: start/keyboard-shortcuts.md
+          - Install Mawkingbird Native: start/install-native.md
       - Reading:
           - Understand your Home feed: reading/home-feed.md
+          - Find out why Home looks quiet: reading/feed-checkup.md
           - Sort the people you follow into lists: reading/people-lists.md
       - Finding people:
           - Find people to follow: finding-people/find-people.md
@@ -99,6 +103,7 @@ nav:
           - Add a content warning: posting/content-warnings.md
           - Write a thread: posting/threads.md
           - Save and return to a draft: posting/drafts.md
+          - Send posts from the Outbox: posting/outbox.md
           - Choose where a post is published: posting/destinations.md
           - Fix, edit, or delete a post: posting/edit-delete.md
       - Connections and accounts:

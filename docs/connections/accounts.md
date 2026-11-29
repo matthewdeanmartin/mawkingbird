@@ -8,14 +8,12 @@ Mawkingbird can remember more than one Mastodon or Bluesky account in the same b
 2. Choose **+ Add Mastodon account** or **+ Add Bluesky account**.
 3. Complete sign-in for that account.
 
-Adding an account does not merge the accounts. It gives you a quick way to move between them.
-
 ## Switch accounts
 
 1. Open the account menu.
 2. Under **Switch account**, choose the account you want.
 
-Always check the profile picture and name before posting. A draft, connection, or setting may belong only to the active account.
+The profile picture and name show which account is active. Switch accounts to find drafts or connections saved under another account.
 
 ## Log out
 
@@ -33,6 +31,6 @@ Open **Settings → Signed-in accounts**. For an account that is not currently a
 
 These actions affect this browser. They do not delete the Mastodon or Bluesky account itself.
 
-Mawkingbird protects the active account from being partly erased while you are using it. Switch to another account first if the account you want to clean up cannot be changed.
+To clear the active account’s saved information, switch to another account first.
 
 Related: [Sign in](../start/sign-in.md) and [Connections](index.md).

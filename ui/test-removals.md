@@ -26,6 +26,119 @@ Do not edit test-manifest.json or lib-test-manifest.json. A green local run upda
 them: new tests are accepted as they are, and explained removals leave. Commit the
 result. CI checks without writing. Entries stay as history, newest first.
 
+## 2026-11-29: Existing locale test identities
+
+- test: src/app/app.routes.spec.ts :: application routes gives every translated language an index at its folder, in that language
+  reason: replaced
+  now: src/app/app.routes.spec.ts :: application routes loads each registered tools index at its language folder
+  why: The current route model distinguishes registered tools indexes from translated tool paths. The replacement checks each registered index's folder, language and lazy component; the adjacent tool-page test covers translated pages. This audit records the committed contract without changing routes or assertions.
+
+- test: src/app/i18n/i18n.config.spec.ts :: Runtime translation URLs recognizes an explicitly pinned Hindi page without promoting Hindi in production
+  reason: replaced
+  now: src/app/i18n/i18n.config.spec.ts :: Runtime translation URLs makes Hindi available to both pinned pages and the production interface
+  why: Hindi is already supported in production; the existing replacement checks availability and browser-language negotiation instead of the obsolete preview-only expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: TranslocoLocaleSync switches Arabic direction live and respects a public page language
+  reason: renamed
+  now: src/app/i18n/locale.spec.ts :: TranslocoLocaleSync switches ar direction live and respects a public page language
+  why: The same RTL and pinned-page assertions now run parametrically for Arabic, Persian, Hebrew and Urdu; Arabic remains covered as ar.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers ar-EG for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers ar-EG on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers ar-SA for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers ar-SA on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers cs-CZ for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers cs-CZ on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers da-DK for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers da-DK on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers el-GR for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers el-GR on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers et-EE for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers et-EE on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers fi-FI for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers fi-FI on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers fil-PH for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers fil-PH on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers hu-HU for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers hu-HU on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers lt-LT for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers lt-LT on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers lv-LV for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers lv-LV on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers nb-NO for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers nb-NO on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers no-NO for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers no-NO on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers ro-RO for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers ro-RO on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers th-TH for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers th-TH on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/i18n/locale.spec.ts :: supportedLocales offers tl-PH for review while preserving the production fallback
+  reason: replaced
+  now: src/app/i18n/locale.spec.ts :: supportedLocales offers tl-PH on production and preview builds
+  why: This locale is already shipped in production. The existing replacement asserts its negotiated language in both production and preview, replacing the obsolete production-English fallback expectation. This audit changes no locale policy.
+
+- test: src/app/language/status-language.spec.ts :: reader language assessment covers every production and canary locale
+  reason: replaced
+  now: src/app/language/status-language.spec.ts :: reader language assessment identifies sample prose for every production and canary locale
+  why: The existing test checks a corpus sample and successful language detection for each shipped/review locale, strengthening the former coverage check. This audit changes no language assertions.
+
+## 2026-11-29: Urdu support audit
+
+- test: src/lib/language-detection/language-analysis.spec.ts :: language analysis and explanations diagnoses unsupported writing: یہ اردو زبان کا متن ہے
+  reason: replaced
+  now: src/lib/language-detection/language-analysis.spec.ts :: language analysis and explanations explains established 'ur' prose: 'یہ اردو زبان کا متن ہے'
+  why: The current detector and corpus support Urdu; this audit records the existing affirmative Urdu coverage in place of the obsolete unsupported-language case. No assertions were removed or weakened in this integration.
+- test: src/lib/language-detection/language-detect-adversarial.spec.ts :: conservative language detection 'und': 'یہ اردو زبان کا متن ہے'
+  reason: replaced
+  now: src/lib/language-detection/language-detect-adversarial.spec.ts :: conservative language detection 'ur': 'یہ اردو زبان کا متن ہے'
+  why: The corpus now expects Urdu rather than unknown for this text; the same adversarial test still runs and verifies the supported language. No assertions were removed or weakened in this integration.
+
 ## 2026-11-29: Apps menu label
 
 - test: src/app/shell/shell.spec.ts :: Shell app-mode nav the switcher offers RSS from Mastodon and Mastodon from elsewhere

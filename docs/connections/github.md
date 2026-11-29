@@ -10,7 +10,7 @@ The GitHub connection is read-only. It can help you find the Mastodon or Bluesky
 4. Copy the token, return to Mawkingbird, and paste it into **GitHub token**.
 5. Choose **Connect GitHub**.
 
-The token can read your GitHub notifications. Use this connection only in a browser profile and on a device you trust.
+This token can read your GitHub notifications.
 
 ## Check the connection
 

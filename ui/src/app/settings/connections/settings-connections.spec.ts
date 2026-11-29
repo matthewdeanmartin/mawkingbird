@@ -311,7 +311,7 @@ describe('SettingsConnections (catalog)', () => {
     );
     expect(link?.getAttribute('href')).toBe('/settings/connections/doctor');
     // Its whole value is being usable *before* you have set anything up.
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('needs no keys');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('No keys needed');
   });
 
   it('writes the retention policy through the store', () => {

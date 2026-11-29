@@ -6,7 +6,7 @@ Mawkingbird keeps the places you will use most in the main navigation. On a narr
 
 **Home** shows posts gathered for you, usually from people you follow.
 
-**Algo** offers a ranked view intended to surface interesting posts rather than simply showing them by time.
+**Algo** ranks posts using signals such as replies, boosts, and favourites.
 
 **Inbox** shows account activity such as replies and other notifications. It appears when your signed-in account supports it.
 
@@ -16,13 +16,13 @@ Mawkingbird keeps the places you will use most in the main navigation. On a narr
 
 **Feeds** collects other ways to read, including lists, saved searches, server feeds, collections, and tags.
 
-**RSS** is for reading sites that publish an RSS feed. You can ignore it if you do not use RSS.
-
 **Login** appears while you are looking around without a signed-in account.
+
+Use **Apps** to switch to RSS, YouTube, Fedi Video, or another part of Mawkingbird. The navigation changes with the app.
 
 ## The More menu
 
-**More** holds destinations you may use less often. These include Settings, Likes, Bookmarks, Drafts, Find Friends, and Docs. Other entries appear when their related feature is available.
+Open **More** for **Settings**, **Find Friends**, **Help**, and the menu entry for your bookmarks and history. Open **Even more** for shortcuts to Drafts, Lists, and diagnostics. Some entries depend on the account or features you use.
 
 ## Your account menu
 
@@ -36,4 +36,4 @@ The center of Home contains the writing buttons, feed controls, and posts. Other
 
 Mawkingbird adapts this layout to the width of your screen. If a side area is absent, its important destinations remain available through the main navigation or More menu.
 
-Next: [Understand your Home feed](../reading/home-feed.md).
+[Understand your Home feed](../reading/home-feed.md) or [learn the keyboard shortcuts](keyboard-shortcuts.md).

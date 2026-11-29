@@ -1,10 +1,10 @@
 # Find people to follow
 
-Following someone means their future posts can appear in your Home feed. You can unfollow them later without deleting or blocking their account.
+Follow someone to see their future posts in Home.
 
 Open **More → Find Friends** to see all of Mawkingbird's discovery choices in one place.
 
-The available Starter Kits, collections, and RSS kits are growing catalogs. Their subjects and membership will change over time; the methods in these guides stay the same.
+If you’re starting with a thin Home feed, choose **Open Explore** to find kits, people, hashtags, and a [Feed Checkup](../reading/feed-checkup.md).
 
 ## Start with a starter kit
 
@@ -14,8 +14,6 @@ A starter kit is a suggested group of accounts. It is the easiest choice when yo
 2. Pick a subject that interests you.
 3. Review the accounts in the kit.
 4. Follow the accounts you want.
-
-You are choosing suggestions, not joining a permanent group. You can unfollow any account later.
 
 For a single interest, such as science fiction, math or gardening, the [Mastodon communities by interest](https://mawkingbird.com/communities/) also list the hashtags and servers where that community gathers.
 
@@ -42,8 +40,6 @@ The advanced choices on **Find Friends** can:
 - look for names from your contacts;
 - import a follow list from another account;
 - help you invite people you already know.
-
-You do not need these choices to get started. Starter kits and subject search are usually faster.
 
 ## Anonymous follows
 

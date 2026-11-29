@@ -147,18 +147,13 @@ report remote membership changes.
 
 ## Edit the help docs
 
-Edit Markdown under `docs/` and add new pages to `mkdocs.yml`. From the repository
-root, use Python tooling through uv to preview and validate the same dependencies
-used by Read the Docs:
+Edit Markdown under `docs/` and add new pages to `mkdocs.yml`. From the repository root, test and build the canonical help site:
 
 ```bash
-uv run --no-project --with-requirements docs/requirements.txt mkdocs serve
-uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict
+PYTHONUTF8=1 make help-site-test help-site
 ```
 
-Help is published by Read the Docs. Client assets are published by GitHub Pages;
-they are separate builds. For a documentation-only change, validate the docs
-build and relevant links; there is no need to rebuild the Angular test suite.
+The help build writes static pages to `ui/dist-mockingbird/browser/help`. GitHub Pages serves the canonical copy at mawkingbird.com/help/. Read the Docs serves a second copy from the same Markdown and navigation.
 
 ## Related services and self-hosting
 

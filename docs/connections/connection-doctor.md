@@ -26,19 +26,12 @@ Treat the other results as unreliable. Your browser may be offline, or the netwo
 
 A successful page load does not always mean Mawkingbird can read the service. The result may tell you that a [CORS proxy](cors-proxy.md) is needed.
 
-Do not install an extension that disables browser security checks just to make a connection work. Such an extension can affect unrelated sites you visit, including mail and banking sites.
-
 ## How the check works
 
 Each service is checked in up to three steps:
 
-1. **Reachable.** Do the bytes arrive at all? If not, a firewall, DNS filter,
-   extension or outage is in the way, and a proxy or extension can't fix it. The time
-   shown helps: a refusal comes back in milliseconds, while blocked traffic takes
-   seconds to give up.
-2. **Readable.** Will the service let Mawkingbird read the reply? If not, the service
-   has chosen to block browser apps. Only the service can change that, so Mawkingbird
-   reads it through a [CORS proxy](cors-proxy.md) instead.
+1. **Reachable.** Can the browser contact the service? If this check fails, try the service in a tab to see whether it is down or something is blocking it.
+2. **Readable.** Can Mawkingbird read the reply? A service can open in a tab while its browser permissions prevent Mawkingbird from reading it directly. The result shows when a [CORS proxy](cors-proxy.md) may help.
 3. **Through your proxy.** If you have a proxy, services that fail step 2 are tried
    through it. If the proxy works but the connection still fails, check your API key,
    your credit balance, or a permission you haven't granted yet.
@@ -46,9 +39,7 @@ Each service is checked in up to three steps:
 A browser doesn't tell a web page why a request failed. That's why Connection Doctor
 asks you to open the service in a tab and say what you see.
 
-If the tab shows a "verify you are human" check, your network is fine. The service
-blocks traffic it can't identify, and clearing the check in the tab won't make the
-connection work.
+If the tab shows a “verify you are human” check, your browser reached the service. Mawkingbird’s background request can still be blocked after you finish the check in the tab.
 
 Status-page links go to each service's own status page where it has one. Third-party
 outage sites are often out of date for small services, so some rows have no link.

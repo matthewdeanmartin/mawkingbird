@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(import.meta.dirname, '..');
 export const STARTUP_EXCLUSIONS = [
+  'src/app/platform/storage/storage-registry-notes.ts',
   'src/app/observability/api-docs.generated.ts',
   'src/app/discovery/starter-kits.ts',
   // Feed Builder topic pages: data, copy and shared words load with their page.
@@ -53,7 +54,13 @@ export function summarizeBundle(stats) {
     /** Names of the startup outputs, for other boundary checks. */
     outputs: initial,
     inputs: [...inputs].sort((a, b) => b[1] - a[1]),
-    violations: STARTUP_EXCLUSIONS.filter((name) => inputs.has(name)),
+    violations: [
+      ...STARTUP_EXCLUSIONS.filter((name) => inputs.has(name)),
+      // The default app needs the small mode helper, never Lite's reading UI/cache.
+      ...[...inputs.keys()].filter(
+        (name) => name.startsWith(LITE_SOURCE) && !LITE_STARTUP.has(name),
+      ),
+    ],
   };
 }
 
@@ -172,10 +179,10 @@ async function main() {
   for (const [name, bytes] of summary.inputs.slice(0, 15))
     console.log(`  ${(bytes / 1000).toFixed(2).padStart(8)} kB  ${name}`);
   if (summary.violations.length) {
-    console.error(`Optional collection data entered startup: ${summary.violations.join(', ')}`);
+    console.error(`Optional code or data entered startup: ${summary.violations.join(', ')}`);
     if (args.includes('--check')) process.exitCode = 1;
   } else {
-    console.log('Startup boundary OK: collection snapshots remain lazy.');
+    console.log('Startup boundary OK: optional collections and Lite pages remain lazy.');
   }
   const lite = summarizeLite(JSON.parse(await readFile(filename, 'utf8')));
   if (lite.found) {

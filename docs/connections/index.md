@@ -1,6 +1,6 @@
 # Connections
 
-A connection lets Mawkingbird work with an account or service you already use. You do not need to connect everything. Add only the services that solve a problem for you.
+Connections let Mawkingbird read from or publish to the accounts and services listed below.
 
 Open **Settings → Connections**. Each card says whether it is connected and what it adds.
 
@@ -23,7 +23,7 @@ RSS feeds have their own area under **Settings → RSS feeds**. Subscribing to a
 
 Read the connection card before entering a key or approving access. It tells you what the connection can do and whether it belongs to one signed-in account, all accounts in this browser, or only the current tab.
 
-Use a device and browser profile you trust. If a service lets you limit permissions, grant only the permissions named on Mawkingbird's connection page.
+If the service lets you limit permissions, grant the ones listed on Mawkingbird’s connection page.
 
 ## Disconnect
 

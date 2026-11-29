@@ -1,5 +1,9 @@
 # Video
 
-Choose **Apps → Video** when you want to watch. Open **Posts** for video from the social feed, or **YouTube** for channels you follow as feeds.
+Choose **Apps → Fedi Video** to find videos from social posts or **Apps → YouTube** for channel subscriptions.
 
-To add a channel, [follow it as a video feed](../connections/video-feeds.md). Return to **Video → YouTube** to find its uploads. Use **Queue** to see what’s lined up to watch.
+To add a channel, [follow it as a video feed](../connections/video-feeds.md). Its recent uploads appear under **YouTube → Subscriptions**.
+
+## Line up videos
+
+Choose **Queue** on a video to watch it later. Open **YouTube → Queue** to play a video or change the order using **Move up** and **Move down**. On the Watch page, **Next** starts the first video in the queue and removes the finished one.

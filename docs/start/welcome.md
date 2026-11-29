@@ -1,6 +1,6 @@
 # Welcome to Mawkingbird
 
-Mawkingbird is a place to read and take part in social media. It can show posts from Mastodon, Bluesky, and other sources together, so you do not have to keep checking separate sites.
+Mawkingbird is a browser client for Mastodon and Bluesky. You can read both timelines in one Home feed and publish to either network or both.
 
 You can use Mawkingbird in two ways:
 
@@ -9,11 +9,11 @@ You can use Mawkingbird in two ways:
 
 ## What happens on your first visit
 
-Mawkingbird opens with a small sample of posts behind a welcome box. The sample is only a preview. It does not mean Mawkingbird chose people for you to follow.
+Mawkingbird opens with a preview of public posts behind a welcome box.
 
 Choose **Log in** if you already have a Mastodon or Bluesky account. Choose **Continue without logging in** if you want to explore first.
 
-You can sign in later. Looking around does not lock you into a choice.
+You can sign in later.
 
 ## What you will see
 
@@ -28,7 +28,7 @@ The navigation also gives you places to:
 - write a post;
 - change your settings.
 
-Do not worry about learning every part at once. [Your first ten minutes](first-ten-minutes.md) covers the few things you need to begin.
+[Your first ten minutes](first-ten-minutes.md) takes you from opening the app to writing a post.
 
 ## A note about unfamiliar words
 
