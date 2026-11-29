@@ -3539,6 +3539,7 @@
     "search.webDropped.note.other": "{{engine}}, {{criteria}} ölçütlerine göre filtreleyemiyor. Bu ölçütler kullanılmadı.",
     "search.webDropped.repliesOnly": "yalnızca yanıtlar",
     "search.webDropped.sensitiveOnly": "yalnızca hassas gönderiler",
+    "search.writtenIn": "Gönderi dili",
     "tag.addToBundle": "Pakete ekle",
     "tag.createAndAdd": "Oluştur ve ekle",
     "tag.feature": "Öne çıkar",

@@ -3712,6 +3712,7 @@
     "search.webDropped.note.other": "{{engine}} nevie filtrovať podľa týchto kritérií: {{criteria}}. Filtre sa nepoužili.",
     "search.webDropped.repliesOnly": "iba odpovede",
     "search.webDropped.sensitiveOnly": "iba citlivé príspevky",
+    "search.writtenIn": "Jazyk príspevku",
     "tag.addToBundle": "Pridať do balíka",
     "tag.createAndAdd": "Vytvoriť a pridať",
     "tag.feature": "Zvýrazniť",

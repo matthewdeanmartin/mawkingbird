@@ -2576,6 +2576,7 @@
     "search.webDropped.note.other": "{{engine}} نمی‌تواند بر اساس {{criteria}} پالایش کند. این معیارها کنار گذاشته شدند.",
     "search.webDropped.repliesOnly": "فقط پاسخ‌ها",
     "search.webDropped.sensitiveOnly": "فقط نوشته‌های حساس",
+    "search.writtenIn": "زبان نوشته",
     "tag.createAndAdd": "ساختن و افزودن",
     "tag.featured": "برگزیده",
     "tag.follow": "دنبال‌کردن",

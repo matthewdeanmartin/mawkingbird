@@ -3005,6 +3005,7 @@
     "search.webDropped.note.other": "{{engine}} इन फ़िल्टर का इस्तेमाल नहीं कर सकता: {{criteria}}। इसलिए इन्हें छोड़ दिया गया।",
     "search.webDropped.repliesOnly": "सिर्फ़ जवाब",
     "search.webDropped.sensitiveOnly": "सिर्फ़ संवेदनशील पोस्ट",
+    "search.writtenIn": "पोस्ट की भाषा",
     "tag.addToBundle": "बंडल में जोड़ें",
     "tag.createAndAdd": "बनाएं और जोड़ें",
     "tag.feature": "विशेष बनाएं",

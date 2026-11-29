@@ -2697,6 +2697,7 @@
     "search.webDropped.note.other": "{{engine}} {{criteria}} boʻyicha filtrlay olmaydi. Bu mezonlar chiqarildi.",
     "search.webDropped.repliesOnly": "faqat javoblar",
     "search.webDropped.sensitiveOnly": "faqat nozik postlar",
+    "search.writtenIn": "Post tili",
     "tag.addToBundle": "Toʻplamga qoʻshish",
     "tag.createAndAdd": "Yaratish va qoʻshish",
     "tag.feature": "Ajratib koʻrsatish",

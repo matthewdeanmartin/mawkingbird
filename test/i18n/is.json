@@ -1953,6 +1953,7 @@
     "search.webDropped.note.other": "{{engine}} getur ekki síað eftir {{criteria}}. Þeim var sleppt.",
     "search.webDropped.repliesOnly": "aðeins svör",
     "search.webDropped.sensitiveOnly": "aðeins viðkvæmar færslur",
+    "search.writtenIn": "Tungumál færslu",
     "tag.follow": "Fylgja",
     "tag.following": "Fylgi",
     "tag.loading": "Hleð…",

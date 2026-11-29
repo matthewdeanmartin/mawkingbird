@@ -2402,6 +2402,7 @@
     "search.webDropped.note.other": "{{engine}}، {{criteria}} کے حساب سے فلٹر نہیں کر سکتا، اس لیے یہ شرائط ہٹا دی گئیں۔",
     "search.webDropped.repliesOnly": "صرف جوابات",
     "search.webDropped.sensitiveOnly": "صرف حساس پوسٹس",
+    "search.writtenIn": "پوسٹ کی زبان",
     "tag.follow": "فالو کریں",
     "tag.following": "جنہیں فالو کرتے ہیں",
     "tag.loading": "لوڈ ہو رہا ہے…",

@@ -2070,6 +2070,7 @@
     "search.webDropped.note.other": "{{engine}} ei voi suodattaa ehdoilla {{criteria}}, joten ne jätettiin pois.",
     "search.webDropped.repliesOnly": "vain vastaukset",
     "search.webDropped.sensitiveOnly": "vain arkaluonteiset julkaisut",
+    "search.writtenIn": "Julkaisun kieli",
     "tag.follow": "Seuraa",
     "tag.loading": "Ladataan…",
     "tag.loadMore": "Lataa lisää",

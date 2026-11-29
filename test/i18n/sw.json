@@ -2697,6 +2697,7 @@
     "search.webDropped.note.other": "{{engine}} haiwezi kuchuja kwa vigezo hivi, kwa hiyo vimeondolewa: {{criteria}}",
     "search.webDropped.repliesOnly": "majibu pekee",
     "search.webDropped.sensitiveOnly": "machapisho yenye maudhui nyeti pekee",
+    "search.writtenIn": "Lugha ya chapisho",
     "tag.addToBundle": "Ongeza kwenye kifurushi",
     "tag.createAndAdd": "Unda na uongeze",
     "tag.feature": "Angazia",

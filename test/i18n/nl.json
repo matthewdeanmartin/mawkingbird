@@ -3539,6 +3539,7 @@
     "search.webDropped.note.other": "{{engine}} kan niet filteren op {{criteria}}, dus die filters zijn weggelaten.",
     "search.webDropped.repliesOnly": "alleen antwoorden",
     "search.webDropped.sensitiveOnly": "alleen gevoelige berichten",
+    "search.writtenIn": "Geschreven in",
     "tag.addToBundle": "Aan pakket toevoegen",
     "tag.createAndAdd": "Maken en toevoegen",
     "tag.feature": "Uitlichten",

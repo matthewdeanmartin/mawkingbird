@@ -2118,6 +2118,7 @@
     "search.webDropped.note.other": "Hindi makapag-filter ang {{engine}} ayon sa {{criteria}}, kaya hindi isinama ang mga ito.",
     "search.webDropped.repliesOnly": "mga sagot lang",
     "search.webDropped.sensitiveOnly": "sensitibong post lang",
+    "search.writtenIn": "Wika ng post",
     "tag.loading": "Naglo-load…",
     "tag.loadMore": "Mag-load pa",
     "tag.retry": "Subukan ulit",

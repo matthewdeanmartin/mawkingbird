@@ -3712,6 +3712,7 @@
     "search.webDropped.note.other": "{{engine}} no pot filtrar per {{criteria}}, així que s’han omès.",
     "search.webDropped.repliesOnly": "només respostes",
     "search.webDropped.sensitiveOnly": "només publicacions sensibles",
+    "search.writtenIn": "Idioma de la publicació",
     "tag.addToBundle": "Afegeix al paquet",
     "tag.createAndAdd": "Crea i afegeix",
     "tag.feature": "Destaca",

@@ -2076,6 +2076,7 @@
     "search.webDropped.note.other": "{{engine}} kan ikke filtrere etter {{criteria}}, så filtrene ble utelatt.",
     "search.webDropped.repliesOnly": "bare svar",
     "search.webDropped.sensitiveOnly": "bare sensitive innlegg",
+    "search.writtenIn": "Skrevet på",
     "tag.follow": "Følg",
     "tag.loading": "Laster …",
     "tag.loadMore": "Last inn flere",

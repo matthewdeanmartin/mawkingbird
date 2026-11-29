@@ -3539,6 +3539,7 @@
     "search.webDropped.note.other": "{{engine}} không thể lọc theo {{criteria}} nên các tiêu chí này đã bị bỏ qua.",
     "search.webDropped.repliesOnly": "chỉ câu trả lời",
     "search.webDropped.sensitiveOnly": "chỉ bài nhạy cảm",
+    "search.writtenIn": "Ngôn ngữ bài viết",
     "tag.addToBundle": "Thêm vào bộ",
     "tag.createAndAdd": "Tạo &amp; thêm",
     "tag.feature": "Đưa lên nổi bật",
