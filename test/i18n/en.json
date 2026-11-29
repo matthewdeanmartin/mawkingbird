@@ -9197,6 +9197,7 @@
     "nav.trustCwSensitive": "Trust: CW/Sensitive",
     "nav.wellness": "Wellness",
     "nav.writing": "Writing",
+    "network.damaged": "Network requests are paused. Choose a connection and save it to resume.",
     "network.direct": "Connecting directly.",
     "network.error": "Couldn't save: {{message}}",
     "network.failure": "If the proxy can't be reached, connections fail. The app never falls back to connecting directly.",
