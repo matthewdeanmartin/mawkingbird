@@ -2141,6 +2141,28 @@ describe('StatusCard', () => {
     expect(element.querySelector('.inline-compose .preview')).toBeNull();
   });
 
+  it('keeps inline replies to a direct post private and includes its other recipients', () => {
+    const f = setUp(
+      makeStatus({
+        visibility: 'direct',
+        mentions: [
+          {
+            id: '33',
+            acct: 'charlie',
+            username: 'charlie',
+            url: 'https://example.social/@charlie',
+          },
+        ],
+      }),
+    );
+    internals(f).replying.set(true);
+    f.detectChanges();
+    const compose = f.debugElement.query(By.directive(Compose)).componentInstance as Compose;
+    expect(compose.lockVisibility()).toBe(true);
+    expect(compose.initialVisibility()).toBe('direct');
+    expect(compose.initialText()).toContain('@charlie ');
+  });
+
   it('toggleReply: flips replying and collapses any open quote composer', () => {
     const f = setUp();
     internals(f).quoting.set(true);
@@ -3333,14 +3355,16 @@ describe('StatusCard', () => {
     expect(internals(f).lightboxIndex()).toBe(1);
   });
 
-  it('mounts the lightbox only after an image is opened', () => {
+  it('mounts the lightbox only after an image is opened', async () => {
     const f = setUp(makeStatus({ media_attachments: [makeMedia('a')] }));
     expect((f.nativeElement as HTMLElement).querySelector('app-lightbox')).toBeNull();
 
     internals(f).lightboxIndex.set(0);
     f.detectChanges();
-
-    expect((f.nativeElement as HTMLElement).querySelector('app-lightbox')).not.toBeNull();
+    await vi.waitFor(() => {
+      f.detectChanges();
+      expect((f.nativeElement as HTMLElement).querySelector('app-lightbox')).not.toBeNull();
+    });
   });
 
   it('shows a "Boosted" label only while the status is reblogged', () => {

@@ -28,6 +28,7 @@ import { FormsModule } from '@angular/forms';
 import { Api } from '../../platform/api/api';
 import { Auth } from '../../platform/session/auth';
 import { ClientPrefs } from '../../platform/storage/client-prefs';
+import { sameDirectAudience } from './direct-audience';
 import { Compose } from '../compose/compose';
 import { HumanTimePipe } from '../../i18n/human-time.pipe';
 import { ReportDialog } from '../../moderation/report-dialog/report-dialog';
@@ -641,12 +642,12 @@ export class Conversations implements OnInit, OnDestroy {
   /** Context is a reply graph, not a recipient boundary. Never import a different DM audience. */
   private belongsToChat(status: Status, chat: Chat): boolean {
     if (chat.kind !== 'private') return status.visibility !== 'direct';
-    if (status.visibility !== 'direct') return false;
     const me = this.auth.account()?.id;
-    const audience = new Set([status.account.id, ...(status.mentions ?? []).map((m) => m.id)]);
-    audience.delete(me ?? '');
-    const expected = new Set(chat.accounts.map((a) => a.id).filter((id) => id !== me));
-    return audience.size === expected.size && [...audience].every((id) => expected.has(id));
+    return sameDirectAudience(
+      status,
+      me,
+      new Set(chat.accounts.map((a) => a.id).filter((id) => id !== me)),
+    );
   }
 
   private openPrivateChat(accounts: Account[]): void {

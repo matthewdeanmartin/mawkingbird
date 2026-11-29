@@ -5,6 +5,9 @@ import {
   computed,
   effect,
   inject,
+  input,
+  output,
+  Injectable,
   linkedSignal,
   signal,
   untracked,
@@ -19,6 +22,14 @@ import { serializeMastodonQuery } from '../discovery/search/mastodon-query-seria
 import { UiLocale } from '../i18n/locale';
 import { MS_ID, postLanguage } from '../language/account-language';
 import { languageName } from '../language/language-catalog';
+import { LiteChatEditor } from './lite-chat-editor';
+import { LiteIdentity } from './lite-identity';
+import {
+  directParticipants,
+  sameDirectAudience,
+} from '../publishing/conversations/direct-audience';
+import { Auth } from '../platform/session/auth';
+import { LiteProfileActions } from './lite-profile-actions';
 import { KnownLanguages } from '../language/trend-language-filter';
 import { qualifiedHandle } from '../accounts/account-handle';
 import { accountProfilePath, parseAccountRoute } from '../accounts/account-route';
@@ -27,6 +38,7 @@ import { Api } from '../platform/api/api';
 import {
   Account,
   Context,
+  Conversation,
   MastodonNotification,
   SearchResults,
   Status,
@@ -41,6 +53,8 @@ import { keepPlace } from './lite-place';
 import { LiteStatus } from './lite-status';
 import { LiteStore, PageLoader, STALE_MS, ValueOptions, ValueState, byLastId } from './lite-store';
 
+// i18n lite.request.approved: Follow request approved.
+// i18n lite.request.denied: Follow request declined.
 // i18n lite.noLists: You have no lists.
 // i18n lite.searchLabel: Search posts, people and hashtags
 // i18n lite.searchButton: Search
@@ -263,6 +277,36 @@ export class LiteLists {
   }
 }
 
+@Injectable({ providedIn: 'root' })
+class LiteFollowRequests {
+  private readonly auth = inject(Auth);
+  private readonly api = inject(Api);
+  readonly decisions = linkedSignal<
+    string,
+    Record<string, 'approved' | 'denied' | 'pending' | 'failed'>
+  >({
+    source: () => this.auth.identityKey(),
+    computation: () => ({}),
+  });
+  decide(n: MastodonNotification, approve: boolean): void {
+    const owner = this.auth.identityKey();
+    const previous = this.decisions()[n.id];
+    if ((previous && previous !== 'failed') || !this.auth.matchesStoredAccount()) return;
+    this.decisions.update((all) => ({ ...all, [n.id]: 'pending' }));
+    const request = approve
+      ? this.api.authorizeFollowRequest(n.account.id)
+      : this.api.rejectFollowRequest(n.account.id);
+    const finish = (state: 'approved' | 'denied' | 'failed') => {
+      if (this.auth.identityKey() === owner && this.auth.matchesStoredAccount())
+        this.decisions.update((all) => ({ ...all, [n.id]: state }));
+    };
+    request.subscribe({
+      next: () => finish(approve ? 'approved' : 'denied'),
+      error: () => finish('failed'),
+    });
+  }
+}
+
 /**
  * Notifications as one line each, with the post underneath when there is one.
  * No grouping, no relationship lookups, no extra requests per row.
@@ -291,10 +335,45 @@ export class LiteLists {
             }}</a>
           </p>
         }
+        @if (n.type === 'follow_request') {
+          @let result = decisions()[n.id];
+          @if (result === 'approved' || result === 'denied') {
+            <p role="status">
+              {{
+                (result === 'approved' ? 'lite.request.approved' : 'lite.request.denied')
+                  | transloco
+              }}
+            </p>
+          } @else {
+            <button mbButton [disabled]="result === 'pending'" (click)="decide(n, true)">
+              {{ 'pages.notifications.requests.approve' | transloco }}
+            </button>
+            <button
+              mbButton
+              variant="link"
+              [disabled]="result === 'pending'"
+              (click)="decide(n, false)"
+            >
+              {{ 'pages.notifications.requests.deny' | transloco }}
+            </button>
+            @if (result === 'failed') {
+              <p role="alert">{{ 'pages.notifications.requests.error' | transloco }}</p>
+            }
+          }
+        }
+        @if (n.type === 'mention' && n.status) {
+          <a [routerLink]="['/m/statuses', n.status.id]">{{
+            'trackResult.openThread' | transloco
+          }}</a>
+        }
         @if (n.status) {
           <app-status-card [status]="n.status" filterContext="notifications" />
         }
       </section>
+    } @empty {
+      @if (s.loadedAt !== null && !s.loading && !s.failed) {
+        <p class="lite-intro">{{ 'pages.notifications.empty' | transloco }}</p>
+      }
     }
     @if (s.items.length && !s.failed && !s.refreshing) {
       @if (s.loading) {
@@ -318,6 +397,11 @@ export class LiteLists {
   `,
 })
 export class LiteNotifications {
+  private readonly requests = inject(LiteFollowRequests);
+  protected readonly decisions = this.requests.decisions;
+  protected decide(n: MastodonNotification, approve: boolean): void {
+    this.requests.decide(n, approve);
+  }
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
   private readonly loader: PageLoader<MastodonNotification> = (cursor) =>
@@ -433,7 +517,7 @@ export class LiteThread {
 /** A profile: who it is, and their posts. Pinned posts, media walls and analytics stay in the full app. */
 @Component({
   selector: 'app-lite-profile',
-  imports: [LiteFeed, LiteStatus, TranslocoPipe],
+  imports: [LiteFeed, LiteStatus, LiteProfileActions, TranslocoPipe],
   template: `@let s = profile()();
     <app-lite-status
       [loading]="s.loading && !s.value"
@@ -446,6 +530,12 @@ export class LiteThread {
       <header class="lite-profile">
         <h1 class="lite-title">{{ a.display_name || a.username }}</h1>
         <p class="muted">&#64;{{ a.acct }}</p>
+        @if (a.note) {
+          <div class="lite-bio" [innerHTML]="a.note"></div>
+        }
+        @for (subject of [a]; track subject.id) {
+          <app-lite-profile-actions [account]="subject" />
+        }
         <p class="muted">
           {{ 'lite.posts.count' | transloco: { count: a.statuses_count } }} ·
           {{ 'lite.followers' | transloco: { count: a.followers_count } }}
@@ -462,6 +552,10 @@ export class LiteThread {
     }`,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
+    .lite-bio {
+      margin-inline: 16px;
+      overflow-wrap: anywhere;
+    }
     .lite-profile p {
       margin: 0 16px 6px;
     }
@@ -733,45 +827,157 @@ export class LiteSearch {
   }
 }
 
-/** Direct messages: each conversation's latest post, newest first. Replies happen on the card. */
 @Component({
-  selector: 'app-lite-conversations',
-  imports: [LiteNewPill, LiteStatus, MbButton, StatusCard, TranslocoPipe],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  template: `<h1 class="lite-title">{{ 'shell.nav.chat' | transloco }}</h1>
-    @let s = held();
+  selector: 'app-lite-private-thread',
+  imports: [LiteStatus, LiteChatEditor, StatusCard, TranslocoPipe],
+  template: `@let focus = anchor()();
+    @let ctx = context()();
     <app-lite-status
-      [loading]="s.loading"
-      [refreshing]="s.refreshing"
-      [failed]="s.failed"
-      [hasContent]="s.items.length > 0"
-      [loadedAt]="s.loadedAt"
+      [loading]="focus.loading || ctx.loading"
+      [failed]="focus.failed || ctx.failed"
+      [hasContent]="!!focus.value"
       (retry)="retry()"
     />
-    <app-lite-new-pill [count]="s.incoming.length" (show)="place.showIncoming()" />
-    @for (c of s.items; track c.id) {
-      @if (c.last_status) {
-        <app-status-card
-          [attr.data-lite-item]="c.id"
-          [status]="c.last_status"
-          filterContext="thread"
-        />
+    @if (anchorPost(); as p) {
+      @for (post of messages(); track post.id) {
+        <app-status-card [status]="post" filterContext="thread" />
       }
-    }
-    @if (s.items.length && !s.failed && !s.refreshing) {
-      @if (s.loading) {
-        <app-lite-status [loading]="true" />
-      } @else if (!s.done) {
-        <button mbButton variant="outline" type="button" class="lite-more" (click)="more()">
-          {{ 'lite.feed.more' | transloco }}
-        </button>
+      <app-lite-chat-editor [replyId]="p.id" [recipients]="handles()" (sent)="sent.emit($event)" />
+    } @else if (!focus.loading) {
+      <p>{{ 'lite.notFound' | transloco }}</p>
+    }`,
+})
+export class LitePrivateThread {
+  readonly id = input.required<string>();
+  readonly seed = input<Status | null>(null);
+  readonly sent = output<Status>();
+  private readonly api = inject(Api);
+  private readonly identity = inject(LiteIdentity);
+  private readonly store = inject(LiteStore);
+  private readonly fetchPost = (key: string) =>
+    this.api.getStatus(key.slice('chat-status:'.length));
+  private readonly fetchContext = (key: string) =>
+    this.api.getContext(key.slice('chat-context:'.length));
+  protected readonly anchor = heldValue(
+    computed(() => 'chat-status:' + this.id()),
+    this.fetchPost,
+    () => ({ seed: this.seed() }),
+  );
+  protected readonly context = heldValue(
+    computed(() => 'chat-context:' + this.id()),
+    this.fetchContext,
+  );
+  protected readonly anchorPost = computed(() => {
+    const p = this.anchor()().value;
+    return this.identity.account() && p?.visibility === 'direct' ? p : null;
+  });
+  private readonly participants = computed(() => {
+    const p = this.anchorPost();
+    return p ? directParticipants(p, this.identity.account()?.id) : new Map<string, string>();
+  });
+  protected readonly handles = computed(() => [...this.participants().values()]);
+  protected readonly messages = computed(() => {
+    const focus = this.anchorPost();
+    if (!focus) return [];
+    const c = this.context()().value;
+    const audience = new Set(this.participants().keys());
+    return [...(c?.ancestors ?? []), focus, ...(c?.descendants ?? [])].filter((p) =>
+      sameDirectAudience(p, this.identity.account()?.id, audience),
+    );
+  });
+  protected retry(): void {
+    this.store.fetchValue(this.anchor(), () => this.api.getStatus(this.id()));
+    this.store.fetchValue(this.context(), () => this.api.getContext(this.id()));
+  }
+}
+
+/** Chat opens on the latest direct message and keeps its audience throughout the thread. */
+@Component({
+  selector: 'app-lite-conversations',
+  imports: [
+    LiteNewPill,
+    LiteStatus,
+    LitePrivateThread,
+    LiteChatEditor,
+    RouterLink,
+    MbButton,
+    StatusCard,
+    TranslocoPipe,
+  ],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: `<h1 class="lite-title">{{ 'shell.nav.chat' | transloco }}</h1>
+    @if (message()) {
+      @for (id of [message()]; track id) {
+        <app-lite-private-thread [id]="id" [seed]="seed()" (sent)="sent($event)" />
+      }
+    } @else if (creating()) {
+      <app-lite-chat-editor (sent)="sent($event)" />
+    } @else {
+      <a mbButton routerLink="/m/conversations" [queryParams]="{ new: 1 }">{{
+        'lite.chat.new' | transloco
+      }}</a>
+      @let s = held();
+      <app-lite-status
+        [loading]="s.loading"
+        [refreshing]="s.refreshing"
+        [failed]="s.failed"
+        [hasContent]="s.items.length > 0"
+        [loadedAt]="s.loadedAt"
+        (retry)="retry()"
+      />
+      <app-lite-new-pill [count]="s.incoming.length" (show)="place.showIncoming()" />
+      @for (c of s.items; track c.id) {
+        @if (c.last_status) {
+          <a routerLink="/m/conversations" [queryParams]="{ message: c.last_status.id }"
+            >{{ 'lite.chat.open' | transloco }}
+            @for (a of c.accounts; track a.id) {
+              <bdi> · &#64;{{ a.acct }}</bdi>
+            }
+          </a>
+          <app-status-card
+            [attr.data-lite-item]="c.id"
+            [status]="c.last_status"
+            filterContext="thread"
+          />
+        }
+      }
+      @if (!s.items.length && s.loadedAt !== null && !s.loading && !s.failed) {
+        <p class="lite-intro">{{ 'lite.chat.empty' | transloco }}</p>
+      }
+      @if (s.items.length && !s.failed && !s.refreshing) {
+        @if (s.loading) {
+          <app-lite-status [loading]="true" />
+        } @else if (!s.done) {
+          <button mbButton variant="outline" type="button" class="lite-more" (click)="more()">
+            {{ 'lite.feed.more' | transloco }}
+          </button>
+        }
       }
     }`,
 })
 export class LiteConversations {
+  protected readonly message = queryParam('message');
+  protected readonly creating = queryParam('new');
+  private readonly router = inject(Router);
+  private readonly justSent = signal<Status | null>(null);
+  protected readonly seed = computed(() => {
+    const id = this.message();
+    const sent = this.justSent();
+    return sent?.id === id
+      ? sent
+      : (this.held().items.find((c) => c.last_status?.id === id)?.last_status ?? null);
+  });
+  protected sent(post: Status): void {
+    this.justSent.set(post);
+    this.store.reload(this.state, this.loader);
+    void this.router.navigate(['/m/conversations'], {
+      queryParams: { message: post.id },
+      replaceUrl: true,
+    });
+  }
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
-  private readonly loader: PageLoader<{ id: string; last_status: Status | null }> = (cursor) =>
+  private readonly loader: PageLoader<Conversation> = (cursor) =>
     this.api.conversations(cursor, PAGE).pipe(map(byLastId));
   private readonly state = this.store.pagedState('conversations', this.loader);
   protected readonly held = computed(() => this.state());

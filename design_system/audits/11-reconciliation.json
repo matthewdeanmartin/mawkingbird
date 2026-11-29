@@ -3611,9 +3611,19 @@
       "nextStep": "Lite timeline list: shared StatusCard for posts, MbButton (Load more outline, Try again link) and MbNotice for failures. The nativeButtons findings are those mbButton hosts."
     },
     {
+      "file": "ui/src/app/lite/lite-chat-editor.ts",
+      "disposition": "adopted scope",
+      "nextStep": "A labelled handle field and shared Button open the shared Composer. The sender, recipients and private audience are shown above the editor."
+    },
+    {
+      "file": "ui/src/app/lite/lite-profile-actions.ts",
+      "disposition": "adopted scope",
+      "nextStep": "Shared Buttons handle follow, account-scoped private follow, mute, block, confirmation and retry. Relationship failures have a row-level alert."
+    },
+    {
       "file": "ui/src/app/lite/lite-pages.ts",
       "disposition": "adopted scope",
-      "nextStep": "Lite pages reuse StatusCard and MbButton. Search pairs a labelled input with a native original-language select and a separate loaded-post facet select."
+      "nextStep": "Lite pages reuse StatusCard and MbButton. Search pairs a labelled input with a native original-language select and a separate loaded-post facet select. Inbox provides follow-request actions and links to threads. Chat links each conversation and opens the shared private editor."
     },
     {
       "file": "ui/src/app/lite/lite-media.ts",

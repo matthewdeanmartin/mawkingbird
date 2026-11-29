@@ -1385,6 +1385,7 @@ export class Compose implements OnDestroy {
   );
   protected showTargetPicker = computed(
     () =>
+      !(this.chatMode() && this.lockVisibility() && this.initialVisibility() === 'direct') &&
       !this.inReplyToId() &&
       !this.quotedStatusId() &&
       !this.blueskyReplyRef() &&

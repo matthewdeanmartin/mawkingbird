@@ -31614,5 +31614,53 @@
   "pages.search.writtenIn": {
     "source": "353c695d16981d4c55169b164359e5932567643020bed99a43c0b4748c9530ae",
     "translation": "fe7e6e869f6d7b6622ed0acbbcc5281534c99a14c75f014532648d041bfa2526"
+  },
+  "lite.chat.empty": {
+    "source": "0ccc4a5192183578ee2c477624bc2cee778d179fc6cf97429de809eef508dbf3",
+    "translation": "fae9c37cf6771953434985f67ce31c1e7d9e55c1380bd4c02a14444a1a15d7ac"
+  },
+  "lite.chat.new": {
+    "source": "8d2fbe38673bd56bfcbdba5c54684bc2807e679498c53656a69cbc504e44f907",
+    "translation": "9850c3c65fc33a859e012ce2cd9a545baf84695046c8bb3a56c0a8a8553ec36d"
+  },
+  "lite.chat.open": {
+    "source": "76f5d213950f5f74b01247600edbe40520bcf9e92e2914f9ff8dc0d3a8834a02",
+    "translation": "487aa79a4fe0dcc971a186a8d3941d5316abfdab4fa28211a3e013a755fcb981"
+  },
+  "lite.chat.sender": {
+    "source": "2d97119112ac09ba938e765d530e302308feed0ba4727a8d3e38529cb3d54a97",
+    "translation": "b6a53c3cb32b1cb3fded4281187beafaf3c176191327d1ec1693c8b0fb8e1172"
+  },
+  "lite.chat.recipients": {
+    "source": "f27a29a4c65e4eae9634e42b9a6354cb18780c0b6e92057c590e804cbe12b214",
+    "translation": "d91ec882b1a7ffd2fb45c4abfc3634db404ccb769dbb57edd0ad9f94a1a152bc"
+  },
+  "lite.chat.invalid": {
+    "source": "f33ad333558aaae25ce075060dd8d4fd6d9703b6571ad6c083407242e8cfc2aa",
+    "translation": "70d60c8c374f273059504ff16f387985aaec7fb2444209bfc38d96bc365eeda1"
+  },
+  "lite.chat.lookupFailed": {
+    "source": "a4e562924a7a6b4bcc6743d05f8b9073b10f741f4b62204ce8fee5fb5299b549",
+    "translation": "233bfe7a8a4625db556c28e7127de256542612527a07a3c815b8fc74540e59d7"
+  },
+  "lite.profile.confirmMute": {
+    "source": "afc1bffda9b84cd63c2e53594c1defefdd09a307237f5f51934577e3205627bf",
+    "translation": "d072796f900b75a54bb7104865dba72ae3872319602244bc64fc8136a7f06d74"
+  },
+  "lite.profile.relationshipFailed": {
+    "source": "67beb16150672b8ad0dea8b4e5f667903f21d9bcbc1b41e777a11195b4aac2c1",
+    "translation": "83f0e6eaff54e2ee60ce607ef6263cd5a161039496dabc4a617866111798e0ac"
+  },
+  "lite.profile.failed": {
+    "source": "5a6b48f4cbe0911bb1daea9320ec0d951a05cebf60a372611d9151b78a95a1a5",
+    "translation": "b153fe5ffbf0fa824dad54f271f3f198aa89bd9d2133ced21e021b9b195eca9d"
+  },
+  "lite.request.approved": {
+    "source": "c1b6af46c97bc8dc6ad46e9c5309ba894ed523d9112721d0046d7b3dc122d029",
+    "translation": "d44fab7a42e42eb43c5d1ee01babc875bcfcdf07692a11fb677a6598fbf5340e"
+  },
+  "lite.request.denied": {
+    "source": "05f22a66e1163c3d0aeff66b5907cde4596a6b19242e6d287573ea00b1a100a2",
+    "translation": "9424faabce73d1459fdadaa1d913f07575e7effbb9d4b00b2853c0c97e505e04"
   }
 }

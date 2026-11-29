@@ -27,8 +27,16 @@ foreach ($version in (@($hashes.Keys) + '0.4.0')) {
     $setup = Start-Process -FilePath $installer -ArgumentList "/S /D=$installDir" -Wait -PassThru -WindowStyle Hidden
     if ($setup.ExitCode -ne 0) { throw "Installer $version exited with $($setup.ExitCode)" }
     if ((Get-Item -LiteralPath $exe).VersionInfo.ProductVersion -ne $version) { throw "Expected embedded version $version" }
+    Write-Host "Installed and verified Mawkingbird $version. Checking its WebView2 profile."
     node .github/scripts/test-native-upgrade-profile.mjs $exe $version $archive
-    if ($LASTEXITCODE) { throw "Profile check failed on $version" }
+    if ($LASTEXITCODE) {
+        $runtimeKey = 'Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+        foreach ($key in "HKLM:\SOFTWARE\WOW6432Node\$runtimeKey", "HKCU:\Software\$runtimeKey") {
+            $runtime = Get-ItemPropertyValue -LiteralPath $key -Name pv -ErrorAction SilentlyContinue
+            if ($runtime) { Write-Host "WebView2 runtime $runtime at $key" }
+        }
+        throw "Profile check failed on $version"
+    }
     if ($version -eq '0.4.0') {
         node .github/scripts/test-native-upgrade-profile.mjs $exe $version $archive --reopen
         if ($LASTEXITCODE) { throw 'Candidate profile failed after restart' }

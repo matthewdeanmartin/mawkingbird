@@ -16,6 +16,8 @@ const mime = {
 };
 let server;
 let base;
+let buildPath;
+let actionFixture;
 let failContext = false;
 let translationFixture = false;
 let newest = 60;
@@ -80,7 +82,8 @@ function post(id, owner = account) {
 }
 
 test.beforeAll(async () => {
-  await stat(path.join(root, 'index.html')); // Fail clearly if the production build is missing.
+  const html = await readFile(path.join(root, 'index.html'), 'utf8');
+  buildPath = html.match(/<base href="(\/[^"]*)"/)?.[1] ?? '/';
   server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
     requests.push(url.pathname + url.search);
@@ -95,6 +98,11 @@ test.beforeAll(async () => {
         ? otherAccount
         : account;
       res.setHeader('Content-Type', 'application/json');
+      const action = await actionFixture?.(req, url);
+      if (action !== undefined) {
+        res.end(JSON.stringify(action));
+        return;
+      }
       let body = [];
       if (url.pathname.endsWith('/verify_credentials') || url.pathname === '/api/v1/accounts/1') {
         body = { ...owner, url: `${base}/@${owner.username}` };
@@ -158,7 +166,8 @@ test.beforeAll(async () => {
       return;
     }
     try {
-      let file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
+      const pathname = url.pathname.startsWith(buildPath) ? '/' + url.pathname.slice(buildPath.length) : url.pathname;
+      let file = path.resolve(root, '.' + decodeURIComponent(pathname));
       if (!file.startsWith(root + path.sep)) file = path.join(root, 'index.html');
       try {
         if (!(await stat(file)).isFile()) file = path.join(root, 'index.html');
@@ -179,6 +188,7 @@ test.afterAll(async () => {
   if (server) await new Promise((resolve) => server.close(resolve));
 });
 test.beforeEach(async ({ page, context }) => {
+  actionFixture = undefined;
   failContext = false;
   translationFixture = false;
   newest = 60;
@@ -229,6 +239,61 @@ test('Lite Settings changes the interface language and Back restores the origina
   await expect(facet).toHaveValue('es');
   await expect(page.locator('.lite-search input')).toHaveValue('aves');
   await expect(page.locator('app-lite-search app-status-card')).toContainText('🦜');
+});
+
+test('phone profile, Inbox and private Chat work through the production entry point', async ({page}) => {
+  const other = {...otherAccount, url: base + '/@other', note:'<p>Community librarian</p>', locked:true};
+  const relationship = {id:other.id,following:false,requested:false,followed_by:false,muting:false,blocking:false};
+  let submitted;
+  let approved = false;
+  const dm = {...post(100, account), visibility:'direct', content:'<p>@other موعد المكتبة</p>', mentions:[{id:other.id, acct:other.acct, username:other.username, url:other.url}]};
+  actionFixture = async (req, url) => {
+    switch (url.pathname) {
+      case '/api/v1/accounts/2': return other;
+      case '/api/v1/accounts/relationships': return [relationship];
+      case '/api/v1/accounts/2/follow': relationship.requested = true; return relationship;
+      case '/api/v1/notifications': return approved ? [] : [{id:'99',type:'follow_request',account:other,created_at:dm.created_at}];
+      case '/api/v1/follow_requests/2/authorize': approved = true; return relationship;
+      case '/api/v2/search': return {accounts:[other],statuses:[],hashtags:[]};
+      case '/api/v1/statuses':
+        if (req.method !== 'POST') return undefined;
+        { const chunks = []; for await (const part of req) chunks.push(part);
+          submitted = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+        return dm;
+      case '/api/v1/statuses/100': return dm;
+      case '/api/v1/statuses/100/context': return {ancestors:[],descendants:[]};
+      default: return undefined;
+    }
+  };
+  const lite = base + buildPath + 'm/';
+  await page.goto(lite + 'search?q=library');
+  await page.locator('app-lite-search a').filter({hasText:'Other Reader'}).click();
+  await expect(page.locator('app-lite-profile')).toContainText('Community librarian');
+  await page.getByRole('button',{name:'Follow',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Requested',exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('input[name="q"]')).toHaveValue('library');
+  await page.locator('a[href$="/m/notifications"]').first().click();
+  await page.getByRole('button',{name:'Approve',exact:true}).click();
+  await expect(page.locator('.lite-notification')).toContainText('Follow request approved.');
+  expect(approved).toBe(true);
+  await page.locator('header a[href$="/m/settings"]').click();
+  await page.locator('app-locale-picker .language-trigger').click();
+  await page.locator('app-locale-picker button[data-value="ar"]').click();
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await page.locator('a[href$="/m/conversations"]').first().click();
+  await expect(page.locator('app-lite-conversations')).toContainText('لا توجد محادثات بعد.');
+  await page.getByRole('link',{name:'رسالة جديدة'}).click();
+  const chat = page.locator('app-lite-chat-editor');
+  await chat.locator('form input').fill('@other');
+  await chat.locator('form button').click();
+  await expect(chat).toContainText('إلى @other');
+  await expect(chat).toContainText('الإرسال باسم @reader');
+  await chat.locator('textarea').fill('@other موعد المكتبة');
+  await chat.locator('button.compose-submit').click();
+  await expect(page).toHaveURL(/message=100/);
+  expect(submitted).toMatchObject({visibility:'direct',status:'@other موعد المكتبة'});
+  await expect(page.locator('app-lite-private-thread app-status-card')).toContainText('موعد المكتبة');
 });
 
 test('Lite Home translates on view and keeps the original when the translator fails', async ({
@@ -308,6 +373,7 @@ test('reading a thread keeps its replies after a failed refresh', async ({ page 
   await page.getByRole('button', { name: 'Refresh', exact: true }).click();
   await expect(page.locator('app-lite-thread [role="alert"]')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('app-lite-thread app-status-card')).toHaveCount(3);
+  actionFixture = undefined;
   failContext = false;
   await page.getByRole('button', { name: 'Try again', exact: true }).click();
   await expect(page.locator('app-lite-thread [role="alert"]')).toHaveCount(0);

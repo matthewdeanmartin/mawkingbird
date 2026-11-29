@@ -7,14 +7,23 @@ import {
 } from '@angular/common/http/testing';
 import { Type } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { READ_CACHE_STORE, MemoryReadCacheStore, ReadCache } from '../platform/offline/read-cache';
 import { accountScopeSuffix } from '../platform/session/account-scope';
 import { LiteStore } from './lite-store';
 import { Auth } from '../platform/session/auth';
-import { LiteHome, LiteNotifications, LiteProfile, LiteSearch, LiteThread } from './lite-pages';
+import { LiteChatEditor } from './lite-chat-editor';
+import { Compose } from '../publishing/compose/compose';
+import {
+  LiteHome,
+  LiteConversations,
+  LiteNotifications,
+  LiteProfile,
+  LiteSearch,
+  LiteThread,
+} from './lite-pages';
 import { LitePrefs } from './lite-prefs';
 import { LiteSettings } from './lite-settings';
 import { LiteAccounts } from './lite-accounts';
@@ -306,6 +315,56 @@ describe('Lite pages', () => {
     await request((r) => r.url === '/api/v1/accounts/42/statuses');
   });
 
+  it('reads a bio, requests a locked account and keeps failed blocks recoverable', async () => {
+    TestBed.inject(Auth).setAccount(status('me', '', '1').account);
+    params.next(convertToParamMap({ id: '42' }));
+    const f = render(LiteProfile);
+    (await request('/api/v1/accounts/42')).flush({
+      ...status('9', '', '42').account,
+      locked: true,
+      note: '<p>Community librarian</p>',
+    });
+    f.detectChanges();
+    const r = {
+      id: '42',
+      following: false,
+      followed_by: false,
+      requested: false,
+      blocking: false,
+      muting: false,
+    };
+    (await request((req) => req.url.endsWith('/relationships'))).flush([r]);
+    const button = (pattern: RegExp) => {
+      f.detectChanges();
+      const found = [
+        ...(f.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>(
+          'app-lite-profile-actions button',
+        ),
+      ].find((b) => pattern.test(b.textContent.trim()));
+      expect(found).toBeDefined();
+      return found!;
+    };
+    expect(f.nativeElement.textContent).toContain('Community librarian');
+    button(/^(Follow|pages.profile.relationship.follow)$/i).click();
+    (await request('/api/v1/accounts/42/follow')).flush({ ...r, requested: true });
+    await vi.waitFor(() => expect(button(/requested/i)).toBeDefined());
+    button(/(moderation\.block|Block account)$/i).click();
+    httpMock.expectNone('/api/v1/accounts/42/block');
+    button(/(confirm\.block|Confirm block)$/i).click();
+    (await request('/api/v1/accounts/42/block')).flush(
+      {},
+      { status: 503, statusText: 'Unavailable' },
+    );
+    await vi.waitFor(() => {
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-lite-profile-actions [role=alert]')).toBeTruthy();
+    });
+    button(/(moderation\.block|Block account)$/i).click();
+    button(/(confirm\.block|Confirm block)$/i).click();
+    (await request('/api/v1/accounts/42/block')).flush({ ...r, blocking: true });
+    await vi.waitFor(() => expect(button(/unblock/i)).toBeDefined());
+  });
+
   it('trusts the handle over an id from another server', async () => {
     params.next(convertToParamMap({ id: '42', handle: '@bob@far.example' }));
     const f = render(LiteProfile);
@@ -335,6 +394,110 @@ describe('Lite pages', () => {
     const el = f.nativeElement as HTMLElement;
     expect(el.querySelectorAll('app-status-card')).toHaveLength(1);
     expect(el.textContent).toContain("Couldn't get anything newer");
+  });
+
+  it('retries a follow request on its own row and remembers the result on Back', async () => {
+    const f = render(LiteNotifications);
+    const n = { id: '100', type: 'follow_request', account: status('1', '', '42').account };
+    (await request((req) => req.url === '/api/v1/notifications')).flush([n]);
+    f.detectChanges();
+    const button = (name: string) =>
+      [
+        ...(f.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('section button'),
+      ].find((b) => b.textContent.trim() === name)!;
+    button('Approve').click();
+    f.detectChanges();
+    expect(button('Deny').disabled).toBe(true);
+    (await request('/api/v1/follow_requests/42/authorize')).flush(
+      {},
+      { status: 503, statusText: 'Unavailable' },
+    );
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('section [role=alert]')).toBeTruthy();
+    button('Deny').click();
+    (await request('/api/v1/follow_requests/42/reject')).flush({});
+    f.destroy();
+    const back = render(LiteNotifications);
+    expect(back.nativeElement.textContent).toContain('Follow request declined.');
+    expect(back.nativeElement.querySelector('section button')).toBeNull();
+  });
+
+  it('opens a new DM from an empty Chat and pins its verified recipient and visibility', async () => {
+    const auth = TestBed.inject(Auth);
+    auth.setAccount({ ...status('1', '', '1').account, acct: 'me' });
+    query.next(convertToParamMap({}));
+    const f = render(LiteConversations);
+    (await request((req) => req.url === '/api/v1/conversations')).flush([]);
+    f.detectChanges();
+    expect(f.nativeElement.textContent).toContain('No conversations yet.');
+    expect(f.nativeElement.querySelector('a[href*="new=1"]')).toBeTruthy();
+    query.next(convertToParamMap({ new: '1' }));
+    f.detectChanges();
+    const input = f.nativeElement.querySelector('app-lite-chat-editor input') as HTMLInputElement;
+    input.value = '@alice';
+    input.form!.dispatchEvent(new Event('submit', { cancelable: true }));
+    (await request((req) => req.url === '/api/v2/search' && req.params.get('q') === 'alice')).flush(
+      { accounts: [status('1', '', '42').account] },
+    );
+    await vi.waitFor(() => {
+      f.detectChanges();
+      expect(f.debugElement.query(By.directive(Compose))).toBeTruthy();
+    });
+    const box = f.debugElement.query(By.directive(Compose)).componentInstance as Compose;
+    expect(box.initialText()).toBe('@alice ');
+    expect(box.lockVisibility()).toBe(true);
+    expect(box.initialVisibility()).toBe('direct');
+    expect(box.chatPartner()).toEqual({ kind: 'private', handle: 'alice' });
+    expect(f.nativeElement.textContent).toContain('Sending as @me');
+    expect(f.nativeElement.textContent).toContain('To @alice');
+    const textarea = f.nativeElement.querySelector('app-compose textarea') as HTMLTextAreaElement;
+    textarea.value = '@alice meet at the library';
+    textarea.dispatchEvent(new Event('input'));
+    f.detectChanges();
+    (
+      f.nativeElement.querySelector('app-compose button.compose-submit') as HTMLButtonElement
+    ).click();
+    (await request('/api/v2/instance')).flush({configuration: {statuses: {max_characters: 500}}});
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const sent = await request((req) => req.method === 'POST' && req.url === '/api/v1/statuses');
+    expect(sent.request.body).toMatchObject({
+      visibility: 'direct',
+      status: '@alice meet at the library',
+    });
+    sent.flush({ ...status('42', textarea.value, '1'), visibility: 'direct' });
+    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith(['/m/conversations'], {queryParams: {message:'42'}, replaceUrl: true}));
+  });
+
+  it('shows only private messages with the selected audience when opening a chat link', async () => {
+    TestBed.inject(Auth).setAccount(status('1', '', '1').account);
+    query.next(convertToParamMap({ message: '40' }));
+    const f = render(LiteConversations);
+    const dm = {
+      ...status('40', 'Our private message', '42'),
+      visibility: 'direct',
+      mentions: [{ id: '1', acct: 'me', username: 'me', url: '' }],
+    };
+    (await request('/api/v1/statuses/40')).flush(dm);
+    (await request('/api/v1/statuses/40/context')).flush({
+      ancestors: [{ ...dm, id: '38', content: 'Earlier private message' }],
+      descendants: [
+        { ...dm, id: '41', visibility: 'public', content: 'Public branch' },
+        {
+          ...dm,
+          id: '42',
+          content: 'Different audience',
+          mentions: [...dm.mentions, { id: '100', acct: 'outsider' }],
+        },
+      ],
+    });
+    f.detectChanges();
+    expect(f.nativeElement.textContent).toContain('Earlier private message');
+    expect(f.nativeElement.textContent).not.toContain('Public branch');
+    expect(f.nativeElement.textContent).not.toContain('Different audience');
+    const editor = f.debugElement.query(By.directive(LiteChatEditor))
+      .componentInstance as LiteChatEditor;
+    expect(editor.replyId()).toBe('40');
+    expect(editor.recipients()).toEqual(['alice']);
   });
 
   it('Notifications show one line per event and the post underneath, with padding while loading', async () => {

@@ -3893,3 +3893,11 @@ Each saved account has one Button labelled with its identity and network.
 
 The post card loads the report dialog on demand. If loading fails, an alert
 and a shared Close button let the reader return to the post.
+
+### Lite profiles, Inbox and Chat · 2026-11-29
+
+Profile relationship actions and confirmations use shared Buttons. Inbox keeps
+follow-request success and retry feedback on the affected row. Chat uses a
+labelled recipient field and the shared Composer with direct visibility.
+The lightbox and quotes dialog load on demand. Their error states use the same
+Close button as the report dialog.

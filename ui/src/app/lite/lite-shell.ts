@@ -5,7 +5,6 @@ import {
   computed,
   effect,
   inject,
-  signal,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -22,8 +21,7 @@ import { LiteStore } from './lite-store';
 import { AccountSwitchDrafts } from '../publishing/compose/account-switch-drafts';
 import { qualifiedHandle } from '../accounts/account-handle';
 import { ScreenShare } from '../shell/screen-share/screen-share';
-import { Api } from '../platform/api/api';
-import type { Account } from '../platform/api/models';
+import { LiteIdentity } from './lite-identity';
 import { Location } from '@angular/common';
 
 // i18n lite.brand: Mawkingbird Lite
@@ -60,6 +58,7 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
  */
 @Component({
   selector: 'app-lite-shell',
+  providers: [LiteIdentity],
   imports: [
     ConnectionChip,
     LiteBar,
@@ -279,7 +278,6 @@ export class LiteShell {
   protected readonly drafts = inject(AccountSwitchDrafts);
   private readonly share = inject(ScreenShare);
   private readonly location = inject(Location);
-  private readonly api = inject(Api);
   private readonly lite = inject(LiteMode);
   protected readonly prefs = inject(LitePrefs);
   protected readonly outbox = inject(OutboxSummary);
@@ -289,22 +287,6 @@ export class LiteShell {
     // While Lite is open, the shared post cards follow its load-control bar.
     effect(() => this.mediaPolicy.override.set(this.prefs.media()));
     inject(DestroyRef).onDestroy(() => this.mediaPolicy.override.set(null));
-    // Older saved sessions can have a token without an account snapshot.
-    effect((onCleanup) => {
-      const token = this.auth.token();
-      if (!token || !this.mastodon() || this.activeAccount()) return;
-      const sub = this.api.verifyCredentials().subscribe({
-        next: (account) => {
-          // Identifying an old session for the header must not re-key an in-flight cached feed.
-          if (token === this.auth.token() && this.auth.matchesStoredAccount())
-            this.verified.set({ token, account });
-        },
-        error: () => {
-          /* The account switcher remains usable offline. */
-        },
-      });
-      onCleanup(() => sub.unsubscribe());
-    });
   }
 
   /** Screens are held for the visit; only this button reloads the one on display. */
@@ -312,17 +294,10 @@ export class LiteShell {
   private readonly router = inject(Router);
   private readonly auth = inject(Auth);
   private readonly openedAs = this.auth.identityKey();
-  private readonly verified = signal<{ token: string; account: Account } | null>(null);
   protected readonly mastodon = computed(() => this.auth.kind() === 'mastodon');
-  private readonly activeAccount = computed(
-    () =>
-      this.auth.account() ??
-      this.auth.sessions().find((s) => s.token === this.auth.token())?.account,
-  );
+  private readonly identity = inject(LiteIdentity);
   protected readonly handle = computed(() => {
-    const verified = this.verified();
-    const account =
-      this.activeAccount() ?? (verified?.token === this.auth.token() ? verified?.account : null);
+    const account = this.identity.account();
     return !this.share.enabled() && account ? '@' + (qualifiedHandle(account) || account.acct) : '';
   });
   protected restored(event: PageTransitionEvent): void {

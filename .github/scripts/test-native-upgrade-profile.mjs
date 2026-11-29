@@ -19,17 +19,35 @@ const socket = createServer();
 await new Promise(resolve => socket.listen(0, '127.0.0.1', resolve));
 const port = socket.address().port;
 await new Promise(resolve => socket.close(resolve));
-const app = spawn(exe, [], { windowsHide: true, stdio: 'ignore', env: {
-  ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`,
+// Give this chain its own WebView2 environment, shared across every installer and restart.
+const app = spawn(exe, [], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
+  ...process.env,
+  WEBVIEW2_USER_DATA_FOLDER: join(process.env.RUNNER_TEMP, 'mawkingbird-upgrade-webview'),
+  WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`,
 } });
+let stderr = '';
+let launchError;
+app.on('error', error => { launchError = error; });
+app.stderr.on('data', data => { stderr = (stderr + data).slice(-3000); });
 let browser;
 try {
   const deadline = Date.now() + 45_000;
-  while (!browser && Date.now() < deadline && app.exitCode === null) {
-    try { browser = await chromium.connectOverCDP(`http://127.0.0.1:${port}`, { timeout: 1000 }); }
-    catch { await delay(300); }
+  let lastError;
+  while (!browser && Date.now() < deadline) {
+    if (launchError) throw launchError;
+    if (app.exitCode !== null || app.signalCode !== null) {
+      throw new Error(`Installed ${version} exited before WebView2 attached: ${app.exitCode ?? app.signalCode}. ${stderr}`);
+    }
+    try {
+      const endpoint = await fetch(`http://127.0.0.1:${port}/json/version`, { signal: AbortSignal.timeout(2000) });
+      const { webSocketDebuggerUrl } = await endpoint.json();
+      browser = await chromium.connectOverCDP(webSocketDebuggerUrl, { timeout: 10_000, noDefaults: true });
+    } catch (error) {
+      lastError = error.cause?.message ?? error.message;
+      await delay(300);
+    }
   }
-  assert.ok(browser, `Installed ${version} did not start WebView2`);
+  assert.ok(browser, `Installed ${version} PID ${app.pid}: WebView2 attach timed out. Last error: ${lastError}. ${stderr}`);
   const context = browser.contexts()[0];
   const page = context.pages()[0] ?? await context.waitForEvent('page');
   await page.waitForURL('http://tauri.localhost/**');
@@ -99,6 +117,8 @@ try {
     try {
       execFileSync('powershell.exe', ['-NoProfile', '-Command',
         `$p=Get-Process -Id ${app.pid}; [void]$p.CloseMainWindow(); if (!$p.WaitForExit(15000)) {exit 1}`]);
+    } catch (error) {
+      if (browser) throw error;
     } finally { if (app.exitCode === null) app.kill(); }
   }
   await browser?.close().catch(() => {});

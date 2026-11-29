@@ -72,6 +72,7 @@ import { Compose } from '../../publishing/compose/compose';
 import { Drafts } from '../../publishing/drafts';
 import { withPkmTag } from '../../publishing/pkm/pkm-tags';
 import { HistoryDialog } from '../history-dialog/history-dialog';
+import { directParticipants } from '../../publishing/conversations/direct-audience';
 import { Lightbox } from '../lightbox/lightbox';
 import { VideoPlayerHost as VideoPlayer } from '../../reading/video-player/video-player-host';
 import { ExternalPlayerHost } from '../../reading/audio-embeds/external-player-host';
@@ -997,6 +998,12 @@ export class StatusCard {
 
   // Inline composers (reply / quote), shown beneath the status when toggled.
   protected replying = signal(false);
+  protected readonly directReplyText = computed(() => {
+    const post = this.display;
+    if (post.visibility !== 'direct') return '';
+    const handles = [...directParticipants(post, this.auth.account()?.id).values()];
+    return handles.map((h) => '@' + h + ' ').join('');
+  });
   protected quoting = signal(false);
   protected showShare = signal(false);
   /** Text highlighted when 🔁 was pressed; see {@link openRepost}. */
@@ -1260,6 +1267,7 @@ export class StatusCard {
     return this.transloco.translate(`statusCard.policy${suffix}`);
   }
 
+  // i18n statusCard.dialogLoadFailed: Reload this page to open this view.
   // i18n reportForm.loadFailed: Reload this page to open the report form.
   protected showReport = signal(false);
   protected reported = signal(false);

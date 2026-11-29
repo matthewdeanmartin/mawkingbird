@@ -1817,6 +1817,9 @@
             <app-compose
               [inReplyToId]="replyTargetId() ?? display.id"
               [replyToHandle]="display.account.acct"
+              [initialText]="directReplyText()"
+              [initialVisibility]="display.visibility === 'direct' ? 'direct' : ''"
+              [lockVisibility]="display.visibility === 'direct'"
               [compact]="true"
               [placeholder]="'statusCard.postYourReply' | transloco"
               (posted)="onReplied($event)"
@@ -1969,15 +1972,26 @@
     }
   }
 
-  @if (quotesOpen()) {
-    <app-quotes-dialog
-      [statusId]="display.id"
-      [blueskyUri]="blueskyQuoteRef?.uri ?? null"
-      [canDetach]="isOwn() && display.provider === 'bluesky'"
-      [mine]="isOwn()"
-      [tagged]="displayTagged()"
-      (closed)="quotesOpen.set(false)"
-    />
+  @defer (when quotesOpen()) {
+    @if (quotesOpen()) {
+      <app-quotes-dialog
+        [statusId]="display.id"
+        [blueskyUri]="blueskyQuoteRef?.uri ?? null"
+        [canDetach]="isOwn() && display.provider === 'bluesky'"
+        [mine]="isOwn()"
+        [tagged]="displayTagged()"
+        (closed)="quotesOpen.set(false)"
+      />
+    }
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    @if (quotesOpen()) {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="quotesOpen.set(false)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
 
   @if (bskyControls(); as value) {
@@ -2008,13 +2022,24 @@
     />
   }
 
-  @if (lightboxIndex() !== null) {
-    <app-lightbox
-      [items]="display.media_attachments"
-      [context]="mediaContext()"
-      [startIndex]="lightboxIndex()!"
-      (closed)="lightboxIndex.set(null)"
-    />
+  @defer (when lightboxIndex() !== null) {
+    @if (lightboxIndex() !== null) {
+      <app-lightbox
+        [items]="display.media_attachments"
+        [context]="mediaContext()"
+        [startIndex]="lightboxIndex()!"
+        (closed)="lightboxIndex.set(null)"
+      />
+    }
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    @if (lightboxIndex() !== null) {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="lightboxIndex.set(null)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
 
   @if (signInFor()) {
