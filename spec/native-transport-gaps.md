@@ -4,6 +4,16 @@ Status: updated for the three 0.3.0 implementation sprints, 2026-11-26. The numb
 
 ## Why
 
+**0.4.0 inventory, 2026-11-29.** The public static check now inventories client operations and main-window IPC, with an additional Actions check of the Rust path predicates. Use `npm --prefix ui run check:native-transport` and `node ui/scripts/check-native-transport.mjs --sources`. The JSON inventory records individual routes. These are source checks; Windows installer transactions are still scheduled.
+
+| Operation | Source finding and disposition |
+| --- | --- |
+| Mastodon picture attachment | The published source had the handler but omitted its command manifest entry and window permission. Corrected in the private host. The generated public snapshot awaits source deployment. |
+| Anonymous Mastodon edit history | Anonymous public client requests status history; public host policy omits the history subpath. Signed-in same-server reads have a separate policy. Sprint 03. |
+| Mastodon administration | Admin POST, PUT and DELETE operations fall outside the signed-in write table. Enumerated by method/path in the JSON inventory. Review each operation in Sprint 03. |
+| Misskey translation and attachment | `notes/translate` is unlisted. `drive/files/create` needs a multipart transport and is explicitly refused by the host. Sprint 04. |
+| Twitter reads and outgoing webmentions | UI and handler exist. Twitter connect/request/forget and webmention discover/send lack main-window grants. Keep these as individual product decisions pending connector review. |
+
 Native shows the same UI as the web, so every button looks finished. Underneath,
 the webview cannot reach the network at all (`connect-src 'self' ipc:`). Each
 request crosses to Rust, which carries only what it lists. A shared feature that

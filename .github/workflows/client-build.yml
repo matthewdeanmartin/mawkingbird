@@ -40,6 +40,8 @@ jobs:
       - name: Check deployment contracts
         working-directory: ui
         run: |
+          npm run check:native-transport
+          python3 -X utf8 scripts/generate_native_transport_inventory.py --check
           npm run check:subpaths
           npm run check:storage
           node --test scripts/import-starter-catalog.test.mjs

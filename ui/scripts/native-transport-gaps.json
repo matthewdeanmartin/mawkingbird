@@ -1,0 +1,10 @@
+{
+  "missingCommand": {
+    "mastodon_picture_upload": "03 Mastodon: repaired in the private host, pending reviewed source deployment.",
+    "twitter_connect": "01 Connectors: decide Twitter read support before granting the main window access.",
+    "twitter_request": "01 Connectors: Twitter read handler exists, permission absent.",
+    "twitter_forget": "01 Connectors: credential removal belongs with Twitter account support.",
+    "webmention_discover": "01 Connectors: outgoing webmention permission awaits product disposition.",
+    "webmention_send": "01 Connectors: review outbound delivery with the discovery operation."
+  }
+}
