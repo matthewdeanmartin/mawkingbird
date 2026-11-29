@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - "native/src-tauri/**"
+      - "native/scripts/test-provider-fixtures.py"
+      - "ui/integration/requirements.txt"
       - ".github/workflows/native-host.yml"
   push:
     branches: [main]
     paths:
       - "native/src-tauri/**"
+      - "native/scripts/test-provider-fixtures.py"
+      - "ui/integration/requirements.txt"
       - ".github/workflows/native-host.yml"
 
 permissions:
@@ -40,3 +44,10 @@ jobs:
           printf '<!doctype html><title>Host tests</title>' > native/.frontend/browser/index.html
       - name: Run locked Windows host tests
         run: cargo test --locked --manifest-path native/src-tauri/Cargo.toml
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - name: Exercise provider transports against the published mock and local fixtures
+        run: >-
+          uv run --python 3.13 --isolated --no-project --no-config
+          --default-index https://pypi.org/simple --no-build-package mastodon-mock
+          --with-requirements ui/integration/requirements.txt
+          python -I -X utf8 native/scripts/test-provider-fixtures.py
