@@ -25,6 +25,9 @@ describe('service worker routing', () => {
   it('serves hashed build files from the cache', () => {
     expect(kind('/main-6H6XLQTR.js')).toBe('immutable');
     expect(kind('/chunk-BR4UJTLC.js')).toBe('immutable');
+    expect(kind('/chunk-CntugAXL.js')).toBe('immutable');
+    expect(kind('/chunk-B3a0E9L-.js')).toBe('immutable');
+    expect(kind('/chunk-Cb0foSl_.js')).toBe('immutable');
     expect(kind('/styles-R4OVMXKE.css')).toBe('immutable');
     expect(kind('/media/inter-ABCDEFGH.woff2')).toBe('immutable');
   });
@@ -74,12 +77,14 @@ describe('service worker routing', () => {
       <link rel="modulepreload" href="chunk-3Z77WYV6.js">
       <script src="boot.js"></script>
       <script src="main-6H6XLQTR.js" type="module"></script>
+      <link rel="modulepreload" href="chunk-CntugAXL.js">
       <a href="https://mawkingbird.com/">home</a>
       <link rel="modulepreload" href="chunk-3Z77WYV6.js">`;
     expect(core.referencedBuildFiles(html)).toEqual([
       'styles-R4OVMXKE.css',
       'chunk-3Z77WYV6.js',
       'main-6H6XLQTR.js',
+      'chunk-CntugAXL.js',
     ]);
   });
 });

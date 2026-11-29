@@ -1,0 +1,356 @@
+// Production mobile-web journeys. The fixture is a real local HTTP server:
+// Playwright request fulfillment can bypass offline mode and would hide failures.
+import { test, expect } from '@playwright/test';
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '../dist-mockingbird/browser');
+const mime = {
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.html': 'text/html',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.woff2': 'font/woff2',
+};
+let server;
+let base;
+let failContext = false;
+let newest = 60;
+const requests = [];
+
+const account = {
+  id: '1',
+  username: 'reader',
+  acct: 'reader',
+  display_name: 'Mall Reader',
+  note: '',
+  avatar: '',
+  avatar_static: '',
+  header: '',
+  header_static: '',
+  url: 'https://fixture.example/@reader',
+  locked: false,
+  bot: false,
+  created_at: '2020-01-01T00:00:00Z',
+  followers_count: 3,
+  following_count: 4,
+  statuses_count: 60,
+  emojis: [],
+  fields: [],
+  source: { privacy: 'public', sensitive: false, language: 'en', note: '', fields: [] },
+};
+const otherAccount = {
+  ...account,
+  id: '2',
+  username: 'other',
+  acct: 'other',
+  display_name: 'Other Reader',
+};
+function post(id, owner = account) {
+  return {
+    id: String(id),
+    account: owner,
+    content: `<p>Saved reading ${id}. A quiet moment in the mall. Private to ${owner.username}.</p>`,
+    created_at: '2026-11-29T10:00:00Z',
+    edited_at: null,
+    spoiler_text: '',
+    sensitive: false,
+    visibility: 'public',
+    url: `${base}/@reader/${id}`,
+    uri: `${base}/statuses/${id}`,
+    reblog: null,
+    in_reply_to_id: null,
+    replies_count: 1,
+    reblogs_count: 0,
+    favourites_count: 0,
+    favourited: false,
+    reblogged: false,
+    bookmarked: false,
+    muted: false,
+    pinned: false,
+    poll: null,
+    emojis: [],
+    mentions: [],
+    tags: [],
+    media_attachments: [],
+  };
+}
+
+test.beforeAll(async () => {
+  await stat(path.join(root, 'index.html')); // Fail clearly if the production build is missing.
+  server = createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://localhost');
+    requests.push(url.pathname + url.search);
+    res.setHeader('Cache-Control', 'no-store');
+    if (url.pathname === '/fixture-bootstrap') {
+      res.setHeader('Content-Type', 'text/html');
+      res.end('<!doctype html><title>Local fixture</title>');
+      return;
+    }
+    if (url.pathname.startsWith('/api/')) {
+      const owner = req.headers.authorization?.endsWith('lite-browser-other')
+        ? otherAccount
+        : account;
+      res.setHeader('Content-Type', 'application/json');
+      let body = [];
+      if (url.pathname.endsWith('/verify_credentials') || url.pathname === '/api/v1/accounts/1') {
+        body = { ...owner, url: `${base}/@${owner.username}` };
+      } else if (url.pathname.endsWith('/context')) {
+        if (failContext) {
+          res.statusCode = 503;
+          body = { error: 'Temporary failure' };
+        } else body = { ancestors: [post(61)], descendants: [post(59)] };
+      } else if (/^\/api\/v1\/statuses\/\d+$/.test(url.pathname)) {
+        body = post(url.pathname.split('/').at(-1));
+      } else if (
+        url.pathname === '/api/v1/timelines/home' ||
+        url.pathname === '/api/v1/accounts/1/statuses'
+      ) {
+        const top = url.searchParams.has('max_id')
+          ? Number(url.searchParams.get('max_id')) - 1
+          : newest;
+        body = Array.from({ length: Math.min(20, Math.max(0, top)) }, (_, i) =>
+          post(top - i, owner),
+        );
+      } else if (/\/instance$/.test(url.pathname)) {
+        body = {
+          domain: new URL(base).host,
+          uri: new URL(base).host,
+          title: 'Local fixture',
+          version: '4.4.0',
+          configuration: { statuses: { max_characters: 500, max_media_attachments: 4 } },
+        };
+      } else if (url.pathname === '/api/v1/preferences') body = {};
+      res.end(JSON.stringify(body));
+      return;
+    }
+    try {
+      let file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
+      if (!file.startsWith(root + path.sep)) file = path.join(root, 'index.html');
+      try {
+        if (!(await stat(file)).isFile()) file = path.join(root, 'index.html');
+      } catch {
+        file = path.join(root, 'index.html');
+      }
+      res.setHeader('Content-Type', mime[path.extname(file)] ?? 'application/octet-stream');
+      res.end(await readFile(file));
+    } catch {
+      res.statusCode = 500;
+      res.end();
+    }
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  base = `http://127.0.0.1:${server.address().port}`;
+});
+test.afterAll(async () => {
+  if (server) await new Promise((resolve) => server.close(resolve));
+});
+test.beforeEach(async ({ page, context }) => {
+  failContext = false;
+  newest = 60;
+  requests.length = 0;
+  await context.route(
+    (url) => url.origin !== base,
+    (route) => route.abort(),
+  );
+  await page.goto(`${base}/fixture-bootstrap`);
+  await page.evaluate((origin) => {
+    localStorage.setItem('mastodon_mock_token', 'lite-browser-reader');
+    localStorage.setItem('mastodon_mock_account_mode', 'mastodon');
+    localStorage.setItem('mastodon_mock_server', origin);
+  }, base);
+});
+
+async function openHome(page) {
+  await page.goto(`${base}/m/home`);
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(20);
+}
+
+async function waitForOfflineCopy(page) {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(async () => {
+          if (!navigator.serviceWorker.controller) return false;
+          const shell = await caches.open('mawkingbird-root-shell');
+          if (
+            !(await shell.match('__shell__')) ||
+            !(await shell.match('/boot.js')) ||
+            !(await shell.match('/i18n/en.json', { ignoreSearch: true }))
+          )
+            return false;
+          const build = await caches.open('mawkingbird-root-build');
+          const scripts = performance
+            .getEntriesByType('resource')
+            .map((entry) => entry.name)
+            .filter((url) => /[-.][a-z0-9_-]{8}\.(js|css)$/i.test(url));
+          return (await Promise.all(scripts.map((url) => build.match(url)))).every(Boolean);
+        }),
+      { timeout: 15_000 },
+    )
+    .toBe(true);
+}
+
+test('reading a thread keeps its replies after a failed refresh', async ({ page }) => {
+  await page.goto(`${base}/m/statuses/60`);
+  await expect(page.locator('app-lite-thread app-status-card')).toHaveCount(3);
+  // Simulate eviction of the disk copy; the loaded conversation must still survive.
+  await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const request = indexedDB.open('mawkingbird-read-cache', 1);
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const db = request.result;
+          const tx = db.transaction('reads', 'readwrite');
+          const cursor = tx.objectStore('reads').openCursor();
+          cursor.onsuccess = () => {
+            const row = cursor.result;
+            if (!row) return;
+            if (String(row.key).endsWith('/api/v1/statuses/60/context')) row.delete();
+            row.continue();
+          };
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+          tx.onerror = () => {
+            db.close();
+            reject(tx.error);
+          };
+        };
+      }),
+  );
+  failContext = true;
+  await page.getByRole('button', { name: 'Refresh', exact: true }).click();
+  await expect(page.locator('app-lite-thread [role="alert"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('app-lite-thread app-status-card')).toHaveCount(3);
+  failContext = false;
+  await page.getByRole('button', { name: 'Try again', exact: true }).click();
+  await expect(page.locator('app-lite-thread [role="alert"]')).toHaveCount(0);
+});
+
+test('offline reload opens a saved Home in an ordinary mobile browser tab', async ({
+  page,
+  context,
+}) => {
+  await openHome(page);
+  await page.getByRole('button', { name: 'Load more', exact: true }).click();
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(40);
+  await page.getByRole('button', { name: 'Load more', exact: true }).click();
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(60);
+  await page.locator('[data-lite-item="30"]').evaluate((node) => {
+    window.scrollBy(0, node.getBoundingClientRect().top - 80);
+  });
+  const anchor = await page.locator('app-lite-feed [data-lite-item]').evaluateAll((nodes) => {
+    const node = nodes.find((item) => item.getBoundingClientRect().bottom > 60);
+    return { id: node.getAttribute('data-lite-item'), offset: node.getBoundingClientRect().top };
+  });
+  await expect
+    .poll(() =>
+      page.evaluate(
+        ({ id }) =>
+          new Promise((resolve) => {
+            const request = indexedDB.open('mawkingbird-read-cache', 1);
+            request.onsuccess = () => {
+              const db = request.result;
+              const tx = db.transaction('reads', 'readonly');
+              const rows = tx.objectStore('reads').getAll();
+              rows.onsuccess = () =>
+                resolve(
+                  rows.result.some((entry) => {
+                    if (!entry.key.endsWith('/lite-reading/v1/home')) return false;
+                    const saved = JSON.parse(entry.body);
+                    return saved.items.length === 60 && saved.anchorId === id;
+                  }),
+                );
+              tx.oncomplete = () => db.close();
+            };
+          }),
+        anchor,
+      ),
+    )
+    .toBe(true);
+  await waitForOfflineCopy(page);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(60);
+  await expect
+    .poll(async () =>
+      page
+        .locator(`[data-lite-item="${anchor.id}"]`)
+        .evaluate(
+          (node, offset) => Math.abs(node.getBoundingClientRect().top - offset),
+          anchor.offset,
+        ),
+    )
+    .toBeLessThan(8);
+  await expect(page.locator('app-lite-feed')).toContainText('Saved reading 60');
+  await context.setOffline(false);
+  newest = 62;
+  await page.getByRole('button', { name: 'Refresh', exact: true }).click();
+  await expect(page.locator('app-lite-new-pill button')).toContainText('2');
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(60);
+  await page.locator('app-lite-new-pill button').click();
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(62);
+  const ids = await page
+    .locator('app-lite-feed [data-lite-item]')
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-lite-item')));
+  expect(new Set(ids).size).toBe(ids.length);
+});
+
+test('a failed older-page load keeps the posts already being read', async ({ page, context }) => {
+  await openHome(page);
+  expect(requests.filter((url) => url.startsWith('/api/v1/timelines/home'))).toHaveLength(1);
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'Load more', exact: true }).click();
+  await expect(page.locator('app-lite-feed [role="alert"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(20);
+});
+
+test('offline recovery shows only the active account even when post IDs overlap', async ({
+  page,
+  context,
+}) => {
+  await openHome(page);
+  await expect(page.locator('app-lite-feed')).toContainText('Private to reader.');
+  await waitForOfflineCopy(page);
+  await page.goto(`${base}/fixture-bootstrap`);
+  await page.evaluate((origin) => {
+    // Switch the signed-in identity while leaving IndexedDB (both saved accounts) intact.
+    localStorage.clear();
+    localStorage.setItem('mastodon_mock_token', 'lite-browser-other');
+    localStorage.setItem('mastodon_mock_account_mode', 'mastodon');
+    localStorage.setItem('mastodon_mock_server', origin);
+  }, base);
+  await openHome(page);
+  await expect(page.locator('app-lite-feed')).toContainText('Private to other.');
+  await waitForOfflineCopy(page);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(20);
+  await expect(page.locator('app-lite-feed')).toContainText('Private to other.');
+  await expect(page.locator('app-lite-feed')).not.toContainText('Private to reader.');
+});
+
+test('visited threads and profiles reopen offline without waiting for an API', async ({
+  page,
+  context,
+}) => {
+  await page.goto(`${base}/m/statuses/60`);
+  await expect(page.locator('app-lite-thread app-status-card')).toHaveCount(3);
+  await page.goto(`${base}/m/accounts/1`);
+  await expect(page.locator('app-lite-profile h1')).toHaveText('Mall Reader');
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(20);
+  await waitForOfflineCopy(page);
+  await context.setOffline(true);
+  const before = requests.filter((url) => url.startsWith('/api/')).length;
+  await page.reload();
+  await expect(page.locator('app-lite-profile h1')).toHaveText('Mall Reader');
+  await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(20);
+  await page.goto(`${base}/m/statuses/60`);
+  await expect(page.locator('app-lite-thread app-status-card')).toHaveCount(3);
+  expect(requests.filter((url) => url.startsWith('/api/')).length).toBe(before);
+});

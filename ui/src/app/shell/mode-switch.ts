@@ -58,6 +58,10 @@ import { MODE_ENTRIES, suggestedMode } from './mode-nav';
           {{ entry.labelKey | transloco }}
         </a>
       }
+      <a mbMenuItem class="mode-row" routerLink="/m/home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7z" /></svg>
+        {{ 'lite.nav.label' | transloco }}
+      </a>
     </mb-popover>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,

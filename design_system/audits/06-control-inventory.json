@@ -1,6 +1,6 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2230,
+  "filesScanned": 2234,
   "filesWithCandidates": 750,
   "inventory": [
     {
@@ -12229,11 +12229,11 @@
         },
         {
           "pattern": "shared",
-          "line": 550
+          "line": 548
         },
         {
           "pattern": "shared",
-          "line": 676
+          "line": 674
         },
         {
           "pattern": "nativeButtons",
@@ -12241,11 +12241,11 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 550
+          "line": 548
         },
         {
           "pattern": "nativeButtons",
-          "line": 676
+          "line": 674
         }
       ]
     },
@@ -29088,6 +29088,10 @@
         {
           "pattern": "shared",
           "line": 52
+        },
+        {
+          "pattern": "shared",
+          "line": 61
         },
         {
           "pattern": "nativeButtons",

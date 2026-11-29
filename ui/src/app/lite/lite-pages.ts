@@ -363,7 +363,7 @@ export class LiteNotifications {
     <app-lite-status
       [loading]="f.loading && !f.value"
       [refreshing]="(f.loading || c.loading) && !!f.value"
-      [failed]="f.failed && !f.value"
+      [failed]="f.failed || c.failed"
       [fromSaved]="f.fromSaved"
       [hasContent]="!!f.value"
       [loadedAt]="f.loadedAt"
@@ -394,11 +394,9 @@ export class LiteThread {
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
   private readonly fetchFocus = (key: string) => this.api.getStatus(key.slice('status:'.length));
+  // Let the store retain the conversation on failure and expose its retry state.
   private readonly fetchContext = (key: string) =>
-    this.api
-      .getContext(key.slice('context:'.length))
-      // Without replies the post alone still shows; that is the useful part.
-      .pipe(catchError(() => of<Context>({ ancestors: [], descendants: [] })));
+    this.api.getContext(key.slice('context:'.length));
   protected readonly focus = heldValue<Status>(
     computed(() => `status:${this.id()}`),
     this.fetchFocus,

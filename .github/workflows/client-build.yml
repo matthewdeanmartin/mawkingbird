@@ -34,6 +34,9 @@ jobs:
           npx playwright install --with-deps chromium firefox
           npm run test:bluesky-oauth:browser
           OAUTH_TEST_BROWSER=firefox npm run test:bluesky-oauth:browser
+      - name: Check Lite mobile offline reading
+        working-directory: ui
+        run: npm run test:lite:browser
       - name: Check deployment contracts
         working-directory: ui
         run: |
