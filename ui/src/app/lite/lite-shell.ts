@@ -5,6 +5,7 @@ import {
   computed,
   effect,
   inject,
+  signal,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -18,6 +19,12 @@ import { LitePrefs } from './lite-prefs';
 import { MediaPolicy } from '../platform/network/media-policy';
 import { OutboxSummary } from '../platform/offline/outbox-summary';
 import { LiteStore } from './lite-store';
+import { AccountSwitchDrafts } from '../publishing/compose/account-switch-drafts';
+import { qualifiedHandle } from '../accounts/account-handle';
+import { ScreenShare } from '../shell/screen-share/screen-share';
+import { Api } from '../platform/api/api';
+import type { Account } from '../platform/api/models';
+import { Location } from '@angular/common';
 
 // i18n lite.brand: Mawkingbird Lite
 // i18n lite.fullApp: Full app
@@ -63,6 +70,7 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
     TranslocoPipe,
   ],
   encapsulation: ViewEncapsulation.None,
+  host: { '(window:pageshow)': 'restored($event)' },
   template: `
     @let reading = prefs.value();
     <div
@@ -72,7 +80,23 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
       [attr.data-contrast]="reading.highContrast ? 'high' : null"
     >
       <header class="lite-bar">
-        <a class="lite-brand" routerLink="/m/home">{{ 'lite.brand' | transloco }}</a>
+        <div class="lite-identity">
+          <a class="lite-brand" routerLink="/m/home">{{ 'lite.brand' | transloco }}</a>
+          <a
+            routerLink="/m/switch-account"
+            class="lite-account-link"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            #switchLink="routerLinkActive"
+            [title]="'accountPicker.title' | transloco"
+            [attr.aria-label]="
+              ('accountPicker.title' | transloco) + (handle() ? ' · ' + handle() : '')
+            "
+          >
+            <span aria-hidden="true">⇄</span>
+            <bdi>{{ handle() || ('accountPicker.title' | transloco) }}</bdi>
+          </a>
+        </div>
         <span class="lite-bar-end">
           <app-connection-chip />
           <a
@@ -95,6 +119,9 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
           </button>
         </span>
       </header>
+      @if (drafts.blocked(); as message) {
+        <p class="lite-intro" role="alert">{{ message | transloco }}</p>
+      }
       <nav class="lite-nav" [attr.aria-label]="'lite.nav.label' | transloco">
         <!-- The full app's own short names and keys (shell.nav.*, chosen to fit
              its width budget and already translated), so Lite and the full
@@ -114,7 +141,7 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
         <app-lite-bar />
       }
       <main class="lite-main" id="main" tabindex="-1">
-        @if (mastodon()) {
+        @if (mastodon() || switchLink.isActive) {
           <router-outlet />
         } @else {
           <p class="muted lite-intro">{{ 'lite.mastodonOnly' | transloco }}</p>
@@ -171,6 +198,19 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
       font-weight: 700;
       color: var(--text);
       text-decoration: none;
+    }
+    .lite-identity {
+      display: grid;
+      min-width: 0;
+    }
+    .lite-account-link {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-block: 4px;
+      font-size: 0.875rem;
+      color: var(--text);
     }
     .lite-bar-end {
       display: inline-flex;
@@ -236,6 +276,10 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
   `,
 })
 export class LiteShell {
+  protected readonly drafts = inject(AccountSwitchDrafts);
+  private readonly share = inject(ScreenShare);
+  private readonly location = inject(Location);
+  private readonly api = inject(Api);
   private readonly lite = inject(LiteMode);
   protected readonly prefs = inject(LitePrefs);
   protected readonly outbox = inject(OutboxSummary);
@@ -245,13 +289,51 @@ export class LiteShell {
     // While Lite is open, the shared post cards follow its load-control bar.
     effect(() => this.mediaPolicy.override.set(this.prefs.media()));
     inject(DestroyRef).onDestroy(() => this.mediaPolicy.override.set(null));
+    // Older saved sessions can have a token without an account snapshot.
+    effect((onCleanup) => {
+      const token = this.auth.token();
+      if (!token || !this.mastodon() || this.activeAccount()) return;
+      const sub = this.api.verifyCredentials().subscribe({
+        next: (account) => {
+          // Identifying an old session for the header must not re-key an in-flight cached feed.
+          if (token === this.auth.token() && this.auth.matchesStoredAccount())
+            this.verified.set({ token, account });
+        },
+        error: () => {
+          /* The account switcher remains usable offline. */
+        },
+      });
+      onCleanup(() => sub.unsubscribe());
+    });
   }
 
   /** Screens are held for the visit; only this button reloads the one on display. */
   protected readonly store = inject(LiteStore);
   private readonly router = inject(Router);
   private readonly auth = inject(Auth);
+  private readonly openedAs = this.auth.identityKey();
+  private readonly verified = signal<{ token: string; account: Account } | null>(null);
   protected readonly mastodon = computed(() => this.auth.kind() === 'mastodon');
+  private readonly activeAccount = computed(
+    () =>
+      this.auth.account() ??
+      this.auth.sessions().find((s) => s.token === this.auth.token())?.account,
+  );
+  protected readonly handle = computed(() => {
+    const verified = this.verified();
+    const account =
+      this.activeAccount() ?? (verified?.token === this.auth.token() ? verified?.account : null);
+    return !this.share.enabled() && account ? '@' + (qualifiedHandle(account) || account.acct) : '';
+  });
+  protected restored(event: PageTransitionEvent): void {
+    // Browser Back may restore an entire earlier document, including its old account signals.
+    if (
+      event.persisted &&
+      (this.openedAs !== this.auth.identityKey() || !this.auth.matchesStoredAccount())
+    ) {
+      window.location.replace(this.location.prepareExternalUrl('/home'));
+    }
+  }
   protected readonly nav = LITE_NAV;
 
   protected leave(): void {

@@ -33,6 +33,7 @@ describe('setup flow', () => {
     expect(ids({ first: true, network: 'bluesky' })).toEqual([
       'welcome-bluesky',
       'profile-bluesky',
+      'languages',
       'follow-bluesky',
       'intro-bluesky',
       'done',

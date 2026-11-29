@@ -12,6 +12,12 @@ import { KnownLanguages } from '../../../language/trend-language-filter';
 import { ClientPrefs } from '../../../platform/storage/client-prefs';
 import { languageOptions, PICKER_ORDER } from '../../onboarding/onboarding-questions';
 import { onSetupNext } from '../setup-state';
+import {
+  applyReadingChoice,
+  readingChoice,
+  UnfamiliarPosts,
+} from '../../../language/unfamiliar-posts';
+import { readOnboardingApp } from '../../onboarding/onboarding-store';
 
 /**
  * Languages read (app-wide, first account only) and the language this account
@@ -20,7 +26,7 @@ import { onSetupNext } from '../setup-state';
  */
 @Component({
   selector: 'app-setup-languages',
-  imports: [MbCheckbox, MbRadioGroup],
+  imports: [MbCheckbox, MbRadioGroup, UnfamiliarPosts],
   template: `
     <fieldset class="setup-chips">
       <legend>I read</legend>
@@ -32,7 +38,11 @@ import { onSetupNext } from '../setup-state';
         />
       }
     </fieldset>
-    @if (postingOptions().length > 1) {
+    <app-unfamiliar-posts
+      [value]="state.languageChoice()"
+      (selected)="state.languageChoice.set($event)"
+    />
+    @if (state.network() === 'mastodon' && postingOptions().length > 1) {
       <mb-radio-group
         label="I’ll mostly post in"
         [options]="postingOptions()"
@@ -47,7 +57,7 @@ import { onSetupNext } from '../setup-state';
 export class SetupLanguages {
   private readonly prefs = inject(ClientPrefs);
   private readonly known = inject(KnownLanguages);
-  private readonly state = onSetupNext(() => this.apply());
+  protected readonly state = onSetupNext(() => this.apply());
 
   private readonly initial = (() => {
     const known = this.prefs.knownLanguages();
@@ -63,6 +73,7 @@ export class SetupLanguages {
   protected readonly posting = signal('');
 
   constructor() {
+    if (this.state.network() === 'bluesky') return;
     this.state.loadServer();
     // Start from the server's posting language once it arrives, else the first read.
     effect(() => {
@@ -80,12 +91,23 @@ export class SetupLanguages {
   }
 
   private async apply(): Promise<void> {
-    this.prefs.setKnownLanguages(this.chosen());
+    const choice = this.state.languageChoice();
+    if (!choice) throw new Error('Choose how to read unfamiliar posts');
     const posting = this.posting();
     const server = this.state.server.state();
     if (server && posting && posting !== server.language) {
       await this.state.server.write('language', posting);
     }
-    this.state.absorb(['post-language'], ['languages']);
+    this.prefs.setKnownLanguages(this.chosen());
+    if (
+      !readOnboardingApp().answered.includes('unfamiliar-posts') ||
+      choice !== readingChoice(this.prefs)
+    ) {
+      applyReadingChoice(this.prefs, choice);
+    }
+    this.state.absorb(this.state.network() === 'mastodon' ? ['post-language'] : [], [
+      'languages',
+      'unfamiliar-posts',
+    ]);
   }
 }

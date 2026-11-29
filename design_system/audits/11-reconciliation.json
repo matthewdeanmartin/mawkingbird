@@ -6,6 +6,16 @@
   "owner": "The next contributor changing each surface, with a maintainer-selected reviewer. No unassigned backlog is an approved exception.",
   "entries": [
     {
+      "file": "ui/src/app/lite/lite-accounts.ts",
+      "disposition": "adopted scope",
+      "nextStep": "Lite offers signed-in account choices as shared Buttons, reached through the active account in the header. Screen sharing filters the choices."
+    },
+    {
+      "file": "ui/src/app/language/unfamiliar-posts.ts",
+      "disposition": "adopted scope",
+      "nextStep": "Onboarding, setup and Lite Settings share the Radio Group for reading unfamiliar languages."
+    },
+    {
       "file": "ui/src/app/shell/update-overlay/startup-update-notice.ts",
       "disposition": "adopted scope",
       "nextStep": "Native release link and dismissal use shared Buttons. Check keyboard access and notice placement in the Windows candidate."

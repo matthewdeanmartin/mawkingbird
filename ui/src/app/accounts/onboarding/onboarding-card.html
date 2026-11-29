@@ -25,6 +25,9 @@
 
     <div class="ob-control">
       @switch (q.control.kind) {
+        @case ('reading') {
+          <app-unfamiliar-posts [value]="flow.value()?.toString()" (selected)="pick($event)" />
+        }
         @case ('choice') {
           <div class="ob-tiles" role="radiogroup" [attr.aria-labelledby]="'onboarding-title'">
             @for (o of options(); track o.value) {
@@ -142,22 +145,24 @@
     <div class="ob-footer">
       <button type="button" class="ob-quit" (click)="quit()">Quit</button>
       <span class="ob-spacer"></span>
-      <button
-        mbButton
-        variant="outline"
-        type="button"
-        class="ob-secondary"
-        [disabled]="flow.saving()"
-        (click)="skip()"
-      >
-        {{ q.control.kind === 'plus' ? 'Maybe later' : 'Skip' }}
-      </button>
+      @if (!q.required) {
+        <button
+          mbButton
+          variant="outline"
+          type="button"
+          class="ob-secondary"
+          [disabled]="flow.saving()"
+          (click)="skip()"
+        >
+          {{ q.control.kind === 'plus' ? 'Maybe later' : 'Skip' }}
+        </button>
+      }
       @if (q.control.kind !== 'plus') {
         <button
           mbButton
           type="button"
           class="ob-primary"
-          [disabled]="flow.saving()"
+          [disabled]="flow.saving() || (q.required && !flow.value())"
           (click)="next()"
         >
           Next

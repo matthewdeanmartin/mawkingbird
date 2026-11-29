@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { AccountSwitchDrafts } from '../publishing/compose/account-switch-drafts';
 import { featureFlagGuard } from '../platform/build/feature-flag.guard';
 import { liteStatusRefMatcher, mastodonPostLinkMatcher } from '../posts/copy-link/deep-links';
 
@@ -90,6 +92,12 @@ export const LITE_ROUTES: Routes = [
     loadComponent: () => import('../publishing/write/write-page').then((m) => m.WritePage),
   },
   { path: 'compose', redirectTo: 'write' },
+  {
+    path: 'switch-account',
+    title: 'Switch account',
+    canActivate: [() => inject(AccountSwitchDrafts).prepare()],
+    loadComponent: () => import('./lite-accounts').then((m) => m.LiteAccounts),
+  },
   {
     path: 'settings',
     title: 'Settings',

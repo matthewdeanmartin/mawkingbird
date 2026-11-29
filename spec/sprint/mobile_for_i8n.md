@@ -18,16 +18,20 @@ Implementation and acceptance checks for the [mobile roadmap](../mobile_for_i8n.
 
 ## M3 · Onboarding and translation
 
-- [ ] After choosing reading languages, require an explicit answer for unfamiliar posts. Present **Hide**, **Show original**, and **Auto-translate as I read**, initially unselected. Require the choice for monolingual readers too. Reconcile both first-account setup and the older onboarding cards so the reader answers once.
-- [ ] Use existing preference and translation behavior consistently. Hide applies the reader’s language filter. Show original leaves the post readable and manual Translate available when supported. Auto-translate shows eligible posts and enables the existing on-view translation path for unfamiliar languages. Preserve existing learning-language exceptions, provider permissions and spending choices.
-- [ ] Let readers revisit the decision in Lite Settings, see the translation target, and tap Translate on an eligible post. Reuse the full app’s feed-language control and filtering behavior on Lite Home. The proposed search rule gives an explicitly selected original language precedence for that search.
+- [x] After choosing reading languages, require an explicit answer for unfamiliar posts. Present **Hide**, **Show original**, and **Auto-translate as I read**, initially unselected. Require the choice for monolingual readers too. Reconcile both first-account setup and the older onboarding cards so the reader answers once.
+- [x] Use existing preference and translation behavior consistently. Hide applies the reader’s language filter. Show original leaves the post readable and manual Translate available when supported. Auto-translate shows eligible posts and enables the existing on-view translation path for unfamiliar languages. Preserve existing learning-language exceptions, provider permissions and spending choices.
+- [x] Let readers revisit the decision in Lite Settings, see the translation target, and tap Translate on an eligible post. Reuse the full app’s feed-language control and filtering behavior on Lite Home. The proposed search rule gives an explicitly selected original language precedence for that search.
 - **Acceptance.** Exercise all three choices on a fresh profile. Verify Next requires an answer and the selected behavior survives reload. With auto-translate selected, use a supported engine on a touch device and an unavailable-engine fixture to verify the original remains readable on failure. Verify preexisting saved choices survive the change.
+
+The focused onboarding, settings and language tests passed. The production phone fixture covers translation on view, a translator failure and recovering the saved reading choice after reload. Its browser run is pending.
 
 ## M4 · Account switching
 
-- [ ] Show the active account and offer a lightweight switch among existing signed-in accounts. Use the established account-switch flow. Keep supported Mastodon accounts in Lite and use the existing supported destination for other account types.
-- [ ] Protect an unsent draft on switch. Reload account-specific feeds, inbox, conversations, actions and pseudonymity settings under the new account.
+- [x] Show the active account and offer a lightweight switch among existing signed-in accounts. Use the established account-switch flow. Keep supported Mastodon accounts in Lite and use the existing supported destination for other account types.
+- [x] Protect an unsent draft on switch. Reload account-specific feeds, inbox, conversations, actions and pseudonymity settings under the new account.
 - **Acceptance.** Switch between accounts with overlapping post IDs while a request is in flight. Verify the new account’s identity before composing or acting. Check Back, a pending draft, the Outbox and privacy settings for cross-account exposure.
+
+The Lite tests cover draft save failure, account handoff and draft recovery. The phone fixture also checks overlapping Home post IDs, Back and per-account pseudonymity. Its browser run is pending.
 
 ## M5 · Profiles
 

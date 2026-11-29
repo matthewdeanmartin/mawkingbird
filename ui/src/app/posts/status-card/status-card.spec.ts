@@ -3659,7 +3659,7 @@ describe('StatusCard', () => {
       expect(el.querySelector('.provider-badge')?.textContent).toContain('Bluesky');
     });
 
-    it('reports a Bluesky post through its native moderation service', () => {
+    it('reports a Bluesky post through its native moderation service', async () => {
       seedBskySession({
         service: 'https://bsky.social',
         did: 'did:plc:me',
@@ -3689,6 +3689,8 @@ describe('StatusCard', () => {
       ).find((button) => button.textContent?.includes('Report post'));
       expect(report).toBeTruthy();
       report!.click();
+      f.detectChanges();
+      await f.whenStable();
       f.detectChanges();
       // Bluesky skips the server notice; "Report it to moderators" leads to the form.
       (f.nativeElement as HTMLElement)

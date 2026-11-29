@@ -7,7 +7,7 @@
       "area": "Mobile web",
       "status": "Unfinished",
       "summary": "The mobile_for_i8n epic covers original-language search, Lite Settings, an explicit reading choice and everyday account actions.",
-      "remaining": "M1 Search and M2 Lite Settings are implemented locally and await Actions. M3–M7 cover onboarding, account switching, profiles, Inbox and Chat, and LLM translation.",
+      "remaining": "M1–M4 are implemented. The next push checks the Lite bundle budget and browser journeys. M5 and M6 cover profiles, Inbox and Chat. M7 translates the epic with an LLM.",
       "documents": [
         "mobile_for_i8n.md",
         "sprint/mobile_for_i8n.md"

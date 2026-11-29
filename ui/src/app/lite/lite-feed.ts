@@ -16,6 +16,8 @@ import { FilterContext, Status } from '../platform/api/models';
 import { StatusCard } from '../posts/status-card/status-card';
 import { LiteStatus } from './lite-status';
 import { LiteNewPill } from './lite-new-pill';
+import { FeedLanguageFilter } from '../language/trend-language-filter';
+import { FeedLanguagePicker } from '../feeds/feed-language-picker/feed-language-picker';
 import { keepPlace } from './lite-place';
 import { LiteStore, PageLoader, PagedState, STALE_MS, byLastId } from './lite-store';
 
@@ -40,9 +42,12 @@ export function statusPages(load: LitePageLoader): PageLoader<Status> {
  */
 @Component({
   selector: 'app-lite-feed',
-  imports: [LiteNewPill, LiteStatus, MbButton, StatusCard, TranslocoPipe],
+  imports: [LiteNewPill, LiteStatus, MbButton, StatusCard, TranslocoPipe, FeedLanguagePicker],
   template: `
     @let s = state();
+    @if (key() === 'home') {
+      <app-feed-language-picker />
+    }
     <app-lite-status
       [loading]="s.loading"
       [refreshing]="s.refreshing"
@@ -53,7 +58,7 @@ export function statusPages(load: LitePageLoader): PageLoader<Status> {
       (retry)="retry()"
     />
     <app-lite-new-pill [count]="s.incoming.length" (show)="place.showIncoming()" />
-    @for (status of s.items; track status.id) {
+    @for (status of visible(); track status.id) {
       <app-status-card
         [attr.data-lite-item]="status.id"
         [status]="status"
@@ -67,7 +72,12 @@ export function statusPages(load: LitePageLoader): PageLoader<Status> {
       }
     } @empty {
       @if (!s.loading && !s.refreshing && !s.failed) {
-        <p class="lite-pad">{{ 'lite.feed.empty' | transloco }}</p>
+        <p class="lite-pad">
+          {{
+            (s.items.length ? 'pages.profile.posts.noMatchesFilters' : 'lite.feed.empty')
+              | transloco
+          }}
+        </p>
       }
     }
     @if (s.items.length && !s.failed) {
@@ -122,6 +132,10 @@ export class LiteFeed {
     this.store.pagedState(this.key(), this.pages(), this.savedPath(), this.staleMs()),
   );
   protected readonly state = computed(() => this.held()());
+  private readonly languageFilter = inject(FeedLanguageFilter);
+  protected readonly visible = computed(() =>
+    this.key() === 'home' ? this.languageFilter.apply(this.state().items) : this.state().items,
+  );
   protected readonly place = keepPlace(this.held);
 
   constructor() {

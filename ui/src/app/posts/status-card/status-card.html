@@ -1771,8 +1771,7 @@
           <div class="redraft-note muted">
             {{ 'statusCard.postDeletedDiscard' | transloco }}
             <button type="button" mbButton variant="link" (click)="cancelRedraft()">
-              {{ 'statusCard.discard' | transloco }}</button
-            >.
+              {{ 'statusCard.discard' | transloco }}</button>.
           </div>
           <app-compose
             [initialText]="redraftText()"
@@ -1946,17 +1945,28 @@
     />
   }
 
-  @if (showReport()) {
-    <app-report-dialog
-      [account]="display.account"
-      [username]="display.account.username"
-      [accountId]="display.account.id"
-      [statusId]="display.id"
-      [provider]="display.provider"
-      [statusRef]="display.provider === 'bluesky' ? $any(display.providerRef) : null"
-      (closed)="showReport.set(false)"
-      (submitted)="onReported()"
-    />
+  @defer (when showReport()) {
+    @if (showReport()) {
+      <app-report-dialog
+        [account]="display.account"
+        [username]="display.account.username"
+        [accountId]="display.account.id"
+        [statusId]="display.id"
+        [provider]="display.provider"
+        [statusRef]="display.provider === 'bluesky' ? $any(display.providerRef) : null"
+        (closed)="showReport.set(false)"
+        (submitted)="onReported()"
+      />
+    }
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    @if (showReport()) {
+      <p role="alert">{{ 'reportForm.loadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="showReport.set(false)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
 
   @if (quotesOpen()) {

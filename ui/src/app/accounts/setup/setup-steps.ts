@@ -40,7 +40,7 @@ export const SETUP_STEPS: readonly SetupStep[] = [
   { id: 'purpose', title: 'What’s this account for?', when: mastodon },
   { id: 'profile', title: 'Your profile', when: mastodon },
   { id: 'profile-bluesky', title: 'Your profile', when: bluesky },
-  { id: 'languages', title: 'Your languages', when: (ctx) => mastodon(ctx) && ctx.first },
+  { id: 'languages', title: 'Your languages', when: (ctx) => ctx.first },
   { id: 'findable', title: 'Who can find you', when: mastodon },
   { id: 'follow', title: 'Fill your Home feed', when: mastodon },
   { id: 'follow-bluesky', title: 'Fill your Home feed', when: bluesky },

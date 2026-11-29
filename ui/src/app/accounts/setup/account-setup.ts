@@ -136,7 +136,13 @@ export class AccountSetup {
   /** Apply what this step chose, record it, and go on. */
   protected async next(): Promise<void> {
     const step = this.step();
-    if (!step || this.busy() || this.state.posting()) return;
+    if (
+      !step ||
+      this.busy() ||
+      this.state.posting() ||
+      (step.id === 'languages' && !this.state.languageChoice())
+    )
+      return;
     this.busy.set(true);
     this.error.set('');
     try {
@@ -154,7 +160,8 @@ export class AccountSetup {
   /** Leave this step's settings as they were and go on. */
   protected skip(): void {
     const step = this.step();
-    if (step && !this.busy() && !this.state.posting()) this.advance(step.id);
+    if (step && step.id !== 'languages' && !this.busy() && !this.state.posting())
+      this.advance(step.id);
   }
 
   private advance(id: string): void {

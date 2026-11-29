@@ -1,4 +1,5 @@
 import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
+import { AccountSwitchDrafts } from './account-switch-drafts';
 import type { RedraftSeed } from '../redraft';
 import { POLL_EXPIRY, PollEditor } from '../poll-editor';
 import { ConnectionMeter } from '../../platform/network/connection-meter';
@@ -8,6 +9,7 @@ import { MbHelp } from '../../design-system/help/help';
 import { Pseudonymity } from '../../accounts/pseudonymity';
 import {
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -1006,6 +1008,19 @@ export class Compose implements OnDestroy {
   );
 
   constructor() {
+    inject(AccountSwitchDrafts).register(inject(DestroyRef), () => {
+      if (this.submitting() || this.uploading() || this.countdown() !== null)
+        return 'accountSwitch.finish';
+      if (this.media().length) return 'accountSwitch.attachments';
+      if (!this.restored || !this.auth.matchesStoredAccount()) return 'drafts.saveFailed';
+      const saved = this.drafts.autosave(this.contextKey(), this.autosaveSnapshot(this.snapshot()));
+      this.noteDraftOutcome(saved, 'account-switch');
+      if (saved.durable && this.autosaveTimer) {
+        clearTimeout(this.autosaveTimer);
+        this.autosaveTimer = null;
+      }
+      return saved.durable ? null : 'drafts.saveFailed';
+    });
     // Ask once whether this computer can read text in images (native only).
     void this.ocr?.available().then(
       (available) => this.ocrAvailable.set(available),

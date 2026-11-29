@@ -1260,6 +1260,7 @@ export class StatusCard {
     return this.transloco.translate(`statusCard.policy${suffix}`);
   }
 
+  // i18n reportForm.loadFailed: Reload this page to open the report form.
   protected showReport = signal(false);
   protected reported = signal(false);
   /** The "Embed post" portable-HTML dialog. */

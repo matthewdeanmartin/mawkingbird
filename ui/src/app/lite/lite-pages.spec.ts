@@ -17,6 +17,9 @@ import { Auth } from '../platform/session/auth';
 import { LiteHome, LiteNotifications, LiteProfile, LiteSearch, LiteThread } from './lite-pages';
 import { LitePrefs } from './lite-prefs';
 import { LiteSettings } from './lite-settings';
+import { LiteAccounts } from './lite-accounts';
+import { AccountSwitchDrafts } from '../publishing/compose/account-switch-drafts';
+import { Drafts } from '../publishing/drafts';
 import { ClientPrefs } from '../platform/storage/client-prefs';
 import { UiLocale } from '../i18n/locale';
 import { LanguageSelect } from '../language/language-select/language-select';
@@ -39,6 +42,11 @@ function status(id: string, text = `post ${id}`, accountId = 'a1') {
       acct: 'alice',
       display_name: 'Alice',
       avatar: '',
+      avatar_static: '',
+      header: '',
+      note: '',
+      bot: false,
+      locked: false,
       url: 'https://example.social/@alice',
       followers_count: 1,
       following_count: 1,
@@ -143,6 +151,21 @@ describe('Lite pages', () => {
     expect((again.nativeElement as HTMLElement).querySelectorAll('app-status-card')).toHaveLength(
       2,
     );
+  });
+
+  it('filters held Home posts by reading language and restores them locally', async () => {
+    const prefs = TestBed.inject(ClientPrefs);
+    prefs.setKnownLanguages(['en']);
+    prefs.setHideForeignLangPosts(true);
+    const f = render(LiteHome);
+    (await request(HOME)).flush([{ ...status('4', 'こんにちは 世界'), language: 'ja' }]);
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('app-feed-language-picker')).not.toBeNull();
+    expect(f.nativeElement.querySelector('app-status-card')).toBeNull();
+    prefs.setHideForeignLangPosts(false);
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('app-status-card')).not.toBeNull();
+    httpMock.expectNone(HOME);
   });
 
   it('Refresh reloads the screen on display and keeps it visible meanwhile', async () => {
@@ -407,6 +430,42 @@ describe('Lite pages', () => {
       'Videos',
     ]);
     expect(el.querySelector('nav details')).toBeNull();
+  });
+
+  it('checkpoints the current draft before switching to another saved Lite account', async () => {
+    const auth = TestBed.inject(Auth);
+    auth.setAccount(status('a', '', '1').account);
+    auth.setToken('other-reader');
+    auth.setAccount({ ...status('b', '', '2').account, acct: 'bob@other.social' });
+    auth.switchTo('lite-reader');
+    const home = render(LiteHome);
+    const field = home.nativeElement.querySelector('app-compose textarea') as HTMLTextAreaElement;
+    field.value = 'For Alice only';
+    field.dispatchEvent(new Event('input'));
+    home.detectChanges();
+    const checkpoint = TestBed.inject(AccountSwitchDrafts);
+    expect(checkpoint.prepare()).toBe(true);
+    const drafts = TestBed.inject(Drafts);
+    expect(drafts.loadAutosave('lite-home')?.segments).toContain('For Alice only');
+    const write = vi
+      .spyOn(drafts.forCurrentAccount(), 'autosave')
+      .mockReturnValueOnce({ durable: false, error: new Error('quota') });
+    expect(checkpoint.prepare()).toBe(false);
+    expect(checkpoint.blocked()).toBe('drafts.saveFailed');
+    write.mockRestore();
+    home.destroy();
+    const picker = render(LiteAccounts);
+    const go = vi
+      .spyOn(picker.componentInstance as unknown as { openHome(path: string): void }, 'openHome')
+      .mockImplementation(() => undefined);
+    const row = picker.nativeElement.querySelector('li button') as HTMLButtonElement;
+    expect(row.textContent).toContain('bob@other.social');
+    row.click();
+    expect(go).toHaveBeenCalledWith('/m/home');
+    expect(auth.token()).toBe('other-reader');
+    expect(drafts.loadAutosave('lite-home')).toBeNull();
+    auth.switchTo('lite-reader');
+    expect(drafts.loadAutosave('lite-home')?.segments).toContain('For Alice only');
   });
 
   it('The shell says Lite is Mastodon-only for other accounts', () => {

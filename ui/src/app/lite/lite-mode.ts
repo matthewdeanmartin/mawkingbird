@@ -34,6 +34,8 @@ export function liteUrlFor(url: string): string | null {
   const seg = path.split('/').filter(Boolean);
   const [first, second, third] = seg;
   switch (first) {
+    case 'switch-account':
+      return seg.length === 1 ? '/m/switch-account' : null;
     case 'home':
       return seg.length === 1 ? `/m/home${q}` : null;
     case 'notifications':

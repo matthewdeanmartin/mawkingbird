@@ -261,6 +261,12 @@
   "accountReplies": {
     "count": "{{count}} new replies"
   },
+  "accountSwitch": {
+    "attachments": "Send or remove your draft’s attachments before switching accounts.",
+    "empty": "No other signed-in accounts.",
+    "failed": "Couldn’t switch accounts. Try again.",
+    "finish": "Finish sending your post or uploading its attachments before switching accounts."
+  },
   "accountTab": {
     "continue": "Continue as {{active}}",
     "otherTab": "This tab is still signed in as {{loaded}}, but another tab switched to {{active}}. Likes, boosts, replies and posts are paused here so nothing goes out from the wrong account.",
@@ -7211,6 +7217,9 @@
     "triage.violationHint": "You will choose which rule.",
     "whoReads": "Read by the moderators of {{server}}."
   },
+  "reportForm": {
+    "loadFailed": "Reload this page to open the report form."
+  },
   "reportHistory": {
     "account": "Reported account",
     "empty": "No reports saved for this account yet.",
@@ -10876,6 +10885,12 @@
     "tools.website.note": "Retweets and likes are other people's words and are left out. Photos stay in your original archive.",
     "tools.website.replies": "Include replies to other people",
     "tools.website.title": "Site title"
+  },
+  "unfamiliarPosts": {
+    "hide": "Hide them",
+    "label": "Posts in languages I don’t read",
+    "original": "Show the original",
+    "translate": "Translate as I read"
   },
   "unreachableServer": {
     "explanation": "It may be blocked on this network, or having a bad day. Mawkingbird reads from any Mastodon server, so it’s looking for one that answers — you don’t need an account on it to read.",

@@ -9,11 +9,26 @@ import { KnownLanguages } from '../language/trend-language-filter';
 import { ClientPrefs } from '../platform/storage/client-prefs';
 import { PseudonymityControls } from '../settings/pseudonymity/pseudonymity-controls';
 import { LiteBar } from './lite-bar';
+import {
+  applyReadingChoice,
+  readingChoice,
+  ReadingChoice,
+  UnfamiliarPosts,
+} from '../language/unfamiliar-posts';
+import { AiTranslate } from '../translation/ai-translate';
 
 /** Only loaded when the reader opens the gear. */
 @Component({
   selector: 'app-lite-settings',
-  imports: [LiteBar, LocalePicker, LanguageSelect, MbButton, PseudonymityControls, TranslocoPipe],
+  imports: [
+    LiteBar,
+    LocalePicker,
+    LanguageSelect,
+    MbButton,
+    PseudonymityControls,
+    TranslocoPipe,
+    UnfamiliarPosts,
+  ],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <h1 class="lite-title">{{ 'shell.menu.settings' | transloco }}</h1>
@@ -47,6 +62,8 @@ import { LiteBar } from './lite-bar';
         [anyLabel]="'settings.i18n.addLang' | transloco"
         (valueChange)="add($event)"
       />
+      <app-unfamiliar-posts [value]="choice()" (selected)="choose($event)" />
+      <p>{{ 'postAnalytics.details.translationTarget' | transloco }} · {{ target() }}</p>
     </section>
     <section>
       <h2>{{ 'lite.bar.label' | transloco }}</h2>
@@ -77,6 +94,14 @@ export class LiteSettings {
   protected readonly prefs = inject(ClientPrefs);
   private readonly known = inject(KnownLanguages);
   private readonly locale = inject(UiLocale);
+  private readonly translator = inject(AiTranslate);
+  protected readonly target = computed(() =>
+    languageName(this.translator.targetLanguage(), this.locale.active()),
+  );
+  protected readonly choice = computed(() => readingChoice(this.prefs));
+  protected choose(choice: ReadingChoice): void {
+    applyReadingChoice(this.prefs, choice);
+  }
   protected readonly languages = computed(() =>
     [...this.known.codes()].map((code) => ({
       code,

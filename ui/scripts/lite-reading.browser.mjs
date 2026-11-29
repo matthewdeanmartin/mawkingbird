@@ -17,6 +17,7 @@ const mime = {
 let server;
 let base;
 let failContext = false;
+let translationFixture = false;
 let newest = 60;
 const requests = [];
 
@@ -108,6 +109,18 @@ test.beforeAll(async () => {
             ? [{ ...post(71), content: '<p>🦜</p>', language: 'es' }]
             : [{ ...post(70), language: 'en' }],
         };
+      } else if (translationFixture && url.pathname === '/api/v1/instance/translation_languages') {
+        body = { es: ['en'], fr: ['en'] };
+      } else if (translationFixture && url.pathname === '/api/v1/statuses/60/translate') {
+        body = {
+          content: '<p>The library opens tomorrow.</p>',
+          spoiler_text: '',
+          detected_source_language: 'es',
+          provider: 'Local fixture',
+        };
+      } else if (translationFixture && url.pathname === '/api/v1/statuses/59/translate') {
+        res.statusCode = 503;
+        body = { error: 'Translator unavailable' };
       } else if (url.pathname.endsWith('/context')) {
         if (failContext) {
           res.statusCode = 503;
@@ -125,6 +138,13 @@ test.beforeAll(async () => {
         body = Array.from({ length: Math.min(20, Math.max(0, top)) }, (_, i) =>
           post(top - i, owner),
         );
+        if (translationFixture && top === 60) {
+          Object.assign(body[0], { language: 'es', content: '<p>La biblioteca abre mañana.</p>' });
+          Object.assign(body[1], {
+            language: 'fr',
+            content: '<p>La bibliothèque ouvre demain.</p>',
+          });
+        }
       } else if (/\/instance$/.test(url.pathname)) {
         body = {
           domain: new URL(base).host,
@@ -160,6 +180,7 @@ test.afterAll(async () => {
 });
 test.beforeEach(async ({ page, context }) => {
   failContext = false;
+  translationFixture = false;
   newest = 60;
   requests.length = 0;
   await context.route(
@@ -208,6 +229,24 @@ test('Lite Settings changes the interface language and Back restores the origina
   await expect(facet).toHaveValue('es');
   await expect(page.locator('.lite-search input')).toHaveValue('aves');
   await expect(page.locator('app-lite-search app-status-card')).toContainText('🦜');
+});
+
+test('Lite Home translates on view and keeps the original when the translator fails', async ({
+  page,
+}) => {
+  translationFixture = true;
+  await page.goto(`${base}/m/settings`);
+  await page.getByRole('radio', { name: 'Translate as I read' }).check();
+  await page.reload();
+  await expect(page.getByRole('radio', { name: 'Translate as I read' })).toBeChecked();
+  await openHome(page);
+  const first = page.locator('[data-lite-item="60"]');
+  await first.scrollIntoViewIfNeeded();
+  await expect(first).toContainText('The library opens tomorrow.');
+  const second = page.locator('[data-lite-item="59"]');
+  await second.scrollIntoViewIfNeeded();
+  await expect.poll(() => requests.includes('/api/v1/statuses/59/translate')).toBe(true);
+  await expect(second).toContainText('La bibliothèque ouvre demain.');
 });
 
 async function waitForOfflineCopy(page) {
@@ -350,6 +389,56 @@ test('a failed older-page load keeps the posts already being read', async ({ pag
   await page.getByRole('button', { name: 'Load more', exact: true }).click();
   await expect(page.locator('app-lite-feed [role="alert"]')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('app-lite-feed [data-lite-item]')).toHaveCount(20);
+});
+
+test('switching from Lite preserves the first account’s unsent draft and isolates both Home feeds', async ({
+  page,
+}) => {
+  await page.evaluate(
+    ({ base, accounts }) => {
+      localStorage.setItem(
+        'mastodon_mock_sessions',
+        JSON.stringify(accounts.map((a) => ({ id: a.username, account: a, server: base }))),
+      );
+      localStorage.setItem(
+        'mastodon_mock_session_tokens',
+        JSON.stringify({
+          reader: 'lite-browser-reader',
+          other: 'lite-browser-other',
+        }),
+      );
+    },
+    { base, accounts: [account, otherAccount] },
+  );
+  await openHome(page);
+  const editor = page.locator('.lite-quick-compose textarea').first();
+  const picker = page.locator('.lite-account-link');
+  const gear = page.locator('header a[href="/m/settings"]');
+  const privacy = page.locator('input[name="pseudonymity"]');
+  const switchTo = async (name) => {
+    await picker.click();
+    await page.locator('app-lite-accounts li button').filter({ hasText: name }).click();
+    await expect(page).toHaveURL(/\/m\/home$/);
+    await expect(picker).toContainText(name);
+  };
+  await gear.click();
+  await privacy.check();
+  await page.goBack();
+  await editor.fill('Draft belonging to reader');
+  await switchTo('other@');
+  await expect(editor).toHaveValue('');
+  await expect(page.locator('app-lite-feed')).toContainText('Private to other.');
+  await expect(page.locator('app-lite-feed')).not.toContainText('Private to reader.');
+  await page.goBack();
+  await expect(picker).toContainText('other@');
+  await expect(page.locator('app-lite-feed')).toContainText('Private to other.');
+  await gear.click();
+  await expect(privacy).not.toBeChecked();
+  await switchTo('reader@');
+  await expect(editor).toHaveValue('Draft belonging to reader');
+  await expect(page.locator('app-lite-feed')).toContainText('Private to reader.');
+  await gear.click();
+  await expect(privacy).toBeChecked();
 });
 
 test('offline recovery shows only the active account even when post IDs overlap', async ({

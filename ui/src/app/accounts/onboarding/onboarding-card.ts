@@ -1,4 +1,5 @@
 import { MbButton } from '../../design-system/button/button';
+import { UnfamiliarPosts } from '../../language/unfamiliar-posts';
 import {
   afterNextRender,
   Component,
@@ -46,7 +47,7 @@ import { MastodonOnboardingServer, NO_SERVER } from './onboarding-server';
  * English only; see the header of `onboarding-questions.ts`.
  */
 @Component({
-  imports: [MbButton],
+  imports: [MbButton, UnfamiliarPosts],
   selector: 'app-onboarding-card',
   templateUrl: './onboarding-card.html',
   styleUrl: './onboarding-card.css',

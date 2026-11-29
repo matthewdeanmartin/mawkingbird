@@ -14,7 +14,9 @@ A reader on an English-heavy server should be able to find posts written in anot
 
 ## Delivery order
 
-M1 and M2 are implemented locally. The first sprint passed 20 Lite page tests, scoped lint, design inventory and i18n checks. The second passed 58 focused tests across Lite and full-app pseudonymity, static checks, scoped lint, design inventory and the deep-link audit. The new mobile browser scenario was discovered locally and awaits execution on the owner's push, along with the production build and bundle budget. The protected Search label was translated into all 56 non-English locales during M1.
+M1 and M2 shipped to Actions with 20 focused Search tests and 58 Settings and privacy tests passing locally. The protected Search label was translated into all 56 non-English locales. Both client builds on the first push stopped at the Lite budget, about 3.5 kB over 2,140 kB. [Client build run](https://github.com/matthewdeanmartin/mawkingbird/actions/runs/46316274231)
+
+M3 and M4 are implemented locally. Lite Home honors the reading choice from onboarding or Settings, and the header opens a signed-in account chooser that protects unsent drafts. Focused tests, scoped lint, static checks, design inventory, a composer design story and the route audit passed. The report dialog now loads when opened. Actions will measure the production bundle and exercise the mobile browser journeys on the next push.
 
 | Pair | Sprint | Phone journey |
 | --- | --- | --- |

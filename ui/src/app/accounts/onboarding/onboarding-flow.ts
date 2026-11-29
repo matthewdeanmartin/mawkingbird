@@ -99,6 +99,7 @@ export class OnboardingFlow {
     const q = this.current();
     if (!q) return;
     const value = this.value();
+    if (q.required && !value) return;
     if (q.read && q.apply && value !== undefined && !same(value, q.read(this.ctx))) {
       this.saving.set(true);
       try {
@@ -118,7 +119,7 @@ export class OnboardingFlow {
   /** Don't decide this now: put back whatever this card changed, and move on. */
   async skip(): Promise<void> {
     const q = this.current();
-    if (!q) return;
+    if (!q || q.required) return;
     const original = this.original;
     if (q.read && q.apply && original !== undefined && !same(q.read(this.ctx), original)) {
       this.saving.set(true);
@@ -187,6 +188,10 @@ export class OnboardingFlow {
     this.error.set(null);
     const q = this.current();
     this.original = q?.read?.(this.ctx);
-    this.value.set(q?.suggest?.(this.ctx) ?? this.original);
+    this.value.set(
+      q?.required && !this.app.answered.includes(q.id)
+        ? undefined
+        : (q?.suggest?.(this.ctx) ?? this.original),
+    );
   }
 }

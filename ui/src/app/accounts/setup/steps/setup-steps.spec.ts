@@ -151,8 +151,12 @@ describe('setup steps', () => {
     (fixture.componentInstance as unknown as { posting: { set(v: string): void } }).posting.set(
       'de',
     );
+    expect(TestBed.inject(SetupState).languageChoice()).toBe('');
+    TestBed.inject(SetupState).languageChoice.set('translate');
     await commit();
     expect(TestBed.inject(ClientPrefs).knownLanguages()).toEqual(['en', 'de']);
+    expect(TestBed.inject(ClientPrefs).translateAllForeign()).toBe(true);
+    expect(readOnboardingApp().answered).toContain('unfamiliar-posts');
     expect(sent.map((f) => f.get('source[language]'))).toEqual(['de']);
     expect(readOnboardingApp().answered).toContain('languages');
   });

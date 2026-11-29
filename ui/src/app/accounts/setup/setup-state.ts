@@ -2,6 +2,7 @@ import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core'
 import { Api } from '../../platform/api/api';
 import { Auth } from '../../platform/session/auth';
 import { ClientPrefs } from '../../platform/storage/client-prefs';
+import { ReadingChoice, readingChoice } from '../../language/unfamiliar-posts';
 import { MastodonOnboardingServer } from '../onboarding/onboarding-server';
 import {
   emptyOnboardingAccount,
@@ -61,6 +62,11 @@ export class SetupState {
    */
   readonly pending = signal(false);
   readonly posting = signal(false);
+  readonly languageChoice = signal<ReadingChoice | ''>(
+    readOnboardingApp().answered.includes('unfamiliar-posts')
+      ? readingChoice(inject(ClientPrefs))
+      : '',
+  );
 
   checkAccount(): void {
     // Bluesky has no approval queue: a new account can act at once.

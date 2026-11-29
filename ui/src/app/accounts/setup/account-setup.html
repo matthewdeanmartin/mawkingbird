@@ -29,14 +29,14 @@
       @switch (current.id) {
         @case ('welcome') {
           <p class="setup-lead">
-            You’re <strong class="setup-handle">{{ handle() }}</strong
-            >. This is how people find and mention you.
+            You’re <strong class="setup-handle">{{ handle() }}</strong>. This is how people find and
+            mention you.
           </p>
         }
         @case ('welcome-bluesky') {
           <p class="setup-lead">
-            You’re <strong class="setup-handle">{{ handle() }}</strong
-            >. This is how people find and mention you on Bluesky.
+            You’re <strong class="setup-handle">{{ handle() }}</strong>. This is how people find and
+            mention you on Bluesky.
           </p>
         }
         @case ('purpose') {
@@ -96,8 +96,17 @@
       }
       <span class="setup-spacer"></span>
       @if (!isDone()) {
-        <button mbButton variant="link" type="button" (click)="skip()">Skip</button>
-        <button mbButton type="button" [disabled]="busy() || state.posting()" (click)="next()">
+        @if (current.id !== 'languages') {
+          <button mbButton variant="link" type="button" (click)="skip()">Skip</button>
+        }
+        <button
+          mbButton
+          type="button"
+          [disabled]="
+            busy() || state.posting() || (current.id === 'languages' && !state.languageChoice())
+          "
+          (click)="next()"
+        >
           Next
         </button>
       } @else {

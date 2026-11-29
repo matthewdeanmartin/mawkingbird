@@ -138,6 +138,25 @@ describe('onboarding questions', () => {
     expect(ctx.prefs.zenMode()).toBe(false);
   });
 
+  it('applies all three unfamiliar-language choices without granting AI spending permission', () => {
+    const ctx = context();
+    ctx.prefs.setKnownLanguages(['es']);
+    const q = question('unfamiliar-posts');
+    expect(q.when(ctx)).toBe(true);
+    const ai = ctx.prefs.autoTranslateUsesAi();
+    q.apply?.(ctx, 'translate');
+    expect(ctx.prefs.autoTranslateMode()).toBe('view');
+    expect(ctx.prefs.translateAllForeign()).toBe(true);
+    expect(ctx.prefs.hideForeignLangPosts()).toBe(false);
+    q.apply?.(ctx, 'hide');
+    expect(ctx.prefs.hideForeignLangPosts()).toBe(true);
+    expect(ctx.prefs.translateAllForeign()).toBe(false);
+    q.apply?.(ctx, 'original');
+    expect(ctx.prefs.hideForeignLangPosts()).toBe(false);
+    expect(ctx.prefs.autoTranslateMode()).toBe('off');
+    expect(ctx.prefs.autoTranslateUsesAi()).toBe(ai);
+  });
+
   it('leaves at most one posting-pace setting on', () => {
     const ctx = context();
     ctx.prefs.setConfirmBeforePost(true);
@@ -164,7 +183,7 @@ describe('onboarding questions', () => {
 
     question('learning').apply?.(ctx, ['de']);
     expect(ctx.prefs.knownLanguages()).toEqual(['en']);
-    expect(visible(ctx)).toEqual(expect.arrayContaining(['learning-help', 'auto-translate']));
+    expect(visible(ctx)).toEqual(expect.arrayContaining(['learning-help', 'unfamiliar-posts']));
   });
 
   it('shows the Plus card only when the Plus flag is on', () => {

@@ -87,7 +87,14 @@ describe('OnboardingCard', () => {
       i++
     ) {
       expect(el.querySelector('h2')?.textContent).not.toContain('Mawkingbird Plus');
-      await click('Skip');
+      if (el.querySelector('app-unfamiliar-posts')) {
+        expect(el.querySelector('input:checked')).toBeNull();
+        expect(el.querySelector<HTMLButtonElement>('.ob-primary')?.disabled).toBe(true);
+        el.querySelector<HTMLInputElement>('input[type="radio"]')!.click();
+        await fixture.whenStable();
+        fixture.detectChanges();
+        await click('Next');
+      } else await click('Skip');
       fixture.detectChanges();
     }
     expect(el.querySelector('h2')?.textContent).toContain("You're all set.");

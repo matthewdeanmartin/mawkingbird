@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2242,
-  "filesWithCandidates": 753,
+  "filesScanned": 2245,
+  "filesWithCandidates": 755,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -1857,31 +1857,31 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 92
+          "line": 95
         },
         {
           "pattern": "shared",
-          "line": 99
+          "line": 102
         },
         {
           "pattern": "shared",
-          "line": 116
+          "line": 119
         },
         {
           "pattern": "shared",
-          "line": 124
+          "line": 127
         },
         {
           "pattern": "shared",
-          "line": 146
+          "line": 150
         },
         {
           "pattern": "shared",
-          "line": 157
+          "line": 162
         },
         {
           "pattern": "shared",
-          "line": 175
+          "line": 180
         },
         {
           "pattern": "nativeButtons",
@@ -1889,59 +1889,59 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 31
+          "line": 34
         },
         {
           "pattern": "nativeButtons",
-          "line": 47
+          "line": 50
         },
         {
           "pattern": "nativeButtons",
-          "line": 58
+          "line": 61
         },
         {
           "pattern": "nativeButtons",
-          "line": 64
+          "line": 67
         },
         {
           "pattern": "nativeButtons",
-          "line": 79
+          "line": 82
         },
         {
           "pattern": "nativeButtons",
-          "line": 92
+          "line": 95
         },
         {
           "pattern": "nativeButtons",
-          "line": 98
+          "line": 101
         },
         {
           "pattern": "nativeButtons",
-          "line": 115
+          "line": 118
         },
         {
           "pattern": "nativeButtons",
-          "line": 123
+          "line": 126
         },
         {
           "pattern": "nativeButtons",
-          "line": 143
+          "line": 146
         },
         {
           "pattern": "nativeButtons",
-          "line": 145
+          "line": 149
         },
         {
           "pattern": "nativeButtons",
-          "line": 156
+          "line": 161
         },
         {
           "pattern": "nativeButtons",
-          "line": 172
+          "line": 177
         },
         {
           "pattern": "nativeButtons",
-          "line": 175
+          "line": 180
         }
       ]
     },
@@ -3109,15 +3109,15 @@
         },
         {
           "pattern": "shared",
-          "line": 99
-        },
-        {
-          "pattern": "shared",
           "line": 100
         },
         {
           "pattern": "shared",
-          "line": 104
+          "line": 103
+        },
+        {
+          "pattern": "shared",
+          "line": 113
         },
         {
           "pattern": "nativeButtons",
@@ -3129,15 +3129,15 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 99
-        },
-        {
-          "pattern": "nativeButtons",
           "line": 100
         },
         {
           "pattern": "nativeButtons",
-          "line": 104
+          "line": 102
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 113
         }
       ]
     },
@@ -3315,11 +3315,11 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 28
+          "line": 34
         },
         {
           "pattern": "shared",
-          "line": 36
+          "line": 46
         }
       ]
     },
@@ -12104,6 +12104,30 @@
       ]
     },
     {
+      "file": "ui/src/app/language/unfamiliar-posts.ts",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "ui/src/app/lite/lite-accounts.ts",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 31
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 30
+        }
+      ]
+    },
+    {
       "file": "ui/src/app/lite/lite-bar.ts",
       "status": "needs semantic review",
       "findings": [
@@ -12147,11 +12171,11 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 79
+          "line": 89
         },
         {
           "pattern": "nativeButtons",
-          "line": 79
+          "line": 89
         }
       ]
     },
@@ -12263,11 +12287,11 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 30
+          "line": 45
         },
         {
           "pattern": "nativeButtons",
-          "line": 29
+          "line": 44
         }
       ]
     },
@@ -12277,23 +12301,23 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 79
+          "line": 103
         },
         {
           "pattern": "shared",
-          "line": 90
+          "line": 114
         },
         {
           "pattern": "shared",
-          "line": 93
+          "line": 117
         },
         {
           "pattern": "nativeButtons",
-          "line": 90
+          "line": 114
         },
         {
           "pattern": "nativeButtons",
-          "line": 93
+          "line": 117
         }
       ]
     },
@@ -14657,55 +14681,59 @@
         },
         {
           "pattern": "shared",
-          "line": 1794
+          "line": 1793
         },
         {
           "pattern": "shared",
-          "line": 1802
+          "line": 1801
         },
         {
           "pattern": "shared",
-          "line": 1832
+          "line": 1831
         },
         {
           "pattern": "shared",
-          "line": 1891
+          "line": 1890
         },
         {
           "pattern": "shared",
-          "line": 1898
+          "line": 1897
         },
         {
           "pattern": "shared",
-          "line": 1907
+          "line": 1906
         },
         {
           "pattern": "shared",
-          "line": 1916
+          "line": 1915
         },
         {
           "pattern": "shared",
-          "line": 1922
+          "line": 1921
         },
         {
           "pattern": "shared",
-          "line": 1927
+          "line": 1926
         },
         {
           "pattern": "shared",
-          "line": 1934
+          "line": 1933
         },
         {
           "pattern": "shared",
-          "line": 2063
+          "line": 1966
         },
         {
           "pattern": "shared",
-          "line": 2183
+          "line": 2073
         },
         {
           "pattern": "shared",
-          "line": 2187
+          "line": 2193
+        },
+        {
+          "pattern": "shared",
+          "line": 2197
         },
         {
           "pattern": "nativeButtons",
@@ -15001,47 +15029,51 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 1898
+          "line": 1897
         },
         {
           "pattern": "nativeButtons",
-          "line": 1922
+          "line": 1921
         },
         {
           "pattern": "nativeButtons",
-          "line": 1927
+          "line": 1926
         },
         {
           "pattern": "nativeButtons",
-          "line": 1934
+          "line": 1933
         },
         {
           "pattern": "nativeButtons",
-          "line": 2070
+          "line": 1966
         },
         {
           "pattern": "nativeButtons",
-          "line": 2078
+          "line": 2080
         },
         {
           "pattern": "nativeButtons",
-          "line": 2104
+          "line": 2088
         },
         {
           "pattern": "nativeButtons",
-          "line": 2112
+          "line": 2114
         },
         {
           "pattern": "nativeButtons",
-          "line": 2138
+          "line": 2122
         },
         {
           "pattern": "nativeButtons",
-          "line": 2187
+          "line": 2148
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 2197
         },
         {
           "pattern": "checkboxes",
-          "line": 2121
+          "line": 2131
         },
         {
           "pattern": "selects",
@@ -15069,35 +15101,35 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 2071
+          "line": 2081
         },
         {
           "pattern": "legacyPills",
-          "line": 2078
+          "line": 2088
         },
         {
           "pattern": "legacyPills",
-          "line": 2105
+          "line": 2115
         },
         {
           "pattern": "legacyPills",
-          "line": 2112
+          "line": 2122
         },
         {
           "pattern": "legacyPills",
-          "line": 2135
+          "line": 2145
         },
         {
           "pattern": "legacyPills",
-          "line": 2138
+          "line": 2148
         },
         {
           "pattern": "overlays",
-          "line": 2056
+          "line": 2066
         },
         {
           "pattern": "overlays",
-          "line": 2096
+          "line": 2106
         },
         {
           "pattern": "disclosure",
@@ -15123,7 +15155,7 @@
         },
         {
           "pattern": "disclosure",
-          "line": 1843
+          "line": 1844
         }
       ]
     },
@@ -16483,7 +16515,7 @@
       "findings": [
         {
           "pattern": "selects",
-          "line": 936
+          "line": 938
         }
       ]
     },

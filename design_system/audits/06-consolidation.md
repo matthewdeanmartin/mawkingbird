@@ -3884,3 +3884,12 @@ Lite Search adds two labelled native selects for original language and loaded
 results. The Settings gear uses a shared Button link. The lazy Settings page
 reuses the language pickers and Lite bar. Both settings screens now share
 the same four pseudonymity checkboxes and save-failure feedback.
+
+Both onboarding flows and Lite Settings use the same three-option Radio Group
+for unfamiliar posts. Lite Home uses the existing feed language picker.
+
+The Lite header links the active identity to a text-only account chooser.
+Each saved account has one Button labelled with its identity and network.
+
+The post card loads the report dialog on demand. If loading fails, an alert
+and a shared Close button let the reader return to the post.

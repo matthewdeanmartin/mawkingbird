@@ -1,4 +1,5 @@
 import { Signal } from '@angular/core';
+import { applyReadingChoice, readingChoice, ReadingChoice } from '../../language/unfamiliar-posts';
 import { Auth } from '../../platform/session/auth';
 import {
   ACCENT_PRESETS,
@@ -48,6 +49,7 @@ export interface ChoiceOption {
 }
 
 export type OnboardingControl =
+  | { kind: 'reading' }
   | { kind: 'choice'; options: (ctx: OnboardingContext) => ChoiceOption[] }
   | { kind: 'multi'; options: (ctx: OnboardingContext) => ChoiceOption[]; extra?: 'learning' }
   | { kind: 'toggle'; label: string }
@@ -92,6 +94,7 @@ export interface OnboardingContext {
 }
 
 export interface OnboardingQuestion {
+  required?: boolean;
   id: string;
   scope: OnboardingScope;
   title: (ctx: OnboardingContext) => string;
@@ -416,14 +419,14 @@ export const ONBOARDING_QUESTIONS: readonly OnboardingQuestion[] = [
     apply: (ctx, value) => ctx.prefs.uiLocale.set(value ? String(value) : null),
   },
   {
-    id: 'hide-foreign',
+    id: 'unfamiliar-posts',
     scope: 'app',
-    title: text("Hide posts in languages you don't read?"),
-    help: text('A more readable feed, but fewer chances to discover posts you could translate.'),
-    control: { kind: 'toggle', label: 'Hide them' },
+    title: text('Reading languages'),
+    required: true,
+    control: { kind: 'reading' },
     when: () => true,
-    read: (ctx) => ctx.prefs.hideForeignLangPosts(),
-    apply: (ctx, value) => ctx.prefs.setHideForeignLangPosts(value === true),
+    read: (ctx) => readingChoice(ctx.prefs),
+    apply: (ctx, value) => applyReadingChoice(ctx.prefs, value as ReadingChoice),
   },
   {
     id: 'learning',
@@ -472,25 +475,6 @@ export const ONBOARDING_QUESTIONS: readonly OnboardingQuestion[] = [
         ctx.prefs.setAppendTranslation(code, on.includes(code));
       }
     },
-  },
-  {
-    id: 'auto-translate',
-    scope: 'app',
-    title: text('When would you like translations?'),
-    help: text(
-      'Automatic translation saves taps but replaces the original text. On demand keeps the original until you ask.',
-    ),
-    control: {
-      kind: 'choice',
-      options: () => [
-        { value: 'off', label: 'When I ask' },
-        { value: 'view', label: 'As they appear' },
-        { value: 'hover', label: 'When I point at them' },
-      ],
-    },
-    when: (ctx) => readsBeyondInterface(ctx) || ctx.prefs.learningLanguages().length > 0,
-    read: (ctx) => ctx.prefs.autoTranslateMode(),
-    apply: (ctx, value) => ctx.prefs.setAutoTranslateMode(value as 'off' | 'view' | 'hover'),
   },
 
   // --- Reading and posting -------------------------------------------------
