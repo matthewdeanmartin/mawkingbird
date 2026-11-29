@@ -1,5 +1,7 @@
 /** Developer audit explanations; imported by tests only, never the application. */
 export const STORAGE_KEY_NOTES: Readonly<Record<string, string>> = {
+  mockingbird_native_update_notice:
+    'Desktop startup release-check time and dismissed version. Stays on this installation.',
   mockingbird_radio_playlists:
     'Named audio playlists and post metadata, per account. Excluded from shareable settings.',
   mockingbird_radio_singles:

@@ -17,15 +17,8 @@ import { PLATFORM_UPDATES } from '../../platform/http/platform-http';
 // i18n settings.about.download: Open download page
 // i18n settings.about.failed: Couldn't check. Try again later.
 // i18n settings.about.rateLimited: GitHub is busy. Try again later.
-// i18n settings.about.manualOnly: The app only checks when you press the button. It never downloads or installs anything by itself.
+// i18n settings.about.startupCheck: Mawkingbird checks at startup once a day. You can also check here.
 
-/**
- * Settings → About (native only, parity item 3).
- *
- * One request to GitHub's public releases, only when the button is pressed.
- * No background checks, no download, no install, no signing keys (owner
- * decision 2026-11-16). The download page opens in the system browser.
- */
 @Component({
   selector: 'app-settings-about',
   imports: [MbButton, MbSettingsRow, TranslocoPipe],
@@ -70,7 +63,7 @@ import { PLATFORM_UPDATES } from '../../platform/http/platform-http';
               }
             }
           </div>
-          <p class="hint">{{ 'settings.about.manualOnly' | transloco }}</p>
+          <p class="hint">{{ 'settings.about.startupCheck' | transloco }}</p>
         </mb-settings-row>
       </div>
     </div>

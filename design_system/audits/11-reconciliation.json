@@ -5,6 +5,11 @@
   "owner": "The next contributor changing each surface, with a maintainer-selected reviewer. No unassigned backlog is an approved exception.",
   "entries": [
     {
+      "file": "ui/src/app/shell/update-overlay/startup-update-notice.ts",
+      "disposition": "adopted scope",
+      "nextStep": "Native release link and dismissal use shared Buttons. Check keyboard access and notice placement in the Windows candidate."
+    },
+    {
       "file": "ui/src/app/accounts/profile/profile-content-filters.ts",
       "disposition": "adopted scope",
       "nextStep": "Left-rail widget under the profile card (Rail Card, Post Action toggles), shown only while a profile claims it and the address is a profile, so it never lingers on Home. Rich filters only (articles, links, images, videos, audio, long posts, polls, quotes, code, discussions); the cheap ones stay in the profile header. Kinds with no posts are hidden."

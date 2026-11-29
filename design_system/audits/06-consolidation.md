@@ -1,5 +1,11 @@
 # Sprint 6 opening consolidation audit
 
+## Native update and archive controls, 2026-11-29
+
+The startup notice adds a shared Button link to the release and a dismissal button.
+Storage adds a shared danger Button for the selected Mastodon account and uses the
+existing confirmation dialog. The inventory now lists 751 candidate files.
+
 ## Lite reading failures, 2026-11-29
 
 Reviewed the regenerated inventory: 750 candidate files and all control types

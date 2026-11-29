@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2235,
-  "filesWithCandidates": 750,
+  "filesScanned": 2239,
+  "filesWithCandidates": 751,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -15097,7 +15097,7 @@
         },
         {
           "pattern": "disclosure",
-          "line": 1841
+          "line": 1843
         }
       ]
     },
@@ -16457,7 +16457,7 @@
       "findings": [
         {
           "pattern": "selects",
-          "line": 935
+          "line": 936
         }
       ]
     },
@@ -19477,23 +19477,23 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 30
+          "line": 31
         },
         {
           "pattern": "shared",
-          "line": 32
+          "line": 33
         },
         {
           "pattern": "shared",
-          "line": 41
+          "line": 42
         },
         {
           "pattern": "nativeButtons",
-          "line": 32
+          "line": 33
         },
         {
           "pattern": "nativeButtons",
-          "line": 41
+          "line": 42
         }
       ]
     },
@@ -19503,23 +19503,23 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 47
-        },
-        {
-          "pattern": "shared",
           "line": 48
         },
         {
           "pattern": "shared",
-          "line": 55
+          "line": 49
+        },
+        {
+          "pattern": "shared",
+          "line": 56
         },
         {
           "pattern": "nativeButtons",
-          "line": 48
+          "line": 49
         },
         {
           "pattern": "nativeButtons",
-          "line": 55
+          "line": 56
         }
       ]
     },
@@ -23721,19 +23721,19 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 39
+          "line": 32
         },
         {
           "pattern": "shared",
-          "line": 43
+          "line": 36
         },
         {
           "pattern": "shared",
-          "line": 60
+          "line": 53
         },
         {
           "pattern": "nativeButtons",
-          "line": 43
+          "line": 36
         }
       ]
     },
@@ -28564,6 +28564,10 @@
       "status": "needs semantic review",
       "findings": [
         {
+          "pattern": "shared",
+          "line": 71
+        },
+        {
           "pattern": "nativeButtons",
           "line": 8
         },
@@ -28573,11 +28577,15 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 77
+          "line": 70
         },
         {
           "pattern": "nativeButtons",
-          "line": 123
+          "line": 96
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 142
         },
         {
           "pattern": "selects",
@@ -28593,11 +28601,11 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 78
+          "line": 97
         },
         {
           "pattern": "legacyPills",
-          "line": 124
+          "line": 143
         }
       ]
     },
@@ -29566,6 +29574,24 @@
         {
           "pattern": "shared",
           "line": 25
+        }
+      ]
+    },
+    {
+      "file": "ui/src/app/shell/update-overlay/startup-update-notice.ts",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 68
+        },
+        {
+          "pattern": "shared",
+          "line": 75
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 75
         }
       ]
     },

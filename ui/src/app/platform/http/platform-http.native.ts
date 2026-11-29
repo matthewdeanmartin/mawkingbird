@@ -270,6 +270,7 @@ import type {
   NativeNetworkTransport,
   NativeOcrTransport,
   NativeUpdatesTransport,
+  NativeArchiveMaintenance,
 } from './connector-types';
 /** Native-only device features, each a typed Rust command (parity items 1, 3, 4, 5, 6, 10). */
 export const PLATFORM_NETWORK = new InjectionToken<NativeNetworkTransport | null>(
@@ -288,6 +289,15 @@ export const PLATFORM_NETWORK = new InjectionToken<NativeNetworkTransport | null
           password: input.password ?? null,
         }),
     }),
+  },
+);
+export const PLATFORM_ARCHIVE_MAINTENANCE = new InjectionToken<NativeArchiveMaintenance | null>(
+  'PLATFORM_ARCHIVE_MAINTENANCE',
+  {
+    providedIn: 'root',
+    factory: () =>
+      (window as Window & { __MAWKINGBIRD_ARCHIVE__?: NativeArchiveMaintenance })
+        .__MAWKINGBIRD_ARCHIVE__ ?? null,
   },
 );
 export const PLATFORM_UPDATES = new InjectionToken<NativeUpdatesTransport | null>(

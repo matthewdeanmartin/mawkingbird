@@ -147,3 +147,27 @@ export interface NativeIntelligenceTransport {
 
 /** What the OS says about internet access (Native `network_connectivity`). */
 export type ConnectivityLevel = 'internet' | 'limited' | 'none' | 'unknown';
+
+export interface NativeArchiveMaintenance {
+  preview(
+    handle: string,
+    remote: string,
+  ): Promise<{
+    rows: number;
+    posts: number;
+    profiles: number;
+    payloadBytes: number;
+    databaseBytes: number;
+  }>;
+  purge(
+    handle: string,
+    remote: string,
+    expectedRows: number,
+    expectedPayloadBytes: number,
+  ): Promise<{
+    deletedRows: number;
+    beforeBytes: number;
+    afterBytes: number | null;
+    compaction: 'complete' | 'space' | 'busy' | 'failed';
+  }>;
+}

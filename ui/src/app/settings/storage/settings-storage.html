@@ -64,6 +64,25 @@
     }
   </section>
 
+  @if (archiveAccount()) {
+    <section class="storage-section">
+      <h2>{{ 'nativeArchive.title' | transloco }}</h2>
+      <button
+        mbButton
+        variant="outline"
+        tone="danger"
+        type="button"
+        [disabled]="archiveBusy()"
+        (click)="reviewArchive()"
+      >
+        {{ 'nativeArchive.review' | transloco }}
+      </button>
+      <p role="status">
+        {{ archiveBusy() ? ('nativeArchive.working' | transloco) : archiveMessage() }}
+      </p>
+    </section>
+  }
+
   <section class="storage-section idb-section">
     <div class="section-head">
       <div>

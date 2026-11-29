@@ -113,10 +113,15 @@ import type {
   NativeNetworkTransport,
   NativeOcrTransport,
   NativeUpdatesTransport,
+  NativeArchiveMaintenance,
 } from './connector-types';
 /** Native-only device features. Null on the web build, so their controls never render there. */
 export const PLATFORM_NETWORK = new InjectionToken<NativeNetworkTransport | null>(
   'PLATFORM_NETWORK',
+  { providedIn: 'root', factory: () => null },
+);
+export const PLATFORM_ARCHIVE_MAINTENANCE = new InjectionToken<NativeArchiveMaintenance | null>(
+  'PLATFORM_ARCHIVE_MAINTENANCE',
   { providedIn: 'root', factory: () => null },
 );
 export const PLATFORM_UPDATES = new InjectionToken<NativeUpdatesTransport | null>(

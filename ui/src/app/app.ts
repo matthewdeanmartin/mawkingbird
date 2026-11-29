@@ -1,4 +1,6 @@
 import { ReadingOutlet } from './shell/reading-outlet';
+import { StartupUpdateNotice } from './shell/update-overlay/startup-update-notice';
+import { PLATFORM_UPDATES } from './platform/http/platform-http';
 import { Component, Injector, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AnalyticsTracker } from './platform/diagnostics/analytics-tracker';
@@ -19,7 +21,14 @@ import { ActionTracker } from './platform/diagnostics/action-tracker';
 
 @Component({
   selector: 'app-root',
-  imports: [ReadingOutlet, RouterOutlet, FailWhale, OfflineBanner, UpdateOverlay],
+  imports: [
+    ReadingOutlet,
+    RouterOutlet,
+    FailWhale,
+    OfflineBanner,
+    UpdateOverlay,
+    StartupUpdateNotice,
+  ],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <router-outlet mbReadingOutlet />
@@ -30,9 +39,15 @@ import { ActionTracker } from './platform/diagnostics/action-tracker';
     }
     <app-offline-banner />
     <app-update-overlay />
+    @if (desktopUpdates) {
+      @defer (on idle) {
+        <app-startup-update-notice />
+      }
+    }
   `,
 })
 export class App {
+  protected readonly desktopUpdates = inject(PLATFORM_UPDATES);
   /**
    * Whale, offline banner or nothing. The whale used to follow ServerHealth
    * alone, which blamed the server for the reader's dead Wi-Fi; see

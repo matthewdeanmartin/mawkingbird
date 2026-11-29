@@ -105,6 +105,12 @@ export interface StorageKeySpec {
 // require one per key, but phones need only the classification at runtime.
 export const STORAGE_KEYS: readonly StorageKeySpec[] = [
   {
+    base: 'mockingbird_native_update_notice',
+    storage: 'local',
+    suffix: 'none',
+    sensitivity: 'cache',
+  },
+  {
     base: 'mockingbird_radio_playlists',
     storage: 'local',
     suffix: 'account',
