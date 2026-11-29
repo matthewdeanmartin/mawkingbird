@@ -41,10 +41,13 @@
 <li><a href="/canary/help/start/sign-in/">Sign in</a></li>
 <li><a href="/canary/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/canary/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/canary/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/canary/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/canary/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/canary/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/canary/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -70,6 +73,7 @@
 <li><a href="/canary/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/canary/help/posting/threads/">Write a thread</a></li>
 <li><a href="/canary/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/canary/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/canary/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/canary/help/posting/edit-delete/">Fix, edit, or delete a post</a></li>
 </ul>
@@ -107,10 +111,13 @@
 <li><a href="/canary/help/start/sign-in/">Sign in</a></li>
 <li><a href="/canary/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/canary/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/canary/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/canary/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/canary/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/canary/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/canary/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -136,6 +143,7 @@
 <li><a href="/canary/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/canary/help/posting/threads/">Write a thread</a></li>
 <li><a href="/canary/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/canary/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/canary/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/canary/help/posting/edit-delete/">Fix, edit, or delete a post</a></li>
 </ul>
@@ -184,26 +192,18 @@
 <li>Read the interpretation Mawkingbird provides.</li>
 </ol>
 <p>A successful page load does not always mean Mawkingbird can read the service. The result may tell you that a <a href="/canary/help/connections/cors-proxy/">CORS proxy</a> is needed.</p>
-<p>Do not install an extension that disables browser security checks just to make a connection work. Such an extension can affect unrelated sites you visit, including mail and banking sites.</p>
 <h2 id="how-the-check-works">How the check works<a class="headerlink" href="#how-the-check-works" title="Link to this section">#</a></h2>
 <p>Each service is checked in up to three steps:</p>
 <ol>
-<li><strong>Reachable.</strong> Do the bytes arrive at all? If not, a firewall, DNS filter,
-   extension or outage is in the way, and a proxy or extension can't fix it. The time
-   shown helps: a refusal comes back in milliseconds, while blocked traffic takes
-   seconds to give up.</li>
-<li><strong>Readable.</strong> Will the service let Mawkingbird read the reply? If not, the service
-   has chosen to block browser apps. Only the service can change that, so Mawkingbird
-   reads it through a <a href="/canary/help/connections/cors-proxy/">CORS proxy</a> instead.</li>
+<li><strong>Reachable.</strong> Can the browser contact the service? If this check fails, try the service in a tab to see whether it is down or something is blocking it.</li>
+<li><strong>Readable.</strong> Can Mawkingbird read the reply? A service can open in a tab while its browser permissions prevent Mawkingbird from reading it directly. The result shows when a <a href="/canary/help/connections/cors-proxy/">CORS proxy</a> may help.</li>
 <li><strong>Through your proxy.</strong> If you have a proxy, services that fail step 2 are tried
    through it. If the proxy works but the connection still fails, check your API key,
    your credit balance, or a permission you haven't granted yet.</li>
 </ol>
 <p>A browser doesn't tell a web page why a request failed. That's why Connection Doctor
 asks you to open the service in a tab and say what you see.</p>
-<p>If the tab shows a "verify you are human" check, your network is fine. The service
-blocks traffic it can't identify, and clearing the check in the tab won't make the
-connection work.</p>
+<p>If the tab shows a “verify you are human” check, your browser reached the service. Mawkingbird’s background request can still be blocked after you finish the check in the tab.</p>
 <p>Status-page links go to each service's own status page where it has one. Third-party
 outage sites are often out of date for small services, so some rows have no link.</p>
 <h2 id="results-can-change">Results can change<a class="headerlink" href="#results-can-change" title="Link to this section">#</a></h2>

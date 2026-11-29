@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Fix, edit, or delete a post · Mawkingbird Help</title>
-<meta name="description" content="Act carefully when correcting a published post. Editing preserves the post; deleting removes it. Not every connected network offers the same choices.">
+<meta name="description" content="On Fedi, you can edit a post in place. On Bluesky, Mawkingbird publishes a replacement with a new link.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://mawkingbird.com/canary/help/posting/edit-delete/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mawkingbird">
 <meta property="og:title" content="Fix, edit, or delete a post · Mawkingbird Help">
-<meta property="og:description" content="Act carefully when correcting a published post. Editing preserves the post; deleting removes it. Not every connected network offers the same choices.">
+<meta property="og:description" content="On Fedi, you can edit a post in place. On Bluesky, Mawkingbird publishes a replacement with a new link.">
 <meta property="og:url" content="https://mawkingbird.com/canary/help/posting/edit-delete/">
 <meta property="og:image" content="https://mawkingbird.com/og/help.png">
 <meta property="og:image:alt" content="Mawkingbird Help">
@@ -41,10 +41,13 @@
 <li><a href="/canary/help/start/sign-in/">Sign in</a></li>
 <li><a href="/canary/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/canary/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/canary/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/canary/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/canary/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/canary/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/canary/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -70,6 +73,7 @@
 <li><a href="/canary/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/canary/help/posting/threads/">Write a thread</a></li>
 <li><a href="/canary/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/canary/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/canary/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/canary/help/posting/edit-delete/" aria-current="page">Fix, edit, or delete a post</a></li>
 </ul>
@@ -107,10 +111,13 @@
 <li><a href="/canary/help/start/sign-in/">Sign in</a></li>
 <li><a href="/canary/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/canary/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/canary/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/canary/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/canary/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/canary/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/canary/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -136,6 +143,7 @@
 <li><a href="/canary/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/canary/help/posting/threads/">Write a thread</a></li>
 <li><a href="/canary/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/canary/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/canary/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/canary/help/posting/edit-delete/" aria-current="page">Fix, edit, or delete a post</a></li>
 </ul>
@@ -164,9 +172,9 @@
 <article>
 <p class="eyebrow">Posting</p>
 <h1 id="fix-edit-or-delete-a-post">Fix, edit, or delete a post<a class="headerlink" href="#fix-edit-or-delete-a-post" title="Link to this section">#</a></h1>
-<p>Act carefully when correcting a published post. Editing preserves the post; deleting removes it. Not every connected network offers the same choices.</p>
+<p>On Fedi, you can edit a post in place. On Bluesky, Mawkingbird publishes a replacement with a new link.</p>
 <h2 id="catch-a-mistake-before-it-is-sent">Catch a mistake before it is sent<a class="headerlink" href="#catch-a-mistake-before-it-is-sent" title="Link to this section">#</a></h2>
-<p>If Mawkingbird shows a <strong>Posting in 30s</strong> countdown, choose <strong>Cancel</strong>. Your text remains available to edit. Choose <strong>Publish now</strong> only when you are sure.</p>
+<p>If Mawkingbird shows a <strong>Posting in 30s</strong> countdown, choose <strong>Cancel</strong> to return to your text or <strong>Publish now</strong> to send it immediately.</p>
 <p>The countdown appears when delayed sending is enabled in your preferences.</p>
 <h2 id="edit-a-fedi-post">Edit a Fedi post<a class="headerlink" href="#edit-a-fedi-post" title="Link to this section">#</a></h2>
 <ol>
@@ -192,7 +200,6 @@
 <p>Deletion asks the connected network to remove the post. Copies, screenshots, notifications, quotes, or reposts that already reached other people may remain elsewhere.</p>
 <h2 id="delete-and-redraft">Delete and redraft<a class="headerlink" href="#delete-and-redraft" title="Link to this section">#</a></h2>
 <p>Fedi posts may offer <strong>Delete and redraft</strong>. This removes the original first, then opens its text for changes and reposting.</p>
-<p>Use it only when you are ready to continue immediately. If you cancel after the deletion, the original is already gone. Copy important text elsewhere before using this action.</p>
 <h2 id="check-every-destination">Check every destination<a class="headerlink" href="#check-every-destination" title="Link to this section">#</a></h2>
 <p>If the post was published to Both, editing or deleting one copy does not guarantee that the other copy changed. Visit both profiles and correct each published copy as needed.</p>
 <p>Next: <a href="/canary/help/posting/destinations/">Choose where a post is published</a>.</p>

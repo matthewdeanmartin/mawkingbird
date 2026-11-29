@@ -41,10 +41,13 @@
 <li><a href="/canary/help/start/sign-in/">Sign in</a></li>
 <li><a href="/canary/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/canary/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/canary/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/canary/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/canary/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/canary/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/canary/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -70,6 +73,7 @@
 <li><a href="/canary/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/canary/help/posting/threads/">Write a thread</a></li>
 <li><a href="/canary/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/canary/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/canary/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/canary/help/posting/edit-delete/">Fix, edit, or delete a post</a></li>
 </ul>
@@ -107,10 +111,13 @@
 <li><a href="/canary/help/start/sign-in/">Sign in</a></li>
 <li><a href="/canary/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/canary/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/canary/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/canary/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/canary/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/canary/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/canary/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -136,6 +143,7 @@
 <li><a href="/canary/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/canary/help/posting/threads/">Write a thread</a></li>
 <li><a href="/canary/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/canary/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/canary/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/canary/help/posting/edit-delete/">Fix, edit, or delete a post</a></li>
 </ul>
@@ -315,15 +323,10 @@ Normal builds validate the committed snapshot offline and do not require that
 checkout. <code>starter-kits:check</code> is a separate live account-consent check and can
 report remote membership changes.</p>
 <h2 id="edit-the-help-docs">Edit the help docs<a class="headerlink" href="#edit-the-help-docs" title="Link to this section">#</a></h2>
-<p>Edit Markdown under <code>docs/</code> and add new pages to <code>mkdocs.yml</code>. From the repository
-root, use Python tooling through uv to preview and validate the same dependencies
-used by Read the Docs:</p>
+<p>Edit Markdown under <code>docs/</code> and add new pages to <code>mkdocs.yml</code>. From the repository root, test and build the canonical help site:</p>
 <p><code>bash
-uv run --no-project --with-requirements docs/requirements.txt mkdocs serve
-uv run --no-project --with-requirements docs/requirements.txt mkdocs build --strict</code></p>
-<p>Help is published by Read the Docs. Client assets are published by GitHub Pages;
-they are separate builds. For a documentation-only change, validate the docs
-build and relevant links; there is no need to rebuild the Angular test suite.</p>
+PYTHONUTF8=1 make help-site-test help-site</code></p>
+<p>The help build writes static pages to <code>ui/dist-mockingbird/browser/help</code>. GitHub Pages serves the canonical copy at mawkingbird.com/help/. Read the Docs serves a second copy from the same Markdown and navigation.</p>
 <h2 id="related-services-and-self-hosting">Related services and self-hosting<a class="headerlink" href="#related-services-and-self-hosting" title="Link to this section">#</a></h2>
 <p>The app is static and can be hosted anywhere; see
 <a href="https://github.com/matthewdeanmartin/mawkingbird/blob/main/ops/SELF_HOSTING.md" rel="noopener">Run your own copy</a>.
