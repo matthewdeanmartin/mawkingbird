@@ -2716,6 +2716,10 @@
     "select.group.yours": "Your languages",
     "select.more": "All languages…"
   },
+  "languagePicker": {
+    "empty": "No matching languages",
+    "search": "Search languages"
+  },
   "learn": {
     "lookup.close": "Close",
     "lookup.credit": "Dictionary: {{name}}, {{publisher}}, {{licence}}",
@@ -10812,6 +10816,7 @@
     "tools.tab.website": "Website",
     "tools.tabs": "Archive tools",
     "tools.website.baseUrl": "Where it will live (optional, for the RSS feed)",
+    "tools.website.defaultTitle": "My tweets",
     "tools.website.download": "Download the website (.zip)",
     "tools.website.lead": "Save your tweets as a small website (a page per year, an RSS feed) that you can put on any web host, or just keep.",
     "tools.website.note": "Retweets and likes are other people's words and are left out. Photos stay in your original archive.",

@@ -1,0 +1,1 @@
+import{As as Jo,Nc as ee}from"./main-HZHQW5MX.js";var t=class n{component=Jo(null);static ɵfac=function(a){return new(a||n)};static ɵprov=ee({token:n,factory:n.ɵfac,providedIn:`root`})};export{t};
