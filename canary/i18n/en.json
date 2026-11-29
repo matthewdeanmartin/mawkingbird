@@ -2716,6 +2716,10 @@
     "select.group.yours": "Your languages",
     "select.more": "All languages…"
   },
+  "languagePicker": {
+    "empty": "No matching languages",
+    "search": "Search languages"
+  },
   "learn": {
     "lookup.close": "Close",
     "lookup.credit": "Dictionary: {{name}}, {{publisher}}, {{licence}}",
