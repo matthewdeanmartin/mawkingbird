@@ -1,0 +1,1 @@
+import{t as j}from"./chunk-C_PsK_j8.js";import{So as S,_s as D,ra as Ge}from"./main-RVG4GRUB.js";function k(){let e=D(Ge),s=D(j),u=D(S);return{usableMastodon:()=>e.isBlueskyPrimary?u.optedIn():!e.isMisskeyPrimary,usableBluesky:()=>s.linked()}}export{k as t};
