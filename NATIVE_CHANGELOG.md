@@ -11,6 +11,7 @@ release.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-29
 ### Added
 - At startup, Mawkingbird checks for a newer desktop release once a day. Open the release notes from the notice, or dismiss it until a later version arrives. You can still check from Settings > About.
 - In Settings > Local storage, review and clear one Mastodon account’s local archive. See the post count and estimated size before confirming, then see how much disk space was freed. Other accounts and imported Twitter archives are kept.
