@@ -512,5 +512,25 @@
     "learn-english": "fil/matuto-ng-ingles-sa-mastodon",
     "twitter-archive-tools": "fil/mga-tool-sa-archive-ng-twitter",
     "find-interactions": "fil/hanapin-ang-interaksiyon"
+  },
+  "bn": {
+    "twitter-archive-tools": "bn/twitter-archive-tools",
+    "find-interactions": "bn/find-interactions"
+  },
+  "fa": {
+    "twitter-archive-tools": "fa/twitter-archive-tools",
+    "find-interactions": "fa/find-interactions"
+  },
+  "he": {
+    "twitter-archive-tools": "he/twitter-archive-tools",
+    "find-interactions": "he/find-interactions"
+  },
+  "ur": {
+    "twitter-archive-tools": "ur/twitter-archive-tools",
+    "find-interactions": "ur/find-interactions"
+  },
+  "eo": {
+    "twitter-archive-tools": "eo/twitter-archive-tools",
+    "find-interactions": "eo/find-interactions"
   }
 }

@@ -29,7 +29,7 @@ import { computed, effect, inject, Injectable, Signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { ClientPrefs } from '../platform/storage/client-prefs';
 import { isCanaryBuild, isTestBuild } from '../platform/build/build-flavor';
-import { PageLanguageState } from './page-language';
+import { languageDirection, PageLanguageState } from './page-language';
 
 /**
  * Locales this build ships a dictionary for.
@@ -55,14 +55,6 @@ export const PRODUCTION_LOCALES = [
   'ru',
   'tr',
   'vi',
-] as const;
-/**
- * Locales shipped only to `/test/` and `/canary/`.
- *
- * A new language lands here first, gets reviewed on canary, then moves up to
- * {@link PRODUCTION_LOCALES}.
- */
-export const IN_PROGRESS_LOCALES = [
   'hi',
   'sv',
   'ms',
@@ -80,7 +72,20 @@ export const IN_PROGRESS_LOCALES = [
   'th',
   'ar',
   'fil',
+  'bn',
+  'fa',
+  'he',
+  'ur',
+  'eo',
 ] as const;
+
+/**
+ * Locales shipped only to `/test/` and `/canary/`.
+ *
+ * A new language lands here first, gets reviewed on canary, then moves up to
+ * {@link PRODUCTION_LOCALES}.
+ */
+export const IN_PROGRESS_LOCALES = [] as const;
 
 export type SupportedLocale =
   (typeof PRODUCTION_LOCALES)[number] | (typeof IN_PROGRESS_LOCALES)[number];
@@ -89,9 +94,7 @@ export type SupportedLocale =
  * Locales exposed by a deployment.
  *
  * `/test/` and `/canary/` are review surfaces, so they deliberately offer
- * dictionaries that are still falling back to English key by key. Root
- * production only advertises locales we are ready to negotiate automatically
- * for every matching visitor.
+ * dictionaries before they are made available at the production root.
  */
 export function supportedLocales(baseUri: string): readonly SupportedLocale[] {
   return isTestBuild(baseUri) || isCanaryBuild(baseUri)
@@ -125,7 +128,7 @@ export const LOCALE_ENDONYMS: Record<string, string> = {
   it: 'Italiano',
   nl: 'Nederlands',
   pl: 'Polski',
-  sv: 'Svenska (pågående)',
+  sv: 'Svenska',
   ro: 'Română',
   da: 'Dansk',
   el: 'Ελληνικά',
@@ -139,11 +142,16 @@ export const LOCALE_ENDONYMS: Record<string, string> = {
   th: 'ไทย',
   ar: 'العربية',
   fil: 'Filipino',
+  bn: 'বাংলা',
+  fa: 'فارسی',
+  he: 'עברית',
+  ur: 'اردو',
+  eo: 'Esperanto',
   is: 'Íslenska',
   ru: 'Русский',
   tr: 'Türkçe',
-  vi: 'Tiếng Việt (đang thực hiện)',
-  hi: 'हिन्दी (कार्य जारी)',
+  vi: 'Tiếng Việt',
+  hi: 'हिन्दी',
   ja: '日本語',
   'zh-Hans': '简体中文',
   'zh-Hant': '繁體中文（台灣）',
@@ -304,8 +312,7 @@ export class TranslocoLocaleSync {
       const language = this.page.lang() ?? active;
       this.document.documentElement.lang = language;
       // The document follows a pinned public page, or the interface in the app shell.
-      // Reset direction too when switching back from Arabic to another language.
-      this.document.documentElement.dir = language.split('-')[0] === 'ar' ? 'rtl' : 'ltr';
+      this.document.documentElement.dir = languageDirection(language);
       if (this.transloco.getActiveLang() !== active) {
         this.transloco.setActiveLang(active);
       }

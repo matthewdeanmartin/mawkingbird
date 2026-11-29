@@ -50,6 +50,7 @@ export type LangCode =
   | 'ta'
   | 'te'
   | 'fa'
+  | 'ur'
   | 'ro'
   | 'is'
   | 'und';
@@ -101,6 +102,7 @@ export const LANG_NAMES: Record<LangCode, string> = {
   ta: 'Tamil',
   te: 'Telugu',
   fa: 'Persian',
+  ur: 'Urdu',
   ro: 'Romanian',
   is: 'Icelandic',
   und: 'Unknown',
@@ -935,6 +937,8 @@ function latinLanguage(text: string): LangCode | null {
 }
 
 /** Shared alphabets still need language clues. */
+const URDU_LETTERS = /[ٹڈڑںھہے]/u;
+
 function refineScript(script: LangCode, text: string, meta: LangCode | null): LangCode {
   const lower = script === 'ar' ? text.toLowerCase().replace(/\p{M}/gu, '') : text.toLowerCase();
   const tokens = new Set(words(lower));
@@ -969,7 +973,11 @@ function refineScript(script: LangCode, text: string, meta: LangCode | null): La
     return meta === 'ru' || meta === 'uk' ? meta : 'und';
   }
   if (script === 'ar') {
-    if (/[ٹڈڑںھہے]/.test(lower)) return 'und';
+    // Other languages use these letters too. Require Urdu grammar before identifying prose.
+    if (URDU_LETTERS.test(lower)) {
+      const urdu = hits('یہ ہے ہیں تھا تھے نہیں اور میں کے کیونکہ لیے ساتھ');
+      return urdu >= 2 || meta === 'ur' ? 'ur' : 'und';
+    }
     const persian = hits('این است برای که را از یک') >= 2;
     const arabic = hits(
       'هذا هذه ذلك تلك الذي التي الذين نحن أن إن على إلى في مع عربي العربية مرحبا',
@@ -979,7 +987,7 @@ function refineScript(script: LangCode, text: string, meta: LangCode | null): La
     if (persian) return 'fa';
     if (/[پچژگ]/.test(lower)) return meta === 'fa' ? 'fa' : 'und';
     if (arabicEvidence) return 'ar';
-    return meta === 'ar' || meta === 'fa' ? meta : 'und';
+    return meta === 'ar' || meta === 'fa' || meta === 'ur' ? meta : 'und';
   }
   if (script === 'bn' && /[ৰৱ]/.test(lower)) return 'und';
   if (script === 'hi' && hits('आहे आणि नाही आम्ही छ छन्') > 0) return 'und';
@@ -1289,7 +1297,7 @@ function explainSegment(text: string): LanguageDecision {
     const lower = clean.toLowerCase();
     const unsupportedOrthography =
       (script === 'ru' && /[ўјљњћђџқңүұөҳҷ]/u.test(lower)) ||
-      (script === 'ar' && /[ٹڈڑںھہے]/u.test(lower)) ||
+      (script === 'ar' && lang === 'und' && URDU_LETTERS.test(lower)) ||
       (script === 'bn' && /[ৰৱ]/u.test(lower)) ||
       (script === 'hi' &&
         words(lower).some((word) => ['आहे', 'आणि', 'नाही', 'आम्ही', 'छ', 'छन्'].includes(word)));
@@ -1297,7 +1305,7 @@ function explainSegment(text: string): LanguageDecision {
     if (lang === 'und') {
       if (script === 'zh') candidates = ['ja', 'ko', 'zh'];
       if (script === 'ru') candidates = ['ru', 'uk'];
-      if (script === 'ar') candidates = ['ar', 'fa'];
+      if (script === 'ar') candidates = ['ar', 'fa', 'ur'];
     }
     if (unsupportedOrthography) candidates = [];
     const evidence: LanguageEvidence[] = [
@@ -1403,6 +1411,7 @@ const LANGUAGE_SCRIPTS: Partial<Record<LangCode, RegExp>> = {
   zh: /\p{Script=Han}/u,
   ar: /\p{Script=Arabic}/u,
   fa: /\p{Script=Arabic}/u,
+  ur: /\p{Script=Arabic}/u,
   he: /\p{Script=Hebrew}/u,
   hi: /\p{Script=Devanagari}/u,
   bn: /\p{Script=Bengali}/u,

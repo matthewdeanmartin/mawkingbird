@@ -120,11 +120,11 @@ describe('language analysis and explanations', () => {
     expect(han.candidatesComplete).toBe(false);
     expect(han.reasons).toEqual(['shared-script']);
     expect(analyzeLanguage('Москва').candidates).toEqual(['ru', 'uk']);
-    expect(analyzeLanguage('مصر').candidates).toEqual(['ar', 'fa']);
+    expect(analyzeLanguage('مصر').candidates).toEqual(['ar', 'fa', 'ur']);
     expect(analyzeLanguage(`${ENGLISH} Müller`).candidates).not.toContain('en');
   });
 
-  it.each(['ꦲꦤꦕꦫꦏ', 'Ово је српски текст', 'یہ اردو زبان کا متن ہے', 'ৰৱ'])(
+  it.each(['ꦲꦤꦕꦫꦏ', 'Ово је српски текст', 'ساڈا پنڈ', 'ৰৱ'])(
     'diagnoses unsupported writing: %s',
     (text) => {
       const result = analyzeLanguage(text);

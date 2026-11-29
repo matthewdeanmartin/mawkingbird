@@ -4,6 +4,12 @@ import { TRANSLOCO_LANG, translateSignal } from '@jsverse/transloco';
 
 type Params = Record<string, unknown>;
 
+const RTL_LANGUAGES = new Set(['ar', 'fa', 'he', 'ur']);
+
+export function languageDirection(language: string): 'rtl' | 'ltr' {
+  return RTL_LANGUAGES.has(language.split('-')[0]) ? 'rtl' : 'ltr';
+}
+
 /**
  * The language the current public page is written in, when it declares one.
  *

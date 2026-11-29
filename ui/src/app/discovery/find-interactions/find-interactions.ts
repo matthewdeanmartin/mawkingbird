@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MbButton } from '../../design-system/button/button';
 import { MbContentLink } from '../../design-system/metadata/metadata';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
-import { provideRouteLanguage } from '../../i18n/page-language';
+import { languageDirection, provideRouteLanguage } from '../../i18n/page-language';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
 import type { FocusedTool, ToolLandingCopy } from '../../public-pages/focused-tools';
 import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
@@ -76,6 +76,7 @@ export class FindInteractions {
   private readonly route = inject(ActivatedRoute).snapshot;
   private readonly landing = this.route.data['toolLanding'] as FocusedTool | undefined;
   protected readonly lang = this.landing?.lang ?? 'en';
+  protected readonly direction = languageDirection(this.lang);
   protected readonly heading =
     this.landing?.prerenderCheck.heading ?? 'Find interactions between two accounts';
   protected readonly copy = this.landing?.pageCopy ?? ENGLISH_COPY;

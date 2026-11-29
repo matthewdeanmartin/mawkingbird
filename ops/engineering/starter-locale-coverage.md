@@ -8,45 +8,50 @@ public UI dictionaries, and the independent starter control dictionary.
 
 | Language | Packs | App-wide UI |
 | --- | ---: | --- |
-| ar | 1 | In progress (test/canary) |
+| ar | 1 | Production |
+| bn | 0 | Production |
 | ca | 2 | Missing |
-| cs | 4 | In progress (test/canary) |
-| da | 0 | In progress (test/canary) |
+| cs | 4 | Production |
+| da | 0 | Production |
 | de | 21 | Production |
-| el | 0 | In progress (test/canary) |
+| el | 0 | Production |
 | en | 30 | Production |
+| eo | 0 | Production |
 | es | 8 | Production |
-| et | 0 | In progress (test/canary) |
-| fi | 3 | In progress (test/canary) |
-| fil | 0 | In progress (test/canary) |
+| et | 0 | Production |
+| fa | 0 | Production |
+| fi | 3 | Production |
+| fil | 0 | Production |
 | fr | 11 | Production |
-| hi | 0 | In progress (test/canary) |
-| hu | 0 | In progress (test/canary) |
+| he | 0 | Production |
+| hi | 0 | Production |
+| hu | 0 | Production |
 | id | 0 | Production |
 | it | 8 | Production |
 | ja | 7 | Production |
 | ko | 2 | Production |
-| lt | 0 | In progress (test/canary) |
-| lv | 0 | In progress (test/canary) |
-| ms | 0 | In progress (test/canary) |
+| lt | 0 | Production |
+| lv | 0 | Production |
+| ms | 0 | Production |
 | nl | 8 | Production |
-| no | 2 | In progress (test/canary) |
+| no | 2 | Production |
 | pl | 3 | Production |
 | pt | 3 | Production |
-| ro | 0 | In progress (test/canary) |
+| ro | 0 | Production |
 | ru | 5 | Production |
-| sv | 4 | In progress (test/canary) |
-| th | 0 | In progress (test/canary) |
+| sv | 4 | Production |
+| th | 0 | Production |
 | tr | 2 | Production |
 | uk | 1 | Production |
+| ur | 0 | Production |
 | vi | 0 | Production |
 | zh | 2 | Missing |
-| zh-Hans | 0 | In progress (test/canary) |
+| zh-Hans | 0 | Production |
 | zh-Hant | 1 | Production |
 
 - Starter languages without a registered UI dictionary: `ca`, `zh`.
-- Production UI locales without starters: `id`, `vi`.
-- In-progress UI locales without starters: `hi`, `ms`, `zh-Hans`, `ro`, `da`, `el`, `lv`, `lt`, `et`, `hu`, `th`, `fil`.
+- Production UI locales without starters: `id`, `vi`, `hi`, `ms`, `zh-Hans`, `ro`, `da`, `el`, `lv`, `lt`, `et`, `hu`, `th`, `fil`, `bn`, `fa`, `he`, `ur`, `eo`.
+- In-progress UI locales without starters: None.
 - Registered locales missing their dictionary file: None.
 - Dictionary files without locale registration: None.
 - Packs missing their content-language title or description: None.

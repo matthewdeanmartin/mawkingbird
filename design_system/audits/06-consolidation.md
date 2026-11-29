@@ -1,5 +1,11 @@
 # Sprint 6 opening consolidation audit
 
+## Production locale promotion
+
+Five new language names move the shared language menu's inventory line from
+77 to 82. The archive and interaction tools use the shared direction helper.
+The inventory still has 748 candidate files with the same controls.
+
 ## Shared archive and interaction tool pages
 
 Twitter Archive Tools and Find Interactions each render every language through

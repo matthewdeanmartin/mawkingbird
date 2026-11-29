@@ -27,14 +27,14 @@ describe('Runtime translation URLs', () => {
       'https://mawkingbird.com/canary/i18n/en.json',
     );
   });
-  it('recognizes an explicitly pinned Hindi page without promoting Hindi in production', () => {
+  it('makes Hindi available to both pinned pages and the production interface', () => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(withXhr()), provideHttpClientTesting(), ...provideI18n()],
     });
     const transloco = TestBed.inject(TranslocoService);
     expect(transloco.getAvailableLangs()).toContain('hi');
-    expect(supportedLocales('https://mawkingbird.com/')).not.toContain('hi');
-    expect(negotiateLocale(['hi-IN'], supportedLocales('https://mawkingbird.com/'))).toBe('en');
+    expect(supportedLocales('https://mawkingbird.com/')).toContain('hi');
+    expect(negotiateLocale(['hi-IN'], supportedLocales('https://mawkingbird.com/'))).toBe('hi');
   });
   it('loads through the release-aware URL helper using the actual deployment base', () => {
     TestBed.configureTestingModule({

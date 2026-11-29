@@ -16,32 +16,35 @@ import {
 } from './locale';
 
 describe('TranslocoLocaleSync', () => {
-  it('switches Arabic direction live and respects a public page language', () => {
-    const active = signal<SupportedLocale>('ar');
-    const page = document.implementation.createHTMLDocument();
-    TestBed.configureTestingModule({
-      providers: [
-        { provide: DOCUMENT, useValue: page },
-        { provide: UiLocale, useValue: { active } },
-      ],
-    });
-    TestBed.inject(TranslocoLocaleSync);
-    const pinned = TestBed.inject(PageLanguageState);
-    TestBed.tick();
-    expect(page.documentElement.lang).toBe('ar');
-    expect(page.documentElement.dir).toBe('rtl');
-    pinned.lang.set('en');
-    TestBed.tick();
-    expect(page.documentElement.lang).toBe('en');
-    expect(page.documentElement.dir).toBe('ltr');
-    pinned.lang.set(null);
-    TestBed.tick();
-    expect(page.documentElement.dir).toBe('rtl');
-    active.set('fi');
-    TestBed.tick();
-    expect(page.documentElement.lang).toBe('fi');
-    expect(page.documentElement.dir).toBe('ltr');
-  });
+  it.each(['ar', 'fa', 'he', 'ur'] as const)(
+    'switches %s direction live and respects a public page language',
+    (locale) => {
+      const active = signal<SupportedLocale>(locale);
+      const page = document.implementation.createHTMLDocument();
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: DOCUMENT, useValue: page },
+          { provide: UiLocale, useValue: { active } },
+        ],
+      });
+      TestBed.inject(TranslocoLocaleSync);
+      const pinned = TestBed.inject(PageLanguageState);
+      TestBed.tick();
+      expect(page.documentElement.lang).toBe(locale);
+      expect(page.documentElement.dir).toBe('rtl');
+      pinned.lang.set('en');
+      TestBed.tick();
+      expect(page.documentElement.lang).toBe('en');
+      expect(page.documentElement.dir).toBe('ltr');
+      pinned.lang.set(null);
+      TestBed.tick();
+      expect(page.documentElement.dir).toBe('rtl');
+      active.set('fi');
+      TestBed.tick();
+      expect(page.documentElement.lang).toBe('fi');
+      expect(page.documentElement.dir).toBe('ltr');
+    },
+  );
   it('updates the document language on bootstrap and on live locale changes', () => {
     const active = signal<SupportedLocale>('zh-Hant');
     const page = document.implementation.createHTMLDocument();
@@ -84,6 +87,28 @@ describe('supportedLocales', () => {
     'ru',
     'tr',
     'vi',
+    'hi',
+    'sv',
+    'ms',
+    'zh-Hans',
+    'ro',
+    'da',
+    'el',
+    'lv',
+    'lt',
+    'et',
+    'hu',
+    'fi',
+    'cs',
+    'nb',
+    'th',
+    'ar',
+    'fil',
+    'bn',
+    'fa',
+    'he',
+    'ur',
+    'eo',
   ];
 
   it('ships every translated locale to the production root', () => {
@@ -91,35 +116,13 @@ describe('supportedLocales', () => {
   });
 
   it('offers the same set on test and canary deployments', () => {
-    const reviewLocales = [
-      ...shipped,
-      'hi',
-      'sv',
-      'ms',
-      'zh-Hans',
-      'ro',
-      'da',
-      'el',
-      'lv',
-      'lt',
-      'et',
-      'hu',
-      'fi',
-      'cs',
-      'nb',
-      'th',
-      'ar',
-      'fil',
-    ];
-    expect(supportedLocales('https://mawkingbird.com/test/')).toEqual(reviewLocales);
-    expect(supportedLocales('https://mawkingbird.com/canary/')).toEqual(reviewLocales);
-    expect(supportedLocales('https://example.github.io/mawkingbird/canary/')).toEqual(
-      reviewLocales,
-    );
+    expect(supportedLocales('https://mawkingbird.com/test/')).toEqual(shipped);
+    expect(supportedLocales('https://mawkingbird.com/canary/')).toEqual(shipped);
+    expect(supportedLocales('https://example.github.io/mawkingbird/canary/')).toEqual(shipped);
     expect(negotiateLocale(['ms-MY'], supportedLocales('https://mawkingbird.com/canary/'))).toBe(
       'ms',
     );
-    expect(negotiateLocale(['ms-MY'], supportedLocales('https://mawkingbird.com/'))).toBe('en');
+    expect(negotiateLocale(['ms-MY'], supportedLocales('https://mawkingbird.com/'))).toBe('ms');
   });
 
   it.each([
@@ -139,11 +142,17 @@ describe('supportedLocales', () => {
     ['ar-SA', 'ar'],
     ['fil-PH', 'fil'],
     ['tl-PH', 'fil'],
-  ])('offers %s for review while preserving the production fallback', (tag, locale) => {
+    ['bn-BD', 'bn'],
+    ['bn-IN', 'bn'],
+    ['fa-IR', 'fa'],
+    ['he-IL', 'he'],
+    ['ur-PK', 'ur'],
+    ['eo', 'eo'],
+  ])('offers %s on production and preview builds', (tag, locale) => {
     expect(negotiateLocale([tag], supportedLocales('https://mawkingbird.com/canary/'))).toBe(
       locale,
     );
-    expect(negotiateLocale([tag], supportedLocales('https://mawkingbird.com/'))).toBe('en');
+    expect(negotiateLocale([tag], supportedLocales('https://mawkingbird.com/'))).toBe(locale);
   });
 
   it('negotiates a production visitor into their browser language', () => {
@@ -206,16 +215,16 @@ describe('negotiateLocale', () => {
   it('honours browser order and deployment availability for Chinese', () => {
     const production = supportedLocales('https://mawkingbird.com/');
     expect(negotiateLocale(['zh-Hans', 'fr-FR', 'zh-TW'], reviewLocales)).toBe('zh-Hans');
-    expect(negotiateLocale(['zh-Hans', 'fr-FR', 'zh-TW'], production)).toBe('fr');
-    expect(negotiateLocale(['zh-SG', 'zh-TW'], production)).toBe('zh-Hant');
+    expect(negotiateLocale(['zh-Hans', 'fr-FR', 'zh-TW'], production)).toBe('zh-Hans');
+    expect(negotiateLocale(['zh-SG', 'zh-TW'], production)).toBe('zh-Hans');
+    expect(negotiateLocale(['zh-SG', 'zh-TW'], ['en', 'zh-Hant'])).toBe('zh-Hant');
     expect(negotiateLocale(['en', 'zh-TW'], reviewLocales)).toBe('en');
     // A build that ships only English has nothing to negotiate into.
     expect(negotiateLocale(['zh-TW'], ['en'])).toBe('en');
   });
 
   it('falls back to English when the browser wants nothing we ship', () => {
-    // Swedish has an endonym but no dictionary, so it is not negotiable.
-    expect(negotiateLocale(['sv-SE', 'sv'])).toBe(FALLBACK_LOCALE);
+    expect(negotiateLocale(['is-IS', 'is'])).toBe(FALLBACK_LOCALE);
     expect(negotiateLocale(['fr-FR', 'fr'], ['en'])).toBe(FALLBACK_LOCALE);
   });
 

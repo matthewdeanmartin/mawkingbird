@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterStateSnapshot } from '@angular/router';
-import { PageLanguageState } from '../i18n/page-language';
+import { languageDirection, PageLanguageState } from '../i18n/page-language';
 import { languageFolder } from './focused-tools';
 import type { PageAlternate } from './focused-tools';
 import TOOLS_INDEXES from './tools/tools-index-metadata.json';
@@ -150,7 +150,7 @@ export class Seo {
     this.pageLanguage.lang.set(pageLang);
     if (pageLang) {
       this.document.documentElement.lang = pageLang;
-      this.document.documentElement.dir = pageLang === 'ar' ? 'rtl' : 'ltr';
+      this.document.documentElement.dir = languageDirection(pageLang);
     }
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({

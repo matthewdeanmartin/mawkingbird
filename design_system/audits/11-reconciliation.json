@@ -2436,7 +2436,7 @@
     {
       "file": "ui/src/app/public-pages/focused-apps/language-versions.ts",
       "disposition": "adopted scope",
-      "nextStep": "The tool pages' and tool indexes' language switch: one MbPopover (list layout) whose trigger names the current language and whose panel lists every version as a plain link, the current one marked aria-current. Preserve: the links stay in the document while closed, so the prerender carries a crawlable link to every hreflang version. Keep new controls on shared widgets."
+      "nextStep": "The tool pages and tool indexes share one MbPopover in list layout. Its trigger names the current language. Its panel lists each version as a plain link and marks the current one with aria-current. The five new locales use the same links and the links stay in the document while the menu is closed, so each hreflang version remains crawlable. Keep new controls on shared widgets."
     },
     {
       "file": "ui/src/app/accounts/anonymous-on-mastodon/anonymous-on-mastodon.it.html",

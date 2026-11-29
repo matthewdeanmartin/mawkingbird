@@ -21,6 +21,11 @@ import nb from './tool-translations/nb.json';
 import th from './tool-translations/th.json';
 import ar from './tool-translations/ar.json';
 import fil from './tool-translations/fil.json';
+import bn from './tool-translations/bn.json';
+import fa from './tool-translations/fa.json';
+import he from './tool-translations/he.json';
+import ur from './tool-translations/ur.json';
+import eo from './tool-translations/eo.json';
 import de from './tool-translations/de.json';
 import es from './tool-translations/es.json';
 import fr from './tool-translations/fr.json';
@@ -60,6 +65,11 @@ export const TOOL_COPY: Record<TranslatedLanguage, Record<string, ToolCopy>> = {
   th,
   ar,
   fil,
+  bn,
+  fa,
+  he,
+  ur,
+  eo,
   de,
   es,
   fr,

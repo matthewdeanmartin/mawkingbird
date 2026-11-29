@@ -204,7 +204,7 @@
     "text": "Ово је српски текст"
   },
   {
-    "lang": "und",
+    "lang": "ur",
     "text": "یہ اردو زبان کا متن ہے"
   },
   {
@@ -294,6 +294,10 @@
   {
     "lang": "lt",
     "text": "Šiandien mes skaitome labai gerą knygą nes ji yra įdomi."
+  },
+  {
+    "lang": "ur",
+    "text": "ہم یہ کتاب پڑھ رہے ہیں کیونکہ اس کی کہانی بہت دلچسپ ہے۔"
   },
   {
     "lang": "el",

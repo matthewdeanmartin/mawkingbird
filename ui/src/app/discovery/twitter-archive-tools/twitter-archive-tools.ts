@@ -2,7 +2,7 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MbContentLink } from '../../design-system/metadata/metadata';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
-import { provideRouteLanguage } from '../../i18n/page-language';
+import { languageDirection, provideRouteLanguage } from '../../i18n/page-language';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
 import { TRANSLATED_PATHS, type TranslatedLanguage } from '../../public-pages/focused-tools';
 import type { FocusedTool, ToolLandingCopy } from '../../public-pages/focused-tools';
@@ -69,6 +69,7 @@ export class TwitterArchiveTools {
   private readonly route = inject(ActivatedRoute).snapshot;
   private readonly landing = this.route.data['toolLanding'] as FocusedTool | undefined;
   protected readonly lang = this.landing?.lang ?? 'en';
+  protected readonly direction = languageDirection(this.lang);
   protected readonly heading = this.landing?.prerenderCheck.heading ?? 'Twitter archive tools';
   protected readonly copy = this.landing?.pageCopy ?? ENGLISH_COPY;
   /** Set on the signed-in route, where the shell supplies header and account menu. */

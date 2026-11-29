@@ -71,12 +71,12 @@ describe('reader language assessment', () => {
     );
   });
 
-  it('covers every production and canary locale', () => {
+  it('identifies sample prose for every production and canary locale', () => {
     for (const locale of [...PRODUCTION_LOCALES, ...IN_PROGRESS_LOCALES]) {
-      expect(
-        corpus.some((c) => c.lang === languageIdentity(locale)),
-        locale,
-      ).toBe(true);
+      const identity = languageIdentity(locale);
+      const sample = corpus.find((entry) => entry.lang === identity);
+      expect(sample, locale).toBeDefined();
+      expect(analyzeLanguage(sample!.text).language, locale).toBe(identity);
     }
   });
   it('autoruns foreign evidence despite a missing, undetermined, or English tag', () => {
