@@ -1,5 +1,7 @@
 # Mawkingbird contributor notes
 
+Never add Co-authored-by, AI attribution, or other co-signatures to commits or PRs.
+
 Git Bash and Make on Windows; Node 26; `npm ci`. The client is `ui/`. The sibling
 mastodon_mock/ui is a frozen fork: never sync to it.
 

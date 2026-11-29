@@ -30,6 +30,7 @@ import { ClientPrefs } from '../../platform/storage/client-prefs';
 import { PostingLanguage } from '../posting-language';
 import { PostingLanguageDialog } from './posting-language-dialog';
 import { PrivateMedia } from '../private-media';
+import { MbToolbar, MbToolbarButton } from '../../design-system/toolbar/toolbar';
 import { MbButton } from '../../design-system/button/button';
 import { FeatureFlags } from '../../platform/build/feature-flags';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
@@ -341,6 +342,8 @@ export interface Notice {
     MbPostAction,
     PostingLanguageDialog,
     MbButton,
+    MbToolbar,
+    MbToolbarButton,
     FocusTrap,
     FormsModule,
     HumanTimePipe,

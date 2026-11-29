@@ -1361,7 +1361,7 @@
     {
       "file": "ui/src/app/publishing/write/write-page.html",
       "disposition": "partial adoption",
-      "nextStep": "Button consistency batch: action appearance uses shared buttons/compact actions. Remaining scope: Preview this overlay with its real form/actions, focus return, cancellation and failure states before adopting MbDialog/MbPopover and shared controls."
+      "nextStep": "Writing workspace editor adopts shared Toolbar/ToolbarButton for tools, AI assistance, permissions and draft actions; metadata actions use compact Button and Publish uses rounded Button. Remaining scope: workspace tabs, side panes and dialogs; review focus return, cancellation and failure states before adopting shared overlays and fields."
     },
     {
       "file": "ui/src/app/accounts/people-browser/people-browser.html",

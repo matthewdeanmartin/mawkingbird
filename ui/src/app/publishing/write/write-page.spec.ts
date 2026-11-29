@@ -269,6 +269,35 @@ describe('WritePage', () => {
     }).id;
   }
 
+  it('supports keyboard attachment and skips unavailable tools when navigating the toolbar', () => {
+    TestBed.inject(Auth).mode.set('anonymous');
+    const fixture = setUp();
+    const page = internals(fixture);
+    page.newDraft();
+    page.onBodyInput('A draft with room to think.');
+    fixture.detectChanges();
+    const toolbar = fixture.nativeElement.querySelector('.write-tools') as HTMLElement;
+    const buttons = Array.from(toolbar.querySelectorAll('button'));
+    const attachment = buttons[0];
+    const file = toolbar.querySelector('input[type="file"]') as HTMLInputElement;
+    const pick = vi.spyOn(file, 'click').mockImplementation(() => undefined);
+    expect(attachment.tabIndex).toBe(0);
+    attachment.click();
+    expect(pick).toHaveBeenCalledOnce();
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(page.pollOpen()).toBe(true);
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
+    expect(attachment.disabled).toBe(true);
+    expect(file.disabled).toBe(true);
+    buttons[1].focus();
+    buttons[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(document.activeElement).toBe(buttons[3]);
+    fixture.nativeElement.querySelector('.write-settings button').click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.write-cw')).not.toBeNull();
+  });
+
   // ------------------------------------------------------------------ loading
 
   it('issues no requests for an anonymous visitor and still shows local drafts', () => {

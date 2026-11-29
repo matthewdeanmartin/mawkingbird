@@ -3819,3 +3819,20 @@ retains Angular's source-map plugin without installing a second emitter.
 Reviewed the inventory diff: setup-twitter.ts adds one shared Radio Group candidate.
 Introduction and completion pages reuse shared Button links to the published post.
 Other changes are source offsets; existing dispositions remain unchanged.
+
+
+### Writing workspace toolbars (2026-11-29)
+
+The editor in `write-page.html` now uses shared Toolbar/ToolbarButton controls
+for media, poll, content warning, sensitive media, code images and emoji; AI
+helpers share a separate toolbar. Permissions and draft actions use the same
+flat controls. Versions and preview use compact Button; Publish is the single
+filled, rounded action. Scheduling and language remain native fields on separate
+rows. Attachment selection is now a keyboard-accessible button. Toolbar arrows
+skip disabled attachment/code actions while a poll is open. The obsolete local
+write-tool and visibility-picker styles were removed. Workspace panes and dialogs
+remain partial adoption. No controls or capabilities were removed.
+
+Validation: writing-page subset, scoped ESLint, static checks, inventory check,
+and rendered fixture review at desktop and narrow widths. Full builds and browser
+suites remain for Actions.
