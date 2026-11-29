@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import { isPlatformBrowser } from '@angular/common';
 import {
   Component,
@@ -10,7 +11,6 @@ import {
 import { RouterLink } from '@angular/router';
 import { MbButton } from '../../design-system/button/button';
 import { MbCheckbox } from '../../design-system/checkbox/checkbox';
-import { MbControl, MbField } from '../../design-system/field/field';
 import { MbDiscoveryCandidate } from '../../design-system/identity/discovery-candidate';
 import { MbContentLink } from '../../design-system/metadata/metadata';
 import { Auth } from '../../platform/session/auth';
@@ -76,11 +76,10 @@ export function activeLabel(users: number): string {
 @Component({
   selector: 'app-create-account',
   imports: [
+    MbLanguagePicker,
     RouterLink,
     MbButton,
     MbCheckbox,
-    MbField,
-    MbControl,
     MbDiscoveryCandidate,
     MbContentLink,
   ],

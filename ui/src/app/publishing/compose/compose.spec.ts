@@ -1283,7 +1283,9 @@ describe('Compose', () => {
     internals(f).text.set('@alice private plans');
     await internals(f).submit();
     await vi.waitFor(() => expect(confirmSpy).toHaveBeenCalled());
-    expect(String(confirmSpy.mock.calls[0][0])).toContain('not end-to-end encrypted');
+    expect(String(confirmSpy.mock.calls[0][0])).toContain(
+      "aren't encrypted, so server admins can read them",
+    );
     httpMock.expectNone('/api/v1/statuses');
   });
 

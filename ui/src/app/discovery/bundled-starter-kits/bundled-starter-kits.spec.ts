@@ -74,9 +74,7 @@ describe('BundledStarterKits', () => {
    * shows up here rather than as a thin timeline for whoever follows it.
    */
   it('links every starter kit with its validated member count', () => {
-    const select = el().querySelector('select')!;
-    select.value = 'all';
-    select.dispatchEvent(new Event('change'));
+    el().querySelector<HTMLButtonElement>('[data-value=all]')!.click();
     fixture.detectChanges();
     const rows = [...el().querySelectorAll<HTMLAnchorElement>('.kit-row')];
 
@@ -107,9 +105,7 @@ describe('BundledStarterKits', () => {
   it('offers German independently of browser and saved languages', () => {
     const prefs = TestBed.inject(ClientPrefs);
     const before = prefs.knownLanguages();
-    const select = el().querySelector('select')!;
-    select.value = 'de';
-    select.dispatchEvent(new Event('change'));
+    el().querySelector<HTMLButtonElement>('[data-value=de]')!.click();
     fixture.detectChanges();
     const links = [...el().querySelectorAll<HTMLAnchorElement>('.kit-row')].map((row) =>
       row.getAttribute('href'),
@@ -123,9 +119,7 @@ describe('BundledStarterKits', () => {
   it('uses Russian pack copy and controls while the app remains English', () => {
     const locale = TestBed.inject(UiLocale);
     expect(locale.active()).toBe('en');
-    const select = el().querySelector('select')!;
-    select.value = 'ru';
-    select.dispatchEvent(new Event('change'));
+    el().querySelector<HTMLButtonElement>('[data-value=ru]')!.click();
     fixture.detectChanges();
     expect(el().querySelector('section')?.getAttribute('lang')).toBe('ru');
     expect(el().querySelector('.page-head')?.textContent).toContain('Кого читать');
@@ -135,8 +129,7 @@ describe('BundledStarterKits', () => {
     expect(row.textContent).toContain('открыть');
     expect(row.getAttribute('lang')).toBe('ru');
     expect(locale.active()).toBe('en');
-    select.value = 'known';
-    select.dispatchEvent(new Event('change'));
+    el().querySelector<HTMLButtonElement>('[data-value=known]')!.click();
     fixture.detectChanges();
     expect(el().querySelector('.page-head')?.textContent).toContain('People to follow');
   });

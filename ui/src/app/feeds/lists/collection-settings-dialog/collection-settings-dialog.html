@@ -24,17 +24,16 @@
       (ngModelChange)="description.set($event)"
     />
   </mb-field>
-  <mb-field
+  <mb-language-picker
     [label]="'collectionSettings.language' | transloco"
     [hint]="'collectionSettings.languageHint' | transloco"
-  >
-    <select mbControl [ngModel]="language()" (ngModelChange)="language.set($event)">
-      <option value="">{{ 'collectionSettings.languageUnset' | transloco }}</option>
-      @for (l of languageOptions(); track l.code) {
-        <option [value]="l.code">{{ l.name }}</option>
-      }
-    </select>
-  </mb-field>
+    [value]="language()"
+    [options]="[
+      { value: '', label: ('collectionSettings.languageUnset' | transloco), pinned: true },
+      ...languageOptions(),
+    ]"
+    (valueChange)="language.set($event)"
+  />
   <mb-checkbox
     [label]="'collectionSettings.sensitive' | transloco"
     [hint]="'collectionSettings.sensitiveHint' | transloco"

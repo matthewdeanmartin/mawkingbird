@@ -161,7 +161,9 @@ describe('PodcastKitsPage', () => {
     expect(root.textContent).toContain('Starter kits');
     expect(root.textContent).toContain('2026-11-19');
     expect(root.textContent).toContain('Pack languages');
-    expect((root.querySelector('select') as HTMLSelectElement).value).toBe('auto');
+    expect(
+      root.querySelector('[data-value][aria-pressed="true"]')?.getAttribute('data-value'),
+    ).toBe('auto');
     expect(TestBed.inject(PodcastKits).pack).not.toHaveBeenCalled();
   });
 
@@ -261,11 +263,9 @@ describe('PodcastKitsPage', () => {
     fixture.detectChanges();
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(fixture.nativeElement.querySelector('select')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('mb-language-picker')).toBeTruthy();
     });
-    const select = fixture.nativeElement.querySelector('select') as HTMLSelectElement;
-    select.value = 'de';
-    select.dispatchEvent(new Event('change'));
+    fixture.nativeElement.querySelector('[data-value=de]').click();
     fixture.detectChanges();
     expect(TestBed.inject(ClientPrefs).podcastPackLanguage()).toBe('de');
   });
@@ -276,9 +276,11 @@ describe('PodcastKitsPage', () => {
     fixture.detectChanges();
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect((fixture.nativeElement.querySelector('select') as HTMLSelectElement)?.value).toBe(
-        'de',
-      );
+      expect(
+        fixture.nativeElement
+          .querySelector('[data-value][aria-pressed="true"]')
+          ?.getAttribute('data-value'),
+      ).toBe('de');
     });
     expect(
       (fixture.nativeElement as HTMLElement).querySelector('a[href*="kit=technology"]'),

@@ -3793,3 +3793,23 @@ and Post analytics move into the ••• menus, and the plain menu buttons inh
 menu font. `post-analytics.html` gains a native definition list of post details. The open-original links are left out for a signed-in reader's own server, and Turn off
 notifications on Misskey posts; line offsets only.
 Dispositions otherwise unchanged.
+
+### 2026-11-28: Shared language pickers
+
+Reviewed the inventory diff: one new candidate, the shared Language Picker; no
+removed candidates. The scanner now recognizes `mb-language-picker`. Kits,
+Communities, interface locale, translated public pages, search/directory, posting,
+collection metadata, account discovery and translation-source choices reuse it.
+The feed multi-select retains its selection rules and uses the shared Popover.
+Removed the orphaned pack-picker CSS. Special choices stay pinned, endonyms sort
+with explicit English collation for stable server/browser ordering, and search
+accepts native names, English names and codes. The two Bahasa names stay adjacent.
+The regular and compact triggers share popup geometry, keyboard behavior and
+focus return. Language links remain present in the prerendered document.
+Evidence: language-picker stories/spec/browser checks and migrated caller specs;
+existing test scenarios are retained with the new controls.
+
+Visual verification also corrected shared Popover RTL positioning: clear the
+browser's default inset before applying the measured left/top. Explicit curated
+endonyms take precedence over Intl fallback names. The Storybook webpack config
+retains Angular's source-map plugin without installing a second emitter.

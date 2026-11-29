@@ -137,7 +137,7 @@ describe('YoutuberKitsPage', () => {
     ]);
     expect(links[0].textContent).toContain('3 creators');
     expect(links[0].getAttribute('href')).toContain('kit=technology');
-    expect(fixture.nativeElement.querySelector('select')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('mb-language-picker')).not.toBeNull();
   });
 
   it('opens a kit: creators and their channels, with Subscribe and Follow per row', async () => {

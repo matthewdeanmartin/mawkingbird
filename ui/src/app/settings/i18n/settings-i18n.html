@@ -20,16 +20,16 @@
       <div class="srow">
         <span class="slabel">{{ 'settings.i18n.postingLang' | transloco }}</span>
         <div class="scontrol">
-          <select
-            [ngModel]="postingLang()"
-            (ngModelChange)="postingLang.set($event); postingLanguageSaved.set(false)"
-            name="postingLanguage"
-          >
-            <option value="">{{ 'settings.i18n.notSpecified' | transloco }}</option>
-            @for (language of postingLanguageOptions; track language.code) {
-              <option [value]="language.code">{{ language.name }}</option>
-            }
-          </select>
+          <mb-language-picker
+            [label]="'settings.i18n.postingLang' | transloco"
+            [hideLabel]="true"
+            [value]="postingLang()"
+            [options]="[
+              { value: '', label: ('settings.i18n.notSpecified' | transloco), pinned: true },
+              ...postingLanguageOptions,
+            ]"
+            (valueChange)="postingLang.set($event); postingLanguageSaved.set(false)"
+          />
           <span class="hint">{{ 'settings.i18n.postingLang.hint' | transloco }}</span>
           <div>
             <button
@@ -121,12 +121,16 @@
         </div>
 
         <div class="lang-add">
-          <select [ngModel]="toAdd()" (ngModelChange)="toAdd.set($event)" name="addLang">
-            <option value="">{{ 'settings.i18n.addLang' | transloco }}</option>
-            @for (code of addable(); track code) {
-              <option [value]="code">{{ name(code) }}</option>
-            }
-          </select>
+          <mb-language-picker
+            [label]="'settings.i18n.addLang' | transloco"
+            [hideLabel]="true"
+            [value]="toAdd()"
+            [options]="[
+              { value: '', label: ('settings.i18n.addLang' | transloco), pinned: true },
+              ...addChoices(),
+            ]"
+            (valueChange)="toAdd.set($event)"
+          />
           <button type="button" class="btn" (click)="add()" [disabled]="!toAdd()">
             {{ 'settings.i18n.add' | transloco }}
           </button>
@@ -176,12 +180,16 @@
         }
 
         <div class="lang-add">
-          <select [ngModel]="toLearn()" (ngModelChange)="toLearn.set($event)" name="learnLang">
-            <option value="">{{ 'settings.i18n.addLearning' | transloco }}</option>
-            @for (code of learnable(); track code) {
-              <option [value]="code">{{ name(code) }}</option>
-            }
-          </select>
+          <mb-language-picker
+            [label]="'settings.i18n.addLearning' | transloco"
+            [hideLabel]="true"
+            [value]="toLearn()"
+            [options]="[
+              { value: '', label: ('settings.i18n.addLearning' | transloco), pinned: true },
+              ...learnChoices(),
+            ]"
+            (valueChange)="toLearn.set($event)"
+          />
           <button type="button" class="btn" (click)="addLearning()" [disabled]="!toLearn()">
             {{ 'settings.i18n.add' | transloco }}
           </button>

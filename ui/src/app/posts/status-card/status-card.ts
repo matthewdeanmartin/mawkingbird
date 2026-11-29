@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import { compactContentLinks, CompactLinksPipe } from '../content-links';
 import { MediaPolicy } from '../../platform/network/media-policy';
 import { DataSaver } from '../../platform/network/data-saver';
@@ -458,6 +459,7 @@ const CHAIN_REASON_KEYS: Record<SkipReason, string> = {
 @Component({
   selector: 'app-status-card',
   imports: [
+    MbLanguagePicker,
     CompactLinksPipe,
     LinkedText,
     SearchExcerptView,

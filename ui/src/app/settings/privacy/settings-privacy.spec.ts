@@ -179,14 +179,13 @@ describe('SettingsPrivacy', () => {
         .expectOne('/api/v1/accounts/verify_credentials')
         .flush({ source: { privacy: 'public', language: 'en' } });
       await f.whenStable();
-      const select = (f.nativeElement as HTMLElement).querySelector<HTMLSelectElement>(
-        `select[name="${field}"]`,
-      )!;
-      const wrapper = select.closest('mb-field')!;
-      expect(wrapper.querySelector('label')!.htmlFor).toBe(select.id);
-      const old = select.value;
-      select.value = value;
-      select.dispatchEvent(new Event('change'));
+      const wrapper = (f.nativeElement as HTMLElement).querySelector('.language-setting')!;
+      const select = wrapper.querySelector<HTMLButtonElement>('.language-trigger')!;
+      expect(select.getAttribute('aria-label')).toContain('Posting language');
+      const current = () =>
+        wrapper.querySelector('[data-value][aria-pressed="true"]')?.getAttribute('data-value');
+      const old = current();
+      wrapper.querySelector<HTMLButtonElement>(`[data-value="${value}"]`)!.click();
       await f.whenStable();
       expect(select.disabled).toBe(true);
       const write = httpMock.expectOne('/api/v1/accounts/update_credentials');
@@ -195,16 +194,15 @@ describe('SettingsPrivacy', () => {
       ]);
       write.flush({}, { status: 503, statusText: 'Unavailable' });
       await f.whenStable();
-      expect(select.value).toBe(old);
+      expect(current()).toBe(old);
       expect(select.disabled).toBe(false);
       expect(select.getAttribute('aria-invalid')).toBe('true');
       expect(wrapper.textContent).toContain('503');
-      select.value = value;
-      select.dispatchEvent(new Event('change'));
+      wrapper.querySelector<HTMLButtonElement>(`[data-value="${value}"]`)!.click();
       await f.whenStable();
       httpMock.expectOne('/api/v1/accounts/update_credentials').flush({});
       await f.whenStable();
-      expect(select.value).toBe(value);
+      expect(current()).toBe(value);
       expect(select.hasAttribute('aria-invalid')).toBe(false);
       expect(wrapper.textContent).toContain('Saved');
     });

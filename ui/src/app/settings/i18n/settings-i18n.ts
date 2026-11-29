@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import {
   Component,
   computed,
@@ -146,7 +147,15 @@ const PICKER_ORDER: LangCode[] = [
 // i18n settings.i18n.inferred.notSet: not set
 @Component({
   selector: 'app-settings-i18n',
-  imports: [FormsModule, TranslocoPipe, LocalePicker, RouterLink, MbField, MbControl],
+  imports: [
+    MbLanguagePicker,
+    FormsModule,
+    TranslocoPipe,
+    LocalePicker,
+    RouterLink,
+    MbField,
+    MbControl,
+  ],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './settings-i18n.html',
 })
@@ -168,6 +177,12 @@ export class SettingsI18n implements OnInit {
   protected readonly uiLanguage = this.uiLocale.active;
   /** The posting default language, once fetched (bare code) — an inferred signal. */
   protected readonly postingLang = signal('');
+  protected readonly addChoices = computed(() =>
+    this.addable().map((code) => ({ value: code, label: this.name(code) })),
+  );
+  protected readonly learnChoices = computed(() =>
+    this.learnable().map((code) => ({ value: code, label: this.name(code) })),
+  );
   protected readonly postingLanguageOptions = POSTING_LANGUAGE_OPTIONS;
   protected readonly savingPostingLanguage = signal(false);
   protected readonly postingLanguageSaved = signal(false);

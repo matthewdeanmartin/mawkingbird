@@ -18,18 +18,12 @@
       </p>
 
       <div class="ca-controls">
-        <mb-field label="Language">
-          <select
-            mbControl
-            name="language"
-            [value]="language()"
-            (change)="language.set($any($event.target).value)"
-          >
-            @for (option of languages; track option.code) {
-              <option [value]="option.code">{{ option.name }}</option>
-            }
-          </select>
-        </mb-field>
+        <mb-language-picker
+          label="Language"
+          [value]="language()"
+          [options]="languages"
+          (valueChange)="language.set($event)"
+        />
         @if (hiddenCount()) {
           <mb-checkbox
             [label]="'Show servers that review new accounts (' + hiddenCount() + ')'"

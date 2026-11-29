@@ -1,0 +1,91 @@
+:host {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+}
+.language-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  text-align: start;
+}
+.language-label {
+  font-weight: 700;
+}
+.language-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+:host(.compact) .language-trigger {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 2px 6px;
+}
+.language-search {
+  position: sticky;
+  top: -4px;
+  padding: 4px;
+  background: var(--col-bg);
+  z-index: 1;
+}
+.language-search input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: var(--col-bg);
+  color: var(--text);
+  font: inherit;
+}
+.language-rows button,
+.language-rows a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.language-rows [hidden] {
+  display: none;
+}
+.language-rows [aria-pressed='true'],
+.language-rows [aria-current] {
+  font-weight: 700;
+  background: var(--hover);
+}
+.language-rows button:hover,
+.language-rows a:hover {
+  background: var(--hover);
+}
+.language-rows :focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+p {
+  padding: 8px;
+  color: var(--muted);
+}
+@media (pointer: coarse) {
+  .language-rows button,
+  .language-rows a,
+  :host(.compact) .language-trigger {
+    min-height: 44px;
+  }
+}

@@ -10,6 +10,14 @@ export class BrowserOAuthClient {
   static load = unavailable;
 }
 export const buildLoopbackClientId = unavailable;
+export class OAuthClient {
+  constructor() {
+    unavailable();
+  }
+}
+export class WebcryptoKey {
+  static generate = unavailable;
+}
 export class TokenRefreshError extends Error {}
 export class TokenRevokedError extends Error {}
 export class TokenInvalidError extends Error {}

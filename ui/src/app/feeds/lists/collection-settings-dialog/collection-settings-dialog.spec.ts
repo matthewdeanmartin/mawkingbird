@@ -60,9 +60,7 @@ describe('CollectionSettingsDialog', () => {
     const f = await setUp(null, 'Birders');
     const el = f.nativeElement as HTMLElement;
     expect(el.querySelector<HTMLInputElement>('input[type="text"]')!.value).toBe('Birders');
-    const select = el.querySelector('select')!;
-    select.value = 'en';
-    select.dispatchEvent(new Event('change'));
+    el.querySelector<HTMLButtonElement>('[data-value=en]')!.click();
     checkbox(f, 0).click();
     checkbox(f, 1).click();
     f.detectChanges();
@@ -92,7 +90,9 @@ describe('CollectionSettingsDialog', () => {
       discoverable: false,
     });
     const el = f.nativeElement as HTMLElement;
-    expect(el.querySelector('select')!.value).toBe('de');
+    expect(el.querySelector('[data-value][aria-pressed="true"]')?.getAttribute('data-value')).toBe(
+      'de',
+    );
     expect(checkbox(f, 0).checked).toBe(true);
     checkbox(f, 0).click();
     f.detectChanges();

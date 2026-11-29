@@ -18,14 +18,15 @@
     <span>{{ 'pages.directory.thisServerOnly' | transloco }}</span>
   </label>
 
-  <label class="dir-language">
+  <div class="dir-language">
     <span class="muted small">{{ 'pages.directory.language' | transloco }}</span>
     <app-language-select
+      [label]="'pages.directory.language' | transloco"
       [value]="language()"
       [anyLabel]="'pages.directory.languageAny' | transloco"
       (valueChange)="language.set($event)"
     />
-  </label>
+  </div>
 </div>
 @if (adultOfferPeople()) {
   <app-adult-filter-control

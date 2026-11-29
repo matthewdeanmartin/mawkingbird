@@ -16,6 +16,15 @@ const config: StorybookConfig = {
   ],
   core: { disableTelemetry: true },
   webpackFinal: async (config) => {
+    // Angular already installs its source-map plugin. Webpack's devtool would
+    // install a second one and emit conflicting maps for every preview chunk.
+    if (
+      config.plugins?.some(
+        (plugin) => plugin?.constructor.name === "SourceMapDevToolPlugin",
+      )
+    ) {
+      config.devtool = false;
+    }
     config.resolve ??= {};
     // App-component stories supply in-memory services. Do not bundle the unused
     // OAuth SDK into the catalogue (its disposable helpers break Babel here).

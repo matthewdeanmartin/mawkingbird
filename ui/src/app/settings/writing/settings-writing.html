@@ -110,12 +110,15 @@
         <div class="srow">
           <span class="slabel">{{ 'settings.i18n.postingLang' | transloco }}</span>
           <div class="scontrol">
-            <select [ngModel]="language()" (ngModelChange)="language.set($event)" name="language">
-              <option value="">{{ 'settings.i18n.notSpecified' | transloco }}</option>
-              @for (option of postingLanguageOptions; track option.code) {
-                <option [value]="option.code">{{ option.name }}</option>
-              }
-            </select>
+            <mb-language-picker
+              [label]="'settings.i18n.postingLang' | transloco"
+              [value]="language()"
+              [options]="[
+                { value: '', label: ('settings.i18n.notSpecified' | transloco), pinned: true },
+                ...postingLanguageOptions,
+              ]"
+              (valueChange)="language.set($event)"
+            />
             <span class="hint">{{ 'settings.privacy.language.hint' | transloco }}</span>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import type { RedraftSeed } from '../redraft';
 import { POLL_EXPIRY, PollEditor } from '../poll-editor';
 import { ConnectionMeter } from '../../platform/network/connection-meter';
@@ -564,6 +565,7 @@ function dragHasFiles(event: DragEvent): boolean {
 @Component({
   selector: 'app-compose',
   imports: [
+    MbLanguagePicker,
     BlueskyPostControlsDialog,
     FocalPointDialog,
     PostPermissions,

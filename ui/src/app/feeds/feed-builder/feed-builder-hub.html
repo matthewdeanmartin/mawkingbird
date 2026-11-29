@@ -16,19 +16,13 @@
         <p>{{ paragraph }}</p>
       }
     </div>
-    <mb-field class="hub-language" density="compact" [label]="words.language">
-      <select mbControl [value]="language()" (change)="chooseLanguage($any($event.target).value)">
-        @for (option of languages; track option.code) {
-          <option
-            [value]="option.code"
-            [selected]="option.code === language()"
-            [attr.lang]="option.code"
-          >
-            {{ option.name }}
-          </option>
-        }
-      </select>
-    </mb-field>
+    <mb-language-picker
+      class="hub-language"
+      [label]="words.language"
+      [value]="language()"
+      [options]="languages"
+      (valueChange)="chooseLanguage($event)"
+    />
   </div>
 
   <div class="hub-phone-nav">

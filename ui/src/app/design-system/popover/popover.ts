@@ -152,7 +152,7 @@ export class MbPopover {
     const below = innerHeight - anchor.bottom - 12;
     const above = anchor.top - 12;
     const down = height <= below || (height > above && below >= above);
-    const room = Math.max(0, down ? below : above);
+    const room = Math.min(480, Math.max(0, down ? below : above));
     const used = Math.min(height, room);
     this.position.set({
       x,

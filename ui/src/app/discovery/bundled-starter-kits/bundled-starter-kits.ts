@@ -9,7 +9,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { STARTER_KITS, STARTER_CATALOG_UPDATED_AT, starterKitText } from '../starter-collection';
 import { SHIPPED_STARTER_KITS } from '../starter-kits';
 import { KnownLanguages } from '../../language/trend-language-filter';
-import { UiLocale } from '../../i18n/locale';
+import { LOCALE_ENDONYMS, SupportedLocale, UiLocale } from '../../i18n/locale';
 
 // i18n bundledStarterKits.bskyPacks: Looking for packs people made on Bluesky?
 // i18n bundledStarterKits.bskyPacksLink: Bluesky starter packs
@@ -103,7 +103,10 @@ export class BundledStarterKits {
   ]
     .map((code) => ({
       code,
-      name: new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code,
+      name:
+        LOCALE_ENDONYMS[code as SupportedLocale] ??
+        new Intl.DisplayNames([code], { type: 'language' }).of(code) ??
+        code,
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
   protected readonly languageOptions = computed(() => [

@@ -2060,19 +2060,12 @@
       >
         <h3 id="source-picker-title">{{ 'statusCard.chain.pickSource' | transloco }}</h3>
         <p class="muted small">{{ 'statusCard.chain.pickSourceHint' | transloco }}</p>
-        <label class="source-picker-field">
-          <span>{{ 'statusCard.chain.pickSourceLabel' | transloco }}</span>
-          <select [value]="pickedSource()" (change)="pickedSource.set($any($event.target).value)">
-            <option value="" disabled>
-              {{ 'statusCard.chain.pickSourcePlaceholder' | transloco }}
-            </option>
-            @for (lang of pickerLanguages(); track lang.code) {
-              <option [value]="lang.code" [selected]="lang.code === pickedSource()">
-                {{ lang.name }}
-              </option>
-            }
-          </select>
-        </label>
+        <mb-language-picker
+          [label]="'statusCard.chain.pickSourceLabel' | transloco"
+          [value]="pickedSource()"
+          [options]="pickerLanguages()"
+          (valueChange)="pickedSource.set($event)"
+        />
         <div class="tc-options">
           <button
             class="btn"

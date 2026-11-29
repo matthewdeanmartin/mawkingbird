@@ -1,10 +1,10 @@
+import { MbPopover } from '../../design-system/popover/popover';
 import {
   Component,
   computed,
-  ElementRef,
-  HostListener,
   inject,
-  signal,
+  viewChild,
+  ElementRef,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { MbPostAction } from '../../design-system/post-actions/post-actions';
@@ -46,7 +46,7 @@ import { Terminology } from '../../i18n/terminology';
  */
 @Component({
   selector: 'app-feed-language-picker',
-  imports: [TranslocoPipe, MbPostAction],
+  imports: [TranslocoPipe, MbPostAction, MbPopover],
   templateUrl: './feed-language-picker.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './feed-language-picker.css',
@@ -57,7 +57,6 @@ export class FeedLanguagePicker {
 
   private prefs = inject(ClientPrefs);
   private known = inject(KnownLanguages);
-  private host = inject(ElementRef<HTMLElement>);
   private transloco = inject(TranslocoService);
 
   /**
@@ -68,7 +67,11 @@ export class FeedLanguagePicker {
   private i18n = inject(TranslatedText);
 
   protected readonly max = MAX_FEED_LANGUAGES;
-  protected readonly open = signal(false);
+  protected readonly triggerElement = viewChild<unknown, ElementRef<HTMLElement>>('trigger', {
+    read: ElementRef,
+  });
+  protected readonly popover = viewChild.required(MbPopover);
+  protected readonly open = computed(() => this.popover().opened());
 
   /** Every language offerable, named and sorted; the user's own known set. */
   protected readonly options = computed(() =>
@@ -114,14 +117,14 @@ export class FeedLanguagePicker {
   }
 
   protected toggleOpen(): void {
-    this.open.update((v) => !v);
+    this.popover().toggle();
   }
 
   /** Show everything: clears both the narrowing and the filter itself. */
   protected chooseAll(): void {
     this.prefs.setFeedLanguages([]);
     this.prefs.setHideForeignLangPosts(false);
-    this.open.set(false);
+    this.popover().close();
   }
 
   /**
@@ -149,19 +152,6 @@ export class FeedLanguagePicker {
   protected chooseKnown(): void {
     this.prefs.setFeedLanguages([]);
     this.prefs.setHideForeignLangPosts(true);
-    this.open.set(false);
-  }
-
-  /** A click anywhere else closes the menu, as a dropdown is expected to. */
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent): void {
-    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) {
-      this.open.set(false);
-    }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.open.set(false);
+    this.popover().close();
   }
 }

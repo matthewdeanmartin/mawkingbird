@@ -36,14 +36,12 @@ describe('PostingLanguageDialog', () => {
     const fixture = TestBed.createComponent(PostingLanguageDialog);
     await fixture.whenStable();
     const root: HTMLElement = fixture.nativeElement;
-    const select = root.querySelector('select')!;
-    expect(Array.from(select.options).map((option) => option.value)).toEqual(
-      expect.arrayContaining(['zu', 'tlh', 'tok', 'other']),
-    );
-    select.value = 'other';
-    select.dispatchEvent(new Event('change'));
+    expect(
+      [...root.querySelectorAll<HTMLElement>('[data-value]')].map((o) => o.dataset['value']),
+    ).toEqual(expect.arrayContaining(['zu', 'tlh', 'tok', 'other']));
+    root.querySelector<HTMLButtonElement>('[data-value=other]')!.click();
     await fixture.whenStable();
-    const input = root.querySelector('input')!;
+    const input = root.querySelector<HTMLInputElement>('input[mbControl]')!;
     input.value = 'zh-Hant';
     input.dispatchEvent(new Event('input'));
     await fixture.whenStable();
@@ -59,9 +57,7 @@ describe('PostingLanguageDialog', () => {
     const selected = vi.fn();
     fixture.componentInstance.selectedLanguage.subscribe(selected);
     await fixture.whenStable();
-    const select: HTMLSelectElement = fixture.nativeElement.querySelector('select');
-    select.value = 'tlh';
-    select.dispatchEvent(new Event('change'));
+    fixture.nativeElement.querySelector('[data-value=tlh]').click();
     await fixture.whenStable();
     fixture.nativeElement.querySelector('footer button').click();
     expect(selected).toHaveBeenCalledWith('tlh');

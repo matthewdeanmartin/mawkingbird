@@ -1,6 +1,6 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { MbPopover } from '../../design-system/popover/popover';
+import { ActivatedRoute } from '@angular/router';
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import {
   PageAlternate,
   PageLanguage,
@@ -13,7 +13,6 @@ import {
   feedBuilderAlternates,
   feedBuilderPageAt,
 } from '../../feeds/feed-builder/feed-builder-registry';
-import { AppOnlyLinkRel } from '../public-page-urls';
 
 /** Each language named in itself, so a reader finds their own. */
 const ENDONYMS: Record<PageLanguage, string> = {
@@ -77,23 +76,14 @@ interface Version {
  */
 @Component({
   selector: 'app-language-versions',
-  imports: [RouterLink, AppOnlyLinkRel, MbPopover],
+  imports: [MbLanguagePicker],
   template: `@if (versions.length > 1) {
-    <mb-popover [label]="currentName" layout="list">
-      <ul>
-        @for (version of versions; track version.path) {
-          <li>
-            <a
-              [routerLink]="'/' + version.path"
-              [attr.hreflang]="version.lang"
-              [attr.lang]="version.lang"
-              [attr.aria-current]="version.current ? 'page' : null"
-              >{{ version.name }}</a
-            >
-          </li>
-        }
-      </ul>
-    </mb-popover>
+    <mb-language-picker
+      [label]="currentName"
+      [hideLabel]="true"
+      [value]="currentCode"
+      [options]="choices"
+    />
   }`,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
@@ -101,37 +91,8 @@ interface Version {
       display: contents;
     }
     /* Next to "Open the app", not mid-header. */
-    mb-popover {
+    mb-language-picker {
       margin-inline-start: auto;
-    }
-    ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    a {
-      display: block;
-      min-height: 32px;
-      padding: 6px 10px;
-      border-radius: 4px;
-      color: var(--text);
-      text-decoration: none;
-    }
-    a:hover,
-    a:focus-visible {
-      background: var(--hover);
-    }
-    a:focus-visible {
-      outline: 2px solid var(--text);
-      outline-offset: -2px;
-    }
-    a[aria-current] {
-      font-weight: 600;
-    }
-    @media (pointer: coarse) {
-      a {
-        min-height: 44px;
-      }
     }
   `,
 })
@@ -142,6 +103,12 @@ export class LanguageVersions {
       .filter((path): path is string => !!path)
       .join('/'),
   );
+  protected readonly choices = this.versions.map((v) => ({
+    value: v.lang,
+    label: v.name,
+    href: '/' + v.path,
+  }));
+  protected readonly currentCode = this.versions.find((v) => v.current)?.lang ?? '';
   protected readonly currentName = this.versions.find((version) => version.current)?.name ?? '';
 }
 

@@ -21,14 +21,15 @@
       <textarea mbControl rows="6" [ngModel]="text()" (ngModelChange)="text.set($event)"></textarea>
     </mb-field>
 
-    <mb-field [label]="'statusEdit.language' | transloco">
-      <select mbControl [ngModel]="language()" (ngModelChange)="language.set($event)">
-        <option value="">{{ 'statusEdit.languageUnset' | transloco }}</option>
-        @for (l of languageOptions(); track l.code) {
-          <option [value]="l.code">{{ l.name }}</option>
-        }
-      </select>
-    </mb-field>
+    <mb-language-picker
+      [label]="'statusEdit.language' | transloco"
+      [value]="language()"
+      [options]="[
+        { value: '', label: ('statusEdit.languageUnset' | transloco), pinned: true },
+        ...languageOptions(),
+      ]"
+      (valueChange)="language.set($event)"
+    />
 
     @if (focusing() !== null && media()[focusing()!]; as item) {
       <app-focal-point-dialog

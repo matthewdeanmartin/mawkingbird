@@ -1,7 +1,7 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import { ReportHistory } from '../../moderation/report-history/report-history';
 import { PostingDefaults, PostingDefaultsValue } from '../posting-defaults/posting-defaults';
 import { MbSettingsRow } from '../../design-system/settings-row/settings-row';
-import { MbField, MbControl } from '../../design-system/field/field';
 import { MbSaveFeedback } from '../../design-system/save-feedback/save-feedback';
 import { MbCheckbox } from '../../design-system/checkbox/checkbox';
 import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
@@ -94,11 +94,10 @@ type PrivacyField =
 @Component({
   selector: 'app-settings-privacy',
   imports: [
+    MbLanguagePicker,
     PostingDefaults,
     ReportHistory,
     MbSettingsRow,
-    MbField,
-    MbControl,
     MbSaveFeedback,
     MbCheckbox,
     FormsModule,

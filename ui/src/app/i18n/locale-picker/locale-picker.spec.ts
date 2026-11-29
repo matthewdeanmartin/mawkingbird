@@ -14,7 +14,7 @@ describe('LocalePicker', () => {
     // only when there is something to choose between.
     const fixture = TestBed.createComponent(LocalePicker);
     fixture.detectChanges();
-    const select = (fixture.nativeElement as HTMLElement).querySelector('select');
+    const select = (fixture.nativeElement as HTMLElement).querySelector('mb-language-picker');
     expect(SUPPORTED_LOCALES.length).toBeGreaterThan(1);
     expect(select).not.toBeNull();
   });
@@ -42,15 +42,14 @@ describe('LocalePicker', () => {
 
     const fixture = TestBed.createComponent(LocalePicker);
     fixture.detectChanges();
-    const select = (fixture.nativeElement as HTMLElement).querySelector('select')!;
-    expect([...select.options].map((option) => option.textContent?.trim())).toEqual([
-      'Deutsch (browser)',
-      'English',
-      'Deutsch',
-    ]);
+    const select = (fixture.nativeElement as HTMLElement).querySelector('mb-language-picker')!;
+    expect(
+      [...select.querySelectorAll('.language-rows button bdi')].map((option) =>
+        option.textContent?.trim(),
+      ),
+    ).toEqual(['Deutsch (browser)', 'Deutsch', 'English']);
 
-    select.value = 'de';
-    select.dispatchEvent(new Event('change'));
+    select.querySelector<HTMLButtonElement>('[data-value=de]')!.click();
     expect(choose).toHaveBeenCalledWith('de');
   });
 

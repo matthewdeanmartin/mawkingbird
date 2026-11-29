@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import {
   Component,
   computed,
@@ -103,6 +104,7 @@ import { MbSaveFeedback } from '../../design-system/save-feedback/save-feedback'
 @Component({
   selector: 'app-settings-writing',
   imports: [
+    MbLanguagePicker,
     PostingDefaults,
     FormsModule,
     RouterLink,

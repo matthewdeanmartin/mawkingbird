@@ -13,7 +13,7 @@ import {
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MbButton } from '../../design-system/button/button';
 import { MbDialog } from '../../design-system/dialog/dialog';
-import { MbControl, MbField } from '../../design-system/field/field';
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import { MbContentLink } from '../../design-system/metadata/metadata';
 import { MbNavigation, MbNavLink } from '../../design-system/navigation/navigation';
 import { languageFolder, PageLanguage } from '../../public-pages/focused-tools';
@@ -67,8 +67,7 @@ interface HubTopicView {
     MbButton,
     MbContentLink,
     MbDialog,
-    MbField,
-    MbControl,
+    MbLanguagePicker,
     MbNavigation,
     MbNavLink,
   ],
@@ -100,7 +99,7 @@ export class FeedBuilderHub {
   /** Languages with at least one topic page, in hub order, each named in itself. */
   protected readonly languages = FEED_BUILDER_HUBS.map((hub) => hub.lang)
     .filter((lang) => this.entries.some((entry) => entry.lang === lang))
-    .map((code) => ({ code, name: languageName(code) }));
+    .map((code) => ({ value: code, label: languageName(code) }));
 
   /** Which version of each topic comes first. */
   protected readonly language = signal<string>(this.lang);
@@ -159,7 +158,7 @@ export class FeedBuilderHub {
     // a shared link's filters apply on top.
     afterNextRender(() => {
       const query = new URLSearchParams(window.location.search);
-      const available: string[] = this.languages.map((language) => language.code);
+      const available: string[] = this.languages.map((language) => language.value);
       const asked = query.get('lang');
       if (asked && available.includes(asked)) this.language.set(asked);
       else if (this.english)

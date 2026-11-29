@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../../design-system/language-picker/language-picker';
 import {
   Component,
   computed,
@@ -51,6 +52,7 @@ const DESCRIPTION_MAX = 100;
 @Component({
   selector: 'app-collection-settings-dialog',
   imports: [
+    MbLanguagePicker,
     MbDialog,
     MbField,
     MbControl,

@@ -668,3 +668,22 @@ for now. `MbPageHeader embedded` drops the header's padding and divider inside a
 or panel that already has them. Page titles are 19px.
 
 Preview for all five: **Actions / Action rows**.
+
+### Language Picker
+
+`mb-language-picker` is the shared single-language choice for interface language,
+catalogue filters, posting and reading preferences. Supply `label`, `value`,
+`options` and handle `valueChange`. Options accept `value`/`label` or `code`/`name`.
+Use `pinned` for Automatic, Any, or other actions; these retain caller order.
+Language names use endonyms, sorted with explicit `en` collation so server and
+browser agree. Search accepts endonyms, English names and codes. Use `compact`
+and `hideLabel` for the footer; its accessible label is retained.
+
+An option with `href` renders a RouterLink with `lang`, `hreflang` and
+`aria-current`; all links remain in the DOM while closed for prerendering.
+The shared Popover caps list height at 480px and reduces it to the space above
+or below the trigger. Search receives focus on opening. Arrow keys navigate
+visible choices; Enter selects, Escape dismisses and restores trigger focus.
+Native Tab traversal remains available. `hint`, `error` and `disabled` support
+forms. The feed's multiple-language toggle list reuses Popover rather than
+introducing another overlay implementation. See Forms / Language picker.

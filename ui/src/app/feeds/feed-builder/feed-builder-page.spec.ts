@@ -634,7 +634,9 @@ describe('Feed Builder hub and routes', () => {
     expect(rail[0]).toBe('All topics');
     expect(rail.some((name) => name?.startsWith('Tech'))).toBe(true);
     expect(rail.some((name) => name?.startsWith('Music'))).toBe(true);
-    expect((el.querySelector('select') as HTMLSelectElement).value).toBe('de');
+    expect(el.querySelector('[data-value][aria-pressed="true"]')?.getAttribute('data-value')).toBe(
+      'de',
+    );
 
     // Compact first page: German pages lead, English stands in where there is none.
     const tech = [...el.querySelectorAll('#category-tech + ul li > a:first-child')];
@@ -656,9 +658,9 @@ describe('Feed Builder hub and routes', () => {
         .querySelector('a[href="/ms/malaysia-di-mastodon"]')
         ?.parentElement?.querySelector('.hub-fallback')?.textContent,
     ).toContain('Melayu');
-    expect(el.querySelector('select option[value="vi"]')?.textContent).toContain('Tiếng Việt');
-    expect(el.querySelector('select option[value="nl"]')?.textContent).toContain('Nederlands');
-    expect(el.querySelector('select option[value="uk"]')?.textContent).toContain('Українська');
+    expect(el.querySelector('[data-value="vi"]')?.textContent).toContain('Tiếng Việt');
+    expect(el.querySelector('[data-value="nl"]')?.textContent).toContain('Nederlands');
+    expect(el.querySelector('[data-value="uk"]')?.textContent).toContain('Українська');
     expect(el.querySelector('a[href="/nl/nederlandstalige-cultuur-op-mastodon"]')).not.toBeNull();
     expect(el.querySelector('a[href="/nl/nederlandse-politiek-op-mastodon"]')).not.toBeNull();
     expect(el.querySelector('a[href="/vi/cong-dong-viet-tren-mastodon"]')).not.toBeNull();

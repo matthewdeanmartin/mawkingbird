@@ -10,13 +10,11 @@ function setup(value = '') {
   fixture.componentInstance.valueChange.subscribe((v) => chosen.push(v));
   fixture.detectChanges();
   const el = fixture.nativeElement as HTMLElement;
-  const select = el.querySelector('select')!;
-  const codesIn = (label: string) =>
-    [...el.querySelectorAll<HTMLOptGroupElement>('optgroup')]
-      .find((g) => g.label === label)
-      ?.querySelectorAll('option') ?? [];
-  const codes = (label: string) => [...codesIn(label)].map((o) => (o as HTMLOptionElement).value);
-  return { fixture, el, select, chosen, codes };
+  const pick = (code: string) =>
+    el.querySelector<HTMLButtonElement>(`[data-value="${code}"]`)!.click();
+  const codes = () =>
+    [...el.querySelectorAll<HTMLElement>('[data-value]')].map((o) => o.dataset['value']);
+  return { fixture, el, pick, chosen, codes };
 }
 
 describe('LanguageSelect', () => {
@@ -25,35 +23,33 @@ describe('LanguageSelect', () => {
   it('offers the reader’s declared languages and every app language', () => {
     TestBed.inject(ClientPrefs).setKnownLanguages(['eo']);
     const { codes } = setup();
-    expect(codes('Your languages')).toContain('eo');
+    expect(codes()).toContain('eo');
     // Malay and Indonesian are app localizations, so they are always offered.
-    const all = [...codes('Your languages'), ...codes('Other languages')];
+    const all = [...codes(), ...codes()];
     expect(all).toContain('ms');
     expect(all).toContain('id');
   });
 
   it('opens the finder from "All languages…" without changing the choice', () => {
-    const { fixture, el, select, chosen } = setup('de');
-    select.value = '__more__';
-    select.dispatchEvent(new Event('change'));
+    const { fixture, el, pick, chosen } = setup('de');
+    pick('__more__');
     fixture.detectChanges();
     expect(chosen).toEqual([]);
-    expect(select.value).toBe('de');
+    expect(el.querySelector('[data-value=de]')?.getAttribute('aria-pressed')).toBe('true');
     expect(el.querySelector('app-language-finder-dialog')).not.toBeNull();
   });
 
   it('lists a language picked in the finder as the current choice', () => {
     const { codes } = setup('tok');
-    expect(codes('Chosen')).toEqual(['tok']);
+    expect(codes()).toContain('tok');
   });
 
   it('emits a choice and can rename the empty option', () => {
-    const { fixture, select, chosen, el } = setup();
-    select.value = 'ms';
-    select.dispatchEvent(new Event('change'));
+    const { fixture, pick, chosen, el } = setup();
+    pick('ms');
     expect(chosen).toEqual(['ms']);
     fixture.componentRef.setInput('anyLabel', 'Everyone');
     fixture.detectChanges();
-    expect(el.querySelector('option')?.textContent?.trim()).toBe('Everyone');
+    expect(el.querySelector('[data-value=""] bdi')?.textContent?.trim()).toBe('Everyone');
   });
 });

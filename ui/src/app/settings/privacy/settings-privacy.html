@@ -137,33 +137,28 @@
     }
 
     <mb-settings-row [heading]="'settings.privacy.language' | transloco">
-      <mb-field
-        hideLabel
-        [label]="'settings.privacy.language' | transloco"
-        [hint]="'settings.privacy.language.hint' | transloco"
-        [error]="
-          errorFor('language')
-            ? ('common.errorPrefix' | transloco: { message: errorFor('language') })
-            : ''
-        "
-      >
-        <select
-          mbControl
-          [ngModel]="language()"
-          (ngModelChange)="commit('language', $event)"
+      <div class="language-setting">
+        <mb-language-picker
+          [label]="'settings.privacy.language' | transloco"
+          [hint]="'settings.privacy.language.hint' | transloco"
+          [error]="
+            errorFor('language')
+              ? ('common.errorPrefix' | transloco: { message: errorFor('language') })
+              : ''
+          "
+          [value]="language()"
           [disabled]="saving() === 'language'"
-          name="language"
-        >
-          <option value="">{{ 'settings.privacy.language.unset' | transloco }}</option>
-          @for (option of postingLanguageOptions; track option.code) {
-            <option [value]="option.code">{{ option.name }}</option>
-          }
-        </select>
+          [options]="[
+            { value: '', label: ('settings.privacy.language.unset' | transloco), pinned: true },
+            ...postingLanguageOptions,
+          ]"
+          (valueChange)="commit('language', $event)"
+        />
         <mb-save-feedback
           [state]="saving() === 'language' ? 'saving' : saved() === 'language' ? 'saved' : 'idle'"
           [message]="(saving() === 'language' ? 'common.saving' : 'common.saved') | transloco"
         />
-      </mb-field>
+      </div>
     </mb-settings-row>
   </div>
 

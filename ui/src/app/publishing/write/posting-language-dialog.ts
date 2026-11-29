@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import {
   Component,
   computed,
@@ -27,7 +28,7 @@ import { PostingLanguage } from '../posting-language';
 // i18n write.language.postHint: Choose a language for this post. Your default stays the same.
 @Component({
   selector: 'app-posting-language-dialog',
-  imports: [FormsModule, TranslocoPipe, MbDialog, MbField, MbControl, MbButton],
+  imports: [MbLanguagePicker, FormsModule, TranslocoPipe, MbDialog, MbField, MbControl, MbButton],
   template: `
     <mb-dialog
       [title]="(setDefault() ? 'write.language.title' : 'write.language.postTitle') | transloco"
@@ -35,14 +36,15 @@ import { PostingLanguage } from '../posting-language';
       [closeLabel]="'write.language.later' | transloco"
       (dismissed)="dismiss()"
     >
-      <mb-field [label]="'write.language.label' | transloco">
-        <select mbControl [ngModel]="selected()" (ngModelChange)="selected.set($event)">
-          @for (language of options; track language.code) {
-            <option [value]="language.code">{{ language.name }}</option>
-          }
-          <option value="other">{{ 'write.language.other' | transloco }}</option>
-        </select>
-      </mb-field>
+      <mb-language-picker
+        [label]="'write.language.label' | transloco"
+        [value]="selected()"
+        [options]="[
+          ...options,
+          { value: 'other', label: ('write.language.other' | transloco), pinned: true },
+        ]"
+        (valueChange)="selected.set($event)"
+      />
       @if (selected() === 'other') {
         <mb-field
           [label]="'write.language.code' | transloco"

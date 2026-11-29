@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import { DatePipe } from '@angular/common';
 import {
   Component,
@@ -15,7 +16,6 @@ import { map } from 'rxjs';
 import { Account } from '../../platform/api/models';
 import { Auth } from '../../platform/session/auth';
 import { MbButton } from '../../design-system/button/button';
-import { MbControl, MbField } from '../../design-system/field/field';
 import { MbPageHeader } from '../../design-system/page-header/page-header';
 import { MbContentState } from '../../design-system/content-state/content-state';
 import { FollowButton } from '../../accounts/follow-button/follow-button';
@@ -64,12 +64,11 @@ import {
 @Component({
   selector: 'app-youtuber-kits-page',
   imports: [
+    MbLanguagePicker,
     TranslocoPipe,
     RouterLink,
     DatePipe,
     MbButton,
-    MbField,
-    MbControl,
     MbPageHeader,
     MbContentState,
     FollowButton,
@@ -88,13 +87,13 @@ import {
       />
     } @else {
       @if (languages().length > 1) {
-        <mb-field class="lang" density="compact" [label]="'youtuberKits.language' | transloco">
-          <select mbControl [value]="lang()" (change)="chooseLanguage($any($event.target).value)">
-            @for (code of languages(); track code) {
-              <option [value]="code" [selected]="code === lang()">{{ languageName(code) }}</option>
-            }
-          </select>
-        </mb-field>
+        <mb-language-picker
+          class="lang"
+          [label]="'youtuberKits.language' | transloco"
+          [value]="lang()"
+          [options]="languageChoices()"
+          (valueChange)="chooseLanguage($event)"
+        />
       }
       @if (pack(); as kit) {
         <a class="back" [routerLink]="[]" [queryParams]="{ lang: lang() }"
@@ -322,6 +321,9 @@ import {
   `,
 })
 export class YoutuberKitsPage {
+  protected readonly languageChoices = computed(() =>
+    this.languages().map((code) => ({ value: code, label: this.languageName(code) })),
+  );
   private readonly kits = inject(YoutuberKits);
   private readonly subs = inject(VideoSubscriptions);
   private readonly router = inject(Router);

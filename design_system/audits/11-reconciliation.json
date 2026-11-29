@@ -101,7 +101,7 @@
     {
       "file": "ui/src/app/publishing/status-edit/status-edit-dialog.html",
       "disposition": "adopted scope",
-      "nextStep": "Full Mastodon post editing (Mastodon parity 6): MbDialog (wide), Field/Control for content warning, text, language select, attachment descriptions and poll choices, MbCheckbox for sensitive media and multiple choice, outline/link MbButtons for remove/add, MbNotice for vote-reset, poll-reopen and errors; native fieldsets group attachments and the poll, and a hidden file input sits behind an MbButton. Preserve re-sending the poll on every edit (Mastodon deletes an omitted poll), waiting for media processing, and attachments-or-poll exclusivity."
+      "nextStep": "Full Mastodon post editing (Mastodon parity 6): MbDialog (wide), Field/Control for content warning, text, language select, attachment descriptions and poll choices, MbCheckbox for sensitive media and multiple choice, outline/link MbButtons for remove/add, MbNotice for vote-reset, poll-reopen and errors; native fieldsets group attachments and the poll, and a hidden file input sits behind an MbButton. Preserve re-sending the poll on every edit (Mastodon deletes an omitted poll), waiting for media processing, and attachments-or-poll exclusivity. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/feeds/link-timeline/link-timeline.html",
@@ -126,7 +126,7 @@
     {
       "file": "ui/src/app/feeds/lists/collection-settings-dialog/collection-settings-dialog.html",
       "disposition": "adopted scope",
-      "nextStep": "Collection create/edit (Phanpy parity 25a): MbDialog, Field/Control for name, description and a language select, MbCheckbox for sensitive and discoverable, MbButton actions, MbNotice errors. Preserve the explicit sensitive/discoverable defaults on create (mastodon.social 422s without them) and the 40/100-character limits."
+      "nextStep": "Collection create/edit (Phanpy parity 25a): MbDialog, Field/Control for name, description and a language select, MbCheckbox for sensitive and discoverable, MbButton actions, MbNotice errors. Preserve the explicit sensitive/discoverable defaults on create (mastodon.social 422s without them) and the 40/100-character limits. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/accounts/annual-report/annual-report.html",
@@ -226,7 +226,7 @@
     {
       "file": "ui/src/app/connections/misskey/misskey-compose.html",
       "disposition": "adopted scope",
-      "nextStep": "Misskey note composer: Field/Control for text, content warning, alt text and the visibility select; MbCheckbox for local-only and sensitive; MbButton for CW toggle, attach (opens a hidden native file input), remove and post. Preserve the reply visibility floor, the server length limit, uploads straight to the Drive, and the one-time write approval path."
+      "nextStep": "Misskey note composer: Field/Control for text, content warning, alt text and the visibility select; MbCheckbox for local-only and sensitive; MbButton for CW toggle, attach (opens a hidden native file input), remove and post. Preserve the reply visibility floor, the server length limit, uploads straight to the Drive, and the one-time write approval path. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/posts/status-card/status-reactions.ts",
@@ -306,7 +306,7 @@
     {
       "file": "ui/src/app/feeds/feed-builder/feed-builder-hub.html",
       "disposition": "adopted scope",
-      "nextStep": "Public communities hubs (/communities/ and one per language) reuse the feature layout, MbButton and MbContentLink, with a Settings-style MbNavigation category rail (an MbDialog drawer on phones) and an MbField/MbControl language select. Keep each topic page a routerLink with lang and hreflang on links to other languages, every version linked whatever the language filter, and the rail’s links relative query links."
+      "nextStep": "Public communities hubs (/communities/ and one per language) reuse the feature layout, MbButton and MbContentLink, with a Settings-style MbNavigation category rail (an MbDialog drawer on phones) and an MbField/MbControl language select. Keep each topic page a routerLink with lang and hreflang on links to other languages, every version linked whatever the language filter, and the rail’s links relative query links. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/feeds/feed-builder/feed-builder-page.html",
@@ -356,7 +356,7 @@
     {
       "file": "ui/src/app/publishing/write/posting-language-dialog.ts",
       "disposition": "adopted scope",
-      "nextStep": "Posting language selection adopts Dialog, Field/Control and Button for the one-time default question and custom per-post language tags. Preserve shared focus handling and accessible field labels."
+      "nextStep": "Posting language selection adopts Dialog, Field/Control and Button for the one-time default question and custom per-post language tags. Preserve shared focus handling and accessible field labels. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/settings/notifications/settings-notification-preferences.html",
@@ -481,7 +481,7 @@
     {
       "file": "ui/src/app/publishing/compose/compose.html",
       "disposition": "partial adoption",
-      "nextStep": "Composer consistency batch adopts Button, PostActions and PostAction, including keyboard-accessible media attachment. Tools wrap within narrow columns and emoji sizing follows available width. Rich editor, selects, poll/media editors and helper dialogs remain specialized or pending review; this is not complete composer migration."
+      "nextStep": "Composer consistency batch adopts Button, PostActions and PostAction, including keyboard-accessible media attachment. Tools wrap within narrow columns and emoji sizing follows available width. Rich editor, selects, poll/media editors and helper dialogs remain specialized or pending review; this is not complete composer migration. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/publishing/compose/compose.ts",
@@ -626,7 +626,7 @@
     {
       "file": "ui/src/app/feeds/feed-language-picker/feed-language-picker.html",
       "disposition": "partial adoption",
-      "nextStep": "Button consistency batch: action appearance uses shared buttons/compact actions. Remaining scope: Preview this overlay with its real form/actions, focus return, cancellation and failure states before adopting MbDialog/MbPopover and shared controls."
+      "nextStep": "Button consistency batch: action appearance uses shared buttons/compact actions. Remaining scope: Preview this overlay with its real form/actions, focus return, cancellation and failure states before adopting MbDialog/MbPopover and shared controls. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/feeds/feed-members/feed-members.html",
@@ -675,8 +675,8 @@
     },
     {
       "file": "ui/src/app/i18n/locale-picker/locale-picker.ts",
-      "disposition": "backlog",
-      "nextStep": "Review labels, checkbox/radio/select alignment and save/rollback behavior with associated CSS; adopt shared fields/settings controls in a bounded form batch. The optional + Add and Similar buttons (off unless the host asks) use the same btn-sm outline styling as the row; migrate them with the rest."
+      "disposition": "adopted scope",
+      "nextStep": "Uses shared Language Picker for bounded, searchable, sorted language choices. Caller retains its own language set, selection semantics and persistence; public-page variants remain crawlable links."
     },
     {
       "file": "ui/src/app/accounts/onboarding/onboarding-card.html",
@@ -1181,7 +1181,7 @@
     {
       "file": "ui/src/app/settings/i18n/settings-i18n.html",
       "disposition": "backlog",
-      "nextStep": "Review labels, checkbox/radio/select alignment and save/rollback behavior with associated CSS; adopt shared fields/settings controls in a bounded form batch."
+      "nextStep": "Review labels, checkbox/radio/select alignment and save/rollback behavior with associated CSS; adopt shared fields/settings controls in a bounded form batch. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/settings/import-export/settings-import-export.html",
@@ -1236,7 +1236,7 @@
     {
       "file": "ui/src/app/settings/privacy/settings-privacy.html",
       "disposition": "partial adoption",
-      "nextStep": "Sprint 15 adds shared settings rows, labelled select fields and save feedback to the five adopted checkboxes. Initial credential read recovery and overlapping write/status semantics remain a separate behavior pass."
+      "nextStep": "Sprint 15 adds shared settings rows, labelled select fields and save feedback to the five adopted checkboxes. Initial credential read recovery and overlapping write/status semantics remain a separate behavior pass. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/settings/profile/settings-profile.html",
@@ -1311,7 +1311,7 @@
     {
       "file": "ui/src/app/settings/writing/settings-writing.html",
       "disposition": "partial adoption",
-      "nextStep": "Publish wizard and vocabulary sections use SettingsRow, Checkbox, Field/Control, Button and SaveFeedback. Home composer and server-backed posting defaults remain a separate migration."
+      "nextStep": "Publish wizard and vocabulary sections use SettingsRow, Checkbox, Field/Control, Button and SaveFeedback. Home composer and server-backed posting defaults remain a separate migration. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/discovery/starter-collection/starter-collection.html",
@@ -1491,7 +1491,7 @@
     {
       "file": "ui/src/app/posts/status-card/status-card.html",
       "disposition": "partial adoption",
-      "nextStep": "Sprint 11 adopts the action row and feedback. Polls, inline editors, content-warning buttons, disclosure menus and translator choice remain separate consumers. Each ••• panel ends with a Close menu row; keep it when the menus migrate, since the phone sheet can cover its trigger."
+      "nextStep": "Sprint 11 adopts the action row and feedback. Polls, inline editors, content-warning buttons, disclosure menus and translator choice remain separate consumers. Each ••• panel ends with a Close menu row; keep it when the menus migrate, since the phone sheet can cover its trigger. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/posts/status-card/search-excerpt-view.html",
@@ -1646,7 +1646,7 @@
     {
       "file": "ui/src/app/discovery/pack-language-picker.ts",
       "disposition": "adopted scope",
-      "nextStep": "Shared labelled native select for curated starter packs and Radio podcast kits. Preserve keyboard selection, translated labels, and consistent pack-language styling; each caller owns its choices and persistence policy."
+      "nextStep": "Uses shared Language Picker for bounded, searchable, sorted language choices. Caller retains its own language set, selection semantics and persistence; public-page variants remain crawlable links."
     },
     {
       "file": "ui/src/app/reading/radio/track-result.ts",
@@ -2436,7 +2436,7 @@
     {
       "file": "ui/src/app/public-pages/focused-apps/language-versions.ts",
       "disposition": "adopted scope",
-      "nextStep": "The tool pages and tool indexes share one MbPopover in list layout. Its trigger names the current language. Its panel lists each version as a plain link and marks the current one with aria-current. The five new locales use the same links and the links stay in the document while the menu is closed, so each hreflang version remains crawlable. Keep new controls on shared widgets."
+      "nextStep": "Uses shared Language Picker for bounded, searchable, sorted language choices. Caller retains its own language set, selection semantics and persistence; public-page variants remain crawlable links."
     },
     {
       "file": "ui/src/app/accounts/anonymous-on-mastodon/anonymous-on-mastodon.it.html",
@@ -3461,7 +3461,7 @@
     {
       "file": "ui/src/app/reading/videos/youtuber-kits-page.ts",
       "disposition": "adopted scope",
-      "nextStep": "PageHeader, ContentState for the empty catalogue, compact Field/Control select for the kit language, MbButton (solid/outline/link, small) for Subscribe all, Follow all, Do both, Stop and per-creator Subscribe, and the shared FollowButton. The kit grid (icon, name, count, faces) and the creator rows are local content."
+      "nextStep": "PageHeader, ContentState for the empty catalogue, compact Field/Control select for the kit language, MbButton (solid/outline/link, small) for Subscribe all, Follow all, Do both, Stop and per-creator Subscribe, and the shared FollowButton. The kit grid (icon, name, count, faces) and the creator rows are local content. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/public-pages/youtubers/youtuber-hub.ts",
@@ -3536,7 +3536,7 @@
     {
       "file": "ui/src/app/public-pages/create-account/create-account.html",
       "disposition": "adopted scope",
-      "nextStep": "Public /create-mastodon-account/ page: MbField + select[mbControl] language, MbCheckbox approval toggle, server cards as MbDiscoveryCandidate with data-candidate-actions MbButton, outline MbButton for Pick another server. Prerendered; card list and page width are local layout."
+      "nextStep": "Public /create-mastodon-account/ page: MbField + select[mbControl] language, MbCheckbox approval toggle, server cards as MbDiscoveryCandidate with data-candidate-actions MbButton, outline MbButton for Pick another server. Prerendered; card list and page width are local layout. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/public-pages/create-account/create-bluesky-account.html",
@@ -3640,8 +3640,8 @@
     },
     {
       "file": "ui/src/app/language/language-select/language-select.ts",
-      "disposition": "backlog",
-      "nextStep": "Shared short language list: a native select with option groups (yours / app languages) and an \"All languages…\" entry that opens the language finder Dialog. Move to Field/Control when shared selects land; preserve that the full catalogue is never rendered in the select."
+      "disposition": "adopted scope",
+      "nextStep": "Uses shared Language Picker for bounded, searchable, sorted language choices. Caller retains its own language set, selection semantics and persistence; public-page variants remain crawlable links."
     },
     {
       "file": "ui/src/app/accounts/interaction-decay-panel/interaction-decay-panel.html",
@@ -3742,6 +3742,11 @@
       "file": "ui/src/app/discovery/explore-tags/friends-featured.ts",
       "disposition": "adopted scope",
       "nextStep": "Explore → Tags → More → Featured: Item List rows for your featured hashtags and your mutuals' (grouped by hashtag, compact follow Button), and a small outline Button to check more friends. Follow state stays with the Tags page."
+    },
+    {
+      "file": "ui/src/app/design-system/language-picker/language-picker.ts",
+      "disposition": "shared implementation",
+      "nextStep": "Shared searchable language picker: native-name ordering, pinned special choices, bounded Popover, regular/compact triggers, keyboard navigation, disabled/error/hint state and crawlable language links. Covered by language-picker stories, unit and browser tests."
     }
   ]
 }

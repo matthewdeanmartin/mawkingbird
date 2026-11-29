@@ -581,17 +581,16 @@
       }
 
       @if (!targetIncludesPaste() && !targetIncludesBlog() && !targetIncludesBsky()) {
-        <select
-          class="visibility-select"
-          [ngModel]="postLanguage()"
-          (ngModelChange)="onLanguageChange($event)"
-          [title]="'compose.postLanguage' | transloco: { noun: words().Post }"
-        >
-          <option value="">{{ 'pages.write.languageNotSpecified' | transloco }}</option>
-          @for (l of languageOptions(); track l.code) {
-            <option [value]="l.code">{{ l.name }}</option>
-          }
-        </select>
+        <mb-language-picker
+          [label]="'compose.postLanguage' | transloco: { noun: words().Post }"
+          [hideLabel]="true"
+          [value]="postLanguage()"
+          [options]="[
+            { value: '', label: ('pages.write.languageNotSpecified' | transloco), pinned: true },
+            ...languageOptions(),
+          ]"
+          (valueChange)="onLanguageChange($event)"
+        />
       }
 
       @if ((!compact() || draftsOpen()) && (savedDrafts().length || hasDraftContent())) {

@@ -72,15 +72,24 @@ for (const [label, key, value, old] of [
     page,
   }) => {
     const scope = page.getByRole("region", { name: "Privacy form" }),
-      control = scope.getByRole("combobox", { name: label, exact: true });
-    await expect(control).toHaveValue(old);
+      control = scope.locator("mb-language-picker .language-trigger");
+    await expect(control).toHaveAttribute("data-language", old);
+    await control.scrollIntoViewIfNeeded();
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
     await page.clock.install({ time: 0 });
     await page.clock.pauseAt(1000);
-    await control.selectOption(value);
+    await control.click();
+    await page.clock.runFor(32);
+    await scope.locator(`mb-language-picker [data-value="${value}"]`).click();
     await page.clock.runFor(32);
     await expect(control).toBeDisabled();
     await page.clock.runFor(400);
-    await expect(control).toHaveValue(old);
+    await expect(control).toHaveAttribute("data-language", old);
     await expect(control).toBeEnabled();
     await expect(control).toHaveAttribute("aria-invalid", "true");
     await expect(scope.getByRole("alert")).toContainText("503");
@@ -88,11 +97,13 @@ for (const [label, key, value, old] of [
     await expect(page.locator("[data-requests]")).toHaveText(
       JSON.stringify({ [`source[${key}]`]: value }),
     );
-    await control.selectOption(value);
+    await control.click();
+    await page.clock.runFor(32);
+    await scope.locator(`mb-language-picker [data-value="${value}"]`).click();
     await page.clock.runFor(32);
     await expect(control).toBeDisabled();
     await page.clock.runFor(400);
-    await expect(control).toHaveValue(value);
+    await expect(control).toHaveAttribute("data-language", value);
     await expect(control).toBeEnabled();
     await expect(scope.getByRole("alert")).toHaveCount(0);
     await expect(scope.getByRole("status")).toHaveText("Saved ✓");
@@ -109,16 +120,25 @@ test("clearing posting language preserves the explicit empty value", async ({
   page,
 }) => {
   await click(page, "Success");
-  const control = page.getByRole("combobox", {
-    name: "Posting language",
-    exact: true,
-  });
-  await control.selectOption("");
+  const control = page.locator(
+    "app-settings-privacy mb-language-picker .language-trigger",
+  );
+  await control.scrollIntoViewIfNeeded();
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+  await control.click();
+  await page
+    .locator('app-settings-privacy mb-language-picker [data-value=""]')
+    .click();
   await expect(control).toBeEnabled();
   await expect(page.locator("[data-requests]")).toHaveText(
     '{"source[language]":""}',
   );
-  await expect(control).toHaveValue("");
+  await expect(control).toHaveAttribute("data-language", "");
   await expect(page.locator("[data-defaults]")).toHaveText("public /");
 });
 test("trust radio keyboard choices preserve people and reversible local switches", async ({
@@ -217,7 +237,7 @@ for (const [width, theme, direction] of [
           .locator("app-posting-defaults p.posting-defaults")
           .boundingBox();
         const language = await scope
-          .getByRole("combobox", { name: "Posting language", exact: true })
+          .locator("mb-language-picker .language-trigger")
           .boundingBox();
         const media = await scope
           .getByRole("checkbox", {

@@ -21,6 +21,8 @@
 }
 [popover] {
   position: fixed;
+  /* Clear the UA's inset: 0; otherwise RTL overconstraint discards our left. */
+  inset: auto;
   margin: 0;
   box-sizing: border-box;
   width: min(280px, calc(100vw - 16px));

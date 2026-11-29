@@ -1,31 +1,33 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
-
+import { Component, computed, input, output, ChangeDetectionStrategy } from '@angular/core';
+import { MbLanguagePicker } from '../design-system/language-picker/language-picker';
 export interface PackLanguageOption {
   value: string;
   label: string;
 }
-
-/** Shared language control for curated pack catalogues. */
+/** Catalogue filtering uses the shared searchable language presentation. */
 @Component({
   selector: 'app-pack-language-picker',
-  template: `
-    <label class="kit-filter">
-      <span>{{ label() }}</span>
-      <select [value]="value()" (change)="valueChange.emit($any($event.target).value)">
-        @for (option of options(); track option.value) {
-          <option [value]="option.value" [selected]="option.value === value()">
-            {{ option.label }}
-          </option>
-        }
-      </select>
-    </label>
-  `,
+  imports: [MbLanguagePicker],
+  template: `<mb-language-picker
+    [label]="label()"
+    [value]="value()"
+    [options]="choices()"
+    (valueChange)="valueChange.emit($event)"
+  />`,
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './pack-language-picker.css',
+  styles: `
+    :host {
+      display: block;
+      margin: 12px 16px 4px;
+    }
+  `,
 })
 export class PackLanguagePicker {
   readonly label = input.required<string>();
   readonly value = input.required<string>();
   readonly options = input.required<readonly PackLanguageOption[]>();
   readonly valueChange = output<string>();
+  protected readonly choices = computed(() =>
+    this.options().map((o) => ({ ...o, pinned: ['auto', 'known', 'all'].includes(o.value) })),
+  );
 }

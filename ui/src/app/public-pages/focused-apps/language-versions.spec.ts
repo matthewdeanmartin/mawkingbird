@@ -29,23 +29,27 @@ describe('LanguageVersions', () => {
     const page = TOOL_PAGES.find((entry) => entry.lang === 'ko' && toolVersions(entry).length > 2)!;
     const root = render(page.path);
     const links = [...root.querySelectorAll<HTMLAnchorElement>('mb-popover a')];
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      toolVersions(page).map((version) => `/${version.path}`),
+    expect(links.map((link) => link.getAttribute('href')).sort()).toEqual(
+      toolVersions(page)
+        .map((version) => `/${version.path}`)
+        .sort(),
     );
     expect(root.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe(
       `/${page.path}`,
     );
     // One trigger, named in the current language.
-    expect(root.querySelectorAll('mb-popover button')).toHaveLength(1);
-    expect(root.querySelector('mb-popover button')?.textContent?.trim()).toBe('한국어');
+    expect(root.querySelectorAll('.language-trigger')).toHaveLength(1);
+    expect(root.querySelector('.language-value')?.textContent?.trim()).toBe('한국어');
   });
 
   it('gives each tool index the set of indexes', () => {
     const root = render('tools');
-    expect([...root.querySelectorAll('mb-popover a')].map((a) => a.getAttribute('href'))).toEqual(
-      TOOLS_INDEX_ALTERNATES.map((index) => `/${index.path}`),
+    expect(
+      [...root.querySelectorAll('mb-popover a')].map((a) => a.getAttribute('href')).sort(),
+    ).toEqual(TOOLS_INDEX_ALTERNATES.map((index) => `/${index.path}`).sort());
+    expect(root.querySelector('a[aria-current="page"]')?.querySelector('bdi')?.textContent).toBe(
+      'English',
     );
-    expect(root.querySelector('a[aria-current="page"]')?.textContent).toBe('English');
   });
 
   it('renders nothing for a page in one language only', () => {

@@ -605,10 +605,14 @@
               </div>
 
               <div class="advanced-fields adv-language">
-                <label>
+                <div>
                   <span class="muted small">{{ 'pages.search.field.language' | transloco }}</span>
-                  <app-language-select [value]="language()" (valueChange)="language.set($event)" />
-                </label>
+                  <app-language-select
+                    [label]="'pages.search.field.language' | transloco"
+                    [value]="language()"
+                    (valueChange)="language.set($event)"
+                  />
+                </div>
               </div>
 
               <div class="advanced-actions">
@@ -647,16 +651,17 @@
                 </select>
               </label>
 
-              <label class="adv-field">
+              <div class="adv-field">
                 <span class="muted small">{{
                   'pages.search.accountField.language' | transloco
                 }}</span>
                 <app-language-select
+                  [label]="'pages.search.accountField.language' | transloco"
                   [value]="peopleLanguage()"
                   [anyLabel]="'pages.search.accountField.languageAny' | transloco"
                   (valueChange)="peopleLanguage.set($event)"
                 />
-              </label>
+              </div>
               <p class="muted small">{{ 'pages.search.accountField.languageHint' | transloco }}</p>
 
               <div class="num-facet-grid">

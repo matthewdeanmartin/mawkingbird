@@ -2606,8 +2606,8 @@ describe('StatusCard', () => {
         f.detectChanges();
         expect(el.textContent).toContain('Translate from which language?');
       });
-      const select = el.querySelector('.source-picker-field select') as HTMLSelectElement;
-      expect(select.value).toBe('nl');
+      const select = el.querySelector('mb-language-picker [aria-pressed="true"]');
+      expect(select?.getAttribute('data-value')).toBe('nl');
       translate.mockResolvedValue({
         kind: 'text',
         text: 'Hello',

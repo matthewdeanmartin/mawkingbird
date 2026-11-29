@@ -1,3 +1,4 @@
+import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import {
   Component,
   computed,
@@ -76,6 +77,7 @@ const MAX_MEDIA = 4;
 @Component({
   selector: 'app-status-edit-dialog',
   imports: [
+    MbLanguagePicker,
     FormsModule,
     TranslocoPipe,
     MbButton,
