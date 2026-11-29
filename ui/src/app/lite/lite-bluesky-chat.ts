@@ -16,10 +16,12 @@ import { firstValueFrom, map, tap } from 'rxjs';
 import { BlueskyApi } from '../connections/bluesky/bluesky-api';
 import { BlueskyChatApi, isChatScopeError } from '../connections/bluesky/bluesky-chat-api';
 import {
+  BSKY_DELETED_MESSAGE,
   BskyConvoView,
   BskyChatMember,
   BskyMessageView,
 } from '../connections/bluesky/bluesky-types';
+import { isSystemMessage, systemLine } from '../connections/bluesky/bluesky-group-chat';
 import { MbButton } from '../design-system/button/button';
 import { Auth } from '../platform/session/auth';
 import { AccountSwitchDrafts } from '../publishing/compose/account-switch-drafts';
@@ -60,8 +62,14 @@ import { ScreenShare } from '../shell/screen-share/screen-share';
     }
     @for (m of ordered(); track m.id) {
       <article>
-        <bdi>{{ memberName(m.sender.did) }}</bdi>
-        <p dir="auto">{{ m.text }}</p>
+        @if (system(m); as line) {
+          <p>{{ line.key | transloco: line.params }}</p>
+        } @else {
+          <bdi>{{ memberName(m.sender.did) }}</bdi>
+          <p dir="auto">
+            {{ m.$type === deleted ? ('pages.conversations.deletedMessage' | transloco) : m.text }}
+          </p>
+        }
       </article>
     }
     @if (recipients().length) {
@@ -162,6 +170,10 @@ class LiteBlueskyMessages {
       );
       seen = tick;
     });
+  }
+  protected readonly deleted = BSKY_DELETED_MESSAGE;
+  protected system(message: BskyMessageView) {
+    return isSystemMessage(message) ? systemLine(message, this.members()) : null;
   }
   protected memberName(did: string): string {
     const m = this.members().find((a) => a.did === did);

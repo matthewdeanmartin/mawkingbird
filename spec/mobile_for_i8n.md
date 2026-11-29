@@ -20,6 +20,8 @@ M3 and M4 passed client validation and Canary staging. Moving the report dialog 
 
 M5 and M6 are live on Canary at commit `4d4edc712f`. Profiles offer relationship and safety actions, Inbox supports follow requests and mentions, and Chat opens and replies to private conversations. The 12 new Lite labels were translated into all 56 non-English locales. After moving the image lightbox and quotes dialog behind their actions, the deployed build measured 2,130.54 kB against the 2,140 kB Lite limit. Client validation and deployment passed. M7 covers the remaining interface translations and the final review. [Canary deployment](https://github.com/matthewdeanmartin/mawkingbird/actions/runs/46320044747) · [Client validation](https://github.com/matthewdeanmartin/mawkingbird/actions/runs/46320044715)
 
+B1 and B2 add the Bluesky-first phone journey. A 390 px Chromium run with only Bluesky identities used original-language search, posted and replied, acted on a profile, opened a mention, sent a private message and switched accounts. It recorded zero Mastodon API requests. The local Canary production build measured 2,123.35 kB against the 2,140 kB Lite limit. Real-account delivery is tracked in the [phone retest](../test_plans/bluesky-first-lite.md).
+
 | Pair | Sprint | Phone journey |
 | --- | --- | --- |
 | 1 | M1 · Search and Back | Choose one original language before searching, facet loaded posts, open a result and go Back. |

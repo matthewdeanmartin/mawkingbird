@@ -61,6 +61,8 @@ The same phone fixture approves a follow request, opens a mention, then starts a
 - Exercise the two sprints at phone width with a Bluesky-only OAuth fixture. Check for Mastodon requests throughout the journey. Verify the production Lite bundle against the existing 2,140 kB limit.
 - [Live phone retest with two Bluesky accounts](../../test_plans/bluesky-first-lite.md)
 
+The local Canary build measured 913.45 kB at startup and 1,209.90 kB beyond startup for Lite. The OAuth phone fixture exercised both Bluesky identities, checked the public reply’s parent URI and verified that a rejected private send survived a reload and succeeded once on retry. The static Native transport review covered the existing Bluesky XRPC operations. The loopback OAuth client ID now carries the callback path in its query, so the installed SDK accepts local sign-in.
+
 ## M7 · Translate the epic
 
 - [ ] Inventory the epic’s interface strings, including accessible labels, empty states and failures. Use an LLM to translate them in context for every shipped UI locale. Google Translate and other free translation services are excluded from this localization work.

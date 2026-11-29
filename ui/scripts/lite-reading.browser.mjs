@@ -400,6 +400,7 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
     status: 'accepted',
   };
   let following;
+  let refuseMessage = true;
   const require = createRequire(import.meta.url);
   const { build } = createRequire(require.resolve('@angular/build/package.json'))('esbuild');
   const sdk = await build({
@@ -527,6 +528,13 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
         data = { messages: [...sent].reverse() };
         break;
       case 'chat.bsky.convo.sendMessage': {
+        if (refuseMessage) {
+          refuseMessage = false;
+          return route.fulfill({
+            status: 400,
+            json: { error: 'InvalidRequest', message: 'Fixture rejected send' },
+          });
+        }
         const body = req.postDataJSON();
         expect(body.convoId).toBe(convo.id);
         expect(req.headers()['atproto-proxy']).toContain('bsky_chat');
@@ -610,6 +618,13 @@ test('Bluesky-first phone journeys use Bluesky with no Mastodon account or reque
   const chat = page.locator('app-lite-bluesky-messages');
   await expect(chat).toContainText('To @alice.bsky.test');
   await chat.locator('textarea').fill('Only in Bluesky chat');
+  await chat.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(chat.getByRole('alert')).toBeVisible();
+  await expect(chat.locator('textarea')).toHaveValue('Only in Bluesky chat');
+  expect(sent).toHaveLength(0);
+  await page.reload();
+  await expect(chat).toContainText('To @alice.bsky.test');
+  await expect(chat.locator('textarea')).toHaveValue('Only in Bluesky chat');
   await chat.getByRole('button', { name: 'Send', exact: true }).click();
   await expect(chat.locator('article')).toContainText('Only in Bluesky chat');
   expect(sent.map((m) => m.text)).toEqual(['Only in Bluesky chat']);
