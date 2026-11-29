@@ -1,0 +1,1 @@
+import{Pc as ee,js as Jo}from"./main-L4RN56MW.js";var e=class o{author=Jo(null);postId=Jo(null);show(n,t=null){this.author.set(n),this.postId.set(t)}clear(){this.show(null)}static ɵfac=function(t){return new(t||o)};static ɵprov=ee({token:o,factory:o.ɵfac,providedIn:`root`})};export{e as t};
