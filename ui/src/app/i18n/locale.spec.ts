@@ -109,6 +109,25 @@ describe('supportedLocales', () => {
     'he',
     'ur',
     'eo',
+    'af',
+    'yo',
+    'sw',
+    'uz',
+    'kk',
+    'az',
+    'mn',
+    'ha',
+    'ky',
+    'km',
+    'tg',
+    'am',
+    'tk',
+    'bg',
+    'sk',
+    'ca',
+    'sl',
+    'ka',
+    'is',
   ];
 
   it('ships every translated locale to the production root', () => {
@@ -123,6 +142,34 @@ describe('supportedLocales', () => {
       'ms',
     );
     expect(negotiateLocale(['ms-MY'], supportedLocales('https://mawkingbird.com/'))).toBe('ms');
+  });
+
+  it.each([
+    ['af-ZA', 'af'],
+    ['yo-NG', 'yo'],
+    ['sw-KE', 'sw'],
+    ['uz-Latn-UZ', 'uz'],
+    ['kk-Cyrl-KZ', 'kk'],
+    ['az-Latn-AZ', 'az'],
+    ['mn-Cyrl-MN', 'mn'],
+    ['ha-NG', 'ha'],
+    ['ky-Cyrl-KG', 'ky'],
+    ['km-KH', 'km'],
+    ['tg-Cyrl-TJ', 'tg'],
+    ['am-ET', 'am'],
+    ['tk-Latn-TM', 'tk'],
+    ['bg-BG', 'bg'],
+    ['sk-SK', 'sk'],
+    ['ca-ES', 'ca'],
+    ['sl-SI', 'sl'],
+    ['ka-GE', 'ka'],
+    ['is-IS', 'is'],
+  ])('negotiates %s on production and preview builds', (tag, locale) => {
+    expect(negotiateLocale([tag], supportedLocales('https://mawkingbird.com/test/'))).toBe(locale);
+    expect(negotiateLocale([tag], supportedLocales('https://mawkingbird.com/canary/'))).toBe(
+      locale,
+    );
+    expect(negotiateLocale([tag], supportedLocales('https://mawkingbird.com/'))).toBe(locale);
   });
 
   it.each([
@@ -224,7 +271,7 @@ describe('negotiateLocale', () => {
   });
 
   it('falls back to English when the browser wants nothing we ship', () => {
-    expect(negotiateLocale(['is-IS', 'is'])).toBe(FALLBACK_LOCALE);
+    expect(negotiateLocale(['hy-AM', 'hy'])).toBe(FALLBACK_LOCALE);
     expect(negotiateLocale(['fr-FR', 'fr'], ['en'])).toBe(FALLBACK_LOCALE);
   });
 

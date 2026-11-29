@@ -61,6 +61,183 @@ function proseOnly(value) {
 }
 
 export const LOCALE_RULES = {
+  bg: {
+    name: 'Bulgarian',
+    register: 'standard Bulgarian with informal singular instructions',
+    rules: [],
+    traps: {
+      'дръжка на врата': 'An account handle identifies a user.',
+      'конец за шиене': 'A thread is a series of posts.',
+    },
+  },
+  sk: {
+    name: 'Slovak',
+    register: 'standard Slovak',
+    rules: [],
+    traps: {
+      'kľučka na dverách': 'An account handle identifies a user.',
+      'niť na šitie': 'A thread is a series of posts.',
+    },
+  },
+  ca: {
+    name: 'Catalan',
+    register: 'standard Catalan',
+    rules: [],
+    traps: {
+      'maneta de la porta': 'An account handle identifies a user.',
+      'fil de cosir': 'A thread is a series of posts.',
+    },
+  },
+  sl: {
+    name: 'Slovenian',
+    register: 'standard Slovenian',
+    rules: [],
+    traps: {
+      'kljuka na vratih': 'An account handle identifies a user.',
+      'sukanec za šivanje': 'A thread is a series of posts.',
+    },
+  },
+  ka: {
+    name: 'Georgian',
+    register: 'standard Georgian',
+    rules: [],
+    traps: {
+      'კარის სახელური': 'An account handle identifies a user.',
+      'საკერავი ძაფი': 'A thread is a series of posts.',
+    },
+  },
+  is: {
+    name: 'Icelandic',
+    register: 'standard Icelandic',
+    rules: [],
+    traps: {
+      'hurðarhúnn': 'An account handle identifies a user.',
+      'saumþráður': 'A thread is a series of posts.',
+    },
+  },
+  mn: {
+    name: 'Mongolian',
+    register: 'standard Mongolian Cyrillic',
+    rules: [],
+    traps: {
+      'хаалганы бариул': 'An account handle identifies a user.',
+      'оёдлын утас': 'A thread is a series of posts.',
+    },
+  },
+  ha: {
+    name: 'Hausa',
+    register: 'standard Boko with respectful or impersonal instructions',
+    rules: [],
+    traps: {
+      'abincin dabbobi': 'A feed is a stream of posts.',
+      'zaren ɗinki': 'A thread is a series of posts.',
+    },
+  },
+  ky: {
+    name: 'Kyrgyz',
+    register: 'standard Kyrgyz Cyrillic',
+    rules: [],
+    traps: {
+      'эшиктин туткасы': 'An account handle identifies a user.',
+      'тигүү жиби': 'A thread is a series of posts.',
+    },
+  },
+  km: {
+    name: 'Khmer',
+    register: 'standard Khmer with direct, polite instructions',
+    rules: [],
+    traps: {
+      'ចំណីសត្វ': 'A feed is a stream of posts.',
+      'អំបោះដេរ': 'A thread is a series of posts.',
+    },
+  },
+  tg: {
+    name: 'Tajik',
+    register: 'standard Tajik Cyrillic',
+    rules: [],
+    traps: {
+      'дастаки дар': 'An account handle identifies a user.',
+      'риштаи дӯзандагӣ': 'A thread is a series of posts.',
+    },
+  },
+  am: {
+    name: 'Amharic',
+    register: 'standard Amharic in the respectful register',
+    rules: [],
+    traps: {
+      'የእንስሳት መኖ': 'A feed is a stream of posts.',
+      'የልብስ ስፌት ክር': 'A thread is a series of posts.',
+    },
+  },
+  tk: {
+    name: 'Turkmen',
+    register: 'standard Turkmen Latin with polite instructions',
+    rules: [],
+    traps: {
+      'mal iýmiti': 'A feed is a stream of posts.',
+      'gapynyň tutawajy': 'An account handle identifies a user.',
+      'tikin ýüpi': 'A thread is a series of posts.',
+    },
+  },
+  af: {
+    name: 'Afrikaans',
+    register: 'standard Afrikaans with jy and jou',
+    rules: [],
+    traps: {
+      heiningpaal: 'A post is a social media publication, not a fence post',
+      deurhandvatsel: 'A handle identifies an account, not a door handle',
+      naaldwerkgaring: 'A thread is a series of posts, not sewing thread',
+    },
+  },
+  yo: {
+    name: 'Yoruba',
+    register: 'standard Yorùbá with tone marks and o and rẹ',
+    rules: [],
+    traps: {
+      'oúnjẹ ẹranko': 'A feed is a stream of posts, not animal feed',
+      'okùn ìránṣọ': 'A thread is a series of posts, not sewing thread',
+    },
+  },
+  sw: {
+    name: 'Swahili',
+    register: 'standard Kiswahili with concise singular prompts',
+    rules: [],
+    traps: {
+      'chakula cha mifugo': 'A feed is a stream of posts, not animal feed',
+      'mpini wa mlango': 'A handle identifies an account, not a door handle',
+      'uzi wa kushonea': 'A thread is a series of posts, not sewing thread',
+    },
+  },
+  uz: {
+    name: 'Uzbek',
+    register: 'modern Latin script with polite prompts',
+    rules: [],
+    traps: {
+      'chorva ozuqasi': 'A feed is a stream of posts, not animal feed',
+      'eshik tutqichi': 'A handle identifies an account, not a door handle',
+      'tikuv ipi': 'A thread is a series of posts, not sewing thread',
+    },
+  },
+  kk: {
+    name: 'Kazakh',
+    register: 'modern Cyrillic script with polite prompts and infinitive action labels',
+    rules: [],
+    traps: {
+      'мал азығы': 'A feed is a stream of posts, not animal feed',
+      'есік тұтқасы': 'A handle identifies an account, not a door handle',
+      'тігін жібі': 'A thread is a series of posts, not sewing thread',
+    },
+  },
+  az: {
+    name: 'Azerbaijani',
+    register: 'modern Latin script with polite prompts and infinitive action labels',
+    rules: [],
+    traps: {
+      'heyvan yemi': 'A feed is a stream of posts, not animal feed',
+      'qapı dəstəyi': 'A handle identifies an account, not a door handle',
+      'tikiş sapı': 'A thread is a series of posts, not sewing thread',
+    },
+  },
   hi: {
     name: 'Hindi',
     register: 'neutral concise modern Hindi UI prose; use natural `आप` address consistently',

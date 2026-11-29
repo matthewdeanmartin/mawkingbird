@@ -210,8 +210,10 @@ describe('detectScriptLanguage (short strings / hashtags)', () => {
     expect(detectScriptLanguage('promoção')).toBe('pt'); // ã
     expect(detectScriptLanguage('Łódź')).toBe('pl'); // ł, ż/ź
     expect(detectScriptLanguage('Wrocław')).toBe('pl'); // ł
-    expect(detectScriptLanguage('Diyarbakır')).toBe('tr'); // dotless ı
-    expect(detectScriptLanguage('Doğa')).toBe('tr'); // ğ
+    expect(detectScriptLanguage('Azərbaycan')).toBe('az'); // ə
+    expect(detectScriptLanguage('Ṣé')).toBe('yo'); // ṣ
+    expect(detectScriptLanguage('Diyarbakır')).toBeNull(); // Turkish and Azerbaijani use ı.
+    expect(detectScriptLanguage('Doğa')).toBeNull(); // Turkish and Azerbaijani use ğ.
   });
 
   it('does not commit on shared Scandinavian/French letters', () => {
@@ -308,9 +310,8 @@ describe('detectLanguage — Esperanto', () => {
   it('pins a lone Esperanto hashtag from its supersigned letters', () => {
     expect(detectScriptLanguage('#ĉevalo')).toBe('eo');
     expect(detectScriptLanguage('#ĝardeno')).toBe('eo');
-    // Turkish ğ is a breve, Esperanto ĝ a circumflex — distinct code points, so
-    // the two exclusive-letter rules do not poach each other's tags.
-    expect(detectScriptLanguage('#Diyarbakır')).toBe('tr');
+    // Turkish and Azerbaijani use ğ with a breve. Esperanto uses ĝ with a circumflex.
+    expect(detectScriptLanguage('#Doğa')).toBeNull();
   });
 });
 

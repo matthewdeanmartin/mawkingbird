@@ -26,6 +26,25 @@ import fa from './tool-translations/fa.json';
 import he from './tool-translations/he.json';
 import ur from './tool-translations/ur.json';
 import eo from './tool-translations/eo.json';
+import af from './tool-translations/af.json';
+import yo from './tool-translations/yo.json';
+import sw from './tool-translations/sw.json';
+import uz from './tool-translations/uz.json';
+import kk from './tool-translations/kk.json';
+import az from './tool-translations/az.json';
+import mn from './tool-translations/mn.json';
+import ha from './tool-translations/ha.json';
+import ky from './tool-translations/ky.json';
+import km from './tool-translations/km.json';
+import tg from './tool-translations/tg.json';
+import am from './tool-translations/am.json';
+import tk from './tool-translations/tk.json';
+import bg from './tool-translations/bg.json';
+import sk from './tool-translations/sk.json';
+import ca from './tool-translations/ca.json';
+import sl from './tool-translations/sl.json';
+import ka from './tool-translations/ka.json';
+import is from './tool-translations/is.json';
 import de from './tool-translations/de.json';
 import es from './tool-translations/es.json';
 import fr from './tool-translations/fr.json';
@@ -70,6 +89,25 @@ export const TOOL_COPY: Record<TranslatedLanguage, Record<string, ToolCopy>> = {
   he,
   ur,
   eo,
+  af,
+  yo,
+  sw,
+  uz,
+  kk,
+  az,
+  mn,
+  ha,
+  ky,
+  km,
+  tg,
+  am,
+  tk,
+  bg,
+  sk,
+  ca,
+  sl,
+  ka,
+  is,
   de,
   es,
   fr,

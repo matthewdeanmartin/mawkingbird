@@ -112,14 +112,20 @@ describe('language analysis and explanations', () => {
 
   it('exposes shared spelling and shared-script candidates without closing their sets', () => {
     const marks = analyzeLanguage('ä ö');
-    expect(marks.candidates).toEqual(['de', 'fi', 'is', 'sv']);
+    expect(marks.candidates).toEqual(['de', 'fi', 'is', 'sv', 'tk']);
+    expect(analyzeLanguage('ä').candidates).toContain('sk');
     expect(marks.candidatesComplete).toBe(false);
     expect(marks.evidence.some((e) => e.kind === 'spelling' && e.value === 'ö')).toBe(true);
     const han = analyzeLanguage('東京');
     expect(han.candidates).toEqual(['ja', 'ko', 'zh']);
     expect(han.candidatesComplete).toBe(false);
     expect(han.reasons).toEqual(['shared-script']);
-    expect(analyzeLanguage('Москва').candidates).toEqual(['ru', 'uk']);
+    expect(analyzeLanguage('Москва').candidates).toEqual(['bg', 'kk', 'ky', 'mn', 'ru', 'tg', 'uk']);
+    const mixed = analyzeLanguage(
+      'Это текст на русском языке. Бүгін біз кітап оқимыз және ол туралы сөйлесеміз.',
+    );
+    expect(mixed.language).toBeNull();
+    expect(mixed.candidatesComplete).toBe(false);
     expect(analyzeLanguage('مصر').candidates).toEqual(['ar', 'fa', 'ur']);
     expect(analyzeLanguage(`${ENGLISH} Müller`).candidates).not.toContain('en');
   });

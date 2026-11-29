@@ -77,14 +77,28 @@ export const PRODUCTION_LOCALES = [
   'he',
   'ur',
   'eo',
+  'af',
+  'yo',
+  'sw',
+  'uz',
+  'kk',
+  'az',
+  'mn',
+  'ha',
+  'ky',
+  'km',
+  'tg',
+  'am',
+  'tk',
+  'bg',
+  'sk',
+  'ca',
+  'sl',
+  'ka',
+  'is',
 ] as const;
 
-/**
- * Locales shipped only to `/test/` and `/canary/`.
- *
- * A new language lands here first, gets reviewed on canary, then moves up to
- * {@link PRODUCTION_LOCALES}.
- */
+/** Locales awaiting production promotion on `/test/` and `/canary/`. */
 export const IN_PROGRESS_LOCALES = [] as const;
 
 export type SupportedLocale =
@@ -147,6 +161,24 @@ export const LOCALE_ENDONYMS: Record<string, string> = {
   he: 'עברית',
   ur: 'اردو',
   eo: 'Esperanto',
+  af: 'Afrikaans',
+  yo: 'Yorùbá',
+  sw: 'Kiswahili',
+  uz: 'Oʻzbekcha',
+  kk: 'Қазақша',
+  az: 'Azərbaycanca',
+  mn: 'Монгол хэл',
+  ha: 'Hausa',
+  ky: 'Кыргызча',
+  km: 'ភាសាខ្មែរ',
+  tg: 'Тоҷикӣ',
+  am: 'አማርኛ',
+  tk: 'Türkmençe',
+  bg: 'Български',
+  sk: 'Slovenčina',
+  ca: 'Català',
+  sl: 'Slovenščina',
+  ka: 'ქართული',
   is: 'Íslenska',
   ru: 'Русский',
   tr: 'Türkçe',

@@ -1,4 +1,80 @@
 {
+  "mn": {
+    "twitter-archive-tools": "mn/twitter-arhivyn-heregsluud",
+    "find-interactions": "mn/hariltsan-niitleluudiig-oloh"
+  },
+  "ha": {
+    "twitter-archive-tools": "ha/kayan-aikin-kundin-twitter",
+    "find-interactions": "ha/nemo-hulda"
+  },
+  "ky": {
+    "twitter-archive-tools": "ky/twitter-arhivinin-kuraldary",
+    "find-interactions": "ky/oz-ara-araketterdi-tabuu"
+  },
+  "km": {
+    "twitter-archive-tools": "km/bannasar-twitter",
+    "find-interactions": "km/sveng-rok-antarakam"
+  },
+  "tg": {
+    "twitter-archive-tools": "tg/abzorhoi-boygonii-twitter",
+    "find-interactions": "tg/justujui-robitaho"
+  },
+  "am": {
+    "twitter-archive-tools": "am/ye-twitter-mahder-mesariyawoch",
+    "find-interactions": "am/mestegabir-yagnu"
+  },
+  "tk": {
+    "twitter-archive-tools": "tk/twitter-arhiw-gurallary",
+    "find-interactions": "tk/ozara-hereketleri-tap"
+  },
+  "bg": {
+    "twitter-archive-tools": "bg/instrumenti-za-arhiva-na-twitter",
+    "find-interactions": "bg/nameri-vzaimodeystviya"
+  },
+  "sk": {
+    "twitter-archive-tools": "sk/nastroje-archivu-twitteru",
+    "find-interactions": "sk/vyhladat-interakcie"
+  },
+  "ca": {
+    "twitter-archive-tools": "ca/eines-arxiu-twitter",
+    "find-interactions": "ca/cerca-interaccions"
+  },
+  "sl": {
+    "twitter-archive-tools": "sl/orodja-za-arhiv-twitterja",
+    "find-interactions": "sl/poisci-odgovore-in-omembe"
+  },
+  "ka": {
+    "twitter-archive-tools": "ka/twitteris-arkivis-khelsatsqoebi",
+    "find-interactions": "ka/urtiertkmedebis-dzebna"
+  },
+  "is": {
+    "twitter-archive-tools": "is/twitter-skjalasafnsverkfaeri",
+    "find-interactions": "is/finna-samskipti"
+  },
+  "af": {
+    "twitter-archive-tools": "af/twitter-argiefnutsmiddels",
+    "find-interactions": "af/vind-interaksies"
+  },
+  "yo": {
+    "twitter-archive-tools": "yo/irinse-akojopo-twitter",
+    "find-interactions": "yo/wa-ibasepo-laaarin-akoole"
+  },
+  "sw": {
+    "twitter-archive-tools": "sw/zana-za-hifadhi-ya-twitter",
+    "find-interactions": "sw/tafuta-mawasiliano"
+  },
+  "uz": {
+    "twitter-archive-tools": "uz/twitter-arxiv-vositalari",
+    "find-interactions": "uz/hisoblar-ortasidagi-aloqalarni-topish"
+  },
+  "kk": {
+    "twitter-archive-tools": "kk/twitter-arhiv-kuraldary",
+    "find-interactions": "kk/ozara-arekettesulerdi-tabu"
+  },
+  "az": {
+    "twitter-archive-tools": "az/twitter-arxiv-aletleri",
+    "find-interactions": "az/qarshiliqli-elaqeleri-tap"
+  },
   "de": {
     "twitter-import": "de/twitter-follower-zu-mastodon",
     "crosspost": "de/mastodon-und-bluesky-gleichzeitig-posten",

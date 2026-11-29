@@ -1,5 +1,12 @@
 # Sprint 6 opening consolidation audit
 
+## Interface languages, 2026-11-29
+
+The production picker adds nineteen interface languages. Thirty-eight localized
+tool pages use the existing Archive Tools and Find Interactions templates.
+The inventory lists 2,239 source files and 751 candidate files. The existing
+language picker finding moves from line 81 to line 100.
+
 ## Native update and archive controls, 2026-11-29
 
 The startup notice adds a shared Button link to the release and a dismissal button.

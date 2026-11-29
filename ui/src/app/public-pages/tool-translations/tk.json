@@ -1,0 +1,60 @@
+{
+  "twitter-archive-tools": {
+    "title": "Twitter arhiw gurallary",
+    "description": "Twitter arhiwiňizdäki ýazgylary gözläň, statistikany görüň we arhiwiň nusgasyny saklaň.",
+    "prerenderCheck": {
+      "heading": "Twitter arhiw gurallary",
+      "copy": "Twitleriňizi gözläň"
+    },
+    "pageCopy": {
+      "openApp": "Arhiwi aç",
+      "intro": "Twitter-den ýüklän .zip faýlyňyzy brauzeriňizde açyň. Arhiw brauzeriňizde galýar. Adamlary gözläniňizde, hasabyňyza gireniňizden soň ulanyjy salgylary Mastodon serweriňize iberilýär.",
+      "loading": "Arhiw gurallary ýüklenýär…",
+      "steps": [
+        ["Twitleriňizi gözläň", "Söz, aňlatma, ýyl ýa-da ýazgynyň görnüşi boýunça gözläň."],
+        ["Statistika serediň", "Haçan ýazgy paýlaşandygyňyzy we iň köp halanan ýazgylary görüň."],
+        [
+          "Saýt hökmünde saklaň",
+          "Her ýyl üçin aýratyn sahypasy we RSS akymy bolan saýty ýükläp alyň."
+        ]
+      ],
+      "questionsTitle": "Soraglar",
+      "questions": [
+        ["Haýsy faýly saýlamaly?", "Twitter-den ýükläp alan .zip arhiwiňizi saýlaň."],
+        [
+          "Yzarlaýan adamlarymy nireden tapyp bilerin?",
+          "Şol bir arhiw bilen olary Mastodon-da gözläp bilersiňiz."
+        ]
+      ],
+      "importLink": "Twitter-de yzarlan adamlaryňyzy Mastodon-da tapyň"
+    }
+  },
+  "find-interactions": {
+    "title": "Iki hasabyň arasyndaky özara hereketleri tapyň",
+    "description": "Iki Mastodon ýa-da Bluesky hasabynyň biri-birine beren jogaplaryny we biri-birini agzan ýazgylaryny gözläň.",
+    "prerenderCheck": {
+      "heading": "Iki hasabyň arasyndaky özara hereketleri tapyň",
+      "copy": "Iki hasaby saýlaň"
+    },
+    "pageCopy": {
+      "openApp": "Guraly aç",
+      "intro": "Şol bir ulgamdaky iki ulanyjy salgysyny ýazyň. Olaryň hemmelere açyk ýazgylarda biri-birine beren jogaplaryny we agzamalaryny görüň.",
+      "loading": "Ýüklenýär…",
+      "steps": [
+        ["Iki hasaby saýlaň", "Iki Mastodon ýa-da iki Bluesky hasabyny ýazyň."],
+        ["Soňky ýazgylary gözläň", "Gural iki hasabyň hem soňky açyk ýazgylaryny barlaýar."],
+        ["Ýazgylary görüň", "Ýazgyny doly okamak üçin netijäni açyň."]
+      ],
+      "questionsTitle": "Soraglar",
+      "questions": [
+        [
+          "Öňki ýazgylary nädip gözlemeli?",
+          "Öňki açyk ýazgylary gözlemek üçin şol ulgamdaky hasabyňyza giriň."
+        ],
+        ["Şahsy ýazgylary görüp bolýarmy?", "Bu ýerde diňe hemmelere açyk ýazgylar görkezilýär."]
+      ],
+      "signInMastodon": "Mastodon bilen gir",
+      "signInBluesky": "Bluesky bilen gir"
+    }
+  }
+}

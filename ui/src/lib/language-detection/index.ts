@@ -53,6 +53,23 @@ export type LangCode =
   | 'ur'
   | 'ro'
   | 'is'
+  | 'af'
+  | 'yo'
+  | 'sw'
+  | 'uz'
+  | 'kk'
+  | 'az'
+  | 'mn'
+  | 'ha'
+  | 'ky'
+  | 'km'
+  | 'tg'
+  | 'am'
+  | 'tk'
+  | 'bg'
+  | 'sk'
+  | 'sl'
+  | 'ka'
   | 'und';
 
 /** One language's share of a text, 0–1. */
@@ -64,6 +81,23 @@ export interface LangShare {
 
 /** Human-facing names for the codes we emit, for UI labels. */
 export const LANG_NAMES: Record<LangCode, string> = {
+  af: 'Afrikaans',
+  yo: 'Yoruba',
+  sw: 'Swahili',
+  uz: 'Uzbek',
+  kk: 'Kazakh',
+  az: 'Azerbaijani',
+  mn: 'Mongolian',
+  ha: 'Hausa',
+  ky: 'Kyrgyz',
+  km: 'Khmer',
+  tg: 'Tajik',
+  am: 'Amharic',
+  tk: 'Turkmen',
+  bg: 'Bulgarian',
+  sk: 'Slovak',
+  sl: 'Slovenian',
+  ka: 'Georgian',
   en: 'English',
   de: 'German',
   fr: 'French',
@@ -134,6 +168,9 @@ const SCRIPT_RANGES: { lang: LangCode; re: RegExp }[] = [
   { lang: 'ta', re: /\p{Script=Tamil}/u },
   { lang: 'te', re: /\p{Script=Telugu}/u },
   { lang: 'th', re: /\p{Script=Thai}/u },
+  { lang: 'km', re: /\p{Script=Khmer}/u },
+  { lang: 'am', re: /\p{Script=Ethiopic}/u },
+  { lang: 'ka', re: /\p{Script=Georgian}/u },
 ];
 
 const HAN_RE = /\p{Script=Han}/u;
@@ -182,6 +219,108 @@ function scriptFor(ch: string): LangCode | null {
  * hand-pruned set that must be re-audited whenever a language is added.
  */
 export const STOP_WORDS: Partial<Record<LangCode, string[]>> = {
+  sk: 'môžem môžete môžeme ďakujem prečo pretože niečo niekto ďalší veľmi ktorý ktorá ktoré váš zajtra sme ešte čoskoro'.split(
+    ' ',
+  ),
+  sl: 'nisem ampak zato vendar tudi lahko kateri čeprav bomo boste danes jutri včeraj njegov kadar tukaj'.split(
+    ' ',
+  ),
+  ha: 'buɗe ɗakin karatu yadda saboda waɗanda gonaki ƙasa kaɗan kafin yanzu kasance daddare unguwa littafi abin'.split(
+    ' ',
+  ),
+  tk: 'bilen üçin sebäbi emma şeýle şonuň boýunça hakynda häzirki indi soň öň hem-de nireden nädip bolýar ýene'.split(
+    ' ',
+  ),
+  af: [
+    'hierdie',
+    'daardie',
+    'hulle',
+    'julle',
+    'sommer',
+    'môre',
+    'asseblief',
+    'probeer',
+    'daarom',
+    'gisteraand',
+    'vandag',
+    'saam',
+    'opnuut',
+    'byvoorbeeld',
+    'iewers',
+    'eintlik',
+  ],
+  yo: [
+    'àwọn',
+    'nígbà',
+    'nítorí',
+    'pé',
+    'ṣùgbọ́n',
+    'pẹ̀lú',
+    'tí',
+    'nínú',
+    'ṣé',
+    'báwo',
+    'lónìí',
+    'ọ̀la',
+    'níbí',
+    'níbẹ̀',
+    'kò',
+    'jẹ́',
+  ],
+  sw: [
+    'kwa',
+    'kwamba',
+    'kwenye',
+    'kwani',
+    'lakini',
+    'pia',
+    'baada',
+    'kabla',
+    'hivyo',
+    'hiyo',
+    'hawa',
+    'sisi',
+    'ninyi',
+    'wao',
+    'yetu',
+    'kwetu',
+  ],
+  uz: [
+    'bilan',
+    'uchun',
+    'chunki',
+    'lekin',
+    'shuning',
+    'uchrashuv',
+    'bugun',
+    'ertaga',
+    'keyin',
+    'oldin',
+    'sizning',
+    'ularning',
+    'yana',
+    'haqida',
+    'shu',
+  ],
+  az: [
+    'üçün',
+    'ilə',
+    'çünki',
+    'buna',
+    'bunu',
+    'belə',
+    'deyil',
+    'ancaq',
+    'lakin',
+    'indi',
+    'sonra',
+    'sabah',
+    'haqqında',
+    'haqqinda',
+    'burada',
+    'orada',
+    'çox',
+  ],
   ms: 'yang dan untuk dengan adalah dari ini itu tidak saya kami kita mereka juga dalam akan sudah boleh kerana sahaja apabila bahawa belum nak tak awak anda sangat sedang hanya'.split(
     ' ',
   ),
@@ -770,6 +909,17 @@ export const HOMOGRAPHS = new Set([
   'kun',
   'está',
   'là', // French adverb and Vietnamese copula.
+  'mi', // Esperanto and Yoruba pronoun.
+  'sí', // Spanish affirmation and Yoruba preposition.
+  'ya', // Spanish adverb and Swahili connective.
+  'bu', // Turkish and Azerbaijani demonstrative.
+  'sabah', // Turkish and Azerbaijani time word.
+  'burada', // Turkish and Azerbaijani locative.
+  'sonra', // Turkish and Azerbaijani adverb.
+  'zo', // Dutch adverb and Hausa verb.
+  'su', // Spanish possessive and Hausa pronoun.
+  'za', // Polish preposition and Hausa future marker.
+  'sem', // Icelandic relative particle, Slovenian auxiliary, Portuguese preposition.
   // Dutch "to", and the object pronoun "you" in Portuguese, Spanish, Italian,
   // Romanian and French: "não te faz" was scoring Portuguese as half Dutch.
   'te',
@@ -811,9 +961,10 @@ const EXCLUSIVE_LETTERS: { lang: LangCode; re: RegExp }[] = [
   { lang: 'pt', re: /ç(?:ão|ões)/i },
   { lang: 'cs', re: /[řů]/i },
   { lang: 'ro', re: /[șț]/i },
-  { lang: 'vi', re: /[ắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữựỳỷỹỵạẹịọụảẻỉỏủ]/i },
+  { lang: 'vi', re: /[ắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữựỳỷỹỵạịụảẻỉỏủ]/i },
   { lang: 'pl', re: /[łżźąę]/i },
-  { lang: 'tr', re: /[ıİğĞ]/ }, // dotless ı, dotted İ, soft ğ/Ğ — all Turkish
+  { lang: 'az', re: /[əƏ]/ },
+  { lang: 'yo', re: /ṣ/i },
   // Esperanto's circumflexed consonants and the breve ŭ. No other language
   // here uses them; ĝ is distinct from Turkish ğ (circumflex vs breve), and ĥ
   // has no counterpart at all. A single one settles a lone hashtag.
@@ -846,6 +997,7 @@ function detectionText(text: string): string {
   return text
     .slice(0, 12000)
     .normalize('NFKC')
+    .replace(/[ʻʼ]/gu, "'")
     .replace(/\x60\x60\x60[\s\S]*?(?:\x60\x60\x60|$)|\x60[^\x60\n]*\x60/g, ' ')
     .replace(/https?:\/\/\S+|www\.\S+|[\w.+-]+@[\w.-]+\.[a-z]{2,}|@[\p{L}\p{N}_.@-]+/giu, ' ')
     .replace(/:[a-z0-9_+-]+:/gi, ' ')
@@ -938,6 +1090,63 @@ function latinLanguage(text: string): LangCode | null {
 
 /** Shared alphabets still need language clues. */
 const URDU_LETTERS = /[ٹڈڑںھہے]/u;
+const OTHER_CYRILLIC = /[ўјљњћђџ]/u;
+const CENTRAL_ASIAN_CYRILLIC = /[әғқңөұүҳҷӯӣ]/u;
+const CYRILLIC_LANGUAGES = ['bg', 'kk', 'ky', 'mn', 'ru', 'tg', 'uk'] as const;
+
+function refineCyrillic(
+  lower: string,
+  meta: LangCode | null,
+  hits: (list: string) => number,
+): LangCode {
+  if (OTHER_CYRILLIC.test(lower)) return 'und';
+  const ukrainian =
+    /[їєґ]/.test(lower) ||
+    (UKRAINIAN_RE.test(lower) && hits('це як світ привіт для що та український українською') >= 1);
+  const russianHits = hits(
+    'это этот что как сегодня привет русском русский языке мы вы его она есть',
+  );
+  const russian = russianHits >= 2 || (russianHits >= 1 && /[ыэё]/.test(lower));
+  const candidates = [
+    ['uk', ukrainian],
+    ['ru', russian],
+    [
+      'bg',
+      hits('това съм сме със защото какво беше във вече обаче които няма български днес утре') >= 3,
+    ],
+    [
+      'kk',
+      hits('мен және үшін емес туралы бүгін біз олар бірақ қалай кітап оқимыз') >=
+        (/[әғқңөұү]/u.test(lower) ? 2 : 3),
+    ],
+    [
+      'ky',
+      hits(
+        'жана менен үчүн болсо бирок чейин кийин анткени экен эле боюнча гана ошол тартып ошондуктан',
+      ) >= 3,
+    ],
+    [
+      'mn',
+      hits('бөгөөд тухай хэрэв хүртэл байна байсан гэж учраас тэд бид дээр дараа харин өнөөдөр') >=
+        3,
+    ],
+    [
+      'tg',
+      /[ғӣӯҳҷқ]/u.test(lower) &&
+        hits(
+          'дар барои аст бошад бошанд ҳам ҳар чунки имрӯз субҳи мекунанд карда назди сухан мешавад метавонанд',
+        ) >= 2,
+    ],
+  ] as const;
+  const matches = candidates.filter(([, matched]) => matched);
+  if (matches.length > 1) return 'und';
+  if (matches.length === 1) {
+    const [language] = matches[0];
+    return language === 'ru' && CENTRAL_ASIAN_CYRILLIC.test(lower) ? 'und' : language;
+  }
+  if (CENTRAL_ASIAN_CYRILLIC.test(lower)) return 'und';
+  return meta && CYRILLIC_LANGUAGES.some((lang) => lang === meta) ? meta : 'und';
+}
 
 function refineScript(script: LangCode, text: string, meta: LangCode | null): LangCode {
   const lower = script === 'ar' ? text.toLowerCase().replace(/\p{M}/gu, '') : text.toLowerCase();
@@ -957,20 +1166,14 @@ function refineScript(script: LangCode, text: string, meta: LangCode | null): La
     if (chinese) return 'zh';
     return meta === 'zh' || meta === 'ja' || meta === 'ko' ? meta : 'und';
   }
-  if (script === 'ru') {
-    if (/[ўјљњћђџқңүұөҳҷ]/u.test(lower)) return 'und';
-    const ukrainian =
-      /[їєґ]/.test(lower) ||
-      (UKRAINIAN_RE.test(lower) &&
-        hits('це як світ привіт для що та український українською') >= 1);
-    const russianHits = hits(
-      'это этот что как сегодня привет русском русский языке мы вы его она есть',
-    );
-    const russian = russianHits >= 2 || (russianHits >= 1 && /[ыэё]/.test(lower));
-    if (ukrainian && russian) return 'und';
-    if (ukrainian) return 'uk';
-    if (russian) return 'ru';
-    return meta === 'ru' || meta === 'uk' ? meta : 'und';
+  if (script === 'ru') return refineCyrillic(lower, meta, hits);
+  if (script === 'am') {
+    const amharic = hits('ነው ነበር እንዴት እና አሁን ይህ ሰዎች አዲስ ሁሉም ዛሬ ትናንት ማታ ግን ትንሽ ሳለ ልጆች ጋር ነገ');
+    return amharic >= 2 || meta === 'am' ? 'am' : 'und';
+  }
+  if (script === 'ka') {
+    const georgian = hits('დღეს ხვალ ჩვენ და მაგრამ რადგან ამიტომ ახლა არის იყო შემდეგ შეიძლება თუ ისე');
+    return georgian >= 2 || meta === 'ka' ? 'ka' : 'und';
   }
   if (script === 'ar') {
     // Other languages use these letters too. Require Urdu grammar before identifying prose.
@@ -1201,14 +1404,19 @@ const SCRIPT_NAMES: Partial<Record<LangCode, string>> = {
   ta: 'Tamil',
   te: 'Telugu',
   th: 'Thai',
+  km: 'Khmer',
+  am: 'Ethiopic',
+  ka: 'Georgian',
 };
 
 /** Shared spelling is a narrowing hint, never sufficient proof about whole prose. */
 const SHARED_SPELLINGS: { re: RegExp; candidates: LangCode[] }[] = [
   { re: /[ãõ]/i, candidates: ['pt', 'vi'] },
-  { re: /ä/i, candidates: ['de', 'sv', 'fi', 'is'] },
-  { re: /ö/i, candidates: ['de', 'sv', 'fi', 'tr', 'is'] },
-  { re: /ü/i, candidates: ['de', 'tr', 'es', 'fr', 'ca', 'pt'] },
+  { re: /ä/i, candidates: ['de', 'sv', 'fi', 'is', 'sk', 'tk'] },
+  { re: /ö/i, candidates: ['af', 'az', 'de', 'sv', 'fi', 'tr', 'is', 'tk'] },
+  { re: /ü/i, candidates: ['af', 'az', 'de', 'tr', 'es', 'fr', 'ca', 'pt', 'tk'] },
+  { re: /[ıİğĞ]/, candidates: ['az', 'tr'] },
+  { re: /[ẹọ]/i, candidates: ['vi', 'yo'] },
 ];
 
 function explainLatin(text: string): LanguageDecision {
@@ -1296,7 +1504,7 @@ function explainSegment(text: string): LanguageDecision {
     const lang = refineScript(script, clean, null);
     const lower = clean.toLowerCase();
     const unsupportedOrthography =
-      (script === 'ru' && /[ўјљњћђџқңүұөҳҷ]/u.test(lower)) ||
+      (script === 'ru' && lang === 'und' && OTHER_CYRILLIC.test(lower)) ||
       (script === 'ar' && lang === 'und' && URDU_LETTERS.test(lower)) ||
       (script === 'bn' && /[ৰৱ]/u.test(lower)) ||
       (script === 'hi' &&
@@ -1304,7 +1512,7 @@ function explainSegment(text: string): LanguageDecision {
     let candidates: LangCode[] = lang !== 'und' ? [lang] : [];
     if (lang === 'und') {
       if (script === 'zh') candidates = ['ja', 'ko', 'zh'];
-      if (script === 'ru') candidates = ['ru', 'uk'];
+      if (script === 'ru') candidates = [...CYRILLIC_LANGUAGES];
       if (script === 'ar') candidates = ['ar', 'fa', 'ur'];
     }
     if (unsupportedOrthography) candidates = [];
@@ -1405,6 +1613,11 @@ function poolDecisions(parts: (LanguageSegment & LanguageDecision)[]): LanguageD
 const LANGUAGE_SCRIPTS: Partial<Record<LangCode, RegExp>> = {
   ru: /\p{Script=Cyrillic}/u,
   uk: /\p{Script=Cyrillic}/u,
+  kk: /\p{Script=Cyrillic}/u,
+  ky: /\p{Script=Cyrillic}/u,
+  mn: /\p{Script=Cyrillic}/u,
+  tg: /\p{Script=Cyrillic}/u,
+  bg: /\p{Script=Cyrillic}/u,
   el: /\p{Script=Greek}/u,
   ja: /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u,
   ko: /\p{Script=Hangul}/u,
@@ -1418,6 +1631,9 @@ const LANGUAGE_SCRIPTS: Partial<Record<LangCode, RegExp>> = {
   ta: /\p{Script=Tamil}/u,
   te: /\p{Script=Telugu}/u,
   th: /\p{Script=Thai}/u,
+  km: /\p{Script=Khmer}/u,
+  am: /\p{Script=Ethiopic}/u,
+  ka: /\p{Script=Georgian}/u,
 };
 
 /**
@@ -1427,6 +1643,13 @@ const LANGUAGE_SCRIPTS: Partial<Record<LangCode, RegExp>> = {
  * {@link ruledOutLanguages}. Vietnamese is checked by its marks instead.
  */
 const LATIN_LETTERS: Partial<Record<LangCode, string>> = {
+  af: 'áéèêëíîïóôöúûü',
+  az: 'çğıöşüə',
+  uz: 'ʻʼ',
+  ha: 'ɓɗƙƴàáèéìíòóùú',
+  tk: 'äçňöşüýž',
+  sk: 'áäčďéíĺľňóôŕšťúýž',
+  sl: 'čšž',
   en: '',
   de: 'äöüß',
   fr: 'àâæçéèêëîïôœùûüÿ',
@@ -1463,6 +1686,10 @@ function nativeLatinLetter(lang: LangCode, letter: string): boolean {
     if (letter === 'đ') return true;
     const [base, ...marks] = letter.normalize('NFD');
     return base >= 'a' && base <= 'z' && VIETNAMESE_MARKS.test(marks.join(''));
+  }
+  if (lang === 'yo') {
+    const [base, ...marks] = letter.normalize('NFD');
+    return base >= 'a' && base <= 'z' && /^[\u0300\u0301\u0304\u0323]*$/u.test(marks.join(''));
   }
   return (LATIN_LETTERS[lang] ?? '').includes(letter);
 }

@@ -1,0 +1,60 @@
+{
+  "twitter-archive-tools": {
+    "title": "Zana za hifadhi ya Twitter",
+    "description": "Tafuta machapisho katika hifadhi yako ya Twitter, angalia takwimu na uhifadhi nakala.",
+    "prerenderCheck": {
+      "heading": "Zana za hifadhi ya Twitter",
+      "copy": "Tafuta twiti zako"
+    },
+    "pageCopy": {
+      "openApp": "Fungua hifadhi",
+      "intro": "Fungua faili la .zip ulilopakua kutoka Twitter ndani ya kivinjari chako. Hifadhi nzima hubaki kwenye kivinjari chako. Ukitafuta watu, majina ya watumiaji hutumwa kwa seva yako ya Mastodon baada ya kuingia.",
+      "loading": "Inapakia zana…",
+      "steps": [
+        ["Tafuta twiti zako", "Tafuta kwa neno, kifungu, mwaka au aina ya chapisho."],
+        ["Angalia takwimu zako", "Angalia nyakati ulizochapisha na machapisho yaliyopendwa zaidi."],
+        ["Hifadhi kama tovuti", "Pakua tovuti yenye ukurasa wa kila mwaka na mlisho wa RSS."]
+      ],
+      "questionsTitle": "Maswali",
+      "questions": [
+        ["Nitumie faili gani?", "Chagua faili la .zip ulilopakua kutoka Twitter."],
+        [
+          "Nitawapata wapi watu niliowafuata?",
+          "Tumia hifadhi hiyo hiyo kuwatafuta kwenye Mastodon."
+        ]
+      ],
+      "importLink": "Tafuta kwenye Mastodon watu uliowafuata kwenye Twitter"
+    }
+  },
+  "find-interactions": {
+    "title": "Tafuta mawasiliano kati ya akaunti mbili",
+    "description": "Tafuta jinsi akaunti mbili za Mastodon au Bluesky zilivyojibiana au kutajana.",
+    "prerenderCheck": {
+      "heading": "Tafuta mawasiliano kati ya akaunti mbili",
+      "copy": "Chagua akaunti mbili"
+    },
+    "pageCopy": {
+      "openApp": "Fungua zana",
+      "intro": "Weka majina ya watumiaji wawili kwenye mtandao mmoja ili kuona walivyojibiana au kutajana hadharani.",
+      "loading": "Inapakia…",
+      "steps": [
+        ["Chagua akaunti mbili", "Tumia akaunti mbili za Mastodon au akaunti mbili za Bluesky."],
+        [
+          "Tafuta machapisho ya karibuni",
+          "Zana hukagua machapisho ya hadharani ya karibuni ya akaunti zote mbili."
+        ],
+        ["Ona walichosema", "Fungua tokeo ili kusoma chapisho lenyewe."]
+      ],
+      "questionsTitle": "Maswali",
+      "questions": [
+        [
+          "Nitatafutaje machapisho ya zamani?",
+          "Ingia kwenye mtandao huo ili kutafuta machapisho ya zamani yaliyo wazi kwa umma."
+        ],
+        ["Je, machapisho ya faragha yanaonekana?", "Zana huonyesha machapisho ya hadharani pekee."]
+      ],
+      "signInMastodon": "Ingia kwa Mastodon",
+      "signInBluesky": "Ingia kwa Bluesky"
+    }
+  }
+}

@@ -134,6 +134,24 @@ export const SEX_WORK_PHRASES: Readonly<Record<string, readonly string[]>> = {
   he: ['עיסוי אירוטי', 'שירותי מין בתשלום'],
   ur: ['معاوضے پر جنسی خدمات', 'شہوانی مساج'],
   eo: ['erotika masaĝo', 'pagataj seksaj servoj'],
+  af: ['erotiese massering', 'seksdienste teen betaling'],
+  yo: ['iṣẹ́ ìbálòpọ̀ fún owó', 'mo ń ta fídíò ìhòòhò'],
+  sw: ['huduma za ngono kwa malipo', 'nauza picha za uchi'],
+  uz: ['pullik jinsiy xizmatlar', 'erotik massaj'],
+  kk: ['ақылы интимдік қызметтер', 'эротикалық массаж'],
+  az: ['ödənişli cinsi xidmətlər', 'erotik masaj'],
+  mn: ['төлбөртэй бэлгийн үйлчилгээ', 'эскорт үйлчилгээ үзүүлнэ'],
+  ha: ["karɓar kuɗi don yin jima'i", 'hidimar jima’i da kuɗi'],
+  ky: ['акыга интимдик кызмат көрсөтөм', 'акыга жыныстык кызмат көрсөтөм'],
+  tg: ['хизматрасонии ҷинсии пулакӣ', 'хизматҳои ҷинсии пулакӣ'],
+  am: ['ለክፍያ የወሲብ አገልግሎት', 'የወሲብ አገልግሎት በክፍያ'],
+  tk: ['tölegli jynsy hyzmatlar', 'jynsy hyzmatlar tölegli'],
+  bg: ['платени сексуални услуги', 'продавам голи снимки'],
+  sk: ['predplatený erotický chat', 'erotické služby za poplatok'],
+  ca: ['subscriu-te al xat eròtic', 'serveis sexuals de pagament'],
+  sl: ['plačljive spolne storitve', 'plačljivi erotični videoklici'],
+  ka: ['ფასიანი სექსუალური მომსახურება', 'ფასიანი ეროტიკული ვიდეოზარი'],
+  is: ['kynlífsþjónusta gegn greiðslu', 'sala á nektarmyndum'],
   fil: ['nagbebenta ng porn'],
   ro: ['masaj erotic', 'masaje erotice', 'servicii sexuale'],
   da: ['erotisk massage', 'eskortservice'],
@@ -177,8 +195,9 @@ export const SEX_WORK_PHRASES: Readonly<Record<string, readonly string[]>> = {
  * the word-boundary rule above would never let it match.
  */
 export const SEX_WORK_PHRASES_CJK: Readonly<Record<string, readonly string[]>> = {
-  // Thai also needs substring matching: its words are not space-delimited.
+  // Thai and Khmer also need substring matching.
   th: ['รับงานบริการทางเพศ', 'ขายบริการทางเพศนัดเจอได้'],
+  km: ['សេវាផ្លូវភេទគិតថ្លៃ', 'សេវាផ្លូវភេទបង់ប្រាក់'],
   ja: ['パパ活', 'デリヘル', '援交', '援助交際', 'エロ垢', '裏垢女子'],
   zh: ['援交', '約砲', '约炮', '外送茶', '全套服務', '全套服务', '包養', '包养'],
   ko: ['조건만남', '출장마사지', '야한 사진 판매'],

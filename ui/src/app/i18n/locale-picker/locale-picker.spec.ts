@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LOCALE_ENDONYMS, SUPPORTED_LOCALES, UiLocale } from '../locale';
+import { LOCALE_ENDONYMS, SUPPORTED_LOCALES, supportedLocales, UiLocale } from '../locale';
 import { LocalePicker } from './locale-picker';
 
 describe('LocalePicker', () => {
@@ -22,7 +22,7 @@ describe('LocalePicker', () => {
   it('names every shipped locale in its own language', () => {
     // Never localized: someone stranded in a language they cannot read has to
     // be able to find their own, and "German" is no help to a German reader.
-    for (const code of SUPPORTED_LOCALES) {
+    for (const code of supportedLocales('https://mawkingbird.com/canary/')) {
       expect(LOCALE_ENDONYMS[code]).toBeTruthy();
     }
   });
