@@ -54,6 +54,47 @@ export const nativeSocialInterceptor: HttpInterceptorFn = (request, next) => {
       Array.isArray(request.body)
     )
       throw new Error('Invalid native Misskey request.');
+    if (request.body instanceof FormData) {
+      const form = request.body;
+      const handle = form.get('i');
+      const file = form.get('file');
+      const comment = form.get('comment') ?? '';
+      const flag = form.get('isSensitive');
+      if (
+        url.pathname !== '/api/drive/files/create' ||
+        typeof handle !== 'string' ||
+        !handle.startsWith('native-misskey:') ||
+        [...form.keys()].some(
+          (key) =>
+            !['i', 'file', 'comment', 'isSensitive'].includes(key) || form.getAll(key).length !== 1,
+        ) ||
+        typeof comment !== 'string' ||
+        (flag !== null && flag !== 'true' && flag !== 'false')
+      ) {
+        throw new Error('Invalid native Misskey request.');
+      }
+      if (
+        !(file instanceof File) ||
+        !file.size ||
+        file.size > 16 * 1024 * 1024 ||
+        !/^(image|video|audio)\/[\w.+-]+$/i.test(file.type)
+      ) {
+        throw new Error('Choose an image, video or audio file up to 16 MiB.');
+      }
+      const { fileBase64 } = await import('./native-picture-upload');
+      return invokeSocial<Result>('misskey_request', {
+        server: url.origin,
+        endpoint: 'drive/files/create',
+        handle,
+        body: {
+          data: await fileBase64(file),
+          mime: file.type,
+          name: file.name,
+          comment,
+          sensitive: flag === 'true',
+        },
+      });
+    }
     const { i, ...body } = request.body as Record<string, unknown>;
     if (i != null && (typeof i !== 'string' || !i.startsWith('native-misskey:')))
       throw new Error('Sign in again in the native app.');

@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   computed,
   inject,
   input,
@@ -90,6 +91,7 @@ interface PendingFile {
   styleUrl: './misskey-compose.css',
 })
 export class MisskeyCompose implements OnInit, OnDestroy {
+  private readonly lifetime = inject(DestroyRef);
   private api = inject(MisskeyApi);
   private misskeyAuth = inject(MisskeyAuth);
   private auth = inject(Auth);
@@ -201,7 +203,8 @@ export class MisskeyCompose implements OnInit, OnDestroy {
   async submit(): Promise<void> {
     if (!this.canPost()) return;
     const server = this.server();
-    if (!server) return;
+    const author = this.auth.activeMisskeyKey();
+    if (!server || !author) return;
     this.posting.set(true);
     this.error.set(null);
     this.needsApproval.set(false);
@@ -216,6 +219,13 @@ export class MisskeyCompose implements OnInit, OnDestroy {
             }),
           );
           fileIds.push(uploaded.id);
+          // A completed Drive upload can outlive this editor or its account.
+          // Stop before starting another upload or publishing its note.
+          if (this.lifetime.destroyed) return;
+          if (this.auth.activeMisskeyKey() !== author) {
+            this.error.set(this.transloco.translate<string>('misskeyCompose.failed'));
+            return;
+          }
         } catch (error) {
           if (error instanceof MisskeyApiError && error.needsWriteApproval) throw error;
           throw new Error(
@@ -241,6 +251,7 @@ export class MisskeyCompose implements OnInit, OnDestroy {
         firstValueFrom(this.api.createNote(body)),
         import('./misskey-adapter'),
       ]);
+      if (this.lifetime.destroyed || this.auth.activeMisskeyKey() !== author) return;
       this.reset();
       this.posted.emit(adaptMisskeyNote(created, server));
     } catch (error) {

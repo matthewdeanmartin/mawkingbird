@@ -95,3 +95,48 @@ it('preserves provider failures for the existing UI', async () => {
     ),
   ).rejects.toMatchObject({ status: 403, error: { error: { code: 'PERMISSION_DENIED' } } });
 });
+
+it('sends a Misskey attachment with its opaque account, exact bytes, description and sensitivity', async () => {
+  const http = TestBed.inject(HttpClient);
+  const form = new FormData();
+  form.append('file', new File(['bird'], 'bird.webm', { type: 'video/webm' }));
+  form.append('i', 'native-misskey:reader');
+  form.append('comment', 'birdsong');
+  form.append('isSensitive', 'true');
+  const url = 'https://misskey.example/api/drive/files/create';
+  invoke.mockResolvedValue({ status: 200, body: '{"id":"file123"}', headers: {} });
+  expect(await firstValueFrom(http.post(url, form))).toEqual({ id: 'file123' });
+  expect(invoke).toHaveBeenCalledWith('misskey_request', {
+    server: 'https://misskey.example',
+    endpoint: 'drive/files/create',
+    handle: 'native-misskey:reader',
+    body: {
+      name: 'bird.webm',
+      mime: 'video/webm',
+      data: btoa('bird'),
+      comment: 'birdsong',
+      sensitive: true,
+    },
+  });
+  invoke.mockClear();
+  form.set('i', 'raw-token');
+  await expect(firstValueFrom(http.post(url, form))).rejects.toMatchObject({ status: 403 });
+  expect(invoke).not.toHaveBeenCalled();
+});
+
+it('preserves empty translation and provider-unavailable responses', async () => {
+  const http = TestBed.inject(HttpClient);
+  const url = 'https://misskey.example/api/notes/translate';
+  const body = { noteId: 'note', targetLang: 'fr', i: 'native-misskey:reader' };
+  invoke.mockResolvedValueOnce({ status: 204, body: 'null', headers: {} });
+  expect(await firstValueFrom(http.post(url, body))).toBeNull();
+  invoke.mockResolvedValueOnce({
+    status: 403,
+    body: '{"error":{"code":"UNAVAILABLE"}}',
+    headers: {},
+  });
+  await expect(firstValueFrom(http.post(url, body))).rejects.toMatchObject({
+    status: 403,
+    error: { error: { code: 'UNAVAILABLE' } },
+  });
+});

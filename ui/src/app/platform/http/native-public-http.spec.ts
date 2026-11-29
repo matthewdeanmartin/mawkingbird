@@ -282,7 +282,7 @@ it('sends every other account write through the reviewed command with the opaque
 
 it('explains unsupported video uploads and sends nothing', async () => {
   const form = new FormData();
-  form.append('file', new File(['x'], 'video.mp4', { type: 'video/mp4' }));
+  form.append('file', new File(['x'], 'clip.avi', { type: 'video/x-msvideo' }));
   await expect(
     firstValueFrom(
       TestBed.inject(HttpClient).post('https://mastodon.social/api/v2/media', form, {
@@ -292,8 +292,7 @@ it('explains unsupported video uploads and sends nothing', async () => {
   ).rejects.toMatchObject({
     status: 403,
     error: {
-      error:
-        'Native uploads support PNG, JPEG, GIF and WebP pictures up to 16 MiB. Your server may have a lower limit.',
+      error: 'Choose a supported image, audio or video file up to 16 MiB.',
     },
   });
   expect(invoke).not.toHaveBeenCalledWith('mastodon_account_write', expect.anything());
@@ -339,4 +338,38 @@ it('sends picture bytes and alt text through the dedicated authenticated upload 
     },
   });
   expect(invoke).not.toHaveBeenCalledWith('mastodon_account_write', expect.anything());
+});
+
+it('sends MP4 attachments through the bounded upload and keeps profile images with their text fields', async () => {
+  invoke.mockResolvedValue({ status: 200, body: '{}', headers: {} });
+  const http = TestBed.inject(HttpClient);
+  const headers = { Authorization: 'Bearer native-mastodon:reference' };
+  const media = new FormData();
+  media.append('file', new File(['clip'], 'clip.mp4', { type: 'video/mp4' }));
+  await firstValueFrom(http.post('https://example.com/api/v2/media', media, { headers }));
+  expect(invoke).toHaveBeenCalledWith(
+    'mastodon_picture_upload',
+    expect.objectContaining({
+      input: expect.objectContaining({ mime: 'video/mp4', data: btoa('clip') }),
+    }),
+  );
+  const profile = new FormData();
+  profile.append('display_name', 'Alice');
+  profile.append('avatar', new File(['avatar'], 'a.png', { type: 'image/png' }));
+  profile.append('header', new File(['header'], 'h.jpeg', { type: 'image/jpeg' }));
+  await firstValueFrom(
+    http.patch('https://example.com/api/v1/accounts/update_credentials', profile, { headers }),
+  );
+  expect(invoke).toHaveBeenLastCalledWith('mastodon_account_write', {
+    handle: 'native-mastodon:reference',
+    input: {
+      method: 'PATCH',
+      url: 'https://example.com/api/v1/accounts/update_credentials',
+      form: [['display_name', 'Alice']],
+      images: [
+        { field: 'avatar', mime: 'image/png', data: btoa('avatar') },
+        { field: 'header', mime: 'image/jpeg', data: btoa('header') },
+      ],
+    },
+  });
 });

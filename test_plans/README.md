@@ -17,6 +17,7 @@ its “Not run” labels are recorded status, not a fresh assessment.
 
 | Plan | Covers | Status |
 | --- | --- | --- |
+| [Native 0.4.0 Mastodon and Misskey](native-social-040.md) | Disposable provider transports, installed desktop and web workflows | Host fixtures exercised. Candidate open. |
 | [Landing pages and the Mastodon connector](landing-and-connector-2026-11.md) | Connector sign-in, front door, return paths | Not run |
 | [Bluesky connector OAuth](bsky-connector-oauth.md) | OAuth-first Bluesky connection | Not run |
 | [Action row parity](action-row-parity.md) | Bluesky vs Mastodon counts and icons | Not run |

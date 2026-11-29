@@ -152,4 +152,32 @@ describe('MisskeyCompose', () => {
     expect(c.needsApproval()).toBe(true);
     expect(c.error()).toBeNull();
   });
+
+  it.each(['close', 'switch'])(
+    'stops before publishing if the editor changes during upload (%s)',
+    async (action) => {
+      const { fixture, c } = setUp();
+      c.files.set([
+        {
+          file: new File(['bird'], 'bird.png', { type: 'image/png' }),
+          preview: 'blob:x',
+          alt: '',
+          sensitive: false,
+        },
+      ]);
+      const submitted = c.submit();
+      const upload = await vi.waitFor(() => http.expectOne(api('drive/files/create')));
+      if (action === 'close') fixture.destroy();
+      else
+        TestBed.inject(Auth).enterMisskey(
+          saveMisskeyIdentity(
+            { server: SERVER, userId: 'u2', username: 'other', name: null, avatarUrl: null },
+            { token: 'other', permissions: [...MISSKEY_PERMISSIONS] },
+          ),
+        );
+      upload.flush({ id: 'selected-file' });
+      await submitted;
+      http.expectNone(api('notes/create'));
+    },
+  );
 });

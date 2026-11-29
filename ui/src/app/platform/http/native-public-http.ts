@@ -46,7 +46,7 @@ interface NativeWrite {
   body?: object;
   form?: [string, string][];
   idempotencyKey?: string;
-  picture?: FormData;
+  upload?: FormData;
 }
 
 /**
@@ -60,18 +60,9 @@ function nativeWrite(request: HttpRequest<unknown>, destination: URL): NativeWri
   const body = request.body;
   if (body == null) return write;
   if (body instanceof FormData) {
-    const file = body.get('file');
-    if (
-      file instanceof File &&
-      request.method === 'POST' &&
-      destination.pathname === '/api/v2/media'
-    ) {
-      return { ...write, picture: body };
-    }
     const form: [string, string][] = [];
     for (const [name, value] of body.entries()) {
-      if (typeof value !== 'string')
-        return 'Uploading files is not supported by Mawkingbird Native yet.';
+      if (typeof value !== 'string') return { ...write, upload: body };
       form.push([name, value]);
     }
     return { ...write, form };
@@ -95,9 +86,9 @@ async function invokeWrite(handle: string, input: NativeWrite): Promise<NativeRe
     }
   ).__TAURI__;
   if (!bridge) return Promise.reject(new Error('Native HTTP bridge is unavailable.'));
-  if (input.picture) {
-    const { uploadPicture } = await import('./native-picture-upload');
-    return uploadPicture(handle, input.url, input.picture);
+  if (input.upload) {
+    const { uploadForm } = await import('./native-picture-upload');
+    return uploadForm(handle, input.url, input.method, input.upload, input.idempotencyKey);
   }
   return bridge.core.invoke<NativeResponse>('mastodon_account_write', { handle, input });
 }
