@@ -1,3 +1,4 @@
+import type { BskyThreadNode } from './bluesky-types';
 // Adapts app.bsky feed views into Mastodon-shaped Status objects.
 
 import {
@@ -462,4 +463,18 @@ export function adaptFeedItem(item: BskyFeedItem): Status {
     };
   }
   return post;
+}
+
+/** Bluesky replies arrive as a tree; the reading surfaces want them flat. */
+export function flattenReplies(nodes: BskyThreadNode[]): Status[] {
+  const out: Status[] = [];
+  for (const node of nodes) {
+    if (node.post) {
+      out.push(adaptPost(node.post));
+    }
+    if (node.replies?.length) {
+      out.push(...flattenReplies(node.replies));
+    }
+  }
+  return out;
 }

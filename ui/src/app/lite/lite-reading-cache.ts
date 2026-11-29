@@ -14,19 +14,37 @@ export const MAX_READING_POSTS = 200;
 /** Keep a bounded window around the reader, with a cursor matching its last post. */
 export function readingWindow<T>(state: PagedState<T>): PagedState<T> {
   const anchor = state.items.findIndex((item) => (item as { id: string }).id === state.anchorId);
-  const end = Math.min(
+  let end = Math.min(
     state.items.length,
     Math.max(MAX_READING_POSTS, anchor + MAX_READING_POSTS / 2),
   );
+  // An AT Protocol cursor belongs to a page, never to an individual post.
+  // End the saved window at an actual page boundary so Load more can resume.
+  const boundaries = state.pageEnds;
+  if (boundaries && end < state.items.length) {
+    let boundary = end - 1;
+    while (
+      boundary >= Math.max(0, anchor) &&
+      !Object.hasOwn(boundaries, (state.items[boundary] as { id: string }).id)
+    )
+      boundary--;
+    end = boundary >= Math.max(0, anchor) ? boundary + 1 : state.items.length;
+  }
   const start = Math.max(0, end - MAX_READING_POSTS);
   const items = state.items.slice(start, end);
   const trimmedOlder = end < state.items.length;
+  const lastId = (items.at(-1) as { id: string } | undefined)?.id;
+  const continuation = lastId && boundaries ? boundaries[lastId] : lastId;
+  const retained = new Set(items.map((item) => (item as { id: string }).id));
   return {
     ...state,
+    ...(boundaries && {
+      pageEnds: Object.fromEntries(Object.entries(boundaries).filter(([id]) => retained.has(id))),
+    }),
     items,
     incoming: state.incoming.slice(0, MAX_READING_POSTS),
-    cursor: trimmedOlder ? (items.at(-1) as { id: string } | undefined)?.id : state.cursor,
-    done: trimmedOlder ? false : state.done,
+    cursor: trimmedOlder ? (continuation ?? undefined) : state.cursor,
+    done: trimmedOlder ? !continuation : state.done,
     loading: false,
     refreshing: false,
     failed: false,

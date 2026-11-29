@@ -3,28 +3,19 @@ import { spawn, execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { createServer } from 'node:net';
 import { DatabaseSync } from 'node:sqlite';
 import { setTimeout as delay } from 'node:timers/promises';
 
 if (process.platform !== 'win32' || process.env.RUNNER_ENVIRONMENT !== 'github-hosted') {
   throw new Error('Run this fixture in the disposable Windows installer job.');
 }
-const [exe, version, archive, mode] = process.argv.slice(2);
+const [exe, version, archive, port, mode] = process.argv.slice(2);
 const backup = join(dirname(archive), 'archive.before-upgrade-fixture.sqlite3');
 const handleId = 'a'.repeat(43);
 const handle = 'native-mastodon:' + handleId;
 const { chromium } = createRequire(new URL('../../ui/package.json', import.meta.url))('@playwright/test');
-const socket = createServer();
-await new Promise(resolve => socket.listen(0, '127.0.0.1', resolve));
-const port = socket.address().port;
-await new Promise(resolve => socket.close(resolve));
-// Give this chain its own WebView2 environment, shared across every installer and restart.
-const app = spawn(exe, [], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'], env: {
-  ...process.env,
-  WEBVIEW2_USER_DATA_FOLDER: join(process.env.RUNNER_TEMP, 'mawkingbird-upgrade-webview'),
-  WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`,
-} });
+assert.ok(Number.isInteger(Number(port)) && Number(port) > 0 && Number(port) <= 65535, 'Expected runner CDP port');
+const app = spawn(exe, [], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
 let stderr = '';
 let launchError;
 app.on('error', error => { launchError = error; });

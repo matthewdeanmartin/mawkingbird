@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { inject } from '@angular/core';
+import { Auth } from '../platform/session/auth';
 import { AccountSwitchDrafts } from '../publishing/compose/account-switch-drafts';
 import { featureFlagGuard } from '../platform/build/feature-flag.guard';
 import { liteStatusRefMatcher, mastodonPostLinkMatcher } from '../posts/copy-link/deep-links';
@@ -35,6 +36,18 @@ export const LITE_ROUTES: Routes = [
     matcher: liteStatusRefMatcher,
     title: 'Post',
     data: { kind: 'post-ref', lite: true },
+    loadComponent: () => import('../posts/copy-link/deep-link-page').then((m) => m.DeepLinkPage),
+  },
+  {
+    path: 'bsky/profile/:actor/post/:rkey',
+    title: 'Post',
+    data: { kind: 'bsky-post', lite: true },
+    loadComponent: () => import('../posts/copy-link/deep-link-page').then((m) => m.DeepLinkPage),
+  },
+  {
+    path: 'bsky/profile/:actor',
+    title: 'Profile',
+    data: { kind: 'bsky-profile', lite: true },
     loadComponent: () => import('../posts/copy-link/deep-link-page').then((m) => m.DeepLinkPage),
   },
   {
@@ -76,6 +89,12 @@ export const LITE_ROUTES: Routes = [
     path: 'bookmarks',
     title: 'Bookmarks',
     loadComponent: () => import('./lite-pages').then((m) => m.LiteBookmarks),
+  },
+  {
+    path: 'conversations',
+    title: 'Direct messages',
+    canMatch: [() => inject(Auth).isBlueskyPrimary],
+    loadComponent: () => import('./lite-bluesky-chat').then((m) => m.LiteBlueskyChat),
   },
   {
     path: 'conversations',

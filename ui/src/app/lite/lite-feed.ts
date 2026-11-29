@@ -19,18 +19,19 @@ import { LiteNewPill } from './lite-new-pill';
 import { FeedLanguageFilter } from '../language/trend-language-filter';
 import { FeedLanguagePicker } from '../feeds/feed-language-picker/feed-language-picker';
 import { keepPlace } from './lite-place';
-import { LiteStore, PageLoader, PagedState, STALE_MS, byLastId } from './lite-store';
+import { LiteStore, Page, PageLoader, PagedState, STALE_MS, byLastId } from './lite-store';
 
 // i18n lite.feed.more: Load more
 // i18n lite.feed.end: That's everything.
 // i18n lite.feed.empty: Nothing here yet.
 
 /** Loads one page of posts; `maxId` is the last post already shown. */
-export type LitePageLoader = (maxId?: string) => Observable<Status[]>;
+export type LitePageLoader = (maxId?: string) => Observable<Status[] | Page<Status>>;
 
 /** Adapt a plain posts loader to the store's paged loader. */
 export function statusPages(load: LitePageLoader): PageLoader<Status> {
-  return (cursor) => load(cursor).pipe(map(byLastId));
+  return (cursor) =>
+    load(cursor).pipe(map((result) => (Array.isArray(result) ? byLastId(result) : result)));
 }
 
 /**
@@ -80,7 +81,7 @@ export function statusPages(load: LitePageLoader): PageLoader<Status> {
         </p>
       }
     }
-    @if (s.items.length && !s.failed) {
+    @if ((s.items.length || s.cursor) && !s.failed) {
       @if (s.loading) {
         <app-lite-status [loading]="true" />
       } @else if (s.done) {

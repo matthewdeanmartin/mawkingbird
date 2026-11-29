@@ -17,11 +17,22 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { Observable, catchError, forkJoin, map, of, switchMap, throwError } from 'rxjs';
+import {
+  Observable,
+  catchError,
+  finalize,
+  forkJoin,
+  map,
+  of,
+  shareReplay,
+  switchMap,
+  throwError,
+} from 'rxjs';
 import { serializeMastodonQuery } from '../discovery/search/mastodon-query-serializer';
 import { UiLocale } from '../i18n/locale';
 import { MS_ID, postLanguage } from '../language/account-language';
 import { languageName } from '../language/language-catalog';
+import { LiteBlueskyReader } from './lite-bluesky-reader';
 import { LiteChatEditor } from './lite-chat-editor';
 import { LiteIdentity } from './lite-identity';
 import {
@@ -154,7 +165,11 @@ function heldValue<T>(
         <p class="lite-posted" role="status">{{ 'lite.home.posted' | transloco }}</p>
       }
     </div>
-    <app-lite-feed key="home" [load]="load" savedPath="/api/v1/timelines/home" />`,
+    <app-lite-feed
+      key="home"
+      [load]="load"
+      [savedPath]="auth.isBlueskyPrimary ? undefined : '/api/v1/timelines/home'"
+    />`,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: `
     .lite-quick-compose {
@@ -169,9 +184,12 @@ function heldValue<T>(
   `,
 })
 export class LiteHome {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
-  protected readonly load: LitePageLoader = (maxId) => this.api.homeTimeline(maxId, PAGE);
+  protected readonly load: LitePageLoader = (maxId) =>
+    this.auth.isBlueskyPrimary ? this.bluesky.home(maxId) : this.api.homeTimeline(maxId, PAGE);
 
   protected readonly justPosted = signal(false);
   private postedTimer: ReturnType<typeof setTimeout> | null = null;
@@ -182,7 +200,11 @@ export class LiteHome {
     if (this.postedTimer) clearTimeout(this.postedTimer);
     this.postedTimer = setTimeout(() => this.justPosted.set(false), 6_000);
     this.store
-      .pagedState('home', statusPages(this.load), '/api/v1/timelines/home')
+      .pagedState(
+        'home',
+        statusPages(this.load),
+        this.auth.isBlueskyPrimary ? undefined : '/api/v1/timelines/home',
+      )
       .update((s) => ({ ...s, items: [status, ...s.items.filter((x) => x.id !== status.id)] }));
   }
 }
@@ -192,11 +214,18 @@ export class LiteHome {
   imports: [LiteFeed, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `<h1 class="lite-title">{{ 'pages.bookmarks.tab.bookmarks' | transloco }}</h1>
-    <app-lite-feed key="bookmarks" [load]="load" savedPath="/api/v1/bookmarks" />`,
+    <app-lite-feed
+      key="bookmarks"
+      [load]="load"
+      [savedPath]="auth.isBlueskyPrimary ? undefined : '/api/v1/bookmarks'"
+    />`,
 })
 export class LiteBookmarks {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   private readonly api = inject(Api);
-  protected readonly load: LitePageLoader = (maxId) => this.api.bookmarks(maxId, PAGE);
+  protected readonly load: LitePageLoader = (maxId) =>
+    this.auth.isBlueskyPrimary ? this.bluesky.bookmarks(maxId) : this.api.bookmarks(maxId, PAGE);
 }
 
 @Component({
@@ -207,10 +236,13 @@ export class LiteBookmarks {
     <app-lite-feed [key]="'tag:' + tag()" [load]="load()" filterContext="public" />`,
 })
 export class LiteTag {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   protected readonly tag = param('tag');
   private readonly api = inject(Api);
   protected readonly load = computed<LitePageLoader>(() => {
     const tag = this.tag();
+    if (this.auth.isBlueskyPrimary) return (cursor) => this.bluesky.tag(tag, cursor);
     return (maxId) => this.api.tagTimeline(tag, maxId, PAGE);
   });
 }
@@ -223,18 +255,24 @@ export class LiteTag {
     <app-lite-feed
       [key]="'list:' + id()"
       [load]="load()"
-      [savedPath]="'/api/v1/timelines/list/' + id()"
+      [savedPath]="auth.isBlueskyPrimary ? undefined : '/api/v1/timelines/list/' + id()"
     />`,
 })
 export class LiteListTimeline {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   protected readonly id = param('id');
   private readonly api = inject(Api);
   protected readonly list = heldValue(
     computed(() => `list-info:${this.id()}`),
-    (key) => this.api.getList(key.slice('list-info:'.length)),
+    (key) =>
+      this.auth.isBlueskyPrimary
+        ? this.bluesky.list(key.slice('list-info:'.length))
+        : this.api.getList(key.slice('list-info:'.length)),
   );
   protected readonly load = computed<LitePageLoader>(() => {
     const id = this.id();
+    if (this.auth.isBlueskyPrimary) return (cursor) => this.bluesky.listFeed(id, cursor);
     return (maxId) => this.api.listTimeline(id, maxId, PAGE);
   });
 }
@@ -265,15 +303,19 @@ export class LiteListTimeline {
     }`,
 })
 export class LiteLists {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
   protected readonly lists = heldValue<UserList[]>(
     computed(() => 'lists'),
-    () => this.api.lists(),
+    () => (this.auth.isBlueskyPrimary ? this.bluesky.lists() : this.api.lists()),
   );
 
   protected retry(): void {
-    this.store.fetchValue(this.lists(), () => this.api.lists());
+    this.store.fetchValue(this.lists(), () =>
+      this.auth.isBlueskyPrimary ? this.bluesky.lists() : this.api.lists(),
+    );
   }
 }
 
@@ -397,6 +439,8 @@ class LiteFollowRequests {
   `,
 })
 export class LiteNotifications {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   private readonly requests = inject(LiteFollowRequests);
   protected readonly decisions = this.requests.decisions;
   protected decide(n: MastodonNotification, approve: boolean): void {
@@ -405,11 +449,13 @@ export class LiteNotifications {
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
   private readonly loader: PageLoader<MastodonNotification> = (cursor) =>
-    this.api.notifications(cursor, { limit: PAGE }).pipe(map(byLastId));
+    this.auth.isBlueskyPrimary
+      ? this.bluesky.notifications(cursor)
+      : this.api.notifications(cursor, { limit: PAGE }).pipe(map(byLastId));
   private readonly state = this.store.pagedState(
     'notifications',
     this.loader,
-    '/api/v1/notifications',
+    this.auth.isBlueskyPrimary ? undefined : '/api/v1/notifications',
   );
   protected readonly held = computed(() => this.state());
   protected readonly place = keepPlace(computed(() => this.state));
@@ -480,25 +526,51 @@ export class LiteNotifications {
   `,
 })
 export class LiteThread {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   private readonly id = param('id');
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
-  private readonly fetchFocus = (key: string) => this.api.getStatus(key.slice('status:'.length));
+  // The focus and replies share the same AT Protocol thread request on first open and refresh.
+  private readonly pendingThreads = new Map<string, ReturnType<LiteBlueskyReader['thread']>>();
+  private thread(id: string) {
+    const held = this.pendingThreads.get(id);
+    if (held) return held;
+    const pending = this.bluesky.thread(id).pipe(
+      finalize(() => this.pendingThreads.delete(id)),
+      shareReplay({ bufferSize: 1, refCount: true }),
+    );
+    this.pendingThreads.set(id, pending);
+    return pending;
+  }
+  private readonly fetchFocus = (key: string) =>
+    this.auth.isBlueskyPrimary
+      ? this.thread(key.slice('status:'.length)).pipe(map((t) => t.post))
+      : this.api.getStatus(key.slice('status:'.length));
   // Let the store retain the conversation on failure and expose its retry state.
   private readonly fetchContext = (key: string) =>
-    this.api.getContext(key.slice('context:'.length));
+    this.auth.isBlueskyPrimary
+      ? this.thread(key.slice('context:'.length)).pipe(map((t) => t.context))
+      : this.api.getContext(key.slice('context:'.length));
   protected readonly focus = heldValue<Status>(
     computed(() => `status:${this.id()}`),
     this.fetchFocus,
     (key) => {
       const id = key.slice('status:'.length);
-      return { seed: this.store.knownStatus(id), savedPath: `/api/v1/statuses/${id}` };
+      return {
+        seed: this.store.knownStatus(id),
+        savedPath: this.auth.isBlueskyPrimary ? undefined : `/api/v1/statuses/${id}`,
+      };
     },
   );
   protected readonly context = heldValue<Context>(
     computed(() => `context:${this.id()}`),
     this.fetchContext,
-    (key) => ({ savedPath: `/api/v1/statuses/${key.slice('context:'.length)}/context` }),
+    (key) => ({
+      savedPath: this.auth.isBlueskyPrimary
+        ? undefined
+        : `/api/v1/statuses/${key.slice('context:'.length)}/context`,
+    }),
   );
   /** Copied from the address bar, the link opens on any server. */
   private readonly portableAddress = keepPortableAddress(
@@ -544,7 +616,7 @@ export class LiteThread {
       <app-lite-feed
         [key]="'profile-posts:' + a.id"
         [load]="postsOf(a.id)"
-        [savedPath]="'/api/v1/accounts/' + a.id + '/statuses'"
+        [savedPath]="auth.isBlueskyPrimary ? undefined : '/api/v1/accounts/' + a.id + '/statuses'"
         filterContext="account"
       />
     } @else if (s.failed) {
@@ -562,11 +634,15 @@ export class LiteThread {
   `,
 })
 export class LiteProfile {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   private readonly id = param('id');
   private readonly handle = param('handle');
   private readonly api = inject(Api);
   private readonly store = inject(LiteStore);
   private readonly fetch = (key: string): Observable<Account> => {
+    if (this.auth.isBlueskyPrimary)
+      return this.bluesky.profile(key.slice('profile:'.length).split(' ')[0]);
     const ref = parseAccountRoute(key.slice('profile:'.length).split(' '));
     const handle = ref?.handle;
     return ref?.id
@@ -620,7 +696,10 @@ export class LiteProfile {
   protected postsOf(accountId: string): LitePageLoader {
     let loader = this.loaders.get(accountId);
     if (!loader) {
-      loader = (maxId) => this.api.getAccountStatuses(accountId, { maxId, limit: PAGE });
+      loader = (maxId) =>
+        this.auth.isBlueskyPrimary
+          ? this.bluesky.author(accountId, maxId)
+          : this.api.getAccountStatuses(accountId, { maxId, limit: PAGE });
       this.loaders.set(accountId, loader);
     }
     return loader;
@@ -742,6 +821,8 @@ export class LiteProfile {
   `,
 })
 export class LiteSearch {
+  protected readonly auth = inject(Auth);
+  private readonly bluesky = inject(LiteBlueskyReader);
   protected readonly q = queryParam('q');
   private readonly langParam = queryParam('lang');
   protected readonly language = computed(() =>
@@ -777,6 +858,7 @@ export class LiteSearch {
     const params = new URLSearchParams(key.slice('search:'.length));
     const q = params.get('q');
     if (!q) return of({ accounts: [], hashtags: [], statuses: [] });
+    if (this.auth.isBlueskyPrimary) return this.bluesky.search(q, params.get('lang'));
     const mixed = this.api.search(q, undefined, { resolve: true, limit: 10 });
     const language = params.get('lang');
     if (!language) return mixed;

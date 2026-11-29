@@ -1344,8 +1344,9 @@
             } @else {
               <p class="muted">
                 {{ 'pages.write.noTargets.before' | transloco }}
-                <a routerLink="/settings/connections">{{ 'pages.write.connections' | transloco }}</a
-                >{{ 'pages.write.noTargets.after' | transloco }}
+                <a routerLink="/settings/connections">{{
+                  'pages.write.connections' | transloco
+                }}</a>{{ 'pages.write.noTargets.after' | transloco }}
               </p>
             }
           }
@@ -1512,19 +1513,37 @@
 }
 
 @if (tagHelperOpen()) {
-  <app-tag-helper-dialog
-    [post]="body()"
-    (useTags)="useSuggestedTags($event)"
-    (closed)="tagHelperOpen.set(false)"
-  />
+  @defer (on immediate) {
+    <app-tag-helper-dialog
+      [post]="body()"
+      (useTags)="useSuggestedTags($event)"
+      (closed)="tagHelperOpen.set(false)"
+    />
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+    <button mbButton variant="link" type="button" (click)="tagHelperOpen.set(false)">
+      {{ 'common.close' | transloco }}
+    </button>
+  }
 }
 
 @if (translateOpen()) {
-  <app-translate-dialog
-    [post]="body()"
-    (applied)="useTranslation($event)"
-    (closed)="translateOpen.set(false)"
-  />
+  @defer (on immediate) {
+    <app-translate-dialog
+      [post]="body()"
+      (applied)="useTranslation($event)"
+      (closed)="translateOpen.set(false)"
+    />
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+    <button mbButton variant="link" type="button" (click)="translateOpen.set(false)">
+      {{ 'common.close' | transloco }}
+    </button>
+  }
 }
 
 @if (shortenerConsentPrompt(); as prompt) {

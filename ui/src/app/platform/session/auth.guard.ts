@@ -45,8 +45,18 @@ export const homeGuard: CanActivateFn = () =>
 export const authGuard: CanActivateFn = (_route, state) => {
   const auth = inject(Auth);
   const router = inject(Router);
-  // Lite needs a signed-in Mastodon account; a link into it still opens what it names.
-  const twin = auth.lacksMastodonToken || auth.isAnonymous ? publicTwinOf(state.url ?? '') : null;
+  // Public Mastodon links still open in the full reader for a Bluesky-only identity.
+  const publicLink = publicTwinOf(state.url ?? '');
+  const foreignLink =
+    publicLink &&
+    /^\/(?:accounts|statuses)\/(?!bsky(?::|%3a))|^\/[^/]+\.[^/]+\/@/i.test(publicLink);
+  const twin = auth.isBlueskyPrimary
+    ? foreignLink
+      ? publicLink
+      : null
+    : auth.lacksMastodonToken || auth.isAnonymous
+      ? publicLink
+      : null;
   if (twin) {
     // Off first, or Lite would send the full-app address straight back here.
     inject(LiteMode).standDown();

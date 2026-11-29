@@ -24,6 +24,8 @@ import {
   LiteSearch,
   LiteThread,
 } from './lite-pages';
+import { BlueskySession } from '../connections/bluesky/bluesky-session';
+import { seedBskyIdentity } from '../testing/seed-storage';
 import { LitePrefs } from './lite-prefs';
 import { LiteSettings } from './lite-settings';
 import { LiteAccounts } from './lite-accounts';
@@ -300,6 +302,35 @@ describe('Lite pages', () => {
     expect(el.querySelectorAll('app-status-card')).toHaveLength(3);
     expect(el.querySelector('[role="alert"]')?.textContent).toContain(
       "Couldn't get anything newer",
+    );
+  });
+
+  it('sends the original-language search to Bluesky and leaves facet changes local', async () => {
+    const auth = TestBed.inject(Auth);
+    auth.token.set(null);
+    seedBskyIdentity({ did: 'did:plc:reader', handle: 'reader.test' });
+    TestBed.inject(BlueskySession).session.set({
+      did: 'did:plc:reader',
+      handle: 'reader.test',
+      service: 'https://bsky.social',
+      accessJwt: 'fixture',
+      refreshJwt: 'refresh',
+      connectedAt: Date.now(),
+    });
+    auth.kind.set('bluesky');
+    query.next(convertToParamMap({ q: 'aves', lang: 'es' }));
+    const f = render(LiteSearch);
+    const actors = await request((r) => r.url.endsWith('app.bsky.actor.searchActors'));
+    const posts = await request((r) => r.url.endsWith('app.bsky.feed.searchPosts'));
+    expect(actors.request.params.get('q')).toBe('aves');
+    expect(posts.request.params.get('q')).toBe('aves');
+    expect(posts.request.params.get('lang')).toBe('es');
+    actors.flush({ actors: [] });
+    posts.flush({ posts: [] });
+    query.next(convertToParamMap({ q: 'aves', lang: 'es', facet: 'es' }));
+    f.detectChanges();
+    httpMock.expectNone(
+      (r) => r.url.includes('/api/v') || r.url.endsWith('app.bsky.feed.searchPosts'),
     );
   });
 
@@ -663,10 +694,10 @@ describe('Lite pages', () => {
     expect(drafts.loadAutosave('lite-home')?.segments).toContain('For Alice only');
   });
 
-  it('The shell says Lite is Mastodon-only for other accounts', () => {
+  it('offers the account chooser for an unsupported identity', () => {
     TestBed.inject(Auth).kind.set(null);
     const f = render(LiteShell);
-    expect((f.nativeElement as HTMLElement).textContent).toContain('signed-in Mastodon account');
+    expect(f.nativeElement.querySelector('main a[href="/m/switch-account"]')).toBeTruthy();
   });
 
   it('opens Lite Settings from the gear and shares reading and media choices', async () => {

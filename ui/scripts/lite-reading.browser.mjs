@@ -4,6 +4,7 @@ import { test, expect } from '@playwright/test';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 
 const root = path.resolve(import.meta.dirname, '../dist-mockingbird/browser');
 const mime = {
@@ -358,6 +359,244 @@ test('phone profile, Inbox and private Chat work through the production entry po
     status: '@other شكراً',
     in_reply_to_id: '100',
   });
+});
+
+test('Bluesky-first phone journeys use Bluesky with no Mastodon account or requests', async ({
+  page,
+}) => {
+  const me = {
+    did: 'did:plc:aaaaaaaaaaaaaaaaaaaaaaaa',
+    handle: 'reader.bsky.test',
+    displayName: 'Lite Reader',
+  };
+  const alice = {
+    did: 'did:plc:bbbbbbbbbbbbbbbbbbbbbbbb',
+    handle: 'alice.bsky.test',
+    displayName: 'Alice',
+    description: 'Community librarian',
+  };
+  const cid = 'bafylitepost';
+  const at = '2026-11-29T12:00:00.000Z';
+  const uri = 'at://' + alice.did + '/app.bsky.feed.post/post1';
+  const makePost = (text, id = uri, author = alice) => ({
+    uri: id,
+    cid,
+    author,
+    record: { $type: 'app.bsky.feed.post', text, langs: ['es'], createdAt: at },
+    indexedAt: at,
+  });
+  const post = makePost('Aves del bosque');
+  const saved = new Map([[uri, post]]);
+  const mastodon = [],
+    searches = [],
+    timeline = [],
+    sent = [],
+    records = [];
+  const convo = {
+    id: 'private1',
+    rev: '1',
+    members: [me, alice],
+    unreadCount: 0,
+    status: 'accepted',
+  };
+  let following;
+  const require = createRequire(import.meta.url);
+  const { build } = createRequire(require.resolve('@angular/build/package.json'))('esbuild');
+  const sdk = await build({
+    stdin: {
+      contents:
+        "export {BlueskyOAuthDatabase} from './src/app/connections/bluesky/bluesky-oauth-client'; export {WebcryptoKey, buildLoopbackClientId} from '@atproto/oauth-client-browser';",
+      resolveDir: path.resolve(import.meta.dirname, '..'),
+    },
+    bundle: true,
+    write: false,
+    format: 'iife',
+    globalName: 'oauthFixture',
+    platform: 'browser',
+  });
+  await page.addScriptTag({ content: sdk.outputFiles[0].text });
+  const issuer = 'https://issuer.bsky.test';
+  await page.route(issuer + '/.well-known/oauth-authorization-server', (route) =>
+    route.fulfill({
+      json: {
+        issuer,
+        authorization_endpoint: issuer + '/authorize',
+        token_endpoint: issuer + '/token',
+        pushed_authorization_request_endpoint: issuer + '/par',
+        scopes_supported: ['atproto'],
+        token_endpoint_auth_methods_supported: ['none'],
+        response_types_supported: ['code'],
+        grant_types_supported: ['authorization_code', 'refresh_token'],
+        dpop_signing_alg_values_supported: ['ES256'],
+        code_challenge_methods_supported: ['S256'],
+      },
+    }),
+  );
+  await page.evaluate(
+    async ({ me, buildPath, issuer }) => {
+      const id = oauthFixture.buildLoopbackClientId({
+        hostname: location.hostname,
+        port: location.port,
+        pathname: buildPath + 'oauth/bluesky/callback',
+      });
+      await new oauthFixture.BlueskyOAuthDatabase(id).store('session').set(me.did, {
+        dpopKey: await oauthFixture.WebcryptoKey.generate(['ES256']),
+        authMethod: { method: 'none' },
+        tokenSet: {
+          sub: me.did,
+          iss: issuer,
+          aud: 'https://fixture.bsky.test',
+          scope: 'atproto',
+          token_type: 'DPoP',
+          access_token: 'fixture-access',
+          expires_at: new Date(Date.now() + 3600000).toISOString(),
+        },
+      });
+      localStorage.clear();
+      localStorage.setItem('mastodon_mock_account_mode', 'bluesky');
+      localStorage.setItem('mockingbird_bsky_active_identity_did', me.did);
+      localStorage.setItem(
+        'mockingbird_bsky_identity_profile',
+        JSON.stringify({
+          [me.did]: { ...me, service: 'https://bsky.social', pdsUrl: 'https://fixture.bsky.test' },
+        }),
+      );
+      localStorage.setItem(
+        'mockingbird_bsky_identity_credentials',
+        JSON.stringify({ [me.did]: { authMethod: 'oauth', connectedAt: Date.now() } }),
+      );
+    },
+    { me, buildPath, issuer },
+  );
+  page.on('request', (r) => {
+    const u = new URL(r.url());
+    if (/\/api\/v[12]\//.test(u.pathname)) mastodon.push(u.pathname);
+  });
+  await page.route('**/xrpc/**', async (route) => {
+    const req = route.request(),
+      url = new URL(req.url()),
+      method = url.pathname.split('/').at(-1),
+      q = url.searchParams;
+    let data = {};
+    switch (method) {
+      case 'app.bsky.feed.getTimeline':
+        timeline.push(q.get('cursor'));
+        data = q.has('cursor')
+          ? { feed: [{ post: makePost('Página dos', uri + '2') }] }
+          : { feed: [{ post }], cursor: 'opaque-next' };
+        break;
+      case 'app.bsky.feed.getPostThread':
+        data = { thread: { post: saved.get(q.get('uri')) ?? post, replies: [] } };
+        break;
+      case 'app.bsky.feed.getPosts':
+        data = { posts: q.getAll('uris').map((u) => saved.get(u) ?? post) };
+        break;
+      case 'app.bsky.feed.searchPosts':
+        searches.push([q.get('q'), q.get('lang')]);
+        data = { posts: [post] };
+        break;
+      case 'app.bsky.actor.searchActors':
+        data = { actors: [alice] };
+        break;
+      case 'app.bsky.actor.getProfile':
+        data = { ...(q.get('actor') === me.did ? me : alice), viewer: { following } };
+        break;
+      case 'app.bsky.feed.getAuthorFeed':
+        data = { feed: [{ post }] };
+        break;
+      case 'app.bsky.notification.listNotifications':
+        data = { notifications: [{ ...post, reason: 'mention', isRead: false }] };
+        break;
+      case 'app.bsky.actor.getPreferences':
+        data = { preferences: [] };
+        break;
+      case 'chat.bsky.convo.listConvos':
+        data = { convos: sent.length ? [convo] : [] };
+        break;
+      case 'chat.bsky.convo.getConvoForMembers':
+        data = { convo };
+        break;
+      case 'chat.bsky.convo.getConvoMembers':
+        data = { members: convo.members };
+        break;
+      case 'chat.bsky.convo.getMessages':
+        data = { messages: [...sent].reverse() };
+        break;
+      case 'chat.bsky.convo.sendMessage': {
+        const body = req.postDataJSON();
+        expect(body.convoId).toBe(convo.id);
+        expect(req.headers()['atproto-proxy']).toContain('bsky_chat');
+        const message = {
+          id: 'dm' + sent.length,
+          rev: '1',
+          sender: { did: me.did },
+          sentAt: at,
+          text: body.message.text,
+        };
+        sent.push(message);
+        data = { ...message };
+        break;
+      }
+      case 'com.atproto.repo.createRecord': {
+        const body = req.postDataJSON();
+        records.push(body);
+        const ref = 'at://' + me.did + '/' + body.collection + '/' + (body.rkey ?? 'test');
+        if (body.collection === 'app.bsky.graph.follow') following = ref;
+        if (body.collection === 'app.bsky.feed.post')
+          saved.set(ref, makePost(body.record.text, ref, me));
+        data = { uri: ref, cid };
+        break;
+      }
+    }
+    await route.fulfill({ json: data });
+  });
+  const lite = base + buildPath + 'm/';
+  await page.goto(lite + 'home');
+  await expect(page.locator('.lite-account-link')).toContainText('@reader.bsky.test');
+  await expect(page.locator('app-lite-feed')).toContainText('Aves del bosque');
+  await page.locator('app-lite-feed .more').click();
+  await expect(page.locator('app-lite-feed')).toContainText('Página dos');
+  expect(timeline).toEqual([null, 'opaque-next']);
+  await page.locator('header a[href$="/m/settings"]').click();
+  await expect(page.locator('app-lite-settings app-unfamiliar-posts')).toBeVisible();
+  await page.goBack();
+  const composer = page.locator('.lite-quick-compose');
+  await composer.locator('textarea').fill('Hello from Bluesky Lite');
+  await composer.locator('.compose-submit').click();
+  await expect
+    .poll(() =>
+      records.some(
+        (r) => r.collection === 'app.bsky.feed.post' && r.record.text === 'Hello from Bluesky Lite',
+      ),
+    )
+    .toBe(true);
+  await page.goto(lite + 'search?q=aves&lang=es');
+  await expect(page.locator('app-lite-search')).toContainText('Aves del bosque');
+  expect(searches.at(-1)).toEqual(['aves', 'es']);
+  const before = searches.length;
+  await page.locator('.lite-facet select').selectOption('es');
+  await page.locator('app-lite-search a').filter({ hasText: 'Alice' }).click();
+  await expect(page.locator('app-lite-profile')).toContainText('Community librarian');
+  await page.getByRole('button', { name: 'Follow', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Unfollow', exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.lite-facet select')).toHaveValue('es');
+  expect(searches).toHaveLength(before);
+  await page.locator('a[href$="/m/notifications"]').first().click();
+  await page.locator('app-lite-notifications').getByRole('link', { name: 'Open thread' }).click();
+  await expect(page.locator('app-lite-thread .focus')).toContainText('Aves del bosque');
+  await page.locator('a[href$="/m/conversations"]').first().click();
+  await page.getByRole('link', { name: 'New message' }).click();
+  await page.locator('app-lite-bluesky-chat form input').fill('@alice.bsky.test');
+  await page.locator('app-lite-bluesky-chat form button').click();
+  const chat = page.locator('app-lite-bluesky-messages');
+  await expect(chat).toContainText('To @alice.bsky.test');
+  await chat.locator('textarea').fill('Only in Bluesky chat');
+  await chat.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(chat.locator('article')).toContainText('Only in Bluesky chat');
+  expect(sent.map((m) => m.text)).toEqual(['Only in Bluesky chat']);
+  expect(records.some((r) => r.record.text === 'Only in Bluesky chat')).toBe(false);
+  expect(mastodon).toEqual([]);
 });
 
 test('Lite Home translates on view and keeps the original when the translator fails', async ({

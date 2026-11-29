@@ -89,7 +89,9 @@ export class DeepLinkPage implements OnInit {
       const reader =
         target[0] === '/statuses' && this.route.snapshot.queryParamMap?.get(READ_PARAM) === '1';
       // A Lite link lands in Lite, when Lite has the post (a home-server id).
-      const lite = this.route.snapshot.data['lite'] === true && LOCAL_ID.test(target[1]);
+      const lite =
+        this.route.snapshot.data['lite'] === true &&
+        (LOCAL_ID.test(target[1]) || (this.auth.isBlueskyPrimary && target[1].startsWith('bsky:')));
       // `/<server>/@<acct>/<id>/analytics` lands on that post's analytics.
       const suffix = this.route.snapshot.data['suffix'] as string | undefined;
       const full = suffix && target[0] === '/statuses' ? [...target, suffix] : target;

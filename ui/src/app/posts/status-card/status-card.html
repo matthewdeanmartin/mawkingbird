@@ -1885,7 +1885,16 @@
   }
 
   @if (showEmbed()) {
-    <app-post-embed-dialog [status]="display" (closed)="showEmbed.set(false)" />
+    @defer (on immediate) {
+      <app-post-embed-dialog [status]="display" (closed)="showEmbed.set(false)" />
+    } @loading {
+      <p role="status">{{ 'common.loading' | transloco }}</p>
+    } @error {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="showEmbed.set(false)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
   <!-- Occasional utilities, moved out of the ••• menu to keep it within its
        budget (menu-budget.ts). Nested dialogs (download, code) stack on top. -->
@@ -2005,21 +2014,39 @@
   }
 
   @if (accountListMode(); as mode) {
-    <app-account-list-dialog
-      [statusId]="display.id"
-      [status]="display"
-      [blueskyUri]="blueskyQuoteRef?.uri ?? null"
-      [mode]="mode"
-      (closed)="accountListMode.set(null)"
-    />
+    @defer (on immediate) {
+      <app-account-list-dialog
+        [statusId]="display.id"
+        [status]="display"
+        [blueskyUri]="blueskyQuoteRef?.uri ?? null"
+        [mode]="mode"
+        (closed)="accountListMode.set(null)"
+      />
+    } @loading {
+      <p role="status">{{ 'common.loading' | transloco }}</p>
+    } @error {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="accountListMode.set(null)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
 
   @if (showHistory()) {
-    <app-history-dialog
-      [statusId]="historyStatusId"
-      [server]="historyServer"
-      (closed)="showHistory.set(false)"
-    />
+    @defer (on immediate) {
+      <app-history-dialog
+        [statusId]="historyStatusId"
+        [server]="historyServer"
+        (closed)="showHistory.set(false)"
+      />
+    } @loading {
+      <p role="status">{{ 'common.loading' | transloco }}</p>
+    } @error {
+      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+      <button mbButton type="button" variant="link" (click)="showHistory.set(false)">
+        {{ 'common.close' | transloco }}
+      </button>
+    }
   }
 
   @defer (when lightboxIndex() !== null) {

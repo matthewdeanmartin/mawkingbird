@@ -61,6 +61,7 @@ export class LiteAccounts {
   );
   protected handle(choice: AccountChoice): string {
     const a = choice.account;
+    if (choice.kind === 'bluesky' && a) return a.acct;
     return a
       ? qualifiedHandle(a) || [a.acct, accountChoiceHost(choice)].filter(Boolean).join('@')
       : accountChoiceHost(choice);
@@ -79,8 +80,9 @@ export class LiteAccounts {
           this.choices().some((c) => c.key === choice.key) &&
           this.auth.switchAccount(choice)
         ) {
-          if (choice.kind !== 'mastodon') this.lite.standDown();
-          this.openHome(choice.kind === 'mastodon' ? '/m/home' : '/home');
+          const supported = choice.kind === 'mastodon' || choice.kind === 'bluesky';
+          if (!supported) this.lite.standDown();
+          this.openHome(supported ? '/m/home' : '/home');
           return;
         }
       } catch {

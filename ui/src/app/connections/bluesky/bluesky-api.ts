@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, from, Observable, of, switchMap, throwError, tap, Subject } from 'rxjs';
+import { catchError, from, map, Observable, of, switchMap, throwError, tap, Subject } from 'rxjs';
 import { IndicatorEvents } from '../../shell/indicator-events';
 import { PrivateMedia } from '../../publishing/private-media';
 import { Pseudonymity } from '../../accounts/pseudonymity';
@@ -315,6 +315,16 @@ export class BlueskyApi {
   }
 
   /** Describe one curated list. */
+  ownCurationLists(): Observable<BskyListView[]> {
+    const actor = this.session.session()?.did ?? '';
+    return this.get<{ lists: BskyListView[] }>(
+      'app.bsky.graph.getLists',
+      new HttpParams().set('actor', actor).set('limit', '100'),
+    ).pipe(
+      map((page) => page.lists.filter((list) => list.purpose === 'app.bsky.graph.defs#curatelist')),
+    );
+  }
+
   getList(uri: string): Observable<{ list: BskyListView }> {
     const params = new HttpParams().set('list', uri).set('limit', '1');
     return this.publicGet<{ list: BskyListView }>('app.bsky.graph.getList', params);

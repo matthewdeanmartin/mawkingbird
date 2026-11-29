@@ -37,6 +37,8 @@ import { LiteReadingCache } from './lite-reading-cache';
  */
 
 export interface PagedState<T> {
+  /** Last retained item of each server-cursor page and its continuation token. */
+  pageEnds?: Record<string, string | null>;
   items: T[];
   /** Cursor for the next (older) page, or undefined before the first load. */
   cursor?: string;
@@ -72,6 +74,8 @@ export interface ValueState<T> {
 
 /** One page of items plus the cursor for the page after it. */
 export interface Page<T> {
+  /** Providers with opaque cursors explicitly signal exhaustion. */
+  done?: boolean;
   items: T[];
   cursor?: string;
 }
@@ -125,7 +129,14 @@ export function mergeNewest<T>(state: PagedState<T>, page: Page<T>, now: number)
       ...emptyPaged<T>(),
       items: page.items,
       cursor: page.cursor,
-      done: page.items.length === 0,
+      ...(page.done !== undefined && page.items.length
+        ? {
+            pageEnds: {
+              [String(idOf(page.items.at(-1)))]: page.done ? null : (page.cursor ?? null),
+            },
+          }
+        : {}),
+      done: page.done ?? page.items.length === 0,
       loadedAt: now,
       anchorId: state.anchorId,
     };
@@ -282,7 +293,7 @@ export class LiteStore {
     const current = state();
     if (current.loading || current.refreshing) return;
     state.update((s) => ({ ...s, loading: true, failed: false }));
-    this.track(loader(current.items.length ? current.cursor : undefined)).subscribe({
+    this.track(loader(current.cursor)).subscribe({
       next: (page) => {
         if (!this.isCurrent(state)) return;
         this.remember(page.items);
@@ -292,8 +303,16 @@ export class LiteStore {
           return {
             ...s,
             items: [...s.items, ...fresh],
-            cursor: page.cursor ?? s.cursor,
-            done: fresh.length === 0,
+            cursor: page.done === undefined ? (page.cursor ?? s.cursor) : page.cursor,
+            ...(page.done !== undefined && fresh.length
+              ? {
+                  pageEnds: {
+                    ...s.pageEnds,
+                    [String(idOf(fresh.at(-1)))]: page.done ? null : (page.cursor ?? null),
+                  },
+                }
+              : {}),
+            done: page.done ?? fresh.length === 0,
             loading: false,
             loadedAt: s.loadedAt ?? Date.now(),
           };

@@ -18,7 +18,7 @@ import { Auth } from '../../platform/session/auth';
 import { SearchServer } from '../../platform/http/search-server';
 import { Status } from '../../platform/api/models';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
-import { adaptPost } from '../../connections/bluesky/bluesky-adapter';
+import { flattenReplies, adaptPost } from '../../connections/bluesky/bluesky-adapter';
 import { BskyThreadNode } from '../../connections/bluesky/bluesky-types';
 import { BlueskyModerationState } from '../../connections/bluesky/bluesky-moderation-state';
 import { sortThreadReplies } from '../../connections/bluesky/bluesky-reading-prefs';
@@ -707,20 +707,6 @@ export class ThreadLoader {
       }),
     );
   }
-}
-
-/** Bluesky replies arrive as a tree; the reading surfaces want them flat. */
-function flattenReplies(nodes: BskyThreadNode[]): Status[] {
-  const out: Status[] = [];
-  for (const node of nodes) {
-    if (node.post) {
-      out.push(adaptPost(node.post));
-    }
-    if (node.replies?.length) {
-      out.push(...flattenReplies(node.replies));
-    }
-  }
-  return out;
 }
 
 /**

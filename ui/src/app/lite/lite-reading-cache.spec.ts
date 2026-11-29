@@ -3,7 +3,12 @@ import { of } from 'rxjs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryReadCacheStore, READ_CACHE_STORE, ReadCache } from '../platform/offline/read-cache';
 import { accountScopeSuffix } from '../platform/session/account-scope';
-import { LiteReadingCache, MAX_READING_POSTS, readingKey } from './lite-reading-cache';
+import {
+  LiteReadingCache,
+  MAX_READING_POSTS,
+  readingWindow,
+  readingKey,
+} from './lite-reading-cache';
 import { LiteStore } from './lite-store';
 
 describe('Lite reading recovery', () => {
@@ -69,6 +74,21 @@ describe('Lite reading recovery', () => {
     expect(saved?.items.some((item) => item.id === '300')).toBe(true);
     expect(saved?.cursor).toBe(saved?.items.at(-1)?.id);
     expect(saved?.done).toBe(false);
+  });
+
+  it('resumes an offline Bluesky window with the opaque cursor for its last complete page', async () => {
+    const store = start();
+    const items = Array.from({ length: 260 }, (_, index) => ({ id: 'post-' + index }));
+    const boundaries = Object.fromEntries(
+      items.filter((_, index) => index % 20 === 19).map(({ id }) => [id, 'after:' + id]),
+    );
+    const state = store.pagedState('home', () => of({ items, cursor: 'end' }));
+    await vi.waitFor(() => expect(state().items).toHaveLength(260));
+    const saved = readingWindow({ ...state(), anchorId: 'post-117', pageEnds: boundaries });
+    expect(saved.items).toContainEqual({ id: 'post-117' });
+    expect(saved.items.at(-1)?.id).toBe('post-199');
+    expect(saved.cursor).toBe('after:post-199');
+    expect(saved.done).toBe(false);
   });
 
   it('keeps snapshots scoped and removes them with the existing sign-out cleanup', async () => {

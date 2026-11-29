@@ -1073,19 +1073,37 @@
 </div>
 
 @if (tagHelperOpen()) {
-  <app-tag-helper-dialog
-    [post]="text()"
-    (useTags)="useSuggestedTags($event)"
-    (closed)="tagHelperOpen.set(false)"
-  />
+  @defer (on immediate) {
+    <app-tag-helper-dialog
+      [post]="text()"
+      (useTags)="useSuggestedTags($event)"
+      (closed)="tagHelperOpen.set(false)"
+    />
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+    <button mbButton variant="link" type="button" (click)="tagHelperOpen.set(false)">
+      {{ 'common.close' | transloco }}
+    </button>
+  }
 }
 
 @if (translateOpen()) {
-  <app-translate-dialog
-    [post]="text()"
-    (applied)="useTranslation($event)"
-    (closed)="translateOpen.set(false)"
-  />
+  @defer (on immediate) {
+    <app-translate-dialog
+      [post]="text()"
+      (applied)="useTranslation($event)"
+      (closed)="translateOpen.set(false)"
+    />
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+    <button mbButton variant="link" type="button" (click)="translateOpen.set(false)">
+      {{ 'common.close' | transloco }}
+    </button>
+  }
 }
 
 @if (shortenerConsentPrompt(); as prompt) {

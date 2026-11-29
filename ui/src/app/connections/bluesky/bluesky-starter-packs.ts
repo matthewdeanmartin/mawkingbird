@@ -131,14 +131,7 @@ export class BlueskyStarterPacks {
 
   /** The signed-in account's own lists, as sources for a new pack. */
   async ownLists(): Promise<BskyListView[]> {
-    const did = this.session.session()?.did ?? '';
-    const { lists } = await firstValueFrom(
-      this.api.get<{ lists: BskyListView[] }>(
-        'app.bsky.graph.getLists',
-        new HttpParams().set('actor', did).set('limit', '100'),
-      ),
-    );
-    return lists.filter((list) => list.purpose === 'app.bsky.graph.defs#curatelist');
+    return firstValueFrom(this.api.ownCurationLists());
   }
 
   /** Members of one of the account's lists. */

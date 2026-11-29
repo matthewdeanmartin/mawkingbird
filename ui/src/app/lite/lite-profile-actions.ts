@@ -1,6 +1,8 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
+import { BlueskyGraph } from '../connections/bluesky/bluesky-graph';
+import { map } from 'rxjs';
 import { FollowState } from '../accounts/follow-state';
 import { PrivateFollows } from '../accounts/private-follows';
 import { Pseudonymity } from '../accounts/pseudonymity';
@@ -23,7 +25,7 @@ type Action = 'follow' | 'mute' | 'block';
   imports: [MbButton, TranslocoPipe],
   template: `
     @if (other()) {
-      @if (privateFollows.current()) {
+      @if (!auth.isBlueskyPrimary && privateFollows.current()) {
         <button
           mbButton
           variant="link"
@@ -65,7 +67,7 @@ type Action = 'follow' | 'mute' | 'block';
             }}
           </button>
         }
-        @if (moderation.route(target()) === 'mastodon') {
+        @if (moderation.route(target())) {
           <button mbButton variant="link" [disabled]="busy()" (click)="request('mute')">
             {{
               (r.muting ? 'pages.profile.moderation.unmute' : 'pages.profile.misskey.mute')
@@ -114,7 +116,8 @@ type Action = 'follow' | 'mute' | 'block';
 export class LiteProfileActions {
   readonly account = input.required<Account>();
   private readonly identity = inject(LiteIdentity);
-  private readonly auth = inject(Auth);
+  protected readonly auth = inject(Auth);
+  private readonly graph = inject(BlueskyGraph);
   private readonly api = inject(Api);
   private readonly follows = inject(FollowState);
   protected readonly moderation = inject(AuthorModeration);
@@ -146,7 +149,10 @@ export class LiteProfileActions {
       const id = this.account().id;
       this.readyId.set('');
       this.loadFailed.set(false);
-      const sub = this.api.relationships([id]).subscribe({
+      const relationships = this.auth.isBlueskyPrimary
+        ? this.graph.relationship(id.replace(/^bsky:/, '')).pipe(map((r) => [r]))
+        : this.api.relationships([id]);
+      const sub = relationships.subscribe({
         next: (rows) => {
           const row = rows.find((r) => r.id === id);
           if (row) {
@@ -206,7 +212,11 @@ export class LiteProfileActions {
         );
         this.follows.write([{ ...r, muting: !r.muting }]);
       } else if (r.blocking) {
-        const updated = await firstValueFrom(this.api.unblockAccount(r.id));
+        const updated = await firstValueFrom(
+          this.auth.isBlueskyPrimary
+            ? this.graph.unblock(r.id.replace(/^bsky:/, ''))
+            : this.api.unblockAccount(r.id),
+        );
         this.local.clear(target.account);
         this.follows.write([updated]);
       } else {

@@ -34,6 +34,10 @@ export function liteUrlFor(url: string): string | null {
   const seg = path.split('/').filter(Boolean);
   const [first, second, third] = seg;
   switch (first) {
+    case 'bsky':
+      return second === 'profile' && (seg.length === 3 || (seg.length === 5 && seg[3] === 'post'))
+        ? '/m' + path + q
+        : null;
     case 'switch-account':
       return seg.length === 1 ? '/m/switch-account' : null;
     case 'home':
@@ -54,7 +58,7 @@ export function liteUrlFor(url: string): string | null {
     case 'bookmarks':
       return seg.length === 1 ? '/m/bookmarks' : null;
     case 'conversations':
-      return seg.length === 1 ? '/m/conversations' : null;
+      return seg.length === 1 ? `/m/conversations${q}` : null;
     case 'tags':
       return seg.length === 2 ? `/m/tags/${second}` : null;
     case 'radio':
@@ -108,6 +112,7 @@ export function publicTwinOf(liteUrl: string): string | null {
   const full = fullUrlFor(liteUrl);
   const path = splitQuery(full)[0];
   return /^\/(statuses|accounts|tags)\/[^/]+/.test(path) ||
+    path.startsWith('/bsky/profile/') ||
     path === '/search' ||
     /^\/[^/]+\.[^/]+\/@[^/]+\/[^/]+$/.test(path)
     ? full

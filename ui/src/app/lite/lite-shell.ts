@@ -140,10 +140,12 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
         <app-lite-bar />
       }
       <main class="lite-main" id="main" tabindex="-1">
-        @if (mastodon() || switchLink.isActive) {
+        @if (supported() || switchLink.isActive) {
           <router-outlet />
         } @else {
-          <p class="muted lite-intro">{{ 'lite.mastodonOnly' | transloco }}</p>
+          <p class="lite-intro">
+            <a routerLink="/m/switch-account">{{ 'accountPicker.title' | transloco }}</a>
+          </p>
         }
       </main>
     </div>
@@ -294,11 +296,15 @@ export class LiteShell {
   private readonly router = inject(Router);
   private readonly auth = inject(Auth);
   private readonly openedAs = this.auth.identityKey();
-  protected readonly mastodon = computed(() => this.auth.kind() === 'mastodon');
+  protected readonly supported = computed(
+    () => this.auth.kind() === 'mastodon' || this.auth.isBlueskyPrimary,
+  );
   private readonly identity = inject(LiteIdentity);
   protected readonly handle = computed(() => {
     const account = this.identity.account();
-    return !this.share.enabled() && account ? '@' + (qualifiedHandle(account) || account.acct) : '';
+    return !this.share.enabled() && account
+      ? '@' + (this.auth.isBlueskyPrimary ? account.acct : qualifiedHandle(account) || account.acct)
+      : '';
   });
   protected restored(event: PageTransitionEvent): void {
     // Browser Back may restore an entire earlier document, including its old account signals.

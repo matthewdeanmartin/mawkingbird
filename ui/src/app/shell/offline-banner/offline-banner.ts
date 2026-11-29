@@ -205,7 +205,7 @@ export class OfflineBanner {
     () =>
       !this.lite.on() &&
       !this.lite.offerDismissed() &&
-      this.auth.kind() === 'mastodon' &&
+      (this.auth.kind() === 'mastodon' || this.auth.isBlueskyPrimary) &&
       this.meter.bad() &&
       sustainedBad(this.meter.historySnapshot(), Date.now()),
   );
