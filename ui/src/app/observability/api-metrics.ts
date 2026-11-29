@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, linkedSignal, signal } from '@angular/core';
 import { Server } from '../platform/http/server';
-import { documentedTemplate } from './api-docs';
+import { documentedTemplate } from './api-paths';
 import {
   BUCKET_COUNT,
   addSample,

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { endpointDoc } from './api-docs';
 import { normalizeEndpoint } from './api-metrics';
+import { DOC_ROWS } from './api-docs.generated';
+import { API_PATHS } from './api-paths.generated';
 
 /** What the page actually does: record a real URL, then look up its docs. */
 function docFor(method: string, url: string) {
@@ -8,6 +10,9 @@ function docFor(method: string, url: string) {
 }
 
 describe('endpointDoc', () => {
+  it('keeps the startup path catalogue in sync with the lazy documentation', () => {
+    expect(API_PATHS).toEqual([...new Set(DOC_ROWS.map((row) => row[1]))]);
+  });
   it('links a real request URL to its exact documentation anchor', () => {
     expect(docFor('PATCH', '/api/v1/accounts/update_credentials')?.url).toBe(
       'https://docs.joinmastodon.org/methods/accounts/#update_credentials',
