@@ -71,59 +71,45 @@
 }
 
 .write-tools {
+  margin: 0 12px;
+  padding-block: 4px;
+}
+
+mb-toolbar [aria-hidden='true'] {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Flat, divided actions use the shared toolbar's focus and toggle treatment. */
+mb-toolbar [mbToolbarButton] + [mbToolbarButton] {
+  border-inline-start: 1px solid var(--border);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.write-settings,
+.write-scheduling {
   display: flex;
   align-items: center;
-  gap: 6px;
   flex-wrap: wrap;
-  padding: 0 12px 10px;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
 }
 
-.write-tool {
-  min-width: 34px;
-  min-height: 32px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  padding: 4px 7px;
-}
-
-.write-tool:hover:not(:disabled),
-.write-tool.on {
-  background: var(--hover);
-  border-color: var(--accent);
-}
-
-.write-tool:disabled,
-.write-tool.disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+.write-settings {
+  margin-top: 4px;
 }
 
 .write-language {
   max-width: 180px;
-}
-
-.write-emoji-anchor {
-  position: relative;
+  min-height: 32px;
+  margin-inline-start: auto;
 }
 
 .write-emoji-popover {
-  position: absolute;
-  z-index: 20;
-  left: 0;
-  top: calc(100% + 6px);
-  width: min(360px, 80vw);
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--col-bg);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  margin: 4px 12px 10px;
+  max-width: calc(100% - 24px);
 }
 
 .write-media,
@@ -182,7 +168,8 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 0 12px 12px;
+  padding: 8px 12px 12px;
+  justify-content: space-between;
 }
 
 .bar-gap {
@@ -206,6 +193,10 @@
 }
 
 .segments-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
   font-size: 12px;
   margin-bottom: 8px;
 }
@@ -247,42 +238,20 @@
   overflow-wrap: anywhere;
 }
 
-/* Visibility picker: a <select> in the cramped composer, every choice here. */
-.write-visibility,
 .write-schedule {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
-}
-
-.write-visibility {
-  gap: 2px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 2px;
-}
-
-/* Differs from .write-tool only in shape: a word, not a square icon. */
-.write-visibility-option {
   min-width: 0;
-  min-height: 28px;
-  border-color: transparent;
-  border-radius: 6px;
-  font-size: 0.85em;
-  padding: 2px 8px;
-  text-transform: capitalize;
 }
 
-.write-visibility-option:hover:not(:disabled),
-.write-visibility-option.active {
-  background: var(--hover);
+.write-schedule input {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
 }
 
-.write-visibility-option.active {
-  border-color: var(--accent);
-}
-
-.write-visibility-locked,
 .link-note-setup {
   white-space: nowrap;
 }
@@ -301,7 +270,6 @@
 }
 
 /* Writing feedback in the editor. Findings reuse the wizard's .finding rules. */
-.write-findings,
 .write-proofread-consent {
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -309,7 +277,8 @@
 }
 
 .write-findings {
-  margin: 10px 12px 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
 }
 
 .write-finding-list {
@@ -325,7 +294,7 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 .write-proofread-consent {

@@ -265,7 +265,7 @@
                 >
               }
               @if (current.localId) {
-                <button class="btn btn-outline btn-sm" type="button" (click)="openVersions()">
+                <button mbButton variant="compact" type="button" (click)="openVersions()">
                   {{ 'pages.write.versions.button' | transloco }}
                 </button>
               }
@@ -488,112 +488,97 @@
             </div>
           }
 
-          <div class="write-tools" [aria-label]="'pages.write.aria.writingTools' | transloco">
-            <label
-              class="write-tool"
-              [class.disabled]="pollOpen()"
-              [title]="'pages.write.title.attachMediaHint' | transloco"
-            >
-              📎
-              <span class="sr-only">{{ 'pages.write.attachMedia' | transloco }}</span>
-              <input
-                type="file"
-                multiple
-                hidden
-                accept="image/*,video/*,audio/*"
-                [disabled]="pollOpen()"
-                (change)="onFilesSelected($event)"
-              />
-            </label>
+          <mb-toolbar
+            class="write-tools"
+            embedded
+            [label]="'pages.write.aria.writingTools' | transloco"
+          >
+            <input
+              #mediaInput
+              type="file"
+              multiple
+              hidden
+              accept="image/*,video/*,audio/*"
+              [disabled]="pollOpen()"
+              (change)="onFilesSelected($event)"
+            />
             <button
-              class="write-tool"
+              mbToolbarButton
               type="button"
-              [class.on]="pollOpen()"
+              [disabled]="pollOpen()"
+              (click)="mediaInput.click()"
+              [title]="'pages.write.title.attachMediaHint' | transloco"
+              [aria-label]="'pages.write.attachMedia' | transloco"
+            >
+              <span aria-hidden="true">📎</span> {{ 'pages.write.attachMedia' | transloco }}
+            </button>
+            <button
+              mbToolbarButton
+              type="button"
+              [pressed]="pollOpen()"
               [disabled]="media().length > 0"
               (click)="togglePoll()"
               [aria-label]="'pages.write.addPoll' | transloco"
               [title]="'pages.write.addPoll' | transloco"
             >
-              📊
+              <span aria-hidden="true">▥</span> {{ 'pages.write.aria.poll' | transloco }}
             </button>
             <button
-              class="write-tool"
-              type="button"
-              [class.on]="cwOpen()"
-              (click)="toggleCw()"
-              [title]="'pages.write.contentWarning' | transloco"
-            >
-              {{ 'pages.write.cwShort' | transloco }}
-            </button>
-            <button
-              class="write-tool"
-              type="button"
-              [class.on]="sensitive()"
-              [disabled]="!media().length"
-              (click)="toggleSensitive()"
-              [aria-label]="'pages.write.markSensitive' | transloco"
-              [title]="'pages.write.markSensitive' | transloco"
-            >
-              ⚠️
-            </button>
-            <button
-              class="write-tool"
+              mbToolbarButton
               type="button"
               [disabled]="pollOpen()"
               (click)="codeImageOpen.set(true)"
               [aria-label]="'pages.write.codeImage' | transloco"
               [title]="'pages.write.codeImage' | transloco"
             >
-              &lt;/&gt;
+              <span aria-hidden="true">&lt;/&gt;</span> {{ 'codeImage.title' | transloco }}
             </button>
-            <span class="write-emoji-anchor">
-              <button
-                class="write-tool"
-                type="button"
-                [class.on]="emojiOpen()"
-                (click)="toggleEmoji()"
-                [aria-label]="'pages.write.insertEmoji' | transloco"
-                [title]="'pages.write.insertEmoji' | transloco"
-              >
-                🙂
-              </button>
-              @if (emojiOpen()) {
-                <div class="write-emoji-popover">
-                  <app-emoji-picker (picked)="insertEmoji($event)" />
-                </div>
-              }
-            </span>
-            @if (canUseAi()) {
-              <button
-                class="write-tool"
-                type="button"
-                (click)="tagHelperOpen.set(true)"
-                [aria-label]="'pages.write.suggestHashtags' | transloco"
-                [title]="'pages.write.suggestHashtags' | transloco"
-              >
-                🤖#️⃣
-              </button>
-              <button
-                class="write-tool"
-                type="button"
-                (click)="translateOpen.set(true)"
-                [aria-label]="'pages.write.translateWriting' | transloco"
-                [title]="'pages.write.translateWriting' | transloco"
-              >
-                🤖🌐
-              </button>
-            }
-            <span class="bar-gap"></span>
-            <!-- The compact composer squeezes this into a <select>. Here there
-                 is room to show every choice and what it costs, which is the
-                 whole reason the writing page exists. -->
-            <button type="button" mbButton variant="outline" (click)="permissionsOpen.set(true)">
-              {{ 'permissions.title' | transloco }}
+            <button
+              mbToolbarButton
+              type="button"
+              [pressed]="emojiOpen()"
+              (click)="toggleEmoji()"
+              [aria-label]="'pages.write.insertEmoji' | transloco"
+              [title]="'pages.write.insertEmoji' | transloco"
+            >
+              <span aria-hidden="true">☺</span> {{ 'pages.write.insertEmoji' | transloco }}
             </button>
+          </mb-toolbar>
+          @if (emojiOpen()) {
+            <div class="write-emoji-popover">
+              <app-emoji-picker (picked)="insertEmoji($event)" />
+            </div>
+          }
+          <div class="write-settings">
+            <mb-toolbar embedded [label]="'permissions.title' | transloco">
+              <button
+                mbToolbarButton
+                type="button"
+                [pressed]="cwOpen()"
+                (click)="toggleCw()"
+                [title]="'pages.write.contentWarning' | transloco"
+              >
+                {{ 'pages.write.contentWarning' | transloco }}
+              </button>
+              <button
+                mbToolbarButton
+                type="button"
+                [pressed]="sensitive()"
+                [disabled]="!media().length"
+                (click)="toggleSensitive()"
+                [aria-label]="'pages.write.markSensitive' | transloco"
+                [title]="'pages.write.markSensitive' | transloco"
+              >
+                <span aria-hidden="true">⚠</span> {{ 'pages.collection.sensitive' | transloco }}
+              </button>
+
+              <button type="button" mbToolbarButton (click)="permissionsOpen.set(true)">
+                {{ 'permissions.title' | transloco }}
+              </button>
+            </mb-toolbar>
             @if (visibilityLockReason(); as reason) {
               <span class="write-visibility-locked muted small">🔒 {{ reason | transloco }}</span>
             }
-            <span class="bar-gap"></span>
             <select
               class="write-language"
               [ngModel]="postLanguage()"
@@ -672,7 +657,9 @@
             hashtag and translation helpers were already in the toolbar; this
             is the same idea for feedback.
           -->
-          @if (qualityFindings().length || aiFindings().length || proofreadingRequest()) {
+          @if (
+            qualityFindings().length || aiFindings().length || proofreadingRequest() || canUseAi()
+          ) {
             <section
               class="write-findings"
               [aria-label]="'pages.write.aria.writingFeedback' | transloco"
@@ -706,22 +693,48 @@
                 <p class="muted small">{{ 'pages.write.advisoryOnly' | transloco }}</p>
               }
 
-              @if (proofreadingRequest(); as request) {
-                <div class="write-proofread">
-                  <button
-                    class="btn btn-outline btn-sm"
-                    type="button"
-                    [disabled]="aiProofreading() || !hasContent()"
-                    (click)="toggleProofreadConsent()"
-                  >
-                    @if (aiProofreading()) {
-                      {{ 'pages.write.askingOpenRouter' | transloco }}
-                    } @else if (aiProofreadComplete()) {
-                      {{ 'pages.write.proofreadAgain' | transloco }}
-                    } @else {
-                      {{ 'pages.write.proofreadWithAi' | transloco }}
-                    }
-                  </button>
+              <div class="write-proofread">
+                <mb-toolbar embedded [label]="'pages.write.aria.writingFeedback' | transloco">
+                  @if (proofreadingRequest()) {
+                    <button
+                      mbToolbarButton
+                      type="button"
+                      [disabled]="aiProofreading() || !hasContent()"
+                      (click)="toggleProofreadConsent()"
+                    >
+                      @if (aiProofreading()) {
+                        {{ 'pages.write.askingOpenRouter' | transloco }}
+                      } @else if (aiProofreadComplete()) {
+                        {{ 'pages.write.proofreadAgain' | transloco }}
+                      } @else {
+                        {{ 'pages.write.proofreadWithAi' | transloco }}
+                      }
+                    </button>
+                  }
+                  @if (canUseAi()) {
+                    <button
+                      mbToolbarButton
+                      type="button"
+                      (click)="tagHelperOpen.set(true)"
+                      [aria-label]="'pages.write.suggestHashtags' | transloco"
+                      [title]="'pages.write.suggestHashtags' | transloco"
+                    >
+                      <span aria-hidden="true">#</span>
+                      {{ 'pages.write.suggestHashtags' | transloco }}
+                    </button>
+                    <button
+                      mbToolbarButton
+                      type="button"
+                      (click)="translateOpen.set(true)"
+                      [aria-label]="'pages.write.translateWriting' | transloco"
+                      [title]="'pages.write.translateWriting' | transloco"
+                    >
+                      <span aria-hidden="true">◎</span>
+                      {{ 'pages.write.translateWriting' | transloco }}
+                    </button>
+                  }
+                </mb-toolbar>
+                @if (proofreadingRequest(); as request) {
                   <span class="muted small">
                     {{ 'pages.write.sendsTextTo' | transloco: { connector: request.connector } }}
                   </span>
@@ -756,8 +769,8 @@
                       </button>
                     </div>
                   }
-                </div>
-              }
+                }
+              </div>
 
               @if (aiProofreading()) {
                 <p class="muted small" role="status">
@@ -776,26 +789,7 @@
             </section>
           }
 
-          <div class="editor-bar">
-            <button
-              #zenButton
-              class="btn btn-outline btn-sm"
-              type="button"
-              (click)="enterZen()"
-              [aria-label]="'pages.write.aria.enterZen' | transloco"
-            >
-              {{ 'pages.write.zenModeButton' | transloco }}
-            </button>
-            @if (splitMode() === 'demand') {
-              <button class="btn btn-outline btn-sm" type="button" (click)="splitHere()">
-                {{ 'pages.write.splitHere' | transloco }}
-              </button>
-            }
-            <span class="bar-gap"></span>
-            <!-- Scheduling, without walking the wizard to reach it. The same
-                 signal the wizard's "when" step writes, so setting a time here
-                 and publishing are the same act. Mastodon holds the post
-                 server-side; nothing depends on this browser staying open. -->
+          <div class="write-scheduling">
             <label class="write-schedule">
               <span class="muted small">{{ 'pages.write.publishAt' | transloco }}</span>
               <input
@@ -806,25 +800,16 @@
                 [attr.aria-label]="'Schedule this ' + words().post"
               />
             </label>
-            <button
-              mbButton
-              variant="outline"
-              size="small"
-              type="button"
-              (click)="setWizardScheduleAt('')"
-              [attr.aria-pressed]="!wizardScheduleAt()"
-            >
-              {{ 'pages.write.now' | transloco }}
-            </button>
-            @if (canPark()) {
+            @if (wizardScheduleAt()) {
               <button
-                class="btn btn-outline btn-sm"
+                mbButton
+                variant="compact"
+                size="small"
                 type="button"
-                [title]="'pages.write.park.title' | transloco"
-                [attr.aria-pressed]="isParking()"
-                (click)="parkOnServer()"
+                (click)="setWizardScheduleAt('')"
+                [attr.aria-pressed]="!wizardScheduleAt()"
               >
-                {{ 'pages.write.park.button' | transloco }}
+                {{ 'pages.write.now' | transloco }}
               </button>
             }
             @if (wizardScheduleAt() && !canScheduleSelectedTarget()) {
@@ -832,16 +817,42 @@
                 {{ 'pages.write.scheduleSingleTarget' | transloco: { post: words().post } }}
               </span>
             }
+          </div>
+          <div class="editor-bar">
+            <mb-toolbar embedded [label]="'pages.write.aria.editor' | transloco">
+              <button
+                #zenButton
+                mbToolbarButton
+                type="button"
+                (click)="enterZen()"
+                [aria-label]="'pages.write.aria.enterZen' | transloco"
+              >
+                {{ 'pages.write.zenModeButton' | transloco }}
+              </button>
+              @if (splitMode() === 'demand') {
+                <button mbToolbarButton type="button" (click)="splitHere()">
+                  {{ 'pages.write.splitHere' | transloco }}
+                </button>
+              }
+              @if (canPark()) {
+                <button
+                  mbToolbarButton
+                  type="button"
+                  [title]="'pages.write.park.title' | transloco"
+                  [pressed]="isParking()"
+                  (click)="parkOnServer()"
+                >
+                  {{ 'pages.write.park.button' | transloco }}
+                </button>
+              }
+              <button mbToolbarButton type="button" [disabled]="!hasContent()" (click)="save()">
+                {{ 'pages.write.saveDraft' | transloco }}
+              </button>
+            </mb-toolbar>
             <button
-              class="btn btn-outline btn-sm"
-              type="button"
-              [disabled]="!hasContent()"
-              (click)="save()"
-            >
-              {{ 'pages.write.saveDraft' | transloco }}
-            </button>
-            <button
-              class="btn btn-sm"
+              mbButton
+              shape="rounded"
+              size="small"
               type="button"
               [disabled]="!hasContent() || uploading()"
               (click)="publish()"
@@ -889,7 +900,8 @@
                      rendered shows what a reader gets. Both are useful, and
                      which one you want depends on what you are checking. -->
                 <button
-                  class="btn btn-outline btn-sm"
+                  mbButton
+                  variant="compact"
                   type="button"
                   [attr.aria-pressed]="renderedPreview()"
                   (click)="renderedPreview.set(!renderedPreview())"
