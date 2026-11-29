@@ -2654,6 +2654,7 @@
     "search.webDropped.note.other": "{{engine}} tidak bisa menyaring berdasarkan {{criteria}}, jadi kriteria tersebut tidak digunakan.",
     "search.webDropped.repliesOnly": "hanya balasan",
     "search.webDropped.sensitiveOnly": "hanya postingan sensitif",
+    "search.writtenIn": "Ditulis dalam bahasa",
     "tag.addToBundle": "Tambahkan ke bundel",
     "tag.createAndAdd": "Buat &amp; tambahkan",
     "tag.feature": "Fitur",

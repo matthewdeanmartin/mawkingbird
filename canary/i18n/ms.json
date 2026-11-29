@@ -3335,6 +3335,7 @@
     "search.webDropped.note.other": "{{engine}} tidak boleh menapis mengikut {{criteria}}, jadi penapis tersebut tidak dihantar.",
     "search.webDropped.repliesOnly": "balasan sahaja",
     "search.webDropped.sensitiveOnly": "hantaran sensitif sahaja",
+    "search.writtenIn": "Bahasa hantaran",
     "tag.follow": "Ikuti",
     "tag.following": "Diikuti",
     "tag.loading": "Sedang memuatkan…",

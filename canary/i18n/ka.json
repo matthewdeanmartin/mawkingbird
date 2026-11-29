@@ -2117,6 +2117,7 @@
     "search.webDropped.note.other": "{{engine}} ვერ ფილტრავს ამ პირობებით: {{criteria}}. ამიტომ ისინი გამოტოვებულია.",
     "search.webDropped.repliesOnly": "მხოლოდ პასუხები",
     "search.webDropped.sensitiveOnly": "მხოლოდ მგრძნობიარე პოსტები",
+    "search.writtenIn": "პოსტის ენა",
     "tag.addToBundle": "ნაკრებში დამატება",
     "tag.createAndAdd": "შექმნა და დამატება",
     "tag.feature": "გამორჩევა",

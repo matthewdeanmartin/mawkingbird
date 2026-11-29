@@ -2142,6 +2142,7 @@
     "search.webDropped.note.other": "{{engine}} nu poate filtra după {{criteria}}, așa că filtrele au fost omise.",
     "search.webDropped.repliesOnly": "doar răspunsuri",
     "search.webDropped.sensitiveOnly": "doar postări sensibile",
+    "search.writtenIn": "Limba postării",
     "tag.follow": "Urmărește",
     "tag.loading": "Se încarcă…",
     "tag.loadMore": "Încarcă mai multe",

@@ -2124,6 +2124,7 @@
     "search.webDropped.note.other": "{{engine}} nevar filtrēt pēc kritērijiem “{{criteria}}”, tāpēc tos izlaida.",
     "search.webDropped.repliesOnly": "tikai atbildes",
     "search.webDropped.sensitiveOnly": "tikai sensitīvi ieraksti",
+    "search.writtenIn": "Ieraksta valoda",
     "tag.loading": "Ielādē…",
     "tag.loadMore": "Ielādēt vairāk",
     "tag.retry": "Mēģināt vēlreiz",

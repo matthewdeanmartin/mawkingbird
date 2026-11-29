@@ -2389,6 +2389,7 @@
     "search.webDropped.note.other": "{{engine}} kan inte filtrera på {{criteria}}, så filtren utelämnades.",
     "search.webDropped.repliesOnly": "bara svar",
     "search.webDropped.sensitiveOnly": "bara känsliga inlägg",
+    "search.writtenIn": "Skrivet på",
     "tag.addToBundle": "Lägg till i bunt",
     "tag.createAndAdd": "Skapa &amp; lägg till",
     "tag.feature": "Framhäv",

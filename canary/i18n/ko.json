@@ -3862,6 +3862,7 @@
     "search.webDropped.note.other": "{{engine}}에서는 {{criteria}} 기준을 적용할 수 없어 제외했습니다.",
     "search.webDropped.repliesOnly": "답글만",
     "search.webDropped.sensitiveOnly": "민감한 게시물만",
+    "search.writtenIn": "작성 언어",
     "tag.addToBundle": "번들에 추가",
     "tag.createAndAdd": "만들기 &amp; 추가",
     "tag.feature": "추천",

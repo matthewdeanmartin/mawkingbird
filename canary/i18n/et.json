@@ -2075,6 +2075,7 @@
     "search.webDropped.note.other": "{{engine}} ei saa kasutada filtreid {{criteria}}, seega jäeti need välja.",
     "search.webDropped.repliesOnly": "ainult vastused",
     "search.webDropped.sensitiveOnly": "ainult tundlikud postitused",
+    "search.writtenIn": "Postituse keel",
     "tag.follow": "Jälgi",
     "tag.loading": "Laadimine…",
     "tag.loadMore": "Laadi veel",

@@ -3712,6 +3712,7 @@
     "search.webDropped.note.other": "{{engine}} аз рӯи {{criteria}} полоида наметавонад. Ин меъёрҳо хориҷ шуданд.",
     "search.webDropped.repliesOnly": "танҳо ҷавобҳо",
     "search.webDropped.sensitiveOnly": "танҳо навиштаҳои ҳассос",
+    "search.writtenIn": "Забони навишта",
     "tag.addToBundle": "Ба баста илова кунед",
     "tag.createAndAdd": "Сохтан ва илова кардан",
     "tag.feature": "Барҷаста кунед",

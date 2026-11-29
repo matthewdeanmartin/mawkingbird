@@ -3005,6 +3005,7 @@
     "search.webDropped.note.other": "{{engine}} не может фильтровать по условиям «{{criteria}}», поэтому они пропущены.",
     "search.webDropped.repliesOnly": "только ответы",
     "search.webDropped.sensitiveOnly": "только деликатные посты",
+    "search.writtenIn": "Язык публикации",
     "tag.addToBundle": "Добавить в набор",
     "tag.createAndAdd": "Создать &amp; добавить",
     "tag.feature": "Рекомендовать",

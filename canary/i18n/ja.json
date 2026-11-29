@@ -3237,6 +3237,7 @@
     "search.webDropped.note.other": "{{engine}}では{{criteria}}で絞り込めないため、これらの条件を除外しました。",
     "search.webDropped.repliesOnly": "返信のみ",
     "search.webDropped.sensitiveOnly": "センシティブな投稿のみ",
+    "search.writtenIn": "投稿の言語",
     "tag.addToBundle": "バンドルに追加",
     "tag.createAndAdd": "作成して追加",
     "tag.feature": "特集",

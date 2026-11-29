@@ -3712,6 +3712,7 @@
     "search.webDropped.note.other": "{{engine}} មិនអាចច្រោះតាម {{criteria}} ទេ ដូច្នេះបានដកលក្ខខណ្ឌទាំងនោះចេញ។",
     "search.webDropped.repliesOnly": "តែចម្លើយ",
     "search.webDropped.sensitiveOnly": "តែការបង្ហោះរសើប",
+    "search.writtenIn": "ភាសានៃការបង្ហោះ",
     "tag.addToBundle": "បន្ថែមទៅក្រុមស្លាក",
     "tag.createAndAdd": "បង្កើត ហើយបន្ថែម",
     "tag.feature": "រំលេច",

@@ -2226,6 +2226,7 @@
     "search.webDropped.note.other": "„{{engine}}“ negali filtruoti pagal „{{criteria}}“, todėl šios sąlygos praleistos.",
     "search.webDropped.repliesOnly": "tik atsakymai",
     "search.webDropped.sensitiveOnly": "tik neskelbtini įrašai",
+    "search.writtenIn": "Įrašo kalba",
     "write.addChoice": "+ Pridėti atsakymo variantą",
     "write.addPoll": "Pridėti apklausą",
     "write.addPostButton": "+ Pridėti ({{noun}})",

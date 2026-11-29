@@ -2750,6 +2750,7 @@
     "search.webDropped.note.other": "{{engine}} לא מאפשר סינון לפי {{criteria}}, ולכן המסננים האלה לא נשלחו.",
     "search.webDropped.repliesOnly": "תגובות בלבד",
     "search.webDropped.sensitiveOnly": "רק פוסטים רגישים",
+    "search.writtenIn": "שפת הפוסט",
     "tag.follow": "מעקב",
     "tag.following": "במעקב",
     "tag.loading": "בטעינה…",

@@ -1896,6 +1896,7 @@
     "search.webDropped.note.other": "{{engine}} กรองตาม {{criteria}} ไม่ได้ จึงไม่ใช้เกณฑ์เหล่านี้",
     "search.webDropped.repliesOnly": "เฉพาะข้อความตอบกลับ",
     "search.webDropped.sensitiveOnly": "เฉพาะโพสต์ที่ละเอียดอ่อน",
+    "search.writtenIn": "ภาษาของโพสต์",
     "tag.loading": "กำลังโหลด…",
     "tag.loadMore": "โหลดเพิ่ม",
     "tag.retry": "ลองอีกครั้ง",

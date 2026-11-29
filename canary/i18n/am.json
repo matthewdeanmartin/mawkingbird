@@ -1953,6 +1953,7 @@
     "search.webDropped.note.other": "{{engine}} በ{{criteria}} ማጣራት ስለማይችል ቀርተዋል።",
     "search.webDropped.repliesOnly": "መልሶች ብቻ",
     "search.webDropped.sensitiveOnly": "ስሱ ልጥፎች ብቻ",
+    "search.writtenIn": "የልጥፉ ቋንቋ",
     "tag.follow": "ይከተሉ",
     "tag.following": "እየተከተሉ ነው",
     "tag.loading": "በመጫን ላይ…",

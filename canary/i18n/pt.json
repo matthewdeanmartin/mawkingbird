@@ -3862,6 +3862,7 @@
     "search.webDropped.note.other": "{{engine}} não consegue filtrar por {{criteria}}, então esses filtros ficaram de fora.",
     "search.webDropped.repliesOnly": "somente respostas",
     "search.webDropped.sensitiveOnly": "somente publicações sensíveis",
+    "search.writtenIn": "Idioma da publicação",
     "tag.addToBundle": "Adicionar ao pacote",
     "tag.createAndAdd": "Criar e adicionar",
     "tag.feature": "Destacar",

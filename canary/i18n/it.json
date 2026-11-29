@@ -3862,6 +3862,7 @@
     "search.webDropped.note.other": "{{engine}} non può filtrare per {{criteria}}, quindi i filtri sono stati omessi.",
     "search.webDropped.repliesOnly": "solo risposte",
     "search.webDropped.sensitiveOnly": "solo post sensibili",
+    "search.writtenIn": "Lingua del post",
     "tag.addToBundle": "Aggiungi al gruppo",
     "tag.createAndAdd": "Crea e aggiungi",
     "tag.feature": "Metti in evidenza",
