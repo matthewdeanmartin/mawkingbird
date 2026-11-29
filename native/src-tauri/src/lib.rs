@@ -5,11 +5,13 @@ use tauri_plugin_opener::OpenerExt;
 use url::Url;
 mod account_publishing;
 mod archive;
+mod archive_purge;
 mod archive_store;
 mod articles;
 mod bluesky;
 mod connectivity;
 mod connectors;
+mod credential_store;
 mod diagnostics;
 mod feed_encoding;
 mod feeds;
@@ -28,6 +30,7 @@ mod network;
 mod ocr;
 mod public_mastodon;
 mod publishing;
+mod radio_catalogue;
 mod social;
 mod sponsorblock;
 mod twitter;
@@ -173,6 +176,8 @@ pub fn run() {
             archive::archive_collect_notifications,
             archive::archive_following_status,
             archive::archive_collection_status,
+            archive::archive_purge_preview,
+            archive::archive_purge_confirm,
             archive::archive_seed_recent,
             archive::archive_profiles,
             archive::archive_people_posts,
@@ -233,6 +238,7 @@ pub fn run() {
                     .title("Mawkingbird Native — development")
                     .visible(!smoke_test)
                     .inner_size(1200.0, 800.0)
+                    .initialization_script(include_str!("archive-maintenance.js"))
                     .initialization_script(include_str!("links.js"))
                     .initialization_script(include_str!("diagnostics.js"))
                     .initialization_script(include_str!("images.js"))

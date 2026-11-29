@@ -206,7 +206,7 @@ built the 0.3.0 installers yet. Unrelated Firefox-extension work is excluded.
 
 ## 0.4.0 Mastodon and Misskey working tree, 2026-11-29
 
-The updated shared client and private Rust host support additional anonymous Mastodon reads, bounded audio/video attachments and combined avatar/header updates. Misskey supports note translation and authenticated Drive multipart uploads. The disposable Mastodon server and controlled Misskey fixture exercised the host transports on Windows. The installed-app round trip, streaming, admin permissions and upload progress/cancellation remain open. The public generated host snapshot still reflects the earlier deployment. See [fixture and candidate checks](../test_plans/native-social-040.md).
+The shared client and refreshed public host support additional anonymous Mastodon reads, bounded audio/video attachments and combined avatar/header updates. Misskey supports note translation and authenticated Drive multipart uploads. The disposable Mastodon server and controlled Misskey fixture exercised the host transports on Windows. The installed-app round trip, streaming, admin permissions and upload progress/cancellation remain open. See [fixture and candidate checks](../test_plans/native-social-040.md).
 
 ## 0.4.0 Bluesky and media/discovery working tree, 2026-11-29
 

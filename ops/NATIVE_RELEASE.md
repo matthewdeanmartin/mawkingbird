@@ -93,6 +93,25 @@ are evidence of preparation, not evidence that GitHub has run the new workflow.
 
 ## Read-only readiness checks
 
+### Check the public snapshot before publishing
+
+When changing compiler, runtime or library versions, follow the [tooling upgrade runbook](TOOLING_UPGRADES.md) before refreshing the candidate.
+
+On pull requests and pushes to main, the Windows host job runs locked Cargo tests
+when `native/src-tauri/**` or the host workflow changes. UI-only edits run the
+existing client checks. The small frontend fixture lets the Rust job compile the
+Tauri context without bundling Angular or installers. After refreshing the snapshot,
+review the transport inventory diff and run both transport checks from client CI.
+
+For 0.4.0, run **Native 0.4.0 installer acceptance** from the Actions tab on the
+reviewed main revision. This manual workflow packages all three desktop targets
+and keeps the installers as candidate artifacts. The disposable Windows runner
+installs the published 0.1.0, 0.2.0 and 0.3.0 NSIS packages in sequence, then the
+candidate. Each launch uses the same profile. It checks the embedded version and
+saved account, then archive and read state from 0.2.0 onward. The candidate checks
+purge cancellation, deletion, restart, the other identity, a backup and an Unbird
+fixture. Compare the workflow run SHA with the reviewed draft target before publication.
+
 Use Git Bash from the public repository. Python uses UTF-8; installs use wheels.
 
 ```sh

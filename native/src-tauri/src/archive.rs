@@ -92,6 +92,73 @@ async fn count_problem(
 }
 
 #[tauri::command]
+pub async fn archive_purge_preview(
+    app: tauri::AppHandle,
+    handle: String,
+    remote: String,
+) -> Result<crate::archive_purge::Preview, Failure> {
+    let (origin, _) = archive_auth(&handle)?;
+    let path = archive_dir(&app)
+        .map_err(|_| archive_error())?
+        .join("archive.sqlite3");
+    tokio::task::spawn_blocking(move || {
+        crate::archive_purge::preview(&path, &handle, &origin, &remote)
+    })
+    .await
+    .map_err(|_| archive_error())?
+    .map_err(|_| archive_error())
+}
+
+#[tauri::command]
+pub async fn archive_purge_confirm(
+    app: tauri::AppHandle,
+    handle: String,
+    remote: String,
+    expected_rows: i64,
+    expected_payload_bytes: i64,
+) -> Result<crate::archive_purge::Outcome, Failure> {
+    let (origin, _) = archive_auth(&handle)?;
+    let path = archive_dir(&app)
+        .map_err(|_| archive_error())?
+        .join("archive.sqlite3");
+    let busy = || {
+        failure(
+            "busy",
+            "Archive collection is busy. Try again after it finishes.",
+        )
+    };
+    let permits = tokio::time::timeout(Duration::from_secs(15), async {
+        Ok::<_, Failure>((
+            ARCHIVE_COLLECTOR.acquire().await.map_err(|_| busy())?,
+            PROFILE_FETCH.acquire().await.map_err(|_| busy())?,
+            FOLLOW_FILL.acquire().await.map_err(|_| busy())?,
+            BOOSTER_FETCH.acquire().await.map_err(|_| busy())?,
+        ))
+    })
+    .await
+    .map_err(|_| busy())??;
+    tokio::task::spawn_blocking(move || {
+        let _permits = permits;
+        crate::archive_purge::purge(
+            &path,
+            &handle,
+            &origin,
+            &remote,
+            expected_rows,
+            expected_payload_bytes,
+        )
+    })
+    .await
+    .map_err(|_| archive_error())?
+    .map_err(|_| {
+        failure(
+            "archive",
+            "Could not clear this archive. Review its current size and try again.",
+        )
+    })
+}
+
+#[tauri::command]
 pub async fn archive_collection_status(
     app: tauri::AppHandle,
     handle: String,

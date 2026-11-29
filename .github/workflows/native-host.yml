@@ -1,0 +1,42 @@
+name: Test mirrored Native host
+
+on:
+  pull_request:
+    paths:
+      - "native/src-tauri/**"
+      - ".github/workflows/native-host.yml"
+  push:
+    branches: [main]
+    paths:
+      - "native/src-tauri/**"
+      - ".github/workflows/native-host.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-host-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-host:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install release Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: native/src-tauri -> target
+      - name: Prepare frontend fixture for host tests
+        run: |
+          mkdir -p native/.frontend/browser
+          printf '<!doctype html><title>Host tests</title>' > native/.frontend/browser/index.html
+      - name: Run locked Windows host tests
+        run: cargo test --locked --manifest-path native/src-tauri/Cargo.toml

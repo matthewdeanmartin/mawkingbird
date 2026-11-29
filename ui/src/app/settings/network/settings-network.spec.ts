@@ -51,4 +51,6 @@ it('updates native proxy labels after English arrives and when the language chan
   expect(page['modes']()[0].label).toBe('Direkt (ohne Proxy)');
   expect(page['stateLine']()).toBe('Direkte Verbindung.');
   expect(readStatus).toHaveBeenCalledTimes(1);
+  page['status'].set({ ...status, problem: 'settings' });
+  expect(page['stateLine']()).toBe(en.settings['network.damaged']);
 });

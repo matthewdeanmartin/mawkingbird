@@ -1,8 +1,6 @@
 //! "Check for updates" (parity item 3): a version comparison and a link.
 //!
-//! Owner decision 2026-11-16: no signing keys and no self-installing updater.
-//! One user-initiated request to GitHub's public releases API; nothing runs in
-//! the background, nothing is downloaded or installed.
+//! Startup and manual checks share one bounded public release lookup.
 use crate::public_mastodon::{client_for, failure, Failure};
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
@@ -10,7 +8,7 @@ use url::Url;
 
 /// The public repository that publishes unsigned `native-vX.Y.Z` releases.
 const RELEASES: &str =
-    "https://api.github.com/repos/matthewdeanmartin/mawkingbird/releases?per_page=20";
+    "https://api.github.com/repos/matthewdeanmartin/mawkingbird/releases?per_page=100";
 const MAX_BYTES: usize = 2 * 1024 * 1024;
 
 #[derive(Deserialize)]
@@ -52,14 +50,9 @@ fn parse_version(raw: &str) -> Option<(u64, u64, u64)> {
     parts.next().is_none().then_some(version)
 }
 
-fn release_page(raw: &str) -> Option<String> {
-    let url = Url::parse(raw).ok()?;
-    (url.scheme() == "https"
-        && url.host_str() == Some("github.com")
-        && url
-            .path()
-            .starts_with("/matthewdeanmartin/mawkingbird/releases/"))
-    .then(|| url.to_string())
+fn release_page(raw: &str, tag: &str) -> Option<String> {
+    let expected = format!("https://github.com/matthewdeanmartin/mawkingbird/releases/tag/{tag}");
+    (raw == expected).then_some(expected)
 }
 
 fn pick(current: &str, releases: Vec<Release>) -> UpdateCheck {
@@ -77,7 +70,7 @@ fn pick(current: &str, releases: Vec<Release>) -> UpdateCheck {
             notes: release
                 .body
                 .map(|b| b.chars().take(20_000).collect::<String>()),
-            url: release_page(&release.html_url),
+            url: release_page(&release.html_url, &release.tag_name),
         },
         None => UpdateCheck {
             current: current.to_string(),

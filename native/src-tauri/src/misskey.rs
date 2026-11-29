@@ -4,12 +4,14 @@ use crate::{
     public_mastodon::{failure, Failure, PublicResponse},
     social,
 };
+use base64::{engine::general_purpose::STANDARD, Engine};
 use rand::{rngs::OsRng, RngCore};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::time::Duration;
 use tauri_plugin_opener::OpenerExt;
 use tokio::sync::Semaphore;
+static DRIVE_UPLOADS: Semaphore = Semaphore::const_new(2);
 static LOGIN: Semaphore = Semaphore::const_new(1);
 static REQUESTS: Semaphore = Semaphore::const_new(8);
 const PERMISSIONS: &[&str] = &[
@@ -65,6 +67,8 @@ fn allowed(endpoint: &str) -> bool {
             | "notes/local-timeline"
             | "notes/global-timeline"
             | "notes/show"
+            | "notes/translate"
+            | "drive/files/create"
             | "notes/conversation"
             | "notes/children"
             | "notes/search"
@@ -113,7 +117,9 @@ fn allowed(endpoint: &str) -> bool {
     )
 }
 fn payload(endpoint: &str, body: Value) -> Result<Value, Failure> {
-    if !allowed(endpoint)
+    // Drive uses the separately bounded multipart path; never forward it as JSON.
+    if endpoint == "drive/files/create"
+        || !allowed(endpoint)
         || !body.is_object()
         || body.to_string().len() > 65536
         || body.get("i").is_some()
@@ -144,6 +150,96 @@ pub async fn nodeinfo(url: String) -> Result<PublicResponse, Failure> {
     }
     social::json_request(url, None).await
 }
+fn account(handle: &str, base: &url::Url) -> Result<Credential, Failure> {
+    if !handle.starts_with("native-misskey:") {
+        return Err(failure(
+            "policy",
+            "Expected a native Misskey account reference.",
+        ));
+    }
+    let credential: Credential = social::load(handle)?;
+    if credential.origin != base.origin().ascii_serialization() {
+        return Err(failure(
+            "policy",
+            "Misskey credentials belong to another server.",
+        ));
+    }
+    Ok(credential)
+}
+
+const MAX_DRIVE_BYTES: usize = 16 * 1024 * 1024;
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DriveFile {
+    data: String,
+    name: String,
+    mime: String,
+    comment: String,
+    sensitive: bool,
+}
+
+fn drive_form(body: Value, token: String) -> Result<reqwest::multipart::Form, Failure> {
+    use reqwest::multipart::{Form, Part};
+    let invalid = || {
+        failure(
+            "policy",
+            "Choose an image, video or audio file up to 16 MiB.",
+        )
+    };
+    let file: DriveFile = serde_json::from_value(body).map_err(|_| invalid())?;
+    let (kind, subtype) = file.mime.split_once('/').ok_or_else(invalid)?;
+    if !matches!(kind, "image" | "audio" | "video")
+        || subtype.is_empty()
+        || subtype.len() > 100
+        || !subtype
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || b".+-".contains(&c))
+        || file.name.is_empty()
+        || file.name.len() > 255
+        || file
+            .name
+            .chars()
+            .any(|c| c.is_control() || matches!(c, '/' | '\\'))
+        || file.data.is_empty()
+        || file.data.len() > MAX_DRIVE_BYTES.div_ceil(3) * 4
+        || file.comment.len() > 64 * 1024
+    {
+        return Err(invalid());
+    }
+    let bytes = STANDARD.decode(file.data).map_err(|_| invalid())?;
+    if bytes.len() > MAX_DRIVE_BYTES {
+        return Err(invalid());
+    }
+    let part = Part::bytes(bytes)
+        .file_name(file.name)
+        .mime_str(&file.mime)
+        .map_err(|_| invalid())?;
+    let mut form = Form::new().text("i", token).part("file", part);
+    if !file.comment.is_empty() {
+        form = form.text("comment", file.comment);
+    }
+    if file.sensitive {
+        form = form.text("isSensitive", "true");
+    }
+    Ok(form)
+}
+
+async fn send_drive(
+    client: reqwest::Client,
+    target: url::Url,
+    form: reqwest::multipart::Form,
+) -> Result<PublicResponse, Failure> {
+    let response = client
+        .post(target)
+        .timeout(Duration::from_secs(120))
+        .multipart(form)
+        .send()
+        .await
+        .map_err(|_| failure("network", "Could not upload the file to Misskey."))?;
+    crate::public_mastodon::read_json(response).await
+}
+
 #[tauri::command]
 pub async fn misskey_request(
     server: String,
@@ -154,24 +250,30 @@ pub async fn misskey_request(
     let _permit = REQUESTS
         .try_acquire()
         .map_err(|_| failure("busy", "Too many Misskey requests; retry shortly."))?;
-    let result = tokio::time::timeout(Duration::from_secs(20), async {
+    let upload = endpoint == "drive/files/create";
+    let timeout = Duration::from_secs(if upload { 120 } else { 20 });
+    let result = tokio::time::timeout(timeout, async {
         let base = social::origin(&server)?;
+        if upload {
+            let _upload = DRIVE_UPLOADS
+                .try_acquire()
+                .map_err(|_| failure("busy", "Too many Misskey requests; retry shortly."))?;
+            let handle = handle
+                .as_deref()
+                .ok_or_else(|| failure("policy", "Sign in to upload a file."))?;
+            let credential = account(handle, &base)?;
+            let form = drive_form(body, credential.token)?;
+            let target = base.join("api/drive/files/create").unwrap();
+            return send_drive(
+                crate::public_mastodon::client_for(&target).await?,
+                target,
+                form,
+            )
+            .await;
+        }
         let mut body = payload(&endpoint, body)?;
         if let Some(handle) = handle {
-            if !handle.starts_with("native-misskey:") {
-                return Err(failure(
-                    "policy",
-                    "Expected a native Misskey account reference.",
-                ));
-            }
-            let credential: Credential = social::load(&handle)?;
-            if credential.origin != base.origin().ascii_serialization() {
-                return Err(failure(
-                    "policy",
-                    "Misskey credentials belong to another server.",
-                ));
-            }
-            body["i"] = json!(credential.token);
+            body["i"] = json!(account(&handle, &base)?.token);
         }
         social::json_request(base.join(&format!("api/{endpoint}")).unwrap(), Some(body)).await
     })
@@ -414,6 +516,107 @@ mod tests {
         )
         .is_ok());
     }
+    #[test]
+    #[ignore = "run scripts/test-provider-fixtures.py with its local multipart receiver"]
+    fn provider_fixture_misskey_multipart() {
+        tauri::async_runtime::block_on(async {
+            let base = url::Url::parse(&std::env::var("NATIVE_MISSKEY_FIXTURE").unwrap()).unwrap();
+            assert_eq!(base.scheme(), "http");
+            assert_eq!(base.host_str(), Some("127.0.0.1"));
+            let form = drive_form(
+                json!({"data": STANDARD.encode(b"binary\0fixture"), "name":"bird.webm",
+                "mime":"video/webm", "comment":"Birdsong", "sensitive":true}),
+                "fixture-account".into(),
+            )
+            .unwrap();
+            let client = reqwest::Client::builder()
+                .no_proxy()
+                .redirect(reqwest::redirect::Policy::none())
+                .build()
+                .unwrap();
+            let uploaded = send_drive(
+                client.clone(),
+                base.join("api/drive/files/create").unwrap(),
+                form,
+            )
+            .await
+            .unwrap();
+            assert_eq!(uploaded.status, 200);
+            let file: Value = serde_json::from_str(&uploaded.body).unwrap();
+            let note = payload(
+                "notes/create",
+                json!({"text":"Listen","fileIds":[file["id"]]}),
+            )
+            .unwrap();
+            let returned: Value = client
+                .post(base.join("api/notes/create").unwrap())
+                .json(&note)
+                .send()
+                .await
+                .unwrap()
+                .error_for_status()
+                .unwrap()
+                .json()
+                .await
+                .unwrap();
+            assert_eq!(returned["createdNote"]["fileIds"], json!(["drive-1"]));
+            for (path, status) in [("empty", 204), ("busy", 429)] {
+                let response = client.get(base.join(path).unwrap()).send().await.unwrap();
+                let result = crate::public_mastodon::read_json(response).await.unwrap();
+                assert_eq!(result.status, status);
+                if status == 429 {
+                    assert_eq!(result.headers["retry-after"], "12");
+                }
+            }
+        });
+    }
+
+    #[test]
+    fn drive_form_checks_file_fields_and_translation_stays_in_the_json_policy() {
+        assert!(payload("notes/translate", json!({"noteId":"a","targetLang":"fr"})).is_ok());
+        let valid = json!({"data":"YQ==","name":"bird.png","mime":"image/png","comment":"","sensitive":false});
+        for (key, value) in [
+            ("name", "../bad"),
+            ("mime", "application/pdf"),
+            ("mime", "audio/ogg\r\n"),
+            ("data", "invalid base64"),
+            ("i", "caller-token"),
+        ] {
+            let mut bad = valid.clone();
+            bad[key] = json!(value);
+            assert!(drive_form(bad, "fixture".into()).is_err(), "{key}");
+        }
+    }
+
+    #[cfg(target_os = "windows")]
+    #[test]
+    fn drive_uses_the_selected_account_and_revoked_handles_stop_working() {
+        let base = social::origin("https://misskey.example").unwrap();
+        let other = social::origin("https://other.example").unwrap();
+        let mut handles = Vec::new();
+        for token in ["first fixture", "second fixture"] {
+            let handle = format!("native-misskey:{}", social::random());
+            social::save(
+                &handle,
+                &Credential {
+                    origin: base.origin().ascii_serialization(),
+                    token: token.into(),
+                },
+            )
+            .unwrap();
+            handles.push(handle);
+        }
+        let first = account(&handles[0], &base).unwrap().token;
+        let second = account(&handles[1], &base).unwrap().token;
+        let cross_server_denied = account(&handles[0], &other).is_err();
+        for handle in &handles {
+            social::delete_credential(handle).unwrap();
+        }
+        assert_eq!(first, "first fixture");
+        assert_eq!(second, "second fixture");
+        assert!(cross_server_denied && account(&handles[0], &base).is_err());
+    }
+
     #[test]
     fn miauth_uses_fresh_uuid_v4() {
         let a = uuid();

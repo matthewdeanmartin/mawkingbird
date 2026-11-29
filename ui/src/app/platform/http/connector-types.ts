@@ -81,7 +81,7 @@ export interface NativeProxyStatus {
   /** `host:port` actually in use; null when direct. */
   in_use: string | null;
   /** `pac` when Windows uses an automatic proxy script, which is not supported. */
-  problem: 'pac' | null;
+  problem: 'pac' | 'settings' | null;
   windows_available: boolean;
 }
 

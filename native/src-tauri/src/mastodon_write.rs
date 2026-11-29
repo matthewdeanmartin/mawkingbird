@@ -29,9 +29,40 @@ pub struct PictureUpload {
     description: String,
 }
 
+pub(crate) fn media_extension(mime: &str, bytes: &[u8]) -> Option<&'static str> {
+    match mime {
+        "image/png" if bytes.starts_with(b"\x89PNG\r\n\x1a\n") => Some("png"),
+        "image/jpeg" if bytes.starts_with(b"\xff\xd8\xff") => Some("jpg"),
+        "image/gif" if bytes.starts_with(b"GIF87a") || bytes.starts_with(b"GIF89a") => Some("gif"),
+        "image/webp" if bytes.starts_with(b"RIFF") && bytes.get(8..12) == Some(b"WEBP") => {
+            Some("webp")
+        }
+        "audio/ogg" | "video/ogg" if bytes.starts_with(b"OggS") => Some("ogg"),
+        "audio/wav" | "audio/x-wav"
+            if bytes.starts_with(b"RIFF") && bytes.get(8..12) == Some(b"WAVE") =>
+        {
+            Some("wav")
+        }
+        "audio/mpeg"
+            if bytes.starts_with(b"ID3")
+                || (bytes.first() == Some(&0xff)
+                    && bytes.get(1).is_some_and(|b| b & 0xe0 == 0xe0)) =>
+        {
+            Some("mp3")
+        }
+        "video/mp4" if bytes.get(4..8) == Some(b"ftyp") => Some("mp4"),
+        "audio/mp4" if bytes.get(4..8) == Some(b"ftyp") => Some("m4a"),
+        "video/webm" | "audio/webm" if bytes.starts_with(&[0x1a, 0x45, 0xdf, 0xa3]) => Some("webm"),
+        _ => None,
+    }
+}
+
 fn picture_body(input: &PictureUpload) -> Result<(Vec<u8>, String), Failure> {
     let denied = || {
-        failure("policy", "Native uploads support PNG, JPEG, GIF and WebP pictures up to 16 MiB. Your server may have a lower limit.")
+        failure(
+            "policy",
+            "Choose a supported image, audio or video file up to 16 MiB.",
+        )
     };
     if input.data.len() > MAX_PICTURE.div_ceil(3) * 4 || input.description.len() > 64 * 1024 {
         return Err(denied());
@@ -40,13 +71,7 @@ fn picture_body(input: &PictureUpload) -> Result<(Vec<u8>, String), Failure> {
     if bytes.is_empty() || bytes.len() > MAX_PICTURE {
         return Err(denied());
     }
-    let extension = match input.mime.as_str() {
-        "image/png" if bytes.starts_with(b"\x89PNG\r\n\x1a\n") => "png",
-        "image/jpeg" if bytes.starts_with(b"\xff\xd8\xff") => "jpg",
-        "image/gif" if bytes.starts_with(b"GIF87a") || bytes.starts_with(b"GIF89a") => "gif",
-        "image/webp" if bytes.starts_with(b"RIFF") && bytes.get(8..12) == Some(b"WEBP") => "webp",
-        _ => return Err(denied()),
-    };
+    let extension = media_extension(&input.mime, &bytes).ok_or_else(denied)?;
     // Random boundary; never incorporate renderer-controlled header values.
     let boundary = format!("mawkingbird-{:032x}", rand::random::<u128>());
     let mut body = format!("--{boundary}\r\nContent-Disposition: form-data; name=\"description\"\r\n\r\n{}\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"picture.{extension}\"\r\nContent-Type: {}\r\n\r\n", input.description, input.mime).into_bytes();
@@ -62,10 +87,7 @@ fn picture_target(input: &PictureUpload, origin: &str, scopes: &str) -> Result<U
     let mut target =
         Url::parse(&input.url).map_err(|_| failure("policy", "Invalid upload destination."))?;
     if target.path() != "/api/v2/media" {
-        return Err(failure(
-            "policy",
-            "Only picture attachment uploads are supported.",
-        ));
+        return Err(failure("policy", "Choose a file from the post composer."));
     }
     // Reuse same-origin, HTTPS, scope and query checks for existing media writes.
     target.set_path("/api/v1/media/upload");
@@ -76,6 +98,7 @@ fn picture_target(input: &PictureUpload, origin: &str, scopes: &str) -> Result<U
             body: None,
             form: None,
             idempotency_key: None,
+            images: Vec::new(),
         },
         origin,
         scopes,
@@ -93,7 +116,7 @@ pub async fn mastodon_picture_upload(
     let _permit = UPLOADS.try_acquire().map_err(|_| {
         failure(
             "busy",
-            "Four pictures are already uploading. Wait for them to finish and try again.",
+            "Four files are already uploading. Wait for them to finish and try again.",
         )
     })?;
     let (origin, token, scopes) = account_credential(&handle)?;
@@ -125,7 +148,7 @@ pub async fn mastodon_picture_upload(
     .unwrap_or_else(|_| {
         Err(failure(
             "timeout",
-            "The picture was uploaded but is still processing. Wait before trying again.",
+            "The file was uploaded but is still processing. Wait before trying again.",
         ))
     })
 }
@@ -176,7 +199,7 @@ async fn finish_picture(
     }
     Err(failure(
         "timeout",
-        "The picture was uploaded but is still processing. Wait before trying again.",
+        "The file was uploaded but is still processing. Wait before trying again.",
     ))
 }
 
@@ -192,6 +215,16 @@ pub struct AccountWrite {
     form: Option<Vec<(String, String)>>,
     #[serde(default)]
     idempotency_key: Option<String>,
+    #[serde(default)]
+    images: Vec<ProfileImage>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ProfileImage {
+    field: String,
+    mime: String,
+    data: String,
 }
 
 fn id(value: &str) -> bool {
@@ -321,6 +354,30 @@ fn write_target(input: &AccountWrite, origin: &str, scopes: &str) -> Result<Url,
             return Err(denied());
         }
     }
+    if !input.images.is_empty()
+        && (input.method != "PATCH"
+            || target.path() != "/api/v1/accounts/update_credentials"
+            || input.body.is_some()
+            || input.images.len() > 2
+            || input
+                .images
+                .iter()
+                .map(|image| image.data.len())
+                .sum::<usize>()
+                > 4 * (MAX_PICTURE.div_ceil(3) + 1)
+            || input.images.iter().any(|image| {
+                !matches!(image.field.as_str(), "avatar" | "header")
+                    || !image.mime.starts_with("image/")
+                    || input
+                        .form
+                        .iter()
+                        .flatten()
+                        .any(|(key, _)| key == &image.field)
+            })
+            || (input.images.len() == 2 && input.images[0].field == input.images[1].field))
+    {
+        return Err(denied());
+    }
     if input.body.is_some() && input.form.is_some()
         || input
             .body
@@ -367,7 +424,33 @@ fn write_request(
     if let Some(key) = &input.idempotency_key {
         request = request.header("Idempotency-Key", key);
     }
-    if let Some(body) = &input.body {
+    if !input.images.is_empty() {
+        let mut form = reqwest::multipart::Form::new();
+        let mut total = 0;
+        for image in &input.images {
+            let invalid = || {
+                failure(
+                    "policy",
+                    "Choose PNG, JPEG, GIF or WebP profile images up to 16 MiB in total.",
+                )
+            };
+            let bytes = STANDARD.decode(&image.data).map_err(|_| invalid())?;
+            total += bytes.len();
+            if total > MAX_PICTURE || !image.mime.starts_with("image/") {
+                return Err(invalid());
+            }
+            let ext = media_extension(&image.mime, &bytes).ok_or_else(invalid)?;
+            let part = reqwest::multipart::Part::bytes(bytes)
+                .file_name(format!("{}.{ext}", image.field))
+                .mime_str(&image.mime)
+                .map_err(|_| invalid())?;
+            form = form.part(image.field.clone(), part);
+        }
+        for (name, value) in input.form.iter().flatten() {
+            form = form.text(name.clone(), value.clone());
+        }
+        request = request.multipart(form);
+    } else if let Some(body) = &input.body {
         request = request.json(body);
     } else if let Some(form) = &input.form {
         request = request.form(form);
@@ -473,6 +556,21 @@ mod tests {
     const FULL: &str = "read write follow";
 
     #[test]
+    fn main_window_can_invoke_the_picture_command() {
+        let capability: Value =
+            serde_json::from_str(include_str!("../capabilities/main.json")).unwrap();
+        assert!(capability["windows"]
+            .as_array()
+            .unwrap()
+            .contains(&serde_json::json!("main")));
+        assert!(capability["permissions"]
+            .as_array()
+            .unwrap()
+            .contains(&serde_json::json!("allow-mastodon-picture-upload")));
+        // Tauri validates the capability against the build manifest at compile time.
+    }
+
+    #[test]
     fn pictures_are_bounded_typed_and_stay_on_the_authenticated_server() {
         let mut picture = PictureUpload {
             url: format!("{ORIGIN}/api/v2/media"),
@@ -500,6 +598,22 @@ mod tests {
         ] {
             picture.url = url.into();
             assert!(picture_target(&picture, ORIGIN, FULL).is_err(), "{url}");
+        }
+        for (mime, signature) in [
+            ("audio/mpeg", &b"ID3"[..]),
+            ("audio/wav", &b"RIFF0000WAVE"[..]),
+            ("audio/mp4", &b"0000ftyp"[..]),
+            ("video/mp4", &b"0000ftyp"[..]),
+            ("audio/ogg", &b"OggS"[..]),
+            ("video/ogg", &b"OggS"[..]),
+            ("audio/webm", &[0x1a, 0x45, 0xdf, 0xa3][..]),
+            ("video/webm", &[0x1a, 0x45, 0xdf, 0xa3][..]),
+        ] {
+            assert!(media_extension(mime, signature).is_some(), "{mime}");
+            assert!(
+                media_extension(mime, b"wrong container").is_none(),
+                "{mime}"
+            );
         }
         picture.mime = "image/jpeg".into();
         assert!(picture_body(&picture).is_err());
@@ -543,6 +657,7 @@ mod tests {
             body: None,
             form: None,
             idempotency_key: None,
+            images: Vec::new(),
         }
     }
 
@@ -696,6 +811,195 @@ mod tests {
         assert_eq!(kind(delete.0, delete.1, "follow"), Some("reauthorize"));
         assert_eq!(kind("POST", "/api/v1/accounts/1/follow", "follow"), None);
         assert_eq!(kind("POST", "/api/v1/statuses/1/translate", "read"), None);
+    }
+
+    #[test]
+    #[ignore = "run scripts/test-provider-fixtures.py with the pinned mastodon-mock wheel"]
+    fn provider_fixture_mastodon_writes_and_upload() {
+        tauri::async_runtime::block_on(async {
+            let base = Url::parse(&std::env::var("NATIVE_MASTODON_FIXTURE").unwrap()).unwrap();
+            assert_eq!(base.scheme(), "http");
+            assert_eq!(base.host_str(), Some("127.0.0.1"));
+            let client = reqwest::Client::builder()
+                .no_proxy()
+                .redirect(reqwest::redirect::Policy::none())
+                .build()
+                .unwrap();
+            let send = |method: &'static str, path: String, body: Option<Value>| {
+                let client = client.clone();
+                let base = base.clone();
+                async move {
+                    let mut action = input(method, &path);
+                    action.body = body;
+                    let checked = write_target(&action, ORIGIN, FULL).unwrap();
+                    let target = base.join(checked.path()).unwrap();
+                    let response = write_request(client, target, "alice_token", &action)
+                        .unwrap()
+                        .send()
+                        .await
+                        .unwrap();
+                    let response = read_json(response).await.unwrap();
+                    assert!(
+                        (200..300).contains(&response.status),
+                        "{method} {path}: {}",
+                        response.status
+                    );
+                    serde_json::from_str::<Value>(&response.body).unwrap()
+                }
+            };
+            let mut profile = input("PATCH", "/api/v1/accounts/update_credentials");
+            profile.form = Some(vec![("display_name".into(), "Native fixture Alice".into())]);
+            for field in ["avatar", "header"] {
+                profile.images.push(ProfileImage {
+                    field: field.into(),
+                    mime: "image/png".into(),
+                    data: STANDARD.encode(include_bytes!("fixtures/ocr_text.png")),
+                });
+            }
+            assert_eq!(
+                write_target(&profile, ORIGIN, "read").unwrap_err().kind,
+                "reauthorize"
+            );
+            let checked = write_target(&profile, ORIGIN, "write:accounts").unwrap();
+            let response = write_request(
+                client.clone(),
+                base.join(checked.path()).unwrap(),
+                "alice_token",
+                &profile,
+            )
+            .unwrap()
+            .send()
+            .await
+            .unwrap();
+            let result = read_json(response).await.unwrap();
+            assert_eq!(result.status, 200, "profile image update: {}", result.body);
+            let account: Value = serde_json::from_str(&result.body).unwrap();
+            assert_eq!(account["display_name"], "Native fixture Alice");
+            let bob: Value = client
+                .get(base.join("/api/v1/accounts/lookup?acct=bob").unwrap())
+                .bearer_auth("alice_token")
+                .send()
+                .await
+                .unwrap()
+                .error_for_status()
+                .unwrap()
+                .json()
+                .await
+                .unwrap();
+            let bob = bob["id"].as_str().unwrap();
+            let poll = send(
+                "POST",
+                "/api/v1/statuses".into(),
+                Some(serde_json::json!({"status":"Choose a bird","poll":{"options":["Robin","Wren"],"expires_in":600}})),
+            ).await;
+            let poll_id = poll["poll"]["id"].as_str().expect("created poll id");
+            let mut vote = input("POST", &format!("/api/v1/polls/{poll_id}/votes"));
+            vote.body = Some(serde_json::json!({"choices":[0]}));
+            let checked = write_target(&vote, ORIGIN, "write:statuses").unwrap();
+            let voted = write_request(
+                client.clone(),
+                base.join(checked.path()).unwrap(),
+                "bob_token",
+                &vote,
+            )
+            .unwrap()
+            .send()
+            .await
+            .unwrap()
+            .error_for_status()
+            .unwrap()
+            .json::<Value>()
+            .await
+            .unwrap();
+            assert_eq!(voted["voted"], true);
+            for action in ["follow", "mute", "unmute", "unfollow"] {
+                send(
+                    "POST",
+                    format!("/api/v1/accounts/{bob}/{action}"),
+                    Some(serde_json::json!({})),
+                )
+                .await;
+            }
+            let picture = PictureUpload {
+                url: format!("{ORIGIN}/api/v2/media"),
+                mime: "image/png".into(),
+                description: "Fixture bird".into(),
+                data: STANDARD.encode(include_bytes!("fixtures/ocr_text.png")),
+            };
+            let checked = picture_target(&picture, ORIGIN, FULL).unwrap();
+            let target = base.join(checked.path()).unwrap();
+            let (bytes, mime) = picture_body(&picture).unwrap();
+            let uploaded = client
+                .post(target.clone())
+                .bearer_auth("alice_token")
+                .header("Content-Type", mime)
+                .body(bytes)
+                .send()
+                .await
+                .unwrap();
+            let uploaded = finish_picture(
+                &client,
+                &target,
+                "alice_token",
+                read_json(uploaded).await.unwrap(),
+                Duration::from_millis(20),
+            )
+            .await
+            .unwrap();
+            assert!((200..300).contains(&uploaded.status));
+            let attachment: Value = serde_json::from_str(&uploaded.body).unwrap();
+            let post = send("POST", "/api/v1/statuses".into(), Some(serde_json::json!({"status":"Native fixture post","media_ids":[attachment["id"]]}))).await;
+            let id = post["id"].as_str().unwrap();
+            let path = format!("/api/v1/statuses/{id}");
+            assert_eq!(post["media_attachments"][0]["description"], "Fixture bird");
+            for action in [
+                "favourite",
+                "bookmark",
+                "reblog",
+                "unreblog",
+                "unbookmark",
+                "unfavourite",
+            ] {
+                send("POST", format!("{path}/{action}"), None).await;
+            }
+            let reply = send(
+                "POST",
+                "/api/v1/statuses".into(),
+                Some(serde_json::json!({"status":"Reply","in_reply_to_id":id})),
+            )
+            .await;
+            assert_eq!(reply["in_reply_to_id"], id);
+            send(
+                "PUT",
+                path.clone(),
+                Some(serde_json::json!({"status":"Edited fixture post"})),
+            )
+            .await;
+            let saved: Value = client
+                .get(base.join(&path).unwrap())
+                .bearer_auth("alice_token")
+                .send()
+                .await
+                .unwrap()
+                .json()
+                .await
+                .unwrap();
+            assert!(saved["content"]
+                .as_str()
+                .unwrap()
+                .contains("Edited fixture post"));
+            send("DELETE", path.clone(), None).await;
+            assert_eq!(
+                client
+                    .get(base.join(&path).unwrap())
+                    .bearer_auth("alice_token")
+                    .send()
+                    .await
+                    .unwrap()
+                    .status(),
+                404
+            );
+        });
     }
 
     #[test]

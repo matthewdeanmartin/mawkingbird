@@ -1,0 +1,90 @@
+name: Native 0.4.0 installer acceptance
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shared-client:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci --prefix ui
+      - run: make test
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: Linux system dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - name: Rust toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: native/src-tauri -> target
+          key: ${{ matrix.os }}-${{ runner.arch }}-release
+          cache-workspace-crates: 'false'
+      - name: Install shared frontend dependencies
+        run: npm ci --prefix ui
+      - name: Build candidate frontend and stamp the disposable build tree
+        env:
+          MAWKINGBIRD_SOURCE: ${{ github.workspace }}
+        run: |
+          node native/scripts/build-frontend.mjs
+          node native/scripts/release-version.mjs native 0.4.0
+      - name: Exercise native frontend with controlled responses
+        if: runner.os == 'Windows'
+        working-directory: ui
+        env:
+          MAWKINGBIRD_SOURCE: ${{ github.workspace }}
+        run: |
+          npx playwright install chromium
+          node ../native/scripts/smoke-frontend.mjs
+      - name: Package unsigned desktop application
+        working-directory: native
+        run: npx --yes @tauri-apps/cli@2.13.0 build --config '{"bundle":{"active":true}}' -- --locked
+      - name: Exercise Windows upgrade chain on this disposable runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./.github/scripts/test-native-upgrades.ps1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate-0.4.0-${{ runner.os }}-${{ github.sha }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            native/src-tauri/target/release/bundle/deb/*.deb
+            native/src-tauri/target/release/bundle/rpm/*.rpm
+            native/src-tauri/target/release/bundle/appimage/*.AppImage
+            native/src-tauri/target/release/bundle/dmg/*.dmg
+            native/src-tauri/target/release/bundle/msi/*.msi
+            native/src-tauri/target/release/bundle/nsis/*.exe

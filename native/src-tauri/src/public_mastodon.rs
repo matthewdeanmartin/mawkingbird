@@ -71,15 +71,19 @@ fn public_path(path: &str) -> bool {
                 || (id.split('-').map(str::len).eq([8, 4, 4, 4, 12])
                     && id.bytes().all(|b| b == b'-' || b.is_ascii_hexdigit()))
         }
-        ["api", "v1", "accounts", id] | ["api", "v1", "statuses", id] => public_id(id),
-        ["api", "v1", "accounts", id, "statuses" | "followers" | "following" | "featured_tags" | "endorsements"] => {
+        ["api", "v1", "accounts" | "statuses" | "collections", id] => public_id(id),
+        ["api", "v1", "accounts", id, "statuses" | "followers" | "following" | "featured_tags" | "endorsements"
+        | "collections"] => public_id(id),
+        ["api", "v1", "statuses", id, "context" | "reblogged_by" | "favourited_by" | "history"] => {
             public_id(id)
         }
-        ["api", "v1", "statuses", id, "context" | "reblogged_by" | "favourited_by"] => {
-            public_id(id)
-        }
-        ["api", "v1", "timelines", "tag", tag] => {
-            !tag.is_empty() && !tag.to_ascii_lowercase().contains("%2f")
+        ["api", "v1", "tags", tag] | ["api", "v1", "timelines", "tag", tag] => {
+            let encoded = tag.to_ascii_lowercase();
+            !tag.is_empty()
+                && tag.len() <= 512
+                && !["%2f", "%5c", "%00"]
+                    .iter()
+                    .any(|escaped| encoded.contains(escaped))
         }
         _ => false,
     }
@@ -218,7 +222,8 @@ pub(crate) async fn client_for(url: &Url) -> Result<reqwest::Client, Failure> {
     // A SOCKS5 proxy (Tor) resolves names itself: looking them up here would
     // leak every host to the local resolver. Literal addresses and `.local`
     // names are still checked; the proxy cannot be asked for a private IP.
-    let remote_dns = crate::network::proxy_resolves_names();
+    let proxy = crate::network::request_proxy()?;
+    let remote_dns = proxy.resolves_names();
     let addresses: Vec<SocketAddr> = if remote_dns {
         match host.trim_matches(['[', ']']).parse::<IpAddr>() {
             Ok(ip) => vec![SocketAddr::new(ip, port)],
@@ -258,7 +263,7 @@ pub(crate) async fn client_for(url: &Url) -> Result<reqwest::Client, Failure> {
     };
     // Direct: `.no_proxy()`. Otherwise the one configured proxy, with no
     // fallback to a direct connection (parity item 5).
-    let builder = crate::network::apply(builder)?;
+    let builder = proxy.apply(builder)?;
     let builder = if addresses.is_empty() {
         builder
     } else {
@@ -294,17 +299,6 @@ pub(crate) async fn read_json(mut response: reqwest::Response) -> Result<PublicR
             "This Mastodon endpoint redirected; select its canonical HTTPS server address.",
         ));
     }
-    let mime = response
-        .headers()
-        .get("content-type")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or("");
-    if mime.split(';').next().map(str::trim) != Some("application/json") {
-        return Err(failure(
-            "response",
-            "The server did not return Mastodon JSON.",
-        ));
-    }
     if response
         .content_length()
         .is_some_and(|n| n > MAX_BYTES as u64)
@@ -327,6 +321,31 @@ pub(crate) async fn read_json(mut response: reqwest::Response) -> Result<PublicR
         if let Some(value) = response.headers().get(name).and_then(|v| v.to_str().ok()) {
             headers.insert(name.into(), value.into());
         }
+    }
+    if status == 204 {
+        return Ok(PublicResponse {
+            status,
+            headers,
+            body: "null".into(),
+        });
+    }
+    let mime = response
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
+    if mime.split(';').next().map(str::trim) != Some("application/json") {
+        if status == 429 {
+            return Ok(PublicResponse {
+                status,
+                headers,
+                body: "{}".into(),
+            });
+        }
+        return Err(failure(
+            "response",
+            "The server did not return Mastodon JSON.",
+        ));
     }
     let mut bytes = Vec::new();
     while let Some(chunk) = response
@@ -355,7 +374,9 @@ pub(crate) async fn read_json(mut response: reqwest::Response) -> Result<PublicR
 
 #[tauri::command]
 pub async fn public_mastodon_get(url: String) -> Result<PublicResponse, Failure> {
-    let url = validate_url(&url)
+    let url = crate::radio_catalogue::catalogue_url(&url)
+        .map(Ok)
+        .unwrap_or_else(|| validate_url(&url))
         .inspect_err(|e| crate::diagnostics::record("public_read", e.kind, None))?;
     // Queue briefly, as account reads do, instead of failing a burst.
     let _permit = tokio::time::timeout(Duration::from_secs(10), REQUESTS.acquire())
@@ -521,7 +542,13 @@ mod opaque_id_tests {
     #[test]
     fn public_lists_and_opaque_ids_stay_scoped() {
         for id in ["123", "01JABCDEFG123456789", "abc-def_12"] {
-            for suffix in ["", "/context", "/reblogged_by", "/favourited_by"] {
+            for suffix in [
+                "",
+                "/context",
+                "/reblogged_by",
+                "/favourited_by",
+                "/history",
+            ] {
                 assert!(validate_url(&format!(
                     "https://example.com/api/v1/statuses/{id}{suffix}?limit=20&max_id=01JABC"
                 ))
@@ -533,6 +560,7 @@ mod opaque_id_tests {
                 "/followers",
                 "/following",
                 "/featured_tags",
+                "/collections",
             ] {
                 assert!(
                     validate_url(&format!("https://example.com/api/v1/accounts/{id}{suffix}"))
@@ -540,6 +568,10 @@ mod opaque_id_tests {
                 );
             }
         }
+        for path in ["/api/v1/collections/abc", "/api/v1/tags/%E9%B3%A5"] {
+            assert!(validate_url(&format!("https://example.com{path}")).is_ok());
+        }
+        assert!(validate_url("https://example.com/api/v1/tags/a%2Fb").is_err());
         for id in ["a%2Fb", "a%3Fb", "a.b", "%00", ""] {
             assert!(validate_url(&format!(
                 "https://example.com/api/v1/statuses/{id}/favourited_by"

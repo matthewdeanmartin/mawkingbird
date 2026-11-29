@@ -2591,7 +2591,9 @@ mod tests {
 
     #[test]
     fn a_deleted_post_leaves_only_its_owners_archive() {
-        let mut archive = Archive::open(Path::new(":memory:")).unwrap();
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("archive.sqlite3");
+        let mut archive = Archive::open(&path).unwrap();
         let origin = "https://example.com";
         for (handle, me) in [("native-mastodon:a", "1"), ("native-mastodon:b", "2")] {
             archive
@@ -2616,6 +2618,8 @@ mod tests {
                 .unwrap(),
             1
         );
+        drop(archive);
+        let mut archive = Archive::open(&path).unwrap();
         assert!(archive
             .account_posts("native-mastodon:a", origin, "1", 0)
             .unwrap()

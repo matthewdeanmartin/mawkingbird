@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 ARG DISTRO=ubuntu
-FROM rust:1.97.1-slim-bookworm@sha256:2775a09d208ff0d7c1f50490c45b62db929e87ba1dcbc3f2132ac71a704bcdd3 AS rust-toolchain
+FROM rust:1.100.0-slim-bookworm@sha256:bb875b0f8ce726053e259034848c471840e96bfe591fd52556178ae9a05e6126 AS rust-toolchain
+RUN rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
 
 FROM ubuntu:24.04@sha256:2198e4c65076e9cb0b3d695219df667c0e3b0072da64ca3c2648aca17dcecaf5 AS ubuntu
 RUN apt-get update && apt-get install -y --no-install-recommends \

@@ -25,6 +25,7 @@ use atrium_xrpc::{
     http::{Method, Request, Response},
     HttpClient, InputDataOrBytes, OutputDataOrBytes, XrpcClient, XrpcRequest,
 };
+use base64::{engine::general_purpose::STANDARD, Engine};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{
@@ -54,12 +55,20 @@ impl HttpClient for SafeHttp {
     async fn send_http(&self, request: Request<Vec<u8>>) -> Result<Response<Vec<u8>>, BoxError> {
         let url = social::target(&request.uri().to_string())
             .map_err(|_| safe_error("OAuth destination blocked"))?;
-        if request.body().len() > 65536 || !matches!(*request.method(), Method::GET | Method::POST)
+        let image_upload =
+            url.path() == "/xrpc/com.atproto.repo.uploadBlob" && request.method() == Method::POST;
+        let limit = if image_upload { 1_000_000 } else { 65536 };
+        if request.body().len() > limit || !matches!(*request.method(), Method::GET | Method::POST)
         {
             return Err(safe_error("OAuth request blocked"));
         }
         // The SDK generates the PAR state. Keep it in Rust for strict loopback filtering.
-        let pairs: Vec<_> = url::form_urlencoded::parse(request.body()).collect();
+        let pairs: Vec<_> = url::form_urlencoded::parse(if image_upload {
+            &[]
+        } else {
+            request.body().as_slice()
+        })
+        .collect();
         if pairs.iter().any(|(k, _)| k == "code_challenge") {
             if let Some((_, state)) = pairs.iter().find(|(k, _)| k == "state") {
                 *self.pending.lock().unwrap() = Some(state.to_string());
@@ -168,15 +177,21 @@ type Client = OAuthClient<
     AppViewHandleResolver<SafeHttp>,
     SafeHttp,
 >;
+const REPORT_SCOPE: &str = "rpc:com.atproto.moderation.createReport?aud=*";
+fn login_scopes() -> Vec<Scope> {
+    vec![
+        Scope::Known(KnownScope::Atproto),
+        Scope::Known(KnownScope::TransitionGeneric),
+        Scope::Known(KnownScope::TransitionChatBsky),
+        Scope::Unknown(REPORT_SCOPE.into()),
+    ]
+}
 fn client(store: OsStore, http: SafeHttp) -> Result<Client, Failure> {
     let shared = Arc::new(http.clone());
     OAuthClient::new(OAuthClientConfig {
         client_metadata: AtprotoLocalhostClientMetadata {
             redirect_uris: Some(vec![store.redirect.clone()]),
-            scopes: Some(vec![
-                Scope::Known(KnownScope::Atproto),
-                Scope::Known(KnownScope::TransitionGeneric),
-            ]),
+            scopes: Some(login_scopes()),
         },
         keys: None,
         state_store: MemoryStateStore::default(),
@@ -217,10 +232,7 @@ async fn login(app: tauri::AppHandle, identifier: String) -> Result<Value, Failu
         .authorize(
             identifier,
             AuthorizeOptions {
-                scopes: vec![
-                    Scope::Known(KnownScope::Atproto),
-                    Scope::Known(KnownScope::TransitionGeneric),
-                ],
+                scopes: login_scopes(),
                 ..Default::default()
             },
         )
@@ -308,6 +320,10 @@ fn writable_collection(collection: Option<&str>) -> bool {
                 | "app.bsky.graph.block"
                 | "app.bsky.graph.list"
                 | "app.bsky.graph.listitem"
+                | "app.bsky.graph.starterpack"
+                | "app.bsky.graph.referencelistoptout"
+                | "app.bsky.feed.threadgate"
+                | "app.bsky.feed.postgate"
                 | "app.bsky.graph.listblock"
         )
     )
@@ -374,6 +390,8 @@ fn operation(
             | "app.bsky.feed.getListFeed"
             | "app.bsky.graph.getList"
             | "app.bsky.graph.getLists"
+            | "app.bsky.graph.getStarterPack"
+            | "app.bsky.graph.getActorStarterPacks"
             | "app.bsky.graph.getListsWithMembership"
             | "app.bsky.graph.getListMutes"
             | "app.bsky.graph.getListBlocks"
@@ -394,7 +412,13 @@ fn operation(
             | "com.atproto.repo.getRecord"
             | "com.atproto.repo.listRecords"
     );
-    if method == "GET" && body.is_none() && read {
+    let private_read = matches!(
+        nsid,
+        "app.bsky.draft.getDrafts"
+            | "app.bsky.contact.getSyncStatus"
+            | "app.bsky.contact.getMatches"
+    );
+    if method == "GET" && body.is_none() && (read || (private_read && did.is_some())) {
         return Ok(nsid.into());
     }
     if method == "POST" && did.is_some() && url.query().is_none() {
@@ -405,6 +429,15 @@ fn operation(
             if matches!(
                 nsid,
                 "app.bsky.notification.updateSeen"
+                    | "app.bsky.draft.createDraft"
+                    | "app.bsky.draft.updateDraft"
+                    | "app.bsky.draft.deleteDraft"
+                    | "app.bsky.contact.startPhoneVerification"
+                    | "app.bsky.contact.verifyPhone"
+                    | "app.bsky.contact.importContacts"
+                    | "app.bsky.contact.dismissMatch"
+                    | "app.bsky.contact.removeData"
+                    | "com.atproto.moderation.createReport"
                     | "app.bsky.graph.muteActor"
                     | "app.bsky.graph.unmuteActor"
                     | "app.bsky.graph.muteActorList"
@@ -417,6 +450,17 @@ fn operation(
                 return Ok(nsid.into());
             }
             if nsid == "app.bsky.actor.putPreferences" && body["preferences"].is_array() {
+                return Ok(nsid.into());
+            }
+            if nsid == "com.atproto.repo.putRecord"
+                && body["repo"].as_str() == did
+                && body["rkey"] == "self"
+                && matches!(
+                    body["collection"].as_str(),
+                    Some("app.bsky.actor.profile" | "chat.bsky.actor.declaration")
+                )
+                && body["record"]["$type"] == body["collection"]
+            {
                 return Ok(nsid.into());
             }
             if nsid == "com.atproto.repo.applyWrites"
@@ -444,18 +488,110 @@ fn operation(
         "This Bluesky operation is not supported by native transport. See Help > Open logs.",
     ))
 }
+// The PDS receives the OAuth request. Only the named service for this NSID
+// may appear in the SDK proxy header; an arbitrary header never crosses IPC.
+fn service_route(
+    nsid: &str,
+    method: &str,
+    selector: Option<&str>,
+) -> Result<Option<(Did, String)>, Failure> {
+    let denied = || failure("policy", "Invalid Bluesky service selection.");
+    let required = match (method, nsid) {
+        (
+            "GET",
+            "chat.bsky.convo.getConvoForMembers"
+            | "chat.bsky.convo.getConvoMembers"
+            | "chat.bsky.convo.getLog"
+            | "chat.bsky.convo.getMessages"
+            | "chat.bsky.convo.listConvos"
+            | "chat.bsky.group.getJoinLinkPreviews"
+            | "chat.bsky.group.listJoinRequests",
+        )
+        | (
+            "POST",
+            "chat.bsky.convo.acceptConvo"
+            | "chat.bsky.convo.addReaction"
+            | "chat.bsky.convo.deleteMessageForSelf"
+            | "chat.bsky.convo.leaveConvo"
+            | "chat.bsky.convo.lockConvo"
+            | "chat.bsky.convo.muteConvo"
+            | "chat.bsky.convo.removeReaction"
+            | "chat.bsky.convo.sendMessage"
+            | "chat.bsky.convo.unlockConvo"
+            | "chat.bsky.convo.unmuteConvo"
+            | "chat.bsky.convo.updateRead"
+            | "chat.bsky.group.addMembers"
+            | "chat.bsky.group.approveJoinRequest"
+            | "chat.bsky.group.createGroup"
+            | "chat.bsky.group.createJoinLink"
+            | "chat.bsky.group.disableJoinLink"
+            | "chat.bsky.group.editGroup"
+            | "chat.bsky.group.enableJoinLink"
+            | "chat.bsky.group.rejectJoinRequest"
+            | "chat.bsky.group.removeMembers"
+            | "chat.bsky.group.requestJoin",
+        ) => Some(("bsky_chat", Some("did:web:api.bsky.chat"))),
+        ("GET", "tools.ozone.inbox.listReports" | "tools.ozone.inbox.getAccountStatus") => {
+            Some(("atproto_labeler", Some("did:plc:ar7c4by46qjdydhdevvrndac")))
+        }
+        ("POST", "app.bsky.feed.sendInteractions") => Some(("bsky_fg", None)),
+        ("POST", "com.atproto.moderation.createReport") if selector.is_some() => {
+            Some(("atproto_labeler", None))
+        }
+        _ => None,
+    };
+    match (required, selector) {
+        (None, None) => Ok(None),
+        (Some((kind, fixed)), Some(value)) if value.len() <= 512 => {
+            let (did, service) = value.split_once('#').ok_or_else(denied)?;
+            if service != kind || fixed.is_some_and(|v| v != did) {
+                return Err(denied());
+            }
+            Ok(Some((did.parse().map_err(|_| denied())?, kind.into())))
+        }
+        _ => Err(denied()),
+    }
+}
+fn image_input(body: Option<&Value>) -> Result<(Vec<u8>, String), Failure> {
+    let denied = || {
+        failure(
+            "policy",
+            "Choose a JPEG, PNG, GIF or WebP image up to 1 MB.",
+        )
+    };
+    let body = body.ok_or_else(denied)?;
+    let mime = body["mime"]
+        .as_str()
+        .filter(|m| m.starts_with("image/"))
+        .ok_or_else(denied)?;
+    let data = body["data"]
+        .as_str()
+        .filter(|s| s.len() <= 1_333_336)
+        .ok_or_else(denied)?;
+    let bytes = STANDARD.decode(data).map_err(|_| denied())?;
+    if bytes.len() > 1_000_000 || crate::mastodon_write::media_extension(mime, &bytes).is_none() {
+        return Err(denied());
+    }
+    Ok((bytes, mime.to_owned()))
+}
 async fn request(
     url: String,
     method: String,
     body: Option<Value>,
     handle: Option<String>,
     labelers: Vec<String>,
+    service: Option<String>,
 ) -> Result<PublicResponse, Failure> {
     let url = social::target(&url)?;
     if labelers.len() > 20 || labelers.iter().any(|v| v.len() > 256) {
         return Err(failure("policy", "Invalid labeler selection."));
     }
+    let nsid = url.path().strip_prefix("/xrpc/").unwrap_or("");
+    let route = service_route(nsid, &method, service.as_deref())?;
     let Some(handle) = handle else {
+        if route.is_some() {
+            return Err(failure("policy", "Sign in to use this Bluesky service."));
+        }
         operation(&url, &method, &body, None)?;
         if url.origin().ascii_serialization() != "https://public.api.bsky.app" {
             return Err(failure(
@@ -479,7 +615,50 @@ async fn request(
             "Bluesky credentials belong to another PDS.",
         ));
     }
-    let nsid = operation(&url, &method, &body, Some(did.as_str()))?;
+    let image =
+        if nsid == "com.atproto.repo.uploadBlob" && method == "POST" && url.query().is_none() {
+            Some(image_input(body.as_ref())?)
+        } else {
+            None
+        };
+    let nsid = if image.is_some() {
+        nsid.to_owned()
+    } else if route.is_some() {
+        if !((method == "GET" && body.is_none())
+            || (method == "POST"
+                && url.query().is_none()
+                && body
+                    .as_ref()
+                    .is_some_and(|b| b.is_object() && b.to_string().len() <= 65536)))
+        {
+            return Err(failure("policy", "Invalid Bluesky service request."));
+        }
+        nsid.to_owned()
+    } else {
+        operation(&url, &method, &body, Some(did.as_str()))?
+    };
+    let required = if nsid.starts_with("chat.bsky.") {
+        Some("transition:chat.bsky")
+    } else if nsid == "com.atproto.moderation.createReport" {
+        Some(REPORT_SCOPE)
+    } else {
+        None
+    };
+    if required.is_some_and(|scope| {
+        !credential
+            .session
+            .token_set
+            .scope
+            .as_deref()
+            .unwrap_or("")
+            .split_ascii_whitespace()
+            .any(|s| s == scope)
+    }) {
+        return Err(failure(
+            "reauthorize",
+            "Reconnect your Bluesky account to grant access to this service.",
+        ));
+    }
     let store = OsStore {
         handle,
         redirect: credential.redirect,
@@ -497,7 +676,29 @@ async fn request(
         .map(|d| d.parse::<Did>().map(|d| (d, false)))
         .collect::<Result<Vec<_>, _>>()
         .map_err(|_| failure("policy", "Invalid labeler DID."))?;
-    session.configure_labelers_header(Some(labelers));
+    if let Some((did, kind)) = route {
+        session.configure_proxy_header(did, kind);
+    } else {
+        session.configure_labelers_header(Some(labelers));
+    }
+    send_operation(&session, &url, &method, nsid, body, image).await
+}
+
+async fn send_operation(
+    session: &(impl XrpcClient + Sync),
+    url: &url::Url,
+    method: &str,
+    nsid: String,
+    body: Option<Value>,
+    image: Option<(Vec<u8>, String)>,
+) -> Result<PublicResponse, Failure> {
+    let (input, encoding) = match image {
+        Some((bytes, mime)) => (Some(InputDataOrBytes::Bytes(bytes)), mime),
+        None => (
+            body.map(InputDataOrBytes::Data),
+            "application/json".to_owned(),
+        ),
+    };
     let result = session
         .send_xrpc::<_, Value, Value, Value>(&XrpcRequest {
             method: if method == "GET" {
@@ -506,13 +707,13 @@ async fn request(
                 Method::POST
             },
             nsid,
-            parameters: Some(
+            parameters: url.query().map(|_| {
                 url.query_pairs()
                     .map(|(k, v)| (k.into_owned(), v.into_owned()))
-                    .collect::<Vec<_>>(),
-            ),
-            input: body.map(InputDataOrBytes::Data),
-            encoding: Some("application/json".into()),
+                    .collect::<Vec<_>>()
+            }),
+            input,
+            encoding: Some(encoding),
         })
         .await;
     let (status, body) = match result {
@@ -541,6 +742,7 @@ pub async fn bluesky_request(
     body: Option<Value>,
     handle: Option<String>,
     labelers: Vec<String>,
+    service: Option<String>,
 ) -> Result<PublicResponse, Failure> {
     let _permit = REQUESTS
         .try_acquire()
@@ -548,7 +750,7 @@ pub async fn bluesky_request(
     // One refresh owner across all IPC requests, including logout. No token races.
     let result = tokio::time::timeout(Duration::from_secs(60), async {
         let _guard = ACCOUNT_LOCK.lock().await;
-        request(url, method, body, handle, labelers).await
+        request(url, method, body, handle, labelers, service).await
     })
     .await
     .unwrap_or_else(|_| Err(failure("network", "Bluesky request timed out.")));
@@ -566,6 +768,159 @@ pub async fn bluesky_request(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn image_upload_preserves_bytes_and_rejects_wrong_containers() {
+        let body = json!({"mime":"image/jpeg","data":"/9j/"});
+        assert_eq!(
+            image_input(Some(&body)).unwrap(),
+            (vec![255, 216, 255], "image/jpeg".to_owned())
+        );
+        assert!(image_input(Some(&json!({"mime":"image/png","data":"/9j/"}))).is_err());
+        assert!(image_input(Some(&json!({"mime":"video/mp4","data":"MDAwMGZ0eXA="}))).is_err());
+    }
+    #[test]
+    fn sdk_fixture_roundtrips_drafts_and_preserves_provider_failures() {
+        #[derive(Default)]
+        struct Pds(Mutex<Vec<Value>>);
+        impl XrpcClient for Pds {
+            fn base_uri(&self) -> String {
+                "https://fixture.example".into()
+            }
+        }
+        impl HttpClient for Pds {
+            async fn send_http(
+                &self,
+                request: Request<Vec<u8>>,
+            ) -> Result<Response<Vec<u8>>, BoxError> {
+                let mut drafts = self.0.lock().unwrap();
+                let (status, body) = match (request.method(), request.uri().path()) {
+                    (&Method::POST, "/xrpc/app.bsky.draft.createDraft") => {
+                        let input: Value = serde_json::from_slice(request.body())?;
+                        drafts.push(input["draft"].clone());
+                        (200, json!({"id":"bird"}))
+                    }
+                    (&Method::GET, "/xrpc/app.bsky.draft.getDrafts") => {
+                        assert_eq!(request.uri().query(), Some("limit=20"));
+                        (200, json!({"drafts":*drafts}))
+                    }
+                    (&Method::POST, "/xrpc/com.atproto.repo.uploadBlob") => {
+                        assert_eq!(request.headers()["content-type"], "image/jpeg");
+                        assert_eq!(request.body(), &[255, 216, 255]);
+                        (200, json!({"blob":{"size":3}}))
+                    }
+                    (&Method::POST, "/xrpc/app.bsky.draft.deleteDraft") => {
+                        (401, json!({"error":"ExpiredToken"}))
+                    }
+                    _ => (503, json!({"error":"Unavailable"})),
+                };
+                Ok(Response::builder()
+                    .status(status)
+                    .header("content-type", "application/json")
+                    .body(serde_json::to_vec(&body)?)?)
+            }
+        }
+        tauri::async_runtime::block_on(async {
+            let pds = Pds::default();
+            let draft = json!({"post":{"text":"Fixture bird"}});
+            let calls = [
+                (
+                    "POST",
+                    "app.bsky.draft.createDraft",
+                    Some(json!({"draft":draft})),
+                    200,
+                ),
+                ("GET", "app.bsky.draft.getDrafts?limit=20", None, 200),
+                (
+                    "POST",
+                    "app.bsky.draft.deleteDraft",
+                    Some(json!({"id":"bird"})),
+                    401,
+                ),
+                (
+                    "POST",
+                    "app.bsky.draft.updateDraft",
+                    Some(json!({"draft":draft})),
+                    503,
+                ),
+            ];
+            for (method, path, body, status) in calls {
+                let url = url::Url::parse(&format!("https://fixture.example/xrpc/{path}")).unwrap();
+                let nsid = operation(&url, method, &body, Some("did:plc:me")).unwrap();
+                let result = send_operation(&pds, &url, method, nsid, body, None)
+                    .await
+                    .unwrap();
+                assert_eq!(result.status, status);
+                if method == "GET" {
+                    assert_eq!(
+                        serde_json::from_str::<Value>(&result.body).unwrap()["drafts"],
+                        json!([draft])
+                    );
+                }
+            }
+            let url = url::Url::parse("https://fixture.example/xrpc/com.atproto.repo.uploadBlob")
+                .unwrap();
+            let bytes = image_input(Some(&json!({"mime":"image/jpeg","data":"/9j/"}))).unwrap();
+            assert_eq!(
+                send_operation(
+                    &pds,
+                    &url,
+                    "POST",
+                    "com.atproto.repo.uploadBlob".into(),
+                    None,
+                    Some(bytes)
+                )
+                .await
+                .unwrap()
+                .status,
+                200
+            );
+        });
+    }
+
+    #[test]
+    fn service_selection_matches_the_method_and_audience() {
+        let chat = Some("did:web:api.bsky.chat#bsky_chat");
+        assert!(service_route("chat.bsky.convo.sendMessage", "POST", chat)
+            .unwrap()
+            .is_some());
+        assert!(service_route("chat.bsky.convo.sendMessage", "GET", chat).is_err());
+        assert!(service_route("chat.bsky.convo.sendMessage", "POST", None).is_err());
+        assert!(service_route(
+            "chat.bsky.convo.sendMessage",
+            "POST",
+            Some("did:web:other.example#bsky_chat")
+        )
+        .is_err());
+        assert!(service_route("com.atproto.repo.applyWrites", "POST", chat).is_err());
+        assert!(service_route(
+            "app.bsky.feed.sendInteractions",
+            "POST",
+            Some("did:plc:feed#bsky_fg")
+        )
+        .unwrap()
+        .is_some());
+        assert!(service_route(
+            "com.atproto.moderation.createReport",
+            "POST",
+            Some("did:plc:labeler#atproto_labeler")
+        )
+        .unwrap()
+        .is_some());
+    }
+
+    #[test]
+    fn draft_and_contact_reads_need_an_account_and_pack_batches_stay_owned() {
+        for name in ["app.bsky.draft.getDrafts", "app.bsky.contact.getMatches"] {
+            let url = url::Url::parse(&format!("https://pds.example/xrpc/{name}")).unwrap();
+            assert!(operation(&url, "GET", &None, None).is_err());
+            assert!(operation(&url, "GET", &None, Some("did:plc:me")).is_ok());
+        }
+        let url = url::Url::parse("https://pds.example/xrpc/com.atproto.repo.applyWrites").unwrap();
+        let write = json!({"$type":"com.atproto.repo.applyWrites#create","collection":"app.bsky.graph.starterpack","rkey":"pack","value":{"$type":"app.bsky.graph.starterpack","name":"Birds"}});
+        let body = Some(json!({"repo":"did:plc:me","writes":[write]}));
+        assert!(operation(&url, "POST", &body, Some("did:plc:me")).is_ok());
+        assert!(operation(&url, "POST", &body, Some("did:plc:other")).is_err());
+    }
     #[test]
     fn sdk_http_cannot_contact_private_destinations() {
         tauri::async_runtime::block_on(async {
@@ -598,10 +953,7 @@ mod tests {
                 .authorize(
                     "https://bsky.social",
                     AuthorizeOptions {
-                        scopes: vec![
-                            Scope::Known(KnownScope::Atproto),
-                            Scope::Known(KnownScope::TransitionGeneric),
-                        ],
+                        scopes: login_scopes(),
                         ..Default::default()
                     },
                 )
@@ -623,6 +975,14 @@ mod tests {
     }
     #[test]
     fn restricts_xrpc_writes_to_owned_social_records() {
+        let put = url::Url::parse("https://pds.example/xrpc/com.atproto.repo.putRecord").unwrap();
+        for collection in ["app.bsky.actor.profile", "chat.bsky.actor.declaration"] {
+            let mut body = json!({"repo":"did:plc:mine","rkey":"self","collection":collection,"record":{"$type":collection}});
+            assert!(operation(&put, "POST", &Some(body.clone()), Some("did:plc:mine")).is_ok());
+            assert!(operation(&put, "POST", &Some(body.clone()), Some("did:plc:other")).is_err());
+            body["rkey"] = json!("other");
+            assert!(operation(&put, "POST", &Some(body), Some("did:plc:mine")).is_err());
+        }
         let url =
             url::Url::parse("https://pds.example/xrpc/com.atproto.repo.createRecord").unwrap();
         assert!(operation(

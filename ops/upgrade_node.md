@@ -1,5 +1,7 @@
 # Upgrading Node: 26 baseline and the next move to 27
 
+For current Windows defaults and routine Angular, Rust and Tauri updates, use the [tooling upgrade runbook](TOOLING_UPGRADES.md). The versions below describe the original migration.
+
 ## Scope and baseline
 
 The 2026-11-26 first pass prioritized `mawkingbird*`. The authorized follow-up

@@ -18,7 +18,7 @@ not a runnable container. Run on the corresponding desktop distribution with
 WebKitGTK 4.1, GTK3 and OpenSSL installed.
 
 Ubuntu 24.04 LTS covers the Debian family; Fedora 44 covers the independent RPM
-family. Both base images and Rust 1.97.1 are pinned to manifest digests. OS package
+family. Both base images and the Rust bootstrap image are pinned by digest. Rustup installs the pinned 1.100.1 compiler in the bootstrap stage. OS package
 repositories still move: this is not a bit-for-bit reproducible package snapshot.
 Refresh pins and rebuild OS layers periodically for security updates.
 

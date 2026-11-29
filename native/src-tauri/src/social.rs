@@ -36,7 +36,7 @@ pub fn origin(raw: &str) -> Result<Url, Failure> {
     }
     Ok(url)
 }
-fn entry(handle: &str) -> Result<keyring::Entry, Failure> {
+fn entry(handle: &str) -> Result<crate::credential_store::Entry, Failure> {
     if cfg!(target_os = "android") {
         return Err(failure(
             "unsupported",
@@ -61,7 +61,7 @@ fn entry(handle: &str) -> Result<keyring::Entry, Failure> {
     {
         return Err(failure("policy", "Invalid native account reference."));
     }
-    keyring::Entry::new(&format!("com.mawkingbird.{provider}"), id).map_err(|_| {
+    crate::credential_store::Entry::new(&format!("com.mawkingbird.{provider}"), id).map_err(|_| {
         failure(
             "credentials",
             "OS credential storage is unavailable. See Help > Open logs.",

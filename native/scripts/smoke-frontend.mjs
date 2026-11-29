@@ -36,6 +36,10 @@ try {
     window.__TAURI__ = { core: { invoke: async (command, payload) => {
       if (command === 'public_mastodon_get') throw { kind: 'network', message: 'Offline fixture' };
       window.nativeCalls.push({ command, payload });
+      if (command === 'check_for_update') return {
+        latest: '9.0.0', update_available: true,
+        url: 'https://github.com/matthewdeanmartin/mawkingbird/releases/tag/native-v9.0.0',
+      };
     } } };
   });
   await page.addInitScript({ path: resolve(root, 'src-tauri/src/links.js') });
@@ -46,6 +50,16 @@ try {
   assert.deepEqual(errors, [], 'Angular startup must not throw');
   assert.deepEqual(requests.filter((url) => !url.startsWith(origin + '/')), [], 'startup must make no remote requests');
   assert.equal(await page.locator('script[data-goatcounter]').count(), 0);
+  const notice = page.locator('app-startup-update-notice');
+  await notice.getByRole('link', { name: 'View release' }).waitFor();
+  assert.equal(await notice.locator('a').getAttribute('href'),
+    'https://github.com/matthewdeanmartin/mawkingbird/releases/tag/native-v9.0.0');
+  await notice.getByRole('button', { name: 'Dismiss' }).click();
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForSelector('app-startup-update-notice', { state: 'attached' });
+  assert.equal(await notice.locator('a').count(), 0);
+  assert(!await page.evaluate(() => window.nativeCalls.some(call => call.command === 'check_for_update')));
+  console.log('PASS: newer release notice, dismissal and repeat-launch throttle in the native bundle.');
 
   const imageRequests = [];
   const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');

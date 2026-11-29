@@ -11,6 +11,22 @@ release.
 
 ## [Unreleased]
 
+### Added
+- At startup, Mawkingbird checks for a newer desktop release once a day. Open the release notes from the notice, or dismiss it until a later version arrives. You can still check from Settings > About.
+- In Settings > Local storage, review and clear one Mastodon account’s local archive. See the post count and estimated size before confirming, then see how much disk space was freed. Other accounts and imported Twitter archives are kept.
+- On Mastodon, attach audio or video to a post and update your profile picture and header together. Your server’s upload limits still apply.
+- On Misskey, upload an attachment to Drive when composing a note, including its description and sensitive flag. You can also request a note translation on servers that offer one.
+- On Bluesky, save server drafts and upload images for posts. Reconnect an existing account to grant access to chat and reporting.
+- In Radio, search the Library of Congress, Internet Archive, Openverse, Audius and Wikimedia Commons catalogues.
+
+### Changed
+- From a post’s menu, “Build filter for post…” lets you mute its hashtags or add the post to a server filter.
+- When looking for posts about a link, Mawkingbird also checks preview cards and recognizes different links to the same YouTube video.
+- Music links with provider players such as SoundCloud, Bandcamp and Spotify open at the provider in your browser.
+
+### Fixed
+- If saved proxy settings are damaged, network requests pause until you choose a connection in Settings > Network.
+
 ## [0.3.0] - 2026-11-26
 ### Added
 - Explore: a new app-switcher mode brings Feed checkup, starter kits, people search and hashtags together. The checkup points out a thin Home feed, missing followed hashtags and a high share of automated posts.

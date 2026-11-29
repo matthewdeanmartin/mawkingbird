@@ -64,7 +64,7 @@ fn login_scopes(access: &str) -> Result<&'static str, Failure> {
         _ => Err(failure("policy", "Unsupported native account access.")),
     }
 }
-fn entry(handle: &str) -> Result<keyring::Entry, Failure> {
+fn entry(handle: &str) -> Result<crate::credential_store::Entry, Failure> {
     if cfg!(target_os = "android") {
         return Err(failure(
             "unsupported",
@@ -84,7 +84,7 @@ fn entry(handle: &str) -> Result<keyring::Entry, Failure> {
                 "Native account reference is invalid. Sign in again.",
             )
         })?;
-    keyring::Entry::new(SERVICE, id).map_err(|_| {
+    crate::credential_store::Entry::new(SERVICE, id).map_err(|_| {
         failure(
             "credentials",
             "OS credential storage is unavailable. See Help > Open logs.",

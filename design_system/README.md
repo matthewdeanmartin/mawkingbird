@@ -84,9 +84,8 @@ declarations while Webpack resolves JavaScript. Pointing it at `index.d.ts`
 produces a build that succeeds but fails at runtime. The browser checks guard
 against that regression by requiring every story to render real content.
 
-Storybook packages are pinned to **10.6.0**, the latest stable npm release checked
-on 2026-09-27. Angular runtime/build packages and added adapter peers are pinned
-to the existing **21.2.23** patch. Use the committed UI lockfile with `npm ci`.
+Storybook packages are pinned together at **10.6.9**. The shared Angular runtime
+and builders use **22.3.0**. Use the committed UI lockfile with `npm ci`.
 The established Angular adapter is used; Angular/Vite is still preview. No
 Storybook initializer or legacy `addon-essentials` setup is required.
 

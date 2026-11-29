@@ -34,6 +34,7 @@ import { PLATFORM_NETWORK } from '../../platform/http/platform-http';
 // i18n settings.network.using: Using {{address}}.
 // i18n settings.network.usingWindows: Using {{address}} from Windows.
 // i18n settings.network.windowsNone: Windows has no proxy set, so the app connects directly.
+// i18n settings.network.damaged: Network requests are paused. Choose a connection and save it to resume.
 // i18n settings.network.pac: Windows uses an automatic proxy script, which isn't supported. Enter the proxy manually.
 // i18n settings.network.failure: If the proxy can't be reached, connections fail. The app never falls back to connecting directly.
 // i18n settings.network.error: Couldn't save: {{message}}
@@ -202,6 +203,7 @@ export class SettingsNetwork implements OnInit {
   protected readonly stateLine = translatedComputed(() => {
     const status = this.status();
     if (!status) return '';
+    if (status.problem === 'settings') return this.i18n.translate('settings.network.damaged');
     if (status.problem === 'pac') return this.i18n.translate('settings.network.pac');
     if (!status.in_use) {
       return this.i18n.translate(

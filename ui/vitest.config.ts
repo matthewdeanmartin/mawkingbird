@@ -2,6 +2,8 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
+    // Use jsdom's per-worker storage on Node 26, as in the integration runner.
+    execArgv: ['--no-experimental-webstorage'],
     // The Angular-heavy suite is memory-bandwidth bound on high-core-count
     // machines. A measured sweep on 20 logical cores found 4 workers faster
     // than 2, 8, or Vitest's 20-worker default. VITEST_MAX_WORKERS still

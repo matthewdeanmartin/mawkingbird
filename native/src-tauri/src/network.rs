@@ -1,7 +1,7 @@
 //! Proxy configuration for every native HTTP client (parity item 5).
 //!
 //! One setting, applied in one place: `public_mastodon::client_for` calls
-//! [`apply`] for every client the host builds. Modes:
+//! [`request_proxy`] for every client the host builds. Modes:
 //!
 //! - **Direct** (default, as before): `.no_proxy()`, so neither environment
 //!   variables nor system settings can redirect traffic.
@@ -57,6 +57,7 @@ enum Effective {
     },
     /// Windows uses a PAC script or auto-detect, which is not supported.
     Unsupported,
+    InvalidSettings,
 }
 
 #[derive(Serialize)]
@@ -77,6 +78,7 @@ struct State {
 
 static STATE: RwLock<Option<State>> = RwLock::new(None);
 static CONFIG_PATH: OnceLock<PathBuf> = OnceLock::new();
+static SAVE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 const KEYRING_SERVICE: &str = "mawkingbird-native-proxy";
 
 fn valid_host(host: &str) -> bool {
@@ -194,42 +196,93 @@ fn effective_for(settings: &ProxySettings) -> Effective {
     }
 }
 
-fn credentials() -> Option<(String, String)> {
-    let entry = keyring::Entry::new(KEYRING_SERVICE, "proxy").ok()?;
-    let secret = entry.get_password().ok()?;
-    let (user, password) = secret.split_once('\n')?;
-    Some((user.to_string(), password.to_string()))
+/// The same proxy choice governs DNS and the HTTP connection, even if settings
+/// are changed while the asynchronous DNS lookup is running.
+pub(crate) struct RequestProxy {
+    effective: Effective,
+    credentials: Option<(String, String)>,
 }
 
-/// Whether the configured proxy resolves host names itself (SOCKS5). The
-/// caller then skips its own DNS lookup and checks only literal addresses and
-/// host names, so names never reach the local resolver.
-pub(crate) fn proxy_resolves_names() -> bool {
-    STATE
-        .read()
-        .ok()
-        .and_then(|state| {
-            state.as_ref().map(|s| {
-                matches!(
-                    &s.effective,
-                    Effective::Proxy {
-                        scheme: "socks5h",
-                        ..
-                    }
-                )
-            })
-        })
-        .unwrap_or(false)
+impl RequestProxy {
+    pub(crate) fn resolves_names(&self) -> bool {
+        matches!(
+            self.effective,
+            Effective::Proxy {
+                scheme: "socks5h",
+                ..
+            }
+        )
+    }
+
+    pub(crate) fn apply(
+        self,
+        builder: reqwest::ClientBuilder,
+    ) -> Result<reqwest::ClientBuilder, Failure> {
+        apply_effective(builder, &self.effective, self.credentials)
+    }
 }
 
-/// Apply the configured proxy to a client builder. Direct means `.no_proxy()`.
-pub(crate) fn apply(builder: reqwest::ClientBuilder) -> Result<reqwest::ClientBuilder, Failure> {
-    let effective = STATE
+fn manual_credentials(settings: &ProxySettings) -> bool {
+    settings.has_credentials && matches!(settings.mode, ProxyMode::Http | ProxyMode::Socks5)
+}
+
+fn same_proxy(a: &ProxySettings, b: &ProxySettings) -> bool {
+    a.mode == b.mode && a.host.eq_ignore_ascii_case(&b.host) && a.port == b.port
+}
+
+#[derive(Serialize, Deserialize)]
+struct ProxySecret {
+    mode: ProxyMode,
+    host: String,
+    port: u16,
+    user: String,
+    password: String,
+}
+
+fn decode_credentials(settings: &ProxySettings, secret: &str) -> Option<(String, String)> {
+    if !manual_credentials(settings) {
+        return None;
+    }
+    // Previously stored secrets have a literal newline separator. JSON escapes
+    // newlines, so even existing usernames starting with a brace remain valid.
+    if let Some((user, password)) = secret.split_once('\n') {
+        return Some((user.to_owned(), password.to_owned()));
+    }
+    let saved: ProxySecret = serde_json::from_str(secret).ok()?;
+    (saved.mode == settings.mode
+        && saved.host.eq_ignore_ascii_case(&settings.host)
+        && saved.port == settings.port)
+        .then_some((saved.user, saved.password))
+}
+
+pub(crate) fn request_proxy() -> Result<RequestProxy, Failure> {
+    let state = STATE
         .read()
-        .ok()
-        .and_then(|state| state.as_ref().map(|s| s.effective.clone()))
-        .unwrap_or(Effective::Direct);
-    apply_effective(builder, &effective, credentials())
+        .map_err(|_| failure("proxy", "Could not read the network setting."))?;
+    let Some(state) = state.as_ref() else {
+        return Ok(RequestProxy {
+            effective: Effective::Direct,
+            credentials: None,
+        });
+    };
+    if state.effective == Effective::InvalidSettings {
+        return Err(invalid_settings());
+    }
+    let credentials = if manual_credentials(&state.settings) {
+        let saved = crate::credential_store::Entry::new(KEYRING_SERVICE, "proxy")
+            .and_then(|entry| entry.get_password())
+            .map_err(|_| failure("credential", "The OS credential store is unavailable."))?;
+        Some(
+            decode_credentials(&state.settings, &saved)
+                .ok_or_else(|| failure("credential", "Could not read the network setting."))?,
+        )
+    } else {
+        None
+    };
+    Ok(RequestProxy {
+        effective: state.effective.clone(),
+        credentials,
+    })
 }
 
 fn proxy_url(scheme: &str, host: &str, port: u16) -> String {
@@ -248,6 +301,7 @@ fn apply_effective(
 ) -> Result<reqwest::ClientBuilder, Failure> {
     match effective {
         Effective::Direct => Ok(builder.no_proxy()),
+        Effective::InvalidSettings => Err(invalid_settings()),
         Effective::Unsupported => Err(failure(
             "proxy",
             "Windows uses an automatic proxy script, which isn't supported. Enter the proxy manually in Settings → Network.",
@@ -280,7 +334,11 @@ fn status() -> ProxyStatus {
             Effective::Proxy { host, port, .. } => Some(format!("{host}:{port}")),
             _ => None,
         },
-        problem: matches!(effective, Effective::Unsupported).then_some("pac"),
+        problem: match effective {
+            Effective::Unsupported => Some("pac"),
+            Effective::InvalidSettings => Some("settings"),
+            _ => None,
+        },
         windows_available: cfg!(target_os = "windows"),
     }
 }
@@ -295,17 +353,49 @@ fn install(settings: ProxySettings) {
     }
 }
 
-/// Load the saved setting at start-up. A missing or unreadable file is Direct.
+fn invalid_settings() -> Failure {
+    failure(
+        "proxy",
+        "Saved network settings could not be read. Choose a connection in Settings → Network.",
+    )
+}
+
+fn load_settings(path: &std::path::Path) -> Result<ProxySettings, Failure> {
+    let bytes = match std::fs::read(path) {
+        Ok(bytes) => bytes,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(ProxySettings::default()),
+        Err(_) => return Err(invalid_settings()),
+    };
+    let settings = serde_json::from_slice(&bytes).map_err(|_| invalid_settings())?;
+    validate(&settings)?;
+    Ok(settings)
+}
+
+fn save_settings(path: &std::path::Path, settings: &ProxySettings) -> std::io::Result<()> {
+    let dir = path.parent().ok_or(std::io::ErrorKind::InvalidInput)?;
+    std::fs::create_dir_all(dir)?;
+    let mut file = tempfile::NamedTempFile::new_in(dir)?;
+    serde_json::to_writer(file.as_file_mut(), settings)?;
+    file.as_file().sync_all()?;
+    file.persist(path)?;
+    Ok(())
+}
+
 pub fn init(app: &tauri::AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let dir = app.path().app_config_dir()?;
     let path = dir.join("network.json");
-    let settings = std::fs::read(&path)
-        .ok()
-        .and_then(|bytes| serde_json::from_slice::<ProxySettings>(&bytes).ok())
-        .filter(|settings| validate(settings).is_ok())
-        .unwrap_or_default();
+    match load_settings(&path) {
+        Ok(settings) => install(settings),
+        Err(_) => {
+            *STATE
+                .write()
+                .map_err(|_| "Cannot initialize network settings")? = Some(State {
+                settings: ProxySettings::default(),
+                effective: Effective::InvalidSettings,
+            });
+        }
+    }
     let _ = CONFIG_PATH.set(path);
-    install(settings);
     Ok(())
 }
 
@@ -317,8 +407,12 @@ pub fn network_proxy_status() -> ProxyStatus {
 /// Re-read Windows' proxy setting now ("Refresh").
 #[tauri::command]
 pub fn network_proxy_refresh() -> ProxyStatus {
-    let settings = status().settings;
-    install(settings);
+    if let Ok(_guard) = SAVE_LOCK.lock() {
+        let current = status();
+        if current.settings.mode == ProxyMode::Windows && current.problem != Some("settings") {
+            install(current.settings);
+        }
+    }
     status()
 }
 
@@ -330,6 +424,7 @@ pub fn network_proxy_set(
     username: Option<String>,
     password: Option<String>,
 ) -> Result<ProxyStatus, Failure> {
+    let _guard = SAVE_LOCK.lock().map_err(|_| invalid_settings())?;
     if mode == ProxyMode::Windows && !cfg!(target_os = "windows") {
         return Err(failure(
             "unsupported",
@@ -348,8 +443,9 @@ pub fn network_proxy_set(
         has_credentials: false,
     };
     validate(&settings)?;
-    let entry = keyring::Entry::new(KEYRING_SERVICE, "proxy")
+    let entry = crate::credential_store::Entry::new(KEYRING_SERVICE, "proxy")
         .map_err(|_| failure("credential", "The OS credential store is unavailable."))?;
+    let previous = status().settings;
     match (manual, username.filter(|u| !u.is_empty()), password) {
         (true, Some(user), Some(password)) => {
             if user.contains('\n') || user.len() > 256 || password.len() > 1024 {
@@ -358,23 +454,32 @@ pub fn network_proxy_set(
                     "The proxy user name or password is not valid.",
                 ));
             }
+            let secret = ProxySecret {
+                mode,
+                host: settings.host.clone(),
+                port: settings.port,
+                user,
+                password,
+            };
             entry
-                .set_password(&format!("{user}\n{password}"))
+                .set_password(
+                    &serde_json::to_string(&secret)
+                        .map_err(|_| failure("credential", "Could not save the proxy password."))?,
+                )
                 .map_err(|_| failure("credential", "Could not save the proxy password."))?;
             settings.has_credentials = true;
         }
-        (true, None, _) | (false, _, _) => {
-            let _ = entry.delete_credential();
+        (true, _, None) if same_proxy(&previous, &settings) && previous.has_credentials => {
+            settings.has_credentials = true;
         }
-        // A user name without a new password keeps the stored credential.
-        (true, Some(_), None) => settings.has_credentials = credentials().is_some(),
+        _ => {}
     }
     if let Some(path) = CONFIG_PATH.get() {
-        if let Some(parent) = path.parent() {
-            let _ = std::fs::create_dir_all(parent);
-        }
-        std::fs::write(path, serde_json::to_vec(&settings).unwrap_or_default())
+        save_settings(path, &settings)
             .map_err(|_| failure("storage", "Could not save the network setting."))?;
+    }
+    if !settings.has_credentials {
+        let _ = entry.delete_credential();
     }
     install(settings);
     Ok(status())
@@ -383,6 +488,27 @@ pub fn network_proxy_set(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn missing_damaged_and_repaired_network_settings() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("network.json");
+        assert_eq!(load_settings(&path).unwrap(), ProxySettings::default());
+        std::fs::write(&path, b"{").unwrap();
+        assert!(load_settings(&path).is_err());
+        assert!(load_settings(dir.path()).is_err());
+        assert!(!built(&Effective::InvalidSettings, None));
+        let manual = ProxySettings {
+            mode: ProxyMode::Http,
+            host: "localhost".into(),
+            port: 9050,
+            has_credentials: false,
+        };
+        save_settings(&path, &manual).unwrap();
+        assert_eq!(load_settings(&path).unwrap(), manual);
+        save_settings(&path, &ProxySettings::default()).unwrap();
+        assert_eq!(load_settings(&path).unwrap(), ProxySettings::default());
+    }
 
     fn built(effective: &Effective, creds: Option<(String, String)>) -> bool {
         apply_effective(reqwest::Client::builder(), effective, creds)
@@ -440,6 +566,90 @@ mod tests {
             };
             assert_eq!(validate(&settings).is_ok(), ok, "{mode:?} {host}:{port}");
         }
+    }
+
+    #[test]
+    fn manual_proxy_credentials_stay_with_the_saved_endpoint() {
+        let mut settings = ProxySettings {
+            mode: ProxyMode::Http,
+            host: "proxy.corp".into(),
+            port: 3128,
+            has_credentials: true,
+        };
+        let saved = r#"{"mode":"http","host":"PROXY.CORP","port":3128,"user":"u","password":"p"}"#;
+        assert_eq!(
+            decode_credentials(&settings, saved),
+            Some(("u".into(), "p".into()))
+        );
+        assert_eq!(
+            decode_credentials(&settings, "{legacy\np"),
+            Some(("{legacy".into(), "p".into()))
+        );
+        settings.port = 8080;
+        assert!(decode_credentials(&settings, saved).is_none());
+        settings.port = 3128;
+        settings.host = "another.proxy".into();
+        assert!(decode_credentials(&settings, saved).is_none());
+        settings.mode = ProxyMode::Windows;
+        assert!(decode_credentials(&settings, "legacy\np").is_none());
+    }
+
+    #[test]
+    fn manual_http_uses_the_proxy_and_does_not_retry_direct() {
+        tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap()
+            .block_on(async {
+                use tokio::io::{AsyncBufReadExt, AsyncWriteExt};
+                use tokio::net::TcpListener;
+                let origin = TcpListener::bind("127.0.0.1:0").await.unwrap();
+                let endpoint = format!("http://{}/feed", origin.local_addr().unwrap());
+                let proxy = TcpListener::bind("127.0.0.1:0").await.unwrap();
+                let settings = Effective::Proxy {
+                    scheme: "http",
+                    host: "127.0.0.1".into(),
+                    port: proxy.local_addr().unwrap().port(),
+                };
+                let client = apply_effective(reqwest::Client::builder(), &settings, None)
+                    .unwrap()
+                    .timeout(std::time::Duration::from_secs(3))
+                    .build()
+                    .unwrap();
+                let expected = format!("GET {endpoint} HTTP/1.1");
+                let serve =
+                    tokio::spawn(async move {
+                        let (socket, _) = proxy.accept().await.unwrap();
+                        let mut socket = tokio::io::BufReader::new(socket);
+                        let mut first = String::new();
+                        socket.read_line(&mut first).await.unwrap();
+                        assert_eq!(first.trim_end(), expected);
+                        socket
+                .get_mut()
+                .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n\r\nok")
+                .await
+                .unwrap();
+                    });
+                assert_eq!(
+                    client
+                        .get(&endpoint)
+                        .send()
+                        .await
+                        .unwrap()
+                        .text()
+                        .await
+                        .unwrap(),
+                    "ok"
+                );
+                serve.await.unwrap();
+                assert!(client.get(&endpoint).send().await.is_err());
+                assert!(tokio::time::timeout(
+                    std::time::Duration::from_millis(20),
+                    origin.accept()
+                )
+                .await
+                .is_err());
+            });
     }
 
     #[test]
