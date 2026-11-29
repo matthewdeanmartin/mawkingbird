@@ -954,16 +954,16 @@ describe('Shell app-mode nav', () => {
     ]);
   });
 
-  it('the switcher offers RSS from Mastodon and Mastodon from elsewhere', () => {
+  it('the switcher is labelled Apps in every app mode', () => {
     const fixture = render();
     const face = () =>
       (fixture.nativeElement as HTMLElement)
         .querySelector('.mode-switch .label')!
         .textContent!.trim();
-    expect(face()).toBe('RSS');
+    expect(face()).toBe('Apps');
     TestBed.inject(AppModeService).set('video');
     fixture.detectChanges();
-    expect(face()).toBe('Fedi');
+    expect(face()).toBe('Apps');
   });
 
   it('the switcher lists every mode and marks the current one', () => {
@@ -989,7 +989,7 @@ describe('Shell app-mode nav', () => {
     ]);
     expect(rows.filter((row) => row.getAttribute('aria-current') === 'true')).toHaveLength(1);
     expect(rows[3].getAttribute('aria-current')).toBe('true');
-    expect(host.querySelector('.mode-switch')!.getAttribute('aria-label')).toContain('RSS');
+    expect(host.querySelector('.mode-switch')!.getAttribute('aria-label')).toBe('Apps');
   });
 
   it('gives a focused mini-app only Home and its own tabs, without switcher or rails', async () => {

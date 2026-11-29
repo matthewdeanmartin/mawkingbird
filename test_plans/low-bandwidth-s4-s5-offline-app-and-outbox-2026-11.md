@@ -1,7 +1,7 @@
 # Low bandwidth S4–S5: offline app, saved reads, Outbox
 
 Build: `main` after low-bandwidth Sprints 4–5 (2026-11-21). Roadmap:
-[low-bandwidth-offline.md](../low-bandwidth-offline.md). Runbook:
+[low-bandwidth-offline.md](../spec/low-bandwidth-offline.md). Runbook:
 `ops/engineering/service-worker.md`. Test on **canary** first: each deployment
 has its own worker, so canary cannot affect production.
 

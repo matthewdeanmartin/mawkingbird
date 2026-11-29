@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { AiTranslate, htmlToPlainText } from './ai-translate';
 import { Api } from '../platform/api/api';
@@ -179,6 +179,41 @@ export class TranslationRouter {
   }
 
   async translate(request: RouteRequest): Promise<RouteOutcome> {
+    const key = this.languageRecordKey(request.status);
+    const result = await this.route(request);
+    if (result.kind === 'server' || result.kind === 'text') {
+      this.recentLanguages.update((records) => {
+        const next = new Map(records);
+        next.delete(key);
+        // Mastodon translates its stored tag; an untagged post uses server detection.
+        const post = request.status.reblog ?? request.status;
+        const source =
+          result.kind === 'server' ? bareLanguage(post.language) || 'und' : result.source;
+        next.set(key, { source, target: result.target });
+        if (next.size > 100) next.delete(next.keys().next().value!);
+        return next;
+      });
+    }
+    return result;
+  }
+
+  /** Session-only diagnostics; edits have different keys and never inherit old pairs. */
+  private readonly recentLanguages = signal(new Map<string, { source: string; target: string }>());
+
+  lastLanguages(status: Status): { source: string; target: string } | null {
+    return this.recentLanguages().get(this.languageRecordKey(status)) ?? null;
+  }
+
+  private languageRecordKey(status: Status): string {
+    const post = status.reblog ?? status;
+    return translationCacheKey(
+      post.uri ?? post.url ?? post.id,
+      `${post.spoiler_text ?? ''}\n${post.content}`,
+      '',
+    );
+  }
+
+  private async route(request: RouteRequest): Promise<RouteOutcome> {
     const status = request.status.reblog ?? request.status;
     const target = bareLanguage(request.target || this.ai.targetLanguage());
     // Nothing to translate (only emoji, links, mentions or tags): no engine is

@@ -231,7 +231,7 @@ applied at export.
 - Deferred to the end of pair B (after S4): `make test`, `build:mockingbird`,
   design-verify, native full gates, and `test-deep-links-browser` (a new
   public route).
-- Live: [S3 test plan](test_plans/youtube-client-s3-channels-2026-11.md), not run.
+- Live: [S3 test plan](../test_plans/youtube-client-s3-channels-2026-11.md), not run.
 
 ### S2 evidence (2026-11-18)
 
@@ -269,7 +269,7 @@ applied at export.
   tests), lint and prettier on the touched files, `i18n:extract` +
   `check:i18n`, `audit_deep_links.py` (0 broken), and the reviewed inventory
   (two new candidate files reconciled).
-- Live: [S2 test plan](test_plans/youtube-client-s2-watch-2026-11.md), not run.
+- Live: [S2 test plan](../test_plans/youtube-client-s2-watch-2026-11.md), not run.
 - Pair A gates (2026-11-18, combined S1+S2 tree):
   - `check:static`: first red on the committed Unbird key `mockingbird_unbird`.
     The IndexedDB name was declared as `UNBIRD_DB_NAME`, which the guard does
@@ -308,7 +308,7 @@ applied at export.
   `design:inventory-check`, and `design:build` + `video-feeds.browser.mjs` (2 passed).
 - Deferred to the end of pair A (after S2), per the cadence: `make test`,
   `check:static`, `build:mockingbird`, design-verify, and the native full gates.
-- Live: [test plan](test_plans/youtube-client-s1-native-search-2026-11.md), not run.
+- Live: [test plan](../test_plans/youtube-client-s1-native-search-2026-11.md), not run.
 
 Builds on: [Video playback and Watch](video-player.md), [Watch Parties](watch-party.md),
 the starter catalogue (`ops/engineering/starter-catalog.md`), and the sibling

@@ -1,7 +1,7 @@
 # Inbox views (November 2026)
 
 Build: the commit "inbox work" (2026-11-26). Spec:
-[spec/sprint/inbox-views-2026-11.md](../sprint/inbox-views-2026-11.md).
+[spec/sprint/inbox-views-2026-11.md](../spec/sprint/inbox-views-2026-11.md).
 
 ## You need
 

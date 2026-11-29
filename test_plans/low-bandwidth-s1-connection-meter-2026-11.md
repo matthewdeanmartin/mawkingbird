@@ -1,7 +1,7 @@
 # Low bandwidth S1: connection meter
 
 Build: `main` after the connection meter (2026-11-21). Roadmap:
-[low-bandwidth-offline.md](../low-bandwidth-offline.md).
+[low-bandwidth-offline.md](../spec/low-bandwidth-offline.md).
 
 ## What you need
 

@@ -16,7 +16,7 @@ something the reader can see.
 I exercised the existing local production bundle in Chromium with a 393 × 851 viewport and fixture Mastodon accounts. I
 also inspected the **working tree**, which already puts compact Compose on Lite Home and the full writer at `/m/write`.
 Some earlier plans describe a thinner product. Recommending a new full editor would duplicate work already
-done. [Lite Home](../ui/src/app/lite/lite-pages.ts) · [Routes](../ui/src/app/lite/lite.routes.ts) · [Original test plan](test_plans/low-bandwidth-s6-s7-lite-and-native-2026-11.md)
+done. [Lite Home](../ui/src/app/lite/lite-pages.ts) · [Routes](../ui/src/app/lite/lite.routes.ts) · [Original test plan](../test_plans/low-bandwidth-s6-s7-lite-and-native-2026-11.md)
 
 | Journey                                                    | What I observed                                                                                                                                                                                                                                                   |
 |------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

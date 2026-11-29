@@ -5,8 +5,15 @@ browser tests mock the network; these plans are the part only a live account
 can check. Each plan names the build it was written for, what you need, and
 what to record.
 
-Record results in the plan itself: tick the box, add the date, and note
-anything that went wrong under **Findings**.
+These are permanent retest procedures, now stored at repository-root
+`test_plans/`. Keep the steps after a successful run. For each retest, append
+a dated Findings section with the build/commit, web or Native, OS/browser,
+account/server type, cases run, results and skipped cases. Never record tokens.
+Old checked boxes describe an old run; they do not certify a new release.
+
+The local viewer (`make -C spec open`, then **Permanent test plans**) lists
+every plan automatically. The table below is the historical curated index;
+its “Not run” labels are recorded status, not a fresh assessment.
 
 | Plan | Covers | Status |
 | --- | --- | --- |
@@ -41,7 +48,8 @@ anything that went wrong under **Findings**.
 | [Latvian starter kits](feed-builder-lv.md) | Latvian communities hub and two kits, signed-out preview, sign-in return | Not run |
 | Firefox extension sprints [1](firefox-extension-sprint-1.md) · [2](firefox-extension-sprint-2.md) · [3](firefox-extension-sprint-3.md) · [4](firefox-extension-sprint-4.md) · [5](firefox-extension-sprint-5.md) · [6](firefox-extension-sprint-6.md) · [7](firefox-extension-sprint-7.md) · [8](firefox-extension-sprint-8.md) | The browser extension in a real Firefox session | Not run |
 
-The roadmap these come from is `sprint/november_2026_bsky_parity.md`.
+The original Bluesky roadmap is
+[November parity](../spec/sprint/november_2026_bsky_parity.md).
 
 ## Accounts you need
 

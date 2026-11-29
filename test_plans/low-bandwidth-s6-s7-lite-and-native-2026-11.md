@@ -1,7 +1,7 @@
 # Low bandwidth S6–S7: Lite (/m/) and Native offline
 
 Build: `main` after low-bandwidth Sprints 6–7 (2026-11-21). Roadmap:
-[low-bandwidth-offline.md](../low-bandwidth-offline.md). Native half:
+[low-bandwidth-offline.md](../spec/low-bandwidth-offline.md). Native half:
 `mawkingbird_native/sprint/18-connectivity-offline.md`.
 
 ## What you need

@@ -7,11 +7,14 @@ description: Write a manual test plan for Mawkingbird work that needs real accou
 
 Plans written only in chat get lost in long conversations, so each one is a file.
 
-- Put it in `spec/test_plans/`, one file per feature or sprint
+- Put it in `test_plans/`, one file per feature or sprint
   (`<feature>-<sprint>.md`), and add a row to the table in
-  `spec/test_plans/README.md`.
+  `test_plans/README.md`.
 - Link it from the sprint's evidence file in `spec/sprint/`, and name it in the stop
   report's **Waiting on you** line.
+- Plans are permanent retest procedures. Keep completed steps and append dated
+  runs with build, platform, cases run/skipped and findings. Do not delete a plan
+  when a sprint finishes or treat an old pass as acceptance of a new build.
 
 ## Shape
 

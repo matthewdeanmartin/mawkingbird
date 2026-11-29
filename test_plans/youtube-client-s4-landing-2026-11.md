@@ -1,7 +1,7 @@
 # YouTube client S4: Subscriptions, SponsorBlock, PeerTube, Recently seen
 
 Build: Mawkingbird Native and mawkingbird.com from the 2026-11-18 tree. Spec:
-[YouTube client](../youtube-client.md), S4.
+[YouTube client](../spec/youtube-client.md), S4.
 
 You need: a Mastodon account that follows someone who posts YouTube links; a
 few subscribed channels (one that posts Shorts); a post linking a PeerTube video

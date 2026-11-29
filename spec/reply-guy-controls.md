@@ -115,4 +115,4 @@ works on Mastodon, Bluesky and Misskey.
   the same 941.94 kB: this feature adds nothing to the initial bundle.
 - Not run: full `make test`, `make design-verify`, SEO and integration suites
   (two-sprint cadence; owner pushes and GHA runs them).
-- Manual plan: spec/test_plans/reply-guy-controls.md.
+- Manual plan: test_plans/reply-guy-controls.md.

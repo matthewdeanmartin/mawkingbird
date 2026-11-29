@@ -61,7 +61,7 @@ cheapest first, once each, and rerun only the step that failed.
 waiting on them:
 
 - **Done.** Nothing more is planned.
-- **Waiting on you:** a push, a live test (`spec/test_plans/`), or a decision. Name it.
+- **Waiting on you:** a push, a live test (`test_plans/`), or a decision. Name it.
 - **Next:** the sprint ID and what it delivers (roadmap file), once the owner says go.
 
 List which gates ran and which were left to Actions.
@@ -113,6 +113,9 @@ a new topic, its specs and the design inventory).
 - `docs/`: end-user help only, each file in the mkdocs.yml nav; then
   `make help-site-test help-site`. `ops/`: runbooks. `ops/engineering/`: guides.
   `spec/`: plans and evidence; retired ones in `spec/history/`.
+- `test_plans/`: permanent manual retest procedures; append dated run results.
+  The local spec viewer keeps these separate from the curated feature backlog
+  (`spec/backlog.json`; upkeep: `ops/BACKLOG_GROOMING.md`).
 - Public pages: `public-pages` skill.
 - Starter catalogue and languages: ops/engineering/starter-catalog.md; regenerate
   starter-locale-coverage.md. Pack translations are not UI locales; keep script tags.

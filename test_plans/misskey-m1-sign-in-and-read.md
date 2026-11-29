@@ -1,7 +1,7 @@
 # Misskey M1: sign in and read
 
 Written for: Misskey roadmap sprints M0 and M1 (2026-11-09). Status: not run.
-Roadmap: `sprint/misskey-and-language-learning-roadmap-2026-11.md`.
+Roadmap: `spec/sprint/misskey-and-language-learning-roadmap-2026-11.md`.
 
 ## Setup
 

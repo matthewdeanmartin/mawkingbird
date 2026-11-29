@@ -36,6 +36,6 @@ export const AllLanguages: Story = {};
 export const Footer: Story = {
   render: () => ({
     props: { options, value: "en" },
-    template: `<div style="height:calc(100dvh - 48px);display:flex;align-items:end;justify-content:end"><mb-language-picker label="Interface language" [compact]="true" [hideLabel]="true" [options]="options" [value]="value" (valueChange)="value = $event" /></div>`,
+    template: `<div style="height:calc(100dvh - 48px);display:flex;align-items:end;justify-content:end"><footer style="display:flex;align-items:center;gap:8px;color:var(--muted);font:400 12px/1.4 var(--app-font-family)"><a href="#help" style="color:inherit">Help</a><a href="#privacy" style="color:inherit">Privacy</a><mb-language-picker label="Interface language" [compact]="true" [hideLabel]="true" [options]="options" [value]="value" (valueChange)="value = $event" /></footer></div>`,
   }),
 };

@@ -1,8 +1,8 @@
 # Radio and Studio roadmap, October 2026
 
 Status: planned · 2026-10-26. Companion specs:
-[audio player](../spec/audio_player_improvements.md),
-[audio Studio](../spec/audio_studio_improvements.md). Those specs cover later
+[audio player](../audio_player_improvements.md),
+[audio Studio](../audio_studio_improvements.md). Those specs cover later
 listening/processing features; this plan fixes the everyday flow first.
 
 ## Owner decisions (2026-10-26)

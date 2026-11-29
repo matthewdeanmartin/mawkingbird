@@ -1,7 +1,7 @@
 # T1: translate as you go (free engines)
 
 Written for: roadmap sprint T1 (2026-11-09). Status: not run.
-Roadmap: `sprint/misskey-and-language-learning-roadmap-2026-11.md`.
+Roadmap: `spec/sprint/misskey-and-language-learning-roadmap-2026-11.md`.
 
 ## Setup
 

@@ -1,7 +1,7 @@
 # YouTube client S3: channel pages and creators on Mastodon
 
 Build: Mawkingbird Native and mawkingbird.com from the 2026-11-18 tree. Spec:
-[YouTube client](../youtube-client.md), S3.
+[YouTube client](../spec/youtube-client.md), S3.
 
 You need: Native on Windows; a Mastodon account on both; a private/incognito
 browser window with no account. Channels to try:

@@ -17,6 +17,19 @@ for (const [width, height, direction, theme] of [
         `/iframe.html?id=forms-language-picker--${story}&viewMode=story&globals=direction:${direction};theme:${theme}`,
       );
       const trigger = page.locator(".language-trigger").first();
+      if (story === "footer") {
+        await expect(trigger).toHaveCSS("font-size", "12px");
+        await expect(trigger).toHaveCSS("font-weight", "400");
+        await expect(trigger).toHaveCSS(
+          "color",
+          await page
+            .locator("footer")
+            .evaluate((el) => getComputedStyle(el).color),
+        );
+        expect((await trigger.boundingBox()).height).toBeLessThan(25);
+        await trigger.hover();
+        await expect(trigger).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      }
       await trigger.click();
       const panel = page.locator("[popover]:popover-open");
       await expect(panel).toBeVisible();

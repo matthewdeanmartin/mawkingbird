@@ -1,0 +1,674 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "misskey-core",
+      "title": "Misskey everyday use",
+      "area": "Networks",
+      "status": "Unfinished",
+      "summary": "Sign-in, timelines, notifications, writing, reactions, following, mute/block, search and feeds have implementations. The roadmap opening is obsolete.",
+      "remaining": "Native attachments are missing: drive/files/create is excluded by Rust and the interceptor only carries JSON. Native notes/translate is also excluded. Native live feeds already have bounded polling. Verify everyday desktop workflows with the permanent plans.",
+      "documents": [
+        "sprint/misskey-and-language-learning-roadmap-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/connections/misskey/misskey-api.ts",
+        "../ui/src/app/connections/misskey/misskey-streaming.ts",
+        "../../mawkingbird_native/src-tauri/src/misskey.rs",
+        "../ui/src/app/platform/http/native-social-http.ts",
+        "../ui/src/app/platform/http/platform-http.native.ts"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "misskey-bookmarks",
+      "title": "Misskey bookmark moves",
+      "area": "Networks",
+      "status": "Unfinished",
+      "summary": "The old comments review identifies a still-present mismatch: Move to Raindrop handles anonymous and Bluesky sources, then falls through to Mastodon unbookmark for Misskey.",
+      "remaining": "Use the actual bookmark store when removing the source; verify copy success and removal failure separately. This audit records the bug; it does not change app behavior.",
+      "documents": [
+        "comments_review.md"
+      ],
+      "evidence": [
+        "../ui/src/app/reading/bookmarks/bookmarks.ts"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "misskey-extras",
+      "title": "Misskey chat and connector mode",
+      "area": "Networks",
+      "status": "Suggested retirement",
+      "summary": "M4 describes additional chat/connector scope. The provider explicitly has no connector mode; basic social use already exists.",
+      "remaining": "Recommend parking M4 for this release unless an everyday workflow requires it. Keep useful existing Misskey features.",
+      "documents": [
+        "sprint/misskey-and-language-learning-roadmap-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/connections/misskey/misskey-provider.ts"
+      ],
+      "attention": "Needs your decision",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "native",
+      "title": "Native transport and desktop acceptance",
+      "area": "Native",
+      "status": "Unfinished",
+      "summary": "The host supports explicit social operations, not arbitrary browser requests. The old numbered roadmap is historical; later evidence records 0.3.0 changes.",
+      "remaining": "Review visible controls against the private host, including uploads, streaming and external media. Complete desktop acceptance for supported core workflows; retain useful partial features.",
+      "documents": [
+        "native-transport-gaps.md",
+        "parity_11_16.md"
+      ],
+      "evidence": [
+        "../../mawkingbird_native/src-tauri/src/misskey.rs",
+        "../../mawkingbird_native/README.md"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "unattended",
+      "title": "Six months without routine maintenance",
+      "area": "Operations",
+      "status": "Needs review",
+      "summary": "Native reduces dependence on the hosted CORS proxy. The app still has external providers, hosted services and data refresh assumptions.",
+      "remaining": "Reconcile proxy-free Native coverage, failure behavior, credentials, data refresh chores and cost exposure. The old owner list mentions dictionary refreshes; verify the actual requirement before treating that wording as authoritative. No hosting or billing settings were inspected.",
+      "documents": [
+        "end_user_testing_TASKS.md",
+        "business-dashboard-inventory.md"
+      ],
+      "evidence": [
+        "../ops/DEPLOY.md",
+        "../ui/src/app/posts/learn/dictionary-registry.ts"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "blog",
+      "title": "Blog mode",
+      "area": "Reading",
+      "status": "Needs live testing",
+      "summary": "The pitch says nothing built, but the sprint record checks off all ten sprints and the app contains blog reading, writing, cache and cross-post modules.",
+      "remaining": "Treat the pitch as superseded design context. Reuse acceptance evidence; do not schedule the ten sprints again.",
+      "documents": [
+        "blog-mode.md",
+        "sprint/blog-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/blog/blog-landing.ts",
+        "../ui/src/app/blog/blog-write.ts",
+        "../ui/src/app/blog/blog-cross-post.ts"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "forum",
+      "title": "Forum discussions",
+      "area": "Reading",
+      "status": "Evolved",
+      "summary": "Forum v1 is implemented with scans, facets, members and discussion pages. The later threaded view and expanded-source proposals are separate scope.",
+      "remaining": "Keep v1. Park additional scope unless a current user workflow is broken; old planned headings do not describe the implementation.",
+      "documents": [
+        "forum.md",
+        "sprint/forum-roadmap-2026-10.md"
+      ],
+      "evidence": [
+        "../ui/src/app/forum/forum-page.ts",
+        "../ui/src/app/forum/forum-discussion-page.ts"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "radio",
+      "title": "Radio, Singles, Playlists and Studio",
+      "area": "Media",
+      "status": "Evolved",
+      "summary": "The Singles roadmap supersedes the October UX and records all five implementation steps. Listening, playlist publishing and catalogue modules exist.",
+      "remaining": "Keep useful listening and authoring. Evaluate provider failures and Native access separately from unbuilt catalogue ambitions.",
+      "documents": [
+        "audio_player_improvements.md",
+        "audio_studio_improvements.md",
+        "sprint/radio-roadmap-2026-10.md",
+        "sprint/radio-singles-2026-11.md",
+        "sprint/radio-podcast-starter-kits-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/reading/radio/listen-page.ts",
+        "../ui/src/app/reading/radio/playlist-publisher.ts",
+        "../ui/src/app/reading/radio/podcast-kits.ts"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "video",
+      "title": "YouTube and Fedi Video",
+      "area": "Media",
+      "status": "Evolved",
+      "summary": "Playback and YouTube sprints have implementation evidence; the November 27 inventory splits the former Video mode into YouTube and Fedi Video.",
+      "remaining": "Use the current inventory for scope. Native playback/search and browser extension behavior require platform-specific acceptance, not another generic Video rewrite.",
+      "documents": [
+        "video-player.md",
+        "youtube-client.md",
+        "video-inventory.md",
+        "media-focus.md",
+        "top_level_menu.md"
+      ],
+      "evidence": [
+        "../ui/src/app/reading/watch/watch.ts",
+        "../ui/src/app/shell/mode-switch.ts"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "watch-party",
+      "title": "Watch hashtags and proposed rooms",
+      "area": "Media",
+      "status": "Unfinished",
+      "summary": "Temporary hashtag conversation is implemented and useful. Named durable rooms and synchronized playback remain proposals.",
+      "remaining": "Keep the existing feature; suggest parking rooms and host-controlled playback for the unattended release.",
+      "documents": [
+        "watch-party.md"
+      ],
+      "evidence": [
+        "../ui/src/app/reading/watch/party-conversation.ts"
+      ],
+      "attention": "Needs your decision",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "bluesky",
+      "title": "Bluesky core and parity batches",
+      "area": "Networks",
+      "status": "Needs live testing",
+      "summary": "Both November parity rounds record implementation. Old push and uncommitted notes are historical, not current Git state.",
+      "remaining": "Use the permanent plans to check core sign-in, reading, writing and moderation on each supported platform. Native has narrower operations than web.",
+      "documents": [
+        "bsky_parity.md",
+        "sprint/november_2026_bsky_parity.md"
+      ],
+      "evidence": [
+        "../ui/src/app/connections/bluesky"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "parity",
+      "title": "Competitor parity wishlists",
+      "area": "Networks",
+      "status": "Suggested retirement",
+      "summary": "Six comparison reports mix missing features, deliberate non-goals and subsequently implemented work. They are research, not six outstanding projects.",
+      "remaining": "Retain as reference; only promote a concrete missing essential into the active backlog. Retirement is proposed, not owner-approved.",
+      "documents": [
+        "mastodon_parity.md",
+        "phanpy_parity.md",
+        "sengi_pachli_parity.md",
+        "whalebird_parity.md",
+        "moshidon_parity.md",
+        "tokodon_parity.md"
+      ],
+      "evidence": [
+        "../ui/src/app/connections/provider.ts"
+      ],
+      "attention": "Needs your decision",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "setup",
+      "title": "Sign-in, onboarding and new accounts",
+      "area": "Accounts",
+      "status": "Evolved",
+      "summary": "Onboarding v1 and the seven new-account sprints have implementation records. The pending-account comments now describe saving an intro through Drafts, rather than promising a queued profile replay.",
+      "remaining": "Verify fresh account, pending approval, reconnect and return paths. The old comments audit must not reopen already corrected promises without checking current code.",
+      "documents": [
+        "new-account-setup.md",
+        "sprint/new-account-2026-11.md",
+        "onboarding-wizard.md",
+        "sprint/onboarding-2026-09.md",
+        "sprint/onboarding-traffic-audit-2026-09.md",
+        "astra_landing_page_login_flows.md"
+      ],
+      "evidence": [
+        "../ui/src/app/accounts/setup/setup-state.ts",
+        "../ui/src/app/accounts/setup/setup-store.ts",
+        "../ui/src/app/accounts/onboarding/onboarding-flow.ts"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "offline",
+      "title": "Offline, outbox and Lite",
+      "area": "Reliability",
+      "status": "Needs live testing",
+      "summary": "The seven offline sprints and two Lite follow-ups are recorded as built. The source has offline support and Lite routes.",
+      "remaining": "Verify restart offline, saved reads, account isolation, queued writes and reconnection without duplicates. Source inspection is not proof of delivery on a flaky connection.",
+      "documents": [
+        "low-bandwidth-offline.md",
+        "lite-next-hour.md",
+        "optimize_m_route.md",
+        "PLAN_B_FOR_SAVE_SCROLL_POSITION.md"
+      ],
+      "evidence": [
+        "../ui/src/app/platform/offline",
+        "../ui/src/app/lite/lite.routes.ts"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "write",
+      "title": "Writing and drafts",
+      "area": "Publishing",
+      "status": "Unfinished",
+      "summary": "The gap-closing sprint is implemented; the separate Write roadmap includes deliberately deferred scheduling, draft and code-block extras.",
+      "remaining": "Protect publishing, draft recovery and attachment behavior. Defer server-side thread scheduling and other hosted additions unless essential; they add upkeep.",
+      "documents": [
+        "write-roadmap.md",
+        "sprint/write-drafts-2026-11.md",
+        "web-complexity.md"
+      ],
+      "evidence": [
+        "../ui/src/app/publishing",
+        "../ui/src/lib/thread-text"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "translation",
+      "title": "Translation and language learning",
+      "area": "Languages",
+      "status": "Unfinished",
+      "summary": "Fallback translation, language detection and tap-a-word have source/evidence. The same Misskey roadmap also proposes L2 flashcards and L3 graded feeds.",
+      "remaining": "Keep translation and dictionaries; park new learner tools. Audit provider failure and Native translation separately. Do not treat unfinished flashcards as a broken social client.",
+      "documents": [
+        "sprint/translation-fallback-2026-11.md",
+        "language-detection-autorun-2026-11-27.md",
+        "sprint/misskey-and-language-learning-roadmap-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/translation/translation-router.ts",
+        "../ui/src/app/posts/learn"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "locales",
+      "title": "Interface translation batches",
+      "area": "Languages",
+      "status": "Unfinished",
+      "summary": "Completed English-source and six-locale batches coexist with a newer catch-up plan. I1 tooling is recorded done; further translation is explicitly batched.",
+      "remaining": "Separate core-screen coverage from optional full-app translation. No translation work is authorized by this grooming pass.",
+      "documents": [
+        "i18n-english-source-audit-2026-11-24.md",
+        "i18n-six-languages-2026-11-24.md",
+        "sprint/i18n-catchup-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/public/i18n"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "analytics",
+      "title": "Reach and audience analytics",
+      "area": "Analytics",
+      "status": "Evolved",
+      "summary": "The original metrics evaluation led to later reach and audience sprints. The model and analytics implementation exist; estimates remain distinct from measured reach.",
+      "remaining": "Use current labels and later evidence; do not reopen every deficit in the earlier evaluation. Current working-tree analytics changes are outside this audit.",
+      "documents": [
+        "analytics-calibration.md",
+        "analytics-metrics-evaluation.md",
+        "sprint/analytics-reach-2026-11.md",
+        "sprint/audience-analytics-2026-11.md",
+        "tool-pages-analytics-and-interactions.md"
+      ],
+      "evidence": [
+        "../ui/src/app/accounts/reach-model.ts",
+        "../ui/src/app/posts/post-analytics"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "moderation",
+      "title": "Moderation and reply controls",
+      "area": "Safety",
+      "status": "Needs live testing",
+      "summary": "Reply controls and eight moderation-facet sprints have implementation evidence. One model-generation step was blocked on an expired key in the recorded run.",
+      "remaining": "Check current generated data and actual reporting/mute/block paths by network. An old key failure does not establish current service state.",
+      "documents": [
+        "reply-guy-controls.md",
+        "moderation-facets.md",
+        "sprint/moderation-facets-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/moderation"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "wellness",
+      "title": "Wellness controls",
+      "area": "Reading",
+      "status": "Needs live testing",
+      "summary": "Six sprints are recorded implemented, with owner acceptance for the first four. The settings implementation is present.",
+      "remaining": "Retain useful controls and verify the remaining acceptance cases; do not infer all presets were tested from the first four sprints.",
+      "documents": [
+        "sprint/wellness-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/wellness",
+        "../ui/src/app/settings/wellness"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "explore",
+      "title": "Explore and inbox views",
+      "area": "Reading",
+      "status": "Needs live testing",
+      "summary": "Explore records five implemented sprints and Inbox records its implemented view work. Their old uncommitted notes are not a current release verdict.",
+      "remaining": "Use existing plans for navigation and account-specific data. Preserve the useful shipped surfaces.",
+      "documents": [
+        "sprint/explore-2026-11.md",
+        "sprint/inbox-views-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/discovery",
+        "../ui/src/app/feeds/notifications"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "extension",
+      "title": "Firefox extension",
+      "area": "Native",
+      "status": "Needs live testing",
+      "summary": "Eight extension sprints are recorded built; the plan explicitly calls for dogfooding before store submission.",
+      "remaining": "Treat extension compatibility and distribution as separate from Native readiness. Do not publish to a store as part of grooming.",
+      "documents": [
+        "firefox-extension.md"
+      ],
+      "evidence": [
+        "../extension"
+      ],
+      "attention": "Needs your decision",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "unbird",
+      "title": "Unbird",
+      "area": "Networks",
+      "status": "Unfinished",
+      "summary": "Five implemented sprints are recorded, with live testing of the first two. Further planned scope is separate from the useful existing client.",
+      "remaining": "Reconcile remaining acceptance and external provider dependencies before promising unattended support.",
+      "documents": [
+        "sprint/unbird-2026-11.md"
+      ],
+      "evidence": [
+        "../ui/src/app/unbird"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "seo",
+      "title": "Discovery and public pages",
+      "area": "Growth",
+      "status": "Unfinished",
+      "summary": "Language/tool-page implementation records contradict some earlier nothing-built proposals. Measurement and additional inbound pages remain separate work.",
+      "remaining": "Park speculative expansion for the readiness release. Preserve existing pages and distinguish missing measurement from broken product behavior.",
+      "documents": [
+        "inbound_info_seo.md",
+        "language-landing-pages.md",
+        "opus_SEO.md",
+        "SEO_Titles.md",
+        "sprint/discoverability-five-sprints-2026-10.md",
+        "sprint/languages-seo-2026-10-31.md",
+        "sprint/seo-tools-2026-10-30.md"
+      ],
+      "evidence": [
+        "../ui/src/app/public-pages"
+      ],
+      "attention": "Needs your decision",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "design",
+      "title": "Design system and architecture",
+      "area": "Maintenance",
+      "status": "Evolved",
+      "summary": "The old no-design-system inventory is superseded by shared controls and automated inventories. The remaining-work report distinguishes completed planned sprints from incomplete app-wide migration.",
+      "remaining": "Fix concrete usability defects; do not make a total control migration or new folder redesign a release requirement.",
+      "documents": [
+        "DUDE_WHERE_IS_MY_DESIGN_SYSTEM.md",
+        "remaing_ds_work.md",
+        "namespace_fixes.md"
+      ],
+      "evidence": [
+        "../ui/src/app/design-system",
+        "../design_system/audits"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "quality",
+      "title": "Historical usability and test-quality findings",
+      "area": "Reliability",
+      "status": "Needs review",
+      "summary": "These are dated findings, not a current failure inventory. The usability follow-up retains a planned third sprint.",
+      "remaining": "Reproduce remaining high-impact cases against current code before creating fixes. Source sampling cannot certify all tests or all UX.",
+      "documents": [
+        "these_tests_any_good.md",
+        "sprint/usability-2026-09.md",
+        "sprint/usability-followup-three-sprints-2026-09.md"
+      ],
+      "evidence": [
+        "../ui/src/app/testing"
+      ],
+      "attention": "Release concern",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "plus",
+      "title": "Plus billing and paywalls",
+      "area": "Operations",
+      "status": "Parked",
+      "summary": "Paywall work was implemented but production activation was explicitly absent. The current Plus feature flag defaults to test.",
+      "remaining": "Keep activation separate from app readiness. Native is the preferred way to avoid owner-funded proxy dependence; do not activate billing during grooming.",
+      "documents": [
+        "paywalls-sprint-1.md"
+      ],
+      "evidence": [
+        "../ui/src/app/platform/build/feature-flags.ts"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "instance-ui",
+      "title": "Replacing an instance web interface",
+      "area": "Networks",
+      "status": "Suggested retirement",
+      "summary": "This is explicitly an unscheduled specification, not a required standalone-client workflow.",
+      "remaining": "Recommend retaining it as a parked idea rather than adding deployment variants before six months unattended.",
+      "documents": [
+        "mastodon-instance-ui.md"
+      ],
+      "evidence": [
+        "../ops/DEPLOY.md"
+      ],
+      "attention": "Needs your decision",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "news",
+      "title": "News engine and feed cards",
+      "area": "Publishing",
+      "status": "Basically done",
+      "summary": "The News engine and feed CTA documents describe implemented behavior rather than outstanding sprint plans.",
+      "remaining": "Keep as implementation reference; reopen only a concrete defect or explicitly recorded extension.",
+      "documents": [
+        "news-blog-engine.md",
+        "feed-cta-cards.md"
+      ],
+      "evidence": [
+        "../ui/src/app/feeds/feed-ctas.ts",
+        "../ui/src/lib"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "show-prep",
+      "title": "Podcast show preparation",
+      "area": "Tools",
+      "status": "Basically done",
+      "summary": "Two sprints are recorded implemented, with a dedicated runbook and skill.",
+      "remaining": "Optional owner tooling; retain its runbook without treating every possible enhancement as release work.",
+      "documents": [
+        "show-prep.md"
+      ],
+      "evidence": [
+        "../ops/podcast_topic_finder.md"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "catalogue",
+      "title": "Integrated starter and community kits",
+      "area": "Discovery",
+      "status": "Basically done",
+      "summary": "These records describe owner-approved integrations, not unstarted feature work. Held languages and rejected candidates were deliberate.",
+      "remaining": "Keep approved kits. Track freshness as an operations concern, not a new sprint for every old integration record.",
+      "documents": [
+        "sprint/feed-builder-bicycling.md",
+        "sprint/feed-builder-buddhism.md",
+        "sprint/feed-builder-canadian-politics.md",
+        "sprint/feed-builder-dmv.md",
+        "sprint/feed-builder-dutch-culture.md",
+        "sprint/feed-builder-dutch-politics.md",
+        "sprint/feed-builder-esp32-and-single-board-computers.md",
+        "sprint/feed-builder-gardening-and-houseplants.md",
+        "sprint/feed-builder-german-politics.md",
+        "sprint/feed-builder-historical-fiction.md",
+        "sprint/feed-builder-literary-fiction.md",
+        "sprint/feed-builder-malaysia.md",
+        "sprint/feed-builder-math.md",
+        "sprint/feed-builder-mystery-and-crime.md",
+        "sprint/feed-builder-plant-based-living.md",
+        "sprint/feed-builder-retrocomputing.md",
+        "sprint/feed-builder-romance-books.md",
+        "sprint/feed-builder-running.md",
+        "sprint/feed-builder-ukrainian-culture.md",
+        "sprint/feed-builder-ukrainian-technology.md",
+        "sprint/feed-builder-uspol.md",
+        "sprint/feed-builder-vietnam.md",
+        "sprint/feed-builder-war-in-ukraine.md",
+        "sprint/latvian-starter-kits-2026-11-25.md",
+        "sprint/small-language-starter-kits-2026-11-25.md",
+        "sprint/bulk-follow-single-close.md",
+        "sprint/community-hub-navigation.md"
+      ],
+      "evidence": [
+        "../ui/src/app/discovery"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "history",
+      "title": "Retired specifications and historical evidence",
+      "area": "History",
+      "status": "Reference",
+      "summary": "Documents already filed in history remain available for provenance.",
+      "remaining": "No new work is implied by their old checkboxes.",
+      "documents": [
+        "history/MIGRATION.md",
+        "history/bluesky-feature-parity.md",
+        "history/bluesky-parity-audit-2026-09-12.md",
+        "history/bluesky-parity-sprints.md",
+        "history/dead-code-report.md",
+        "history/language-detection.md",
+        "history/maintenance-reviews.md",
+        "history/people-lists.md",
+        "history/portable_config.md",
+        "history/pseudonymity.md",
+        "history/security.md"
+      ],
+      "evidence": [
+        "../spec/history"
+      ],
+      "attention": "Later",
+      "reviewed": "2026-11-29",
+      "verification": "Source and recorded evidence; no fresh live trial"
+    },
+    {
+      "id": "grooming",
+      "title": "Backlog review and maintenance",
+      "area": "Maintenance",
+      "status": "Reference",
+      "attention": "Later",
+      "summary": "Current review, owner direction and evidence boundaries.",
+      "remaining": "Update affected entries at each sprint stop; keep permanent testing separate.",
+      "documents": [
+        "backlog-review-2026-11-29.md"
+      ],
+      "evidence": [
+        "../ops/BACKLOG_GROOMING.md"
+      ],
+      "reviewed": "2026-11-29",
+      "verification": "Source and document reconciliation; no live acceptance implied"
+    }
+  ]
+}

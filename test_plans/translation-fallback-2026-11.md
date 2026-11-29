@@ -1,6 +1,6 @@
 # Translation fallback chain (2026-11)
 
-Plan: `sprint/translation-fallback-2026-11.md`. Run against a production build
+Plan: `spec/sprint/translation-fallback-2026-11.md`. Run against a production build
 (`cd ui && npm run build:mockingbird`) or mawkingbird.com after release.
 
 ## You need

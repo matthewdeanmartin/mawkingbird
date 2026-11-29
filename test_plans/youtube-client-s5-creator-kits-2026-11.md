@@ -2,7 +2,7 @@
 
 Build: mawkingbird.com and Native from the 2026-11-18 tree, with
 `public/youtubers/` imported from `mawkingbird_starters` (59 kits, 7 languages).
-Spec: [YouTube client](../youtube-client.md), S5–S6.
+Spec: [YouTube client](../spec/youtube-client.md), S5–S6.
 
 You need: a Mastodon account; an Anonymous session; ideally a German-language
 browser profile too.

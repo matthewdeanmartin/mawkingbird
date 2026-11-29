@@ -1,5 +1,11 @@
 # Owner tasks
 
+> Historical task snapshot. Reconciled into the local backlog viewer on
+> 2026-11-29. Old push requests and unchecked boxes below are not current
+> instructions. Permanent retest procedures live in
+> [test_plans](../test_plans/README.md); current assessments are in
+> [the readiness review](backlog-review-2026-11-29.md).
+
 Things only you can do, newest first. Tick them off or delete them as you go.
 
 ## Now
@@ -22,7 +28,7 @@ Things only you can do, newest first. Tick them off or delete them as you go.
       names and the `_visitor` / `_active_identity` values, not the
       credentials).
 
-## Manual test plans (spec/test_plans/)
+## Manual test plans (test_plans/)
 
 - [ ] `misskey-ma-visitor.md` (the visitor)
 - [ ] `misskey-m3-search.md` (search, hashtags, mentions)

@@ -20,5 +20,5 @@ Approved editions: `/math-on-mastodon/`, `/de/mathematik-auf-mastodon/`,
 8. Check desktop and narrow mobile layout. Refresh the deep link and verify
    canonical/hreflang metadata still identifies only the three approved editions.
 
-Automated gates are recorded in `sprint/feed-builder-math.md`. These live-account
+Automated gates are recorded in `spec/sprint/feed-builder-math.md`. These live-account
 checks require the tester's own account and are not claimed as automated results.

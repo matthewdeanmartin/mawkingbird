@@ -1,7 +1,7 @@
 # Misskey MA: the Misskey visitor (anonymous Misskey)
 
 Written for: roadmap sprint MA (2026-11-10). Status: not run.
-Roadmap: `sprint/misskey-and-language-learning-roadmap-2026-11.md`.
+Roadmap: `spec/sprint/misskey-and-language-learning-roadmap-2026-11.md`.
 
 The Misskey visitor is a virtual, account-less Misskey user: one per browser,
 its own entry in the account switcher, separate from Anonymous (which stays

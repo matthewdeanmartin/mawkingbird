@@ -1,6 +1,6 @@
 # Write and Drafts sprint (2026-11)
 
-Covers `sprint/write-drafts-2026-11.md`. Sections are added as each work item
+Covers `spec/sprint/write-drafts-2026-11.md`. Sections are added as each work item
 lands; untested sections say so.
 
 **Build:** local production build or `/test/` staging after the sprint commit.

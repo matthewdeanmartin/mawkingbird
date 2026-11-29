@@ -1,7 +1,7 @@
 # YouTube client S1: search and video details on Native
 
 Build: Mawkingbird Native from the 2026-11-18 tree (with `youtube_innertube`), plus
-mawkingbird.com for the web comparison. Spec: [YouTube client](../youtube-client.md), S1.
+mawkingbird.com for the web comparison. Spec: [YouTube client](../spec/youtube-client.md), S1.
 
 You need: Windows Native build; a browser on mawkingbird.com, once **without**
 Plus and once **with** Plus. No YouTube or Google account is needed, and none

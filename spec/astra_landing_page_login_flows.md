@@ -5,7 +5,7 @@ Date: 2026-11-25
 > **Superseded in part, the same day.** A browser check of this implementation
 > found that the visitor model in section 2 held only at the login doors. Where
 > the sections below disagree with this box, the box is right. Plan and findings:
-> the two sprints listed here; live checks: `spec/test_plans/landing-and-connector-2026-11.md`.
+> the two sprints listed here; live checks: `test_plans/landing-and-connector-2026-11.md`.
 >
 > - **Anonymous is chosen or it is not.** `Auth.anonymousChoice` records it. The
 >   front-door preview, `/invites`, shared messages and public links are not a

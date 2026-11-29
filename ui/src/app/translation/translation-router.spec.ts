@@ -68,6 +68,13 @@ describe('TranslationRouter', () => {
     expect(server).toHaveBeenCalledWith('und', 'en');
     req.flush({ content: '<p>A book</p>', detected_source_language: 'ms', provider: 'DeepL' });
     await expect(pending).resolves.toMatchObject({ kind: 'server', source: 'ms' });
+    const original = status({ language: null });
+    expect(router.lastLanguages(original)).toEqual({ source: 'und', target: 'en' });
+    expect(router.lastLanguages(status({ content: '<p>Edited text</p>' }))).toBeNull();
+    expect(router.lastLanguages(status({ reblog: original }))).toEqual({
+      source: 'und',
+      target: 'en',
+    });
   });
 
   it('uses advertised server auto-detection for untagged foreign text', async () => {

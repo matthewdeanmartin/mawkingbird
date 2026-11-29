@@ -161,7 +161,7 @@
     {
       "file": "ui/src/app/posts/post-analytics/post-analytics.html",
       "disposition": "adopted scope",
-      "nextStep": "Post analytics page (/statuses/:id/analytics): MbPageHeader, MbHelp (?) explainers on stat tiles, one MbButton for the cost-named booster lookup, link-variant MbButtons for Open the post, Copy link (the shareable /<server>/@<acct>/<id>/analytics) and the method, native links to booster profiles. Stats come first and the post card follows (owner, 2026-11-27). Tiles copy account analytics' layout with the .tile-head negative margin for the 32px help trigger; review touch alignment in owner acceptance."
+      "nextStep": "Post analytics page (/statuses/:id/analytics): MbPageHeader, MbHelp (?) explainers on stat tiles, one MbButton for the cost-named booster lookup, link-variant MbButtons for Open the post, Copy link (the shareable /<server>/@<acct>/<id>/analytics) and the method, native links to booster profiles. Stats come first and the post card follows (owner, 2026-11-27). Language diagnostics reuse the existing native metadata definition list with labels and values, including detection flags, known-language match and translation language pairs (2026-11-29). Tiles copy account analytics' layout with the .tile-head negative margin for the 32px help trigger; review touch alignment in owner acceptance."
     },
     {
       "file": "ui/src/app/posts/post-embed/post-embed.ts",
@@ -246,7 +246,7 @@
     {
       "file": "ui/src/app/shell/mode-switch.ts",
       "disposition": "partial adoption",
-      "nextStep": "Popover and MenuItem own the mode menu surface, rows, dismissal and above/below placement. The trigger remains a native button styled as a primary-nav tab peer. Preserve the light-dismiss toggle guard, focus return to the trigger, link rows to each mode landing route, the current-mode marker and the flag-off rollback to the original shell nav."
+      "nextStep": "Popover and MenuItem own the mode menu surface, rows, dismissal and above/below placement. The trigger remains a native button styled as a primary-nav tab peer. Preserve the light-dismiss toggle guard, focus return to the trigger, link rows to each mode landing route, the current-mode marker and the flag-off rollback to the original shell nav. The trigger is labelled Apps in all modes, using the existing translated menu label; RSS remains a destination row."
     },
     {
       "file": "ui/src/app/settings/profile/profile-bio-dialog.ts",
@@ -3746,7 +3746,7 @@
     {
       "file": "ui/src/app/design-system/language-picker/language-picker.ts",
       "disposition": "shared implementation",
-      "nextStep": "Shared searchable language picker: native-name ordering, pinned special choices, bounded Popover, regular/compact triggers, keyboard navigation, disabled/error/hint state and crawlable language links. Covered by language-picker stories, unit and browser tests."
+      "nextStep": "Shared searchable language picker: native-name ordering, pinned special choices, bounded Popover, regular/compact triggers, keyboard navigation, disabled/error/hint state and crawlable language links. Covered by language-picker stories, unit and browser tests. Footer review (2026-11-29): compact trigger uses muted regular 12px text, transparent normal/hover background and the original faint border; shared popup and regular form styling are preserved."
     },
     {
       "file": "ui/src/app/accounts/setup/steps/setup-twitter.ts",

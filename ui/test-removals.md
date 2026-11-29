@@ -26,6 +26,13 @@ Do not edit test-manifest.json or lib-test-manifest.json. A green local run upda
 them: new tests are accepted as they are, and explained removals leave. Commit the
 result. CI checks without writing. Entries stay as history, newest first.
 
+## 2026-11-29: Apps menu label
+
+- test: src/app/shell/shell.spec.ts :: Shell app-mode nav the switcher offers RSS from Mastodon and Mastodon from elsewhere
+  reason: renamed
+  now: src/app/shell/shell.spec.ts :: Shell app-mode nav the switcher is labelled Apps in every app mode
+  why: The owner requested Apps as the menu label; the same mode-switching scenario checks the new label.
+
 ## 2026-11-27: Post ••• menu budget 11, Build filter for post, Private like by mode
 
 - test: src/app/accounts/profile/menu-budget.spec.ts :: profile ••• menu budget stays within 10 options: someone you don't follow

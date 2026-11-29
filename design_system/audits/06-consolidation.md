@@ -3819,3 +3819,22 @@ retains Angular's source-map plugin without installing a second emitter.
 Reviewed the inventory diff: setup-twitter.ts adds one shared Radio Group candidate.
 Introduction and completion pages reuse shared Button links to the published post.
 Other changes are source offsets; existing dispositions remain unchanged.
+
+### 2026-11-29: Footer language trigger and Apps label
+
+The footer's compact Language Picker restores the original muted 12px regular
+text, transparent background, faint border and small insets, including on hover.
+Regular form triggers and shared popup behavior are unchanged. The footer story
+now places it beside links and verifies its typography, height and hover surface.
+The primary-nav switcher reuses the existing translated Apps menu label; RSS
+retains its own menu row. Inventory review: 750 candidates unchanged, mode-switch
+source offsets only; the scanned-file count reflects three additional source files.
+
+### 2026-11-29: Post language diagnostics
+
+Reviewed the regenerated inventory: 750 candidates unchanged; one additional
+source file supplies metadata rows. Post analytics reuses its native definition
+list for claimed/detected language, candidates, detection flags, script clues,
+known-language match and translation source/target. Last successful translation
+pairs appear when available in this session. Labels and values only; no new
+controls or explanatory panels. Existing adoption dispositions are unchanged.

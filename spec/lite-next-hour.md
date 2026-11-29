@@ -88,4 +88,4 @@ reader's place.
 - Not done: a per-resource coalescing layer beyond "one check per held screen";
   restoring the reading position after the browser evicts the tab (held
   screens live in memory; after eviction the saved first page shows).
-- Field plan: [test_plans/lite-next-hour-2026-11.md](test_plans/lite-next-hour-2026-11.md).
+- Field plan: [test_plans/lite-next-hour-2026-11.md](../test_plans/lite-next-hour-2026-11.md).

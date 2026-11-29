@@ -1,7 +1,7 @@
 # Misskey M2: posting, reacting, following
 
 Written for: roadmap sprint M2 (2026-11-09). Status: not run.
-Roadmap: `sprint/misskey-and-language-learning-roadmap-2026-11.md`.
+Roadmap: `spec/sprint/misskey-and-language-learning-roadmap-2026-11.md`.
 
 ## Setup
 

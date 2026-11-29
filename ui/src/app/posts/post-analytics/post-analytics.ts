@@ -34,6 +34,12 @@ import { StatusCard } from '../status-card/status-card';
 import { Server } from '../../platform/http/server';
 import { postAnalyticsDeepLink } from '../copy-link/deep-links';
 import { postDetails } from './post-details';
+import { languageDetails } from './language-details';
+import { FeedLanguageFilter, KnownLanguages } from '../../language/trend-language-filter';
+import { AiTranslate } from '../../translation/ai-translate';
+import { TranslationRouter } from '../../translation/translation-router';
+import { bareLanguage } from '../../translation/language-codes';
+import { translatedComputed } from '../../i18n/translated';
 
 // i18n postAnalytics.title: Post analytics
 // i18n postAnalytics.description: Reach and engagement for one post and the thread it belongs to.
@@ -212,15 +218,34 @@ export class PostAnalytics {
   }
 
   /** Posted with, language, audience and the rest the card does not show. */
-  protected details = computed(() => {
+  private readonly languages = inject(FeedLanguageFilter);
+  private readonly knownLanguages = inject(KnownLanguages);
+  private readonly translationTarget = inject(AiTranslate);
+  private readonly translationRouter = inject(TranslationRouter);
+  protected details = translatedComputed(() => {
     const status = this.status();
     if (!status) return [];
-    return postDetails(
+    const locale = this.transloco.getActiveLang() || 'en';
+    const rows = postDetails(
       status,
       this.transloco.getActiveLang() || 'en',
       this.editCount(),
       !this.publicRef,
     );
+    rows.splice(
+      rows.findIndex((row) => row.label === 'language') + 1,
+      0,
+      ...languageDetails(
+        status.language,
+        this.languages.languageAssessment(status),
+        [...this.knownLanguages.codes()],
+        bareLanguage(this.translationTarget.targetLanguage()),
+        locale,
+        (key) => this.transloco.translate(key),
+        this.translationRouter.lastLanguages(status),
+      ),
+    );
+    return rows;
   });
 
   private fail(reason: LoadError): void {

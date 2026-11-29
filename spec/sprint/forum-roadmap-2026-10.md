@@ -1,6 +1,6 @@
 # Forum roadmap, October 2026
 
-Status: planned · 2026-10-27. Spec: [Forum](../spec/forum.md). The owner
+Status: planned · 2026-10-27. Spec: [Forum](../forum.md). The owner
 decisions are recorded there; this file holds the sprints and their evidence.
 
 Each sprint ends with a user trial. As with Radio, translations wait until the

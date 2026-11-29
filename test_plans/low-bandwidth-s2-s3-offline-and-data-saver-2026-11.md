@@ -1,7 +1,7 @@
 # Low bandwidth S2–S3: offline banner, retries, data saver
 
 Build: `main` after low-bandwidth Sprints 2–3 (2026-11-21). Roadmap:
-[low-bandwidth-offline.md](../low-bandwidth-offline.md). Run
+[low-bandwidth-offline.md](../spec/low-bandwidth-offline.md). Run
 [S1](low-bandwidth-s1-connection-meter-2026-11.md) first or alongside.
 
 ## What you need

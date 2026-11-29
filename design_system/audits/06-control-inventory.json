@@ -1,6 +1,6 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2230,
+  "filesScanned": 2234,
   "filesWithCandidates": 750,
   "inventory": [
     {
@@ -29083,11 +29083,11 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 49
+          "line": 47
         },
         {
           "pattern": "shared",
-          "line": 52
+          "line": 50
         },
         {
           "pattern": "nativeButtons",

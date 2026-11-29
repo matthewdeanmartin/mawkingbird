@@ -45,7 +45,7 @@ diff <(jq -S . /tmp/en-old.json) <(jq -S . ui/public/i18n/en.json) | less
 git diff -w "$BASE" -- ui/src/app/app.routes.ts ui/src/app/platform/build \
   ui/src/app/platform/session/platform-login.native.ts \
   ui/src/app/platform/http/platform-http.native.ts
-git diff --stat "$BASE" -- docs spec/sprint test_plans spec/test_plans
+git diff --stat "$BASE" -- docs spec/sprint test_plans
 
 # The host. The private repo is ahead of native/, so compare against that.
 rm -rf /tmp/native-base && mkdir /tmp/native-base && git archive "$BASE" native | tar -x -C /tmp/native-base

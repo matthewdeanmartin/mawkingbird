@@ -45,6 +45,6 @@ existing workers installed and serving their caches.
 
 - Unit: `npm run test:subset -- src/app/platform/offline` tests the routing
   rules against the real `sw.js`.
-- Manual: `spec/test_plans/low-bandwidth-s4-s5-offline-app-and-outbox-2026-11.md`.
+- Manual: `test_plans/low-bandwidth-s4-s5-offline-app-and-outbox-2026-11.md`.
   DevTools → Application → Service workers shows the registration; "Offline"
   in the Network panel simulates no connection.

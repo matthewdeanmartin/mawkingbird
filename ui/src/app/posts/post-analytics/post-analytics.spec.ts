@@ -163,7 +163,11 @@ describe('PostAnalytics', () => {
         ?.querySelector('dd')
         ?.textContent?.trim();
     expect(value('Posted with')).toBe('Tusky');
-    expect(value('Language')).toBe('German (de)');
+    expect(value('Claimed language')).toBe('German (de)');
+    expect(value('Detected language')).toBeTruthy();
+    expect(value('Detection flags')).toBeTruthy();
+    expect(value('Known-language match')).toBeTruthy();
+    expect(value('Translation target')).toBeTruthy();
     expect(value('Visibility')).toBe('Quiet public');
     expect(value('Edits')).toBe('2');
     expect(value('Original server')).toBe('home.example');

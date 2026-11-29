@@ -1,7 +1,7 @@
 # Explore mode (November 2026)
 
 Build: the working tree after Explore Sprints 1–5 (2026-11-26). Epic:
-[spec/sprint/explore-2026-11.md](../sprint/explore-2026-11.md). Later sprints add
+[spec/sprint/explore-2026-11.md](../spec/sprint/explore-2026-11.md). Later sprints add
 their sections here.
 
 ## You need

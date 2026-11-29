@@ -2,7 +2,7 @@
 
 Status: all five sprints implemented · 2026-11-26. Sprints 1–4 committed
 ("explore"); Sprint 5 (Even more, the locked `…` menu) uncommitted. Manual plan:
-[test_plans/explore-2026-11.md](../test_plans/explore-2026-11.md).
+[test_plans/explore-2026-11.md](../../test_plans/explore-2026-11.md).
 
 ### Owner feedback round (2026-11-26, after canary)
 

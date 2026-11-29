@@ -119,7 +119,7 @@ translation pass.
 
 Shipped: `platform/network/` (model, history, meter, interceptor), the
 `/connection` page, the header chip, `probe.txt`, the storage-registry entry. Manual
-plan: [test_plans/low-bandwidth-s1-connection-meter-2026-11.md](test_plans/low-bandwidth-s1-connection-meter-2026-11.md).
+plan: [test_plans/low-bandwidth-s1-connection-meter-2026-11.md](../test_plans/low-bandwidth-s1-connection-meter-2026-11.md).
 Not yet run: production build/bundle check, `make test` with coverage, design-verify (left to GHA).
 
 - `ConnectionMeter` service: passive samples from an interceptor, the

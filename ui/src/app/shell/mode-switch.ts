@@ -17,7 +17,7 @@ import { MODE_ENTRIES, suggestedMode } from './mode-nav';
 /**
  * The primary nav's last slot: the way between Mastodon, RSS and Video.
  *
- * Its face shows where you would most likely go next; opening it lists every
+ * Its face names the Apps menu; opening it lists every
  * mode. An anchored {@link MbPopover} rather than a `<details>` like More,
  * because on phones this sits in the bottom bar: the popover measures the
  * room and opens upward there by itself, in the top layer, with no fixed-bar
@@ -36,14 +36,12 @@ import { MODE_ENTRIES, suggestedMode } from './mode-nav';
       aria-haspopup="dialog"
       [attr.aria-expanded]="popup.opened()"
       [attr.aria-controls]="popup.id"
-      [attr.aria-label]="
-        'shell.modeNav.switchAria' | transloco: { mode: (current().labelKey | transloco) }
-      "
+      [attr.aria-label]="'shell.modeNav.menu' | transloco"
       (pointerdown)="openAtPointerDown = popup.opened()"
       (click)="toggle()"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="suggested().icon" /></svg>
-      <span class="label">{{ suggested().labelKey | transloco }}</span>
+      <span class="label">{{ 'shell.modeNav.menu' | transloco }}</span>
       <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
     </button>
     <mb-popover #popup [label]="'shell.modeNav.menu' | transloco" [anchor]="trigger" layout="list">
@@ -150,7 +148,6 @@ import { MODE_ENTRIES, suggestedMode } from './mode-nav';
 export class ModeSwitch implements MbMenuSurface {
   protected readonly mode = inject(AppModeService);
   protected readonly entries = APP_MODES.map((mode) => MODE_ENTRIES[mode]);
-  protected readonly current = computed(() => MODE_ENTRIES[this.mode.mode()]);
   protected readonly suggested = computed(() => MODE_ENTRIES[suggestedMode(this.mode.mode())]);
   private readonly popup = viewChild.required(MbPopover);
   private readonly trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');

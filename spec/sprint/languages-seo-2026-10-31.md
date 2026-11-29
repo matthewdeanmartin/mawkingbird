@@ -1,6 +1,6 @@
 # German and English SEO pages: two sprints, 2026-10-31
 
-Status: both sprints implemented locally, uncommitted; S2-5 (measurement) not started. Spec: [Per-language landing pages](../spec/language-landing-pages.md).
+Status: both sprints implemented locally, uncommitted; S2-5 (measurement) not started. Spec: [Per-language landing pages](../language-landing-pages.md).
 
 ## Owner decisions (2026-10-31)
 

@@ -1,7 +1,7 @@
 # Misskey M3 (part 1): search, hashtags, mentions
 
 Written for: roadmap sprint M3, search first (2026-11-10). Status: not run.
-Roadmap: `sprint/misskey-and-language-learning-roadmap-2026-11.md`.
+Roadmap: `spec/sprint/misskey-and-language-learning-roadmap-2026-11.md`.
 
 ## Setup
 

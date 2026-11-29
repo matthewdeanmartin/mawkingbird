@@ -1,7 +1,7 @@
 # Inbox views (November 2026)
 
 Status: implemented · 2026-11-26, one sprint. Manual plan:
-[test_plans/inbox-views-2026-11.md](../test_plans/inbox-views-2026-11.md).
+[test_plans/inbox-views-2026-11.md](../../test_plans/inbox-views-2026-11.md).
 
 ## Why
 

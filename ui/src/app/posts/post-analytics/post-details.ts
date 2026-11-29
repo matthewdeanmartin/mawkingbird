@@ -6,7 +6,7 @@ import { Status } from '../../platform/api/models';
 // i18n postAnalytics.details.edited: Last edited
 // i18n postAnalytics.details.edits: Edits
 // i18n postAnalytics.details.notEdited: Never
-// i18n postAnalytics.details.language: Language
+// i18n postAnalytics.details.language: Claimed language
 // i18n postAnalytics.details.languageUnknown: Not set
 // i18n postAnalytics.details.client: Posted with
 // i18n postAnalytics.details.clientHidden: Not shared. Mastodon shows the app only on your own posts.

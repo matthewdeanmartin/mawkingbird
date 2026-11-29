@@ -1,7 +1,7 @@
 # YouTube client S2: the Watch page
 
 Build: Mawkingbird Native and mawkingbird.com from the 2026-11-18 tree. Spec:
-[YouTube client](../youtube-client.md), S2. Run [S1](youtube-client-s1-native-search-2026-11.md) first.
+[YouTube client](../spec/youtube-client.md), S2. Run [S1](youtube-client-s1-native-search-2026-11.md) first.
 
 You need: Native on Windows; a Mastodon account signed in on both; a
 post on your server that links a YouTube video and has a reply or two; a
