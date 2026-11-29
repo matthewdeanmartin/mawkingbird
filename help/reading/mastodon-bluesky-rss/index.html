@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/help/help.css">
 <link rel="stylesheet" href="/help/assets/screenshots.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#guide">Skip to guide</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="/"><img class="brand-mark" src="/mockingbird_hand_104.png" width="36" height="36" alt="">Mawkingbird</a>
@@ -37,6 +37,7 @@
 <h2>RSS</h2>
 <ul>
 <li><a href="/help/rss/">RSS reader</a></li>
+<li><a href="/help/rss/opml/">Import or export RSS subscriptions</a></li>
 <li><a href="/help/finding-people/rss-discovery/">Find sites to read with RSS</a></li>
 <li><a href="/help/reading/mastodon-bluesky-rss/" aria-current="page">RSS feeds for Mastodon and Bluesky accounts</a></li>
 </ul>
@@ -50,6 +51,7 @@
 <h2>RSS</h2>
 <ul>
 <li><a href="/help/rss/">RSS reader</a></li>
+<li><a href="/help/rss/opml/">Import or export RSS subscriptions</a></li>
 <li><a href="/help/finding-people/rss-discovery/">Find sites to read with RSS</a></li>
 <li><a href="/help/reading/mastodon-bluesky-rss/" aria-current="page">RSS feeds for Mastodon and Bluesky accounts</a></li>
 </ul>
@@ -61,17 +63,17 @@
 <p>You can read public posts from a Mastodon or Bluesky account in an RSS reader without signing in to that network. RSS is useful when you want a reading list alongside news sites and blogs. It is a read-only subscription: it does not follow the person on the social network, and it does not bring private posts, replies or every kind of interaction into your reader.</p>
 <h2 id="find-a-mastodon-accounts-feed">Find a Mastodon account's feed<a class="headerlink" href="#find-a-mastodon-accounts-feed" title="Link to this section">#</a></h2>
 <p>Take the account's public profile address and add <code>.rss</code> after the username. For example, the Mastodon project's profile at <code>https://mastodon.social/@Mastodon</code> has this feed:</p>
-<p><code>text
-https://mastodon.social/@Mastodon.rss</code></p>
+<pre><code class="language-text">https://mastodon.social/@Mastodon.rss
+</code></pre>
 <p>Use the <strong>account's home server</strong> in the address. If a person has the handle <code>@name@server.example</code>, their usual profile address is <code>https://server.example/@name</code>, and the feed is <code>https://server.example/@name.rss</code>. Some servers run different software or restrict public feeds, so try the profile page itself if that address fails.</p>
 <p>Mastodon also gives a public hashtag page an RSS feed on a particular server:</p>
-<p><code>text
-https://mastodon.social/tags/mastodon.rss</code></p>
+<pre><code class="language-text">https://mastodon.social/tags/mastodon.rss
+</code></pre>
 <p>That feed reflects posts the chosen server knows about; it is not a complete archive of every use of the tag across the fediverse. Try a different server when you want its view of the same tag.</p>
 <h2 id="find-a-bluesky-accounts-feed">Find a Bluesky account's feed<a class="headerlink" href="#find-a-bluesky-accounts-feed" title="Link to this section">#</a></h2>
 <p>Open a public Bluesky profile and add <code>/rss</code> to its address. For example:</p>
-<p><code>text
-https://bsky.app/profile/bsky.app/rss</code></p>
+<pre><code class="language-text">https://bsky.app/profile/bsky.app/rss
+</code></pre>
 <p>Replace <code>bsky.app</code> in the profile part with the person's handle. A custom-domain handle works the same way. Bluesky's profile page also advertises its RSS link to readers that can discover feeds automatically. RSS gives you public posts; if you want to reply, follow custom feeds or see the social context, use a Bluesky client.</p>
 <h2 id="add-either-feed-to-mawkingbird">Add either feed to Mawkingbird<a class="headerlink" href="#add-either-feed-to-mawkingbird" title="Link to this section">#</a></h2>
 <ol>

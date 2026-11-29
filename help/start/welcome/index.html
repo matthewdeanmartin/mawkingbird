@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https: data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Welcome to Mawkingbird · Mawkingbird Help</title>
-<meta name="description" content="Mawkingbird is a place to read and take part in social media. It can show posts from Mastodon, Bluesky, and other sources together, so you do not have to keep…">
+<meta name="description" content="Mawkingbird is a browser client for Mastodon and Bluesky. You can read both timelines in one Home feed and publish to either network or both.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mawkingbird.com/help/start/welcome/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mawkingbird">
 <meta property="og:title" content="Welcome to Mawkingbird · Mawkingbird Help">
-<meta property="og:description" content="Mawkingbird is a place to read and take part in social media. It can show posts from Mastodon, Bluesky, and other sources together, so you do not have to keep…">
+<meta property="og:description" content="Mawkingbird is a browser client for Mastodon and Bluesky. You can read both timelines in one Home feed and publish to either network or both.">
 <meta property="og:url" content="https://mawkingbird.com/help/start/welcome/">
 <meta property="og:image" content="https://mawkingbird.com/og/help.png">
 <meta property="og:image:alt" content="Mawkingbird Help">
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/help/help.css">
 <link rel="stylesheet" href="/help/assets/screenshots.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#guide">Skip to guide</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="/"><img class="brand-mark" src="/mockingbird_hand_104.png" width="36" height="36" alt="">Mawkingbird</a>
@@ -41,10 +41,13 @@
 <li><a href="/help/start/sign-in/">Sign in</a></li>
 <li><a href="/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -70,6 +73,7 @@
 <li><a href="/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/help/posting/threads/">Write a thread</a></li>
 <li><a href="/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/help/posting/edit-delete/">Fix, edit, or delete a post</a></li>
 </ul>
@@ -107,10 +111,13 @@
 <li><a href="/help/start/sign-in/">Sign in</a></li>
 <li><a href="/help/start/first-ten-minutes/">Your first ten minutes</a></li>
 <li><a href="/help/start/screen-tour/">A quick tour of the screen</a></li>
+<li><a href="/help/start/keyboard-shortcuts/">Use keyboard shortcuts</a></li>
+<li><a href="/help/start/install-native/">Install Mawkingbird Native</a></li>
 </ul>
 <h2>Reading</h2>
 <ul>
 <li><a href="/help/reading/home-feed/">Understand your Home feed</a></li>
+<li><a href="/help/reading/feed-checkup/">Find out why Home looks quiet</a></li>
 <li><a href="/help/reading/people-lists/">Sort the people you follow into lists</a></li>
 </ul>
 <h2>Finding people</h2>
@@ -136,6 +143,7 @@
 <li><a href="/help/posting/content-warnings/">Add a content warning</a></li>
 <li><a href="/help/posting/threads/">Write a thread</a></li>
 <li><a href="/help/posting/drafts/">Save and return to a draft</a></li>
+<li><a href="/help/posting/outbox/">Send posts from the Outbox</a></li>
 <li><a href="/help/posting/destinations/">Choose where a post is published</a></li>
 <li><a href="/help/posting/edit-delete/">Fix, edit, or delete a post</a></li>
 </ul>
@@ -164,16 +172,16 @@
 <article>
 <p class="eyebrow">Start here</p>
 <h1 id="welcome-to-mawkingbird">Welcome to Mawkingbird<a class="headerlink" href="#welcome-to-mawkingbird" title="Link to this section">#</a></h1>
-<p>Mawkingbird is a place to read and take part in social media. It can show posts from Mastodon, Bluesky, and other sources together, so you do not have to keep checking separate sites.</p>
+<p>Mawkingbird is a browser client for Mastodon and Bluesky. You can read both timelines in one Home feed and publish to either network or both.</p>
 <p>You can use Mawkingbird in two ways:</p>
 <ul>
 <li><strong>Look around without an account.</strong> Read public posts and learn how the app works. Choices such as who you follow are kept in this browser.</li>
 <li><strong>Sign in with an account you already have.</strong> Read your own feed, follow people, reply, like, repost, and publish posts.</li>
 </ul>
 <h2 id="what-happens-on-your-first-visit">What happens on your first visit<a class="headerlink" href="#what-happens-on-your-first-visit" title="Link to this section">#</a></h2>
-<p>Mawkingbird opens with a small sample of posts behind a welcome box. The sample is only a preview. It does not mean Mawkingbird chose people for you to follow.</p>
+<p>Mawkingbird opens with a preview of public posts behind a welcome box.</p>
 <p>Choose <strong>Log in</strong> if you already have a Mastodon or Bluesky account. Choose <strong>Continue without logging in</strong> if you want to explore first.</p>
-<p>You can sign in later. Looking around does not lock you into a choice.</p>
+<p>You can sign in later.</p>
 <h2 id="what-you-will-see">What you will see<a class="headerlink" href="#what-you-will-see" title="Link to this section">#</a></h2>
 <p>The main part of the screen is a <strong>feed</strong>: a stream of posts. Your Home feed becomes personal as you follow people and connect accounts.</p>
 <p>The navigation also gives you places to:</p>
@@ -185,7 +193,7 @@
 <li>write a post;</li>
 <li>change your settings.</li>
 </ul>
-<p>Do not worry about learning every part at once. <a href="/help/start/first-ten-minutes/">Your first ten minutes</a> covers the few things you need to begin.</p>
+<p><a href="/help/start/first-ten-minutes/">Your first ten minutes</a> takes you from opening the app to writing a post.</p>
 <h2 id="a-note-about-unfamiliar-words">A note about unfamiliar words<a class="headerlink" href="#a-note-about-unfamiliar-words" title="Link to this section">#</a></h2>
 <p>Social networks use words such as <em>feed</em>, <em>handle</em>, <em>server</em>, and <em>repost</em>. The guides explain these words when they matter. You can also use the <a href="/help/glossary/">glossary</a> whenever a label is unfamiliar.</p>
 <p>Next: <a href="/help/start/look-around/">Look around without an account</a> or <a href="/help/start/sign-in/">sign in</a>.</p>
