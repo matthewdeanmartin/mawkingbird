@@ -1,0 +1,1 @@
+import{n as k,t as g}from"./chunk--qXdkeD_.js";import"./main-MOVWVIN5.js";export{g as graphemeLength};
