@@ -3059,6 +3059,31 @@
   "moderation": {
     "bskyLabels.hidden": "Hidden by your Bluesky moderation settings"
   },
+  "nativeArchive": {
+    "account": "Clear the local Mastodon archive for {{label}} (account {{remote}} on {{server}})?",
+    "busy": "Compaction skipped because the database was busy.",
+    "cleared": "Cleared {{rows}} rows.",
+    "confirm": "Clear archive",
+    "confirmTitle": "Clear local archive?",
+    "counts": "{{posts}} posts, {{profiles}} profiles and their local history will be cleared ({{rows}} rows, including follows, read marks and analytics).",
+    "empty": "This account’s local Mastodon archive is empty.",
+    "error": "Could not clear the archive. Try again.",
+    "estimate": "Estimated stored text and JSON for this account: {{payload}}. All accounts together use {{total}} on disk. The space freed may differ.",
+    "failed": "Compaction failed.",
+    "lowSpace": "Compaction skipped because free space was low or unavailable.",
+    "retention": "Collection can resume as you use the app. Existing migration backups and imported Twitter archives are kept.",
+    "review": "Review and clear archive",
+    "space": "Shared archive now uses {{size}}. Space freed: {{freed}}.",
+    "title": "Local Mastodon archive",
+    "unknown": "Disk size unavailable.",
+    "working": "Checking archive…"
+  },
+  "nativeUpdate": {
+    "available": "Mawkingbird Native {{version}} is available.",
+    "dismiss": "Dismiss",
+    "label": "Desktop update",
+    "view": "View release"
+  },
   "newPeople": {
     "again": "Start again",
     "askOrigin": "Check their own server",
@@ -7293,9 +7318,9 @@
     "about.download": "Open download page",
     "about.failed": "Couldn't check. Try again later.",
     "about.intro": "Which version of Mawkingbird Native you have, and whether a newer one is out.",
-    "about.manualOnly": "The app only checks when you press the button. It never downloads or installs anything by itself.",
     "about.notes": "Release notes",
     "about.rateLimited": "GitHub is busy. Try again later.",
+    "about.startupCheck": "Mawkingbird checks at startup once a day. You can also check here.",
     "about.title": "ℹ️ About",
     "about.upToDate": "You're up to date.",
     "about.updates": "Updates",

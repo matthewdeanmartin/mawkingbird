@@ -1,0 +1,1 @@
+import{n as k,t as g}from"./chunk-DOeyWWIG.js";import"./main-3VYNCGR2.js";export{g as graphemeLength};
