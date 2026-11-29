@@ -1,5 +1,15 @@
 # Sprint 6 opening consolidation audit
 
+## Lite reading failures, 2026-11-29
+
+Reviewed the regenerated inventory: 750 candidate files and all control types
+remain unchanged. Lite thread failures use the existing status and Retry button;
+removing the empty-conversation fallback moves two later source offsets only.
+Lite reserves bottom space while the existing offline banner is present, keeping
+Load more reachable on mobile. The Playwright offline pagination scenario passes.
+The App dropdown now includes a Lite link to `/m/home`, using the existing
+translated Lite label, shared Menu Item and a decorative lightning icon.
+
 ## Production locale promotion
 
 Five new language names move the shared language menu's inventory line from

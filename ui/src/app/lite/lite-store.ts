@@ -1,9 +1,18 @@
-import { Injectable, WritableSignal, computed, inject, signal } from '@angular/core';
+import {
+  Injectable,
+  Injector,
+  WritableSignal,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { Observable, finalize } from 'rxjs';
 import { Account, Status } from '../platform/api/models';
 import { ReadCache } from '../platform/offline/read-cache';
 import { accountScopeSuffix } from '../platform/session/account-scope';
 import { LitePrefs } from './lite-prefs';
+import { LiteReadingCache } from './lite-reading-cache';
 
 /**
  * What Lite has already loaded, kept in memory for the whole visit
@@ -48,6 +57,8 @@ export interface PagedState<T> {
   gapAfter: string | null;
   /** The post the reader was looking at when they left, to return to. */
   anchorId: string | null;
+  /** Viewport offset of the anchor, including a partly read post. */
+  anchorOffset?: number;
 }
 
 export interface ValueState<T> {
@@ -148,12 +159,17 @@ const MAX_KNOWN = 5_000;
 
 @Injectable({ providedIn: 'root' })
 export class LiteStore {
+  private readonly injector = inject(Injector);
+  private readonly reading = inject(LiteReadingCache);
   private readonly readCache = inject(ReadCache);
   private readonly prefs = inject(LitePrefs);
   private readonly paged = new Map<string, WritableSignal<PagedState<unknown>>>();
   private readonly values = new Map<string, WritableSignal<ValueState<unknown>>>();
   private readonly statuses = new Map<string, Status>();
   private readonly accounts = new Map<string, Account>();
+  /** Capture ownership before any microtask, disk read or network response. */
+  private readonly owners = new WeakMap<object, string>();
+  private readonly readingKeys = new WeakMap<object, string>();
   /** Bumped by the Refresh button; the screen on display reloads. */
   readonly refreshTick = signal(0);
   private readonly inFlight = signal(0);
@@ -191,11 +207,39 @@ export class LiteStore {
       // Created loading, and started a moment later: this is often called from
       // a computed, where writing signals is not allowed.
       const created = signal<PagedState<T>>({ ...emptyPaged<T>(), loading: true });
+      this.owners.set(created, accountScopeSuffix());
+      this.readingKeys.set(created, key);
+      queueMicrotask(() => effect(() => this.savePlace(created), { injector: this.injector }));
       state = created;
       this.paged.set(full, created as WritableSignal<PagedState<unknown>>);
-      queueMicrotask(() => this.startPaged(created, loader, savedPath, staleMs));
+      queueMicrotask(() => void this.restorePaged(created, key, loader, savedPath, staleMs));
     }
     return state;
+  }
+
+  /** Also called on scroll/pagehide, without waiting for Angular's next effect. */
+  savePlace<T>(state: WritableSignal<PagedState<T>>): void {
+    const value = state();
+    const scope = this.owners.get(state);
+    const key = this.readingKeys.get(state);
+    if (scope && key && scope === accountScopeSuffix()) this.reading.savePage(scope, key, value);
+  }
+
+  private async restorePaged<T extends { id: string }>(
+    state: WritableSignal<PagedState<T>>,
+    key: string,
+    loader: PageLoader<T>,
+    savedPath: string | undefined,
+    staleMs: number,
+  ): Promise<void> {
+    if (!this.isCurrent(state)) return;
+    const saved = await this.reading.page<T>(this.owners.get(state) ?? '', key);
+    if (!this.isCurrent(state)) return;
+    if (saved) {
+      this.remember(saved.items);
+      state.set(saved);
+      this.checkIfStale(state, loader, staleMs);
+    } else this.startPaged(state, loader, savedPath, staleMs);
   }
 
   private startPaged<T extends { id: string }>(
@@ -204,6 +248,7 @@ export class LiteStore {
     savedPath: string | undefined,
     staleMs: number,
   ): void {
+    if (!this.isCurrent(state)) return;
     const firstPage = () => {
       state.update((s) => ({ ...s, loading: false }));
       this.more(state, loader);
@@ -214,6 +259,7 @@ export class LiteStore {
       return;
     }
     void this.readCache.peekFirstPage(scope, savedPath).then((saved) => {
+      if (!this.isCurrent(state)) return;
       const items = saved ? (JSON.parse(saved.body) as T[]) : [];
       if (saved && Array.isArray(items) && items.length && !state().items.length) {
         this.remember(items);
@@ -232,11 +278,13 @@ export class LiteStore {
 
   /** Append the next older page. */
   more<T>(state: WritableSignal<PagedState<T>>, loader: PageLoader<T>): void {
+    if (!this.isCurrent(state)) return;
     const current = state();
     if (current.loading || current.refreshing) return;
     state.update((s) => ({ ...s, loading: true, failed: false }));
     this.track(loader(current.items.length ? current.cursor : undefined)).subscribe({
       next: (page) => {
+        if (!this.isCurrent(state)) return;
         this.remember(page.items);
         state.update((s) => {
           const seen = new Set(s.items.map(idOf));
@@ -260,10 +308,12 @@ export class LiteStore {
    * {@link mergeNewest}). What is held stays on screen; a failure keeps it.
    */
   reload<T>(state: WritableSignal<PagedState<T>>, loader: PageLoader<T>): void {
+    if (!this.isCurrent(state)) return;
     if (state().refreshing) return;
     state.update((s) => ({ ...s, refreshing: true, failed: false }));
     this.track(loader(undefined)).subscribe({
       next: (page) => {
+        if (!this.isCurrent(state)) return;
         this.remember(page.items);
         state.update((s) => mergeNewest(s, page, Date.now()));
       },
@@ -304,11 +354,38 @@ export class LiteStore {
         loadedAt: seed ? Date.now() : null,
         fromSaved: !!seed,
       });
+      this.owners.set(created, accountScopeSuffix());
+      queueMicrotask(() =>
+        effect(
+          () => {
+            const value = created();
+            const scope = this.owners.get(created);
+            if (scope && scope === accountScopeSuffix()) this.reading.saveValue(scope, key, value);
+          },
+          { injector: this.injector },
+        ),
+      );
       state = created;
       this.values.set(full, created as WritableSignal<ValueState<unknown>>);
-      if (!seed) queueMicrotask(() => this.startValue(created, fetch, options));
+      if (!seed) queueMicrotask(() => void this.restoreValue(created, key, fetch, options));
     }
     return state;
+  }
+
+  private async restoreValue<T>(
+    state: WritableSignal<ValueState<T>>,
+    key: string,
+    fetch: () => Observable<T>,
+    options: ValueOptions<T>,
+  ): Promise<void> {
+    if (!this.isCurrent(state)) return;
+    const saved = await this.reading.value<T>(this.owners.get(state) ?? '', key);
+    if (!this.isCurrent(state)) return;
+    if (saved) {
+      this.remember([saved.value]);
+      state.set(saved);
+      this.checkValueIfStale(state, fetch, options.staleMs ?? STALE_MS.feed);
+    } else this.startValue(state, fetch, options);
   }
 
   private startValue<T>(
@@ -316,12 +393,14 @@ export class LiteStore {
     fetch: () => Observable<T>,
     options: ValueOptions<T>,
   ): void {
+    if (!this.isCurrent(state)) return;
     const scope = accountScopeSuffix();
     if (!options.savedPath || !scope) {
       this.runValue(state, fetch);
       return;
     }
     void this.readCache.get(scope, options.savedPath).then((saved) => {
+      if (!this.isCurrent(state)) return;
       if (saved && state().value === null) {
         const value = JSON.parse(saved.body) as T;
         this.remember([value]);
@@ -357,9 +436,11 @@ export class LiteStore {
   }
 
   private runValue<T>(state: WritableSignal<ValueState<T>>, fetch: () => Observable<T>): void {
+    if (!this.isCurrent(state)) return;
     state.update((s) => ({ ...s, loading: true, failed: false }));
     this.track(fetch()).subscribe({
       next: (value) => {
+        if (!this.isCurrent(state)) return;
         this.remember([value]);
         state.set({ value, loading: false, failed: false, loadedAt: Date.now(), fromSaved: false });
       },
@@ -417,6 +498,17 @@ export class LiteStore {
 
   private scoped(key: string): string {
     return `${accountScopeSuffix()} ${key}`;
+  }
+
+  private isCurrent<T extends { loading: boolean }>(state: WritableSignal<T>): boolean {
+    if (this.owners.get(state) === accountScopeSuffix()) return true;
+    // A stopped read must not leave the old account's held screen busy forever.
+    state.update((s) => ({
+      ...s,
+      loading: false,
+      ...('refreshing' in s ? { refreshing: false } : {}),
+    }));
+    return false;
   }
 }
 

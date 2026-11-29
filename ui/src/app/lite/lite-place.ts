@@ -3,12 +3,12 @@ import {
   ElementRef,
   Signal,
   WritableSignal,
-  afterNextRender,
+  afterRenderEffect,
   effect,
   inject,
   untracked,
 } from '@angular/core';
-import { PagedState, applyIncoming } from './lite-store';
+import { LiteStore, PagedState, applyIncoming } from './lite-store';
 
 /**
  * Keeps the reader's place in a Lite list (spec/lite-next-hour.md, Sprint B).
@@ -25,6 +25,7 @@ export function keepPlace<T>(held: Signal<WritableSignal<PagedState<T>>>): {
   showIncoming: () => void;
 } {
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  const store = inject(LiteStore);
   const atTop = () => typeof window === 'undefined' || window.scrollY < TOP_SLACK_PX;
 
   effect(() => {
@@ -34,20 +35,55 @@ export function keepPlace<T>(held: Signal<WritableSignal<PagedState<T>>>): {
     }
   });
 
-  afterNextRender(() => {
-    const anchor = held()().anchorId;
+  const restored = new WeakSet<object>();
+  afterRenderEffect(() => {
+    const state = held();
+    const value = state();
+    if (value.loading || restored.has(state)) return;
+    restored.add(state);
+    const anchor = value.anchorId;
     if (!anchor) return;
     const escaped = typeof CSS !== 'undefined' ? CSS.escape(anchor) : anchor;
     const element = host.querySelector(`[data-lite-item="${escaped}"]`);
-    element?.scrollIntoView?.({ block: 'start' });
+    if (element && typeof window !== 'undefined') {
+      window.scrollBy({
+        top: element.getBoundingClientRect().top - (value.anchorOffset ?? CHROME_PX),
+        behavior: 'instant',
+      });
+    }
   });
 
-  inject(DestroyRef).onDestroy(() => {
+  const capture = () => {
+    const state = held();
+    if (state().loading || !state().items.length) return;
     const first = [...host.querySelectorAll<HTMLElement>('[data-lite-item]')].find(
       (element) => element.getBoundingClientRect().bottom > CHROME_PX,
     );
-    const id = first?.dataset['liteItem'] ?? null;
-    held().update((s) => ({ ...s, anchorId: id }));
+    if (!first) return;
+    const id = first.dataset['liteItem'] ?? null;
+    const offset = first.getBoundingClientRect().top;
+    if (state().anchorId !== id || state().anchorOffset !== offset) {
+      state.update((s) => ({ ...s, anchorId: id, anchorOffset: offset }));
+      store.savePlace(state);
+    }
+  };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const onScroll = () => {
+    clearTimeout(timer);
+    timer = setTimeout(capture, 200);
+  };
+  const onHidden = () => {
+    if (document.visibilityState === 'hidden') capture();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('pagehide', capture);
+  document.addEventListener('visibilitychange', onHidden);
+  inject(DestroyRef).onDestroy(() => {
+    clearTimeout(timer);
+    capture();
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('pagehide', capture);
+    document.removeEventListener('visibilitychange', onHidden);
   });
 
   return {

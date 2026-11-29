@@ -243,6 +243,29 @@ describe('Lite pages', () => {
     expect(el.querySelectorAll('app-status-card')).toHaveLength(2);
   });
 
+  it('keeps saved replies when refreshing a thread loses its connection', async () => {
+    params.next(convertToParamMap({ id: '9' }));
+    const f = render(LiteThread);
+    (await request('/api/v1/statuses/9')).flush(status('9'));
+    (await request('/api/v1/statuses/9/context')).flush({
+      ancestors: [status('8')],
+      descendants: [status('10')],
+    });
+    f.detectChanges();
+    TestBed.inject(LiteStore).refresh();
+    f.detectChanges();
+    httpMock.expectOne('/api/v1/statuses/9').flush(status('9'));
+    httpMock
+      .expectOne('/api/v1/statuses/9/context')
+      .error(new ProgressEvent('error'), { status: 0 });
+    f.detectChanges();
+    const el = f.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('app-status-card')).toHaveLength(3);
+    expect(el.querySelector('[role="alert"]')?.textContent).toContain(
+      "Couldn't get anything newer",
+    );
+  });
+
   it('opens a profile from a tapped author without asking for the account again', async () => {
     const home = render(LiteHome);
     (await request(HOME)).flush([status('9', 'hello', '42')]);

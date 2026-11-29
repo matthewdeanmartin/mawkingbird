@@ -125,6 +125,9 @@ export const LITE_NAV: readonly { path: string; label: string }[] = [
     .lite-shell[data-width='wide'] {
       max-width: 820px;
     }
+    body:has(app-offline-banner .banner) .lite-main {
+      padding-block-end: calc(12rem + env(safe-area-inset-bottom, 0px));
+    }
     .lite-shell[data-text='s'] .lite-main {
       zoom: 0.9;
     }

@@ -986,9 +986,12 @@ describe('Shell app-mode nav', () => {
       '/forum',
       // Twitter to Mastodon, last (spec/sprint/unbird-2026-11.md).
       '/unbird',
+      '/m/home',
     ]);
     expect(rows.filter((row) => row.getAttribute('aria-current') === 'true')).toHaveLength(1);
     expect(rows[3].getAttribute('aria-current')).toBe('true');
+    expect(rows.at(-1)?.textContent?.trim()).toBe('Lite');
+    expect(rows.at(-1)?.querySelector('svg[aria-hidden="true"] path')).not.toBeNull();
     expect(host.querySelector('.mode-switch')!.getAttribute('aria-label')).toBe('Apps');
   });
 

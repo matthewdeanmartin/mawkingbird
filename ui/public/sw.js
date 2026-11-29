@@ -41,7 +41,7 @@
   /** After a build file was missing from the cache, refresh the shell at most this often. */
   var SHELL_REFRESH_MS = 10 * 60 * 1000;
 
-  var HASHED = /[-.][A-Z0-9]{8}\.(?:js|css|woff2?|ttf|otf)$/;
+  var HASHED = /[-.][A-Z0-9_-]{8}\.(?:js|css|woff2?|ttf|otf)$/i;
   var SHELL_STATIC =
     /^(?:boot\.js|site\.webmanifest|favicon[^/]*|apple-touch-icon\.png|android-chrome-[^/]+\.png|i18n\/[a-z-]+\.json)$/i;
 
@@ -161,6 +161,24 @@
     });
   }
 
+  /** Boot and the chosen dictionary may have loaded before registration. */
+  function saveLoadedShellFiles(urls) {
+    return root.caches.open(names.shell).then(function (cache) {
+      return Promise.all(
+        urls.map(function (url) {
+          return fetch(url)
+            .then(function (response) {
+              if (response.ok) return cache.put(url.split('?')[0], response);
+              return null;
+            })
+            .catch(function () {
+              /* Retry on the next use. */
+            });
+        }),
+      );
+    });
+  }
+
   /** Fetch the scope's index.html and keep it as the offline shell, with its build files. */
   function refreshShell() {
     lastShellRefresh = Date.now();
@@ -224,11 +242,15 @@
     var data = event.data || {};
     if (data.type === 'save-loaded' && Array.isArray(data.urls)) {
       // The page loaded these before this worker controlled it; save the
-      // hashed ones so the first offline start has the routes already seen.
+      // build and shell files so the first offline start has the routes and
+      // language already used. APIs and unvisited resources remain excluded.
       var urls = data.urls.filter(function (url) {
         return classify(url, 'GET', 'no-cors', root.location.origin, scopePath) === 'immutable';
       });
-      event.waitUntil(saveBuildFiles(urls));
+      var shellUrls = data.urls.filter(function (url) {
+        return classify(url, 'GET', 'no-cors', root.location.origin, scopePath) === 'static';
+      });
+      event.waitUntil(Promise.all([saveBuildFiles(urls), saveLoadedShellFiles(shellUrls)]));
     } else if (data.type === 'stats' && event.ports && event.ports[0]) {
       var port = event.ports[0];
       event.waitUntil(
