@@ -1,0 +1,1 @@
+import{n as i,r as p,t as c}from"./chunk-Dy_Wa6VS.js";export{p as shippedStarterKit};
