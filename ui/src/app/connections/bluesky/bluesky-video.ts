@@ -53,6 +53,7 @@ export type BskyVideoProgress =
 
 /** A refusal or failure worth showing as-is: Bluesky's own wording where it gave one. */
 export class BlueskyVideoError extends Error {}
+export const NATIVE_BLUESKY_VIDEO_NOTICE = 'Use Mawkingbird on the web to post a video to Bluesky.';
 
 interface UploadLimits {
   canUpload: boolean;
@@ -95,6 +96,7 @@ export class BlueskyVideo {
    * endpoint should not block a post that would have gone through.
    */
   async checkLimits(): Promise<void> {
+    if (this.session.session()?.nativeHandle) throw new BlueskyVideoError(NATIVE_BLUESKY_VIDEO_NOTICE);
     let limits: UploadLimits;
     try {
       const pds = await firstValueFrom(this.pds.resolve());
@@ -126,6 +128,7 @@ export class BlueskyVideo {
     file: File,
     onProgress?: (progress: BskyVideoProgress) => void,
   ): Promise<BskyBlobRef> {
+    if (this.session.session()?.nativeHandle) throw new BlueskyVideoError(NATIVE_BLUESKY_VIDEO_NOTICE);
     const did = this.session.session()?.did;
     if (!did) {
       throw new BlueskyVideoError('No Bluesky account is linked.');

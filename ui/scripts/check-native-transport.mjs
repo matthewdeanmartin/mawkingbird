@@ -15,7 +15,7 @@ const handlers = new Set(
     ...readHost('lib')
       .split('generate_handler![')[1]
       .split(']')[0]
-      .matchAll(/::(\w+)/g),
+      .matchAll(/^\s*(?:\w+::)*(\w+)\s*,?\s*$/gm),
   ].map((match) => match[1]),
 );
 const manifest = read(resolve(host, 'build.rs'));
@@ -35,7 +35,7 @@ function visitFile(file) {
   const source = read(resolve(root, file));
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const short = (node) => node.getText(tree).replace(/\s+/g, ' ').trim();
-  const makesRequests = /\bfetch\s*\(|\bHttpClient\b|externalFetch\(|\/xrpc\//.test(source);
+  const makesRequests = /\b(?:fetch|catalogueFetch)\s*\(|\bHttpClient\b|externalFetch\(|\/xrpc\//.test(source);
   function visit(node) {
     if (ts.isStringLiteralLike(node) || ts.isTemplateExpression(node)) {
       const value = ts.isTemplateExpression(node) ? short(node).slice(1, -1) : node.text;
@@ -120,7 +120,7 @@ function visitFile(file) {
           record('HTTP ' + method.toUpperCase() + ' ' + short(arg), file);
         }
         if (
-          ['fetch', 'window.fetch', 'globalThis.fetch', 'WebSocket', 'EventSource'].includes(
+          ['fetch', 'catalogueFetch', 'window.fetch', 'globalThis.fetch', 'WebSocket', 'EventSource'].includes(
             receiver,
           )
         ) {

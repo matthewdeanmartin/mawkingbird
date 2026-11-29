@@ -219,7 +219,9 @@
                 <p role="status">{{ message() }}</p>
               }
             }
-            <p class="hint">{{ 'listen.inlineHint' | transloco }}</p>
+            @if (inline()[0]?.embed) {
+              <p class="hint">{{ 'listen.inlineHint' | transloco }}</p>
+            }
             @for (source of inline(); track source.key) {
               <app-external-player [source]="source" />
             }

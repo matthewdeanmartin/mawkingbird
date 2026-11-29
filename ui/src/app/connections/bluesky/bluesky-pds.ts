@@ -26,6 +26,8 @@ export class BlueskyPds {
     if (!session) {
       return of(''); // BlueskyApi raises the "not linked" error downstream
     }
+    // The native OAuth SDK already resolved and verified this account's PDS.
+    if (session.nativeHandle) return of(session.service);
     if (session.pdsUrl) {
       return of(session.pdsUrl);
     }

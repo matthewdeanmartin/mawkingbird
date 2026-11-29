@@ -32,7 +32,7 @@ async function uploadPicture(handle: string, url: string, form: FormData) {
   );
 }
 
-export function fileBase64(file: File): Promise<string> {
+export function fileBase64(file: Blob): Promise<string> {
   return new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result).split(',')[1]);

@@ -1,3 +1,4 @@
+import { catalogueFetch } from '../../platform/http/platform-radio';
 import { Injectable, signal } from '@angular/core';
 import { AudioTags, readId3, TAG_BYTES } from '../audio-embeds/id3';
 import { linkedAttachment, linkedAudio, locItems } from '../audio-embeds/linked-audio';
@@ -127,9 +128,9 @@ export class LinkedAudioResolver {
   }
 
   private async fetchItem(id: string): Promise<MediaAttachment[] | null> {
-    const response = await fetch(
+    const response = await catalogueFetch(
       `https://www.loc.gov/item/${id.split('/').map(encodeURIComponent).join('/')}/?fo=json&at=item,resources`,
-      { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(15_000) },
+      15_000,
     );
     if (!response.ok) return null;
     const data = (await response.json()) as {

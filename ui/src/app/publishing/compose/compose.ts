@@ -82,6 +82,7 @@ import {
   BlueskyVideoError,
   BSKY_VIDEO_MAX_BYTES,
   BSKY_VIDEO_MAX_SECONDS,
+  NATIVE_BLUESKY_VIDEO_NOTICE,
   isBlueskyVideo,
 } from '../../connections/bluesky/bluesky-video';
 import { BlueskyLinkCard, firstLink } from '../../connections/bluesky/bluesky-link-card';
@@ -2153,6 +2154,10 @@ export class Compose implements OnDestroy {
 
   /** Check a Bluesky video's length from its own metadata before attaching it. */
   private async attachBlueskyVideo(file: File): Promise<void> {
+    if (this.bskySession.session()?.nativeHandle) {
+      this.mediaNotice.set(NATIVE_BLUESKY_VIDEO_NOTICE);
+      if (!this.targetIncludesFedi()) return;
+    }
     const metadata = await this.bskyVideo.metadata(file);
     if (metadata && metadata.duration > BSKY_VIDEO_MAX_SECONDS) {
       this.mediaNotice.set(

@@ -8,6 +8,39 @@ import {
   forgetNativeAccount,
 } from './platform-login.native';
 const invoke = vi.fn();
+it('passes a selected chat service with the account and sends image bytes only for blob uploads', async () => {
+  const native = TestBed.inject(NATIVE_SOCIAL)!;
+  invoke.mockResolvedValue({ status: 200, body: '{}', headers: {} });
+  const handle = 'native-bluesky:fixture';
+  await native.blueskyFetch(handle, 'https://pds.example/xrpc/chat.bsky.convo.listConvos', {
+    headers: { 'atproto-proxy': 'did:web:api.bsky.chat#bsky_chat' },
+  });
+  expect(invoke).toHaveBeenCalledWith(
+    'bluesky_request',
+    expect.objectContaining({
+      handle,
+      service: 'did:web:api.bsky.chat#bsky_chat',
+      method: 'GET',
+    }),
+  );
+  const image = new Blob([new Uint8Array([255, 216, 255])], { type: 'image/jpeg' });
+  await native.blueskyFetch(handle, 'https://pds.example/xrpc/com.atproto.repo.uploadBlob', {
+    method: 'POST',
+    body: image,
+  });
+  expect(invoke).toHaveBeenCalledWith(
+    'bluesky_request',
+    expect.objectContaining({
+      body: { mime: 'image/jpeg', data: '/9j/' },
+    }),
+  );
+  await expect(
+    native.blueskyFetch(handle, 'https://pds.example/xrpc/com.atproto.repo.putRecord', {
+      method: 'POST',
+      body: image,
+    }),
+  ).rejects.toThrow();
+});
 beforeEach(() => {
   invoke.mockReset();
   invoke.mockResolvedValue(undefined);

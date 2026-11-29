@@ -179,6 +179,10 @@
                   "with": "src/app/platform/build/runtime-policy.native.ts"
                 },
                 {
+                  "replace": "src/app/platform/http/platform-radio.ts",
+                  "with": "src/app/platform/http/platform-radio.native.ts"
+                },
+                {
                   "replace": "src/app/platform/http/platform-http.ts",
                   "with": "src/app/platform/http/platform-http.native.ts"
                 },

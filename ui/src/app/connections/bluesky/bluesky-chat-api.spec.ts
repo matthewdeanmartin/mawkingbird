@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { BlueskyChatApi } from './bluesky-chat-api';
+import { BlueskyPds } from './bluesky-pds';
 import { BlueskySession, BskySession } from './bluesky-session';
 import { BskyConvoList, BskyMessageView } from './bluesky-types';
 import { seedBskySession } from '../../testing/seed-storage';
@@ -42,6 +43,22 @@ describe('BlueskyChatApi', () => {
     seedBskySession(storedSession(overrides));
     return TestBed.inject(BlueskyChatApi);
   }
+
+  it('uses the PDS verified by native OAuth without fetching a DID document in the webview', () => {
+    const session = TestBed.inject(BlueskySession);
+    vi.spyOn(session, 'session').mockReturnValue(
+      storedSession({
+        service: PDS,
+        pdsUrl: undefined,
+        nativeHandle: 'native-bluesky:fixture',
+        authMethod: 'oauth',
+      }),
+    );
+    TestBed.inject(BlueskyPds)
+      .resolve()
+      .subscribe((pds) => expect(pds).toBe(PDS));
+    httpMock.expectNone((request) => request.url.startsWith('https://plc.directory'));
+  });
 
   it('opens a conversation for a profile DID through the private chat proxy', () => {
     const chat = seed();

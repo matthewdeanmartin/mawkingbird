@@ -1,3 +1,4 @@
+import { openRadioSource } from '../../platform/http/platform-radio';
 import {
   afterNextRender,
   Component,
@@ -84,7 +85,7 @@ import { connectWidget, WidgetController, WidgetState } from './widget-api';
 export class ExternalPlayer {
   readonly hideActions = input(false);
   openOriginal(): void {
-    window.open(this.source().url, '_blank', 'noopener,noreferrer');
+    void openRadioSource(this.source().url).catch(() => this.failed.set(true));
   }
   readonly source = input.required<ExternalMedia>();
   readonly activate = input(false);

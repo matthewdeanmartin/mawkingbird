@@ -1,3 +1,4 @@
+import { catalogueFetch } from '../../platform/http/platform-radio';
 import { inject, Injectable } from '@angular/core';
 import { linkedAttachment } from '../audio-embeds/linked-audio';
 import { Status } from '../../platform/api/models';
@@ -78,11 +79,7 @@ function escape(value: string): string {
     .replaceAll('"', '&quot;');
 }
 async function json<T>(url: string): Promise<T> {
-  const response = await fetch(url, {
-    credentials: 'omit',
-    referrerPolicy: 'no-referrer',
-    signal: AbortSignal.timeout(20_000),
-  });
+  const response = await catalogueFetch(url, 20_000);
   if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`);
   return (await response.json()) as T;
 }

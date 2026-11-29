@@ -1,3 +1,4 @@
+import { supportsRadioEmbed } from '../../platform/http/platform-radio';
 import { Status } from '../../platform/api/models';
 import { youtubeSource } from '../video-player/media-source';
 
@@ -8,6 +9,8 @@ export interface ExternalMedia {
   url: string;
   type: 'audio' | 'video' | 'unknown';
   embed?: string;
+  /** A known player that this build opens at the provider. */
+  externalOnly?: boolean;
   height: number;
   controllable: boolean;
 }
@@ -38,8 +41,9 @@ export function externalMedia(raw: string): ExternalMedia | null {
     label,
     url: `https://${host}${path}${url.search}`,
     type,
-    embed,
-    controllable,
+    embed: supportsRadioEmbed(provider) ? embed : undefined,
+    ...(embed && !supportsRadioEmbed(provider) ? { externalOnly: true } : {}),
+    controllable: supportsRadioEmbed(provider) && controllable,
     height,
   });
   // The music service is an audio source even though its visible player uses
@@ -271,7 +275,10 @@ export function postExternalMedia(status: Status): ExternalMedia[] {
     for (const raw of [card?.embed_url, frame]) {
       if (!raw) continue;
       const resolved = externalMedia(raw.startsWith('//') ? `https:${raw}` : raw);
-      if (resolved?.embed && resolved.provider === cardSource.provider) {
+      if (
+        (resolved?.embed || resolved?.externalOnly) &&
+        resolved.provider === cardSource.provider
+      ) {
         sources.delete(cardSource.key);
         sources.set(resolved.key, { ...resolved, url: cardSource.url });
         break;

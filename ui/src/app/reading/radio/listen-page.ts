@@ -162,7 +162,12 @@ export class ListenPage {
     return status
       ? this.services
           .arrange(postExternalMedia(status))
-          .filter((source) => source.embed && source.type === 'audio' && !source.controllable)
+          .filter(
+            (source) =>
+              (source.embed || source.externalOnly) &&
+              source.type === 'audio' &&
+              !source.controllable,
+          )
       : [];
   });
   protected readonly chosen = linkedSignal(() => {

@@ -618,7 +618,9 @@ export class StatusCard {
       post.media_attachments.some((media) => media.type === 'audio') ||
       linkedAudio(post).length > 0 ||
       locItems(post).length > 0 ||
-      this.externalPlayers().some((media) => media.type === 'audio' && !!media.embed) ||
+      this.externalPlayers().some(
+        (media) => media.type === 'audio' && (!!media.embed || media.externalOnly),
+      ) ||
       youtubeMusic(post).length > 0;
     return audio ? listenParams(post, this.server.baseUrl()) : null;
   });

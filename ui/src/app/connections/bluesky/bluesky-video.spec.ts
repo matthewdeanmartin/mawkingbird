@@ -64,6 +64,18 @@ describe('BlueskyVideo', () => {
     expect(isBlueskyVideo(new File([], 'a', { type: 'audio/mpeg' }))).toBe(false);
   });
 
+  it('directs native accounts to web video before requesting a service token', async () => {
+    const session = TestBed.inject(BlueskySession);
+    vi.spyOn(session, 'session').mockReturnValue({
+      service: 'https://pds.example', did: 'did:plc:me', handle: 'me.example',
+      nativeHandle: 'native-bluesky:fixture', authMethod: 'oauth',
+    });
+    await expect(video.checkLimits()).rejects.toThrow('on the web');
+    await expect(video.upload(file)).rejects.toThrow('on the web');
+    expect(serviceAuth).not.toHaveBeenCalled();
+    http.verify();
+  });
+
   it('uploads with a PDS-audience token, polls processing, and returns the blob', async () => {
     const progress: BskyVideoProgress[] = [];
     const result = video.upload(file, (p) => progress.push(p));

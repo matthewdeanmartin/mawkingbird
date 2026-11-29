@@ -1,3 +1,4 @@
+import { openRadioSource } from '../../platform/http/platform-radio';
 import { NgComponentOutlet } from '@angular/common';
 import {
   Component,
@@ -69,7 +70,7 @@ export class ExternalPlayerHost {
     this.component.set(null);
   }
   openOriginal(): void {
-    window.open(this.source().url, '_blank', 'noopener,noreferrer');
+    void openRadioSource(this.source().url).catch(() => this.failed.set(true));
   }
   readonly source = input.required<ExternalMedia>();
   readonly component = signal<Type<unknown> | null>(null);

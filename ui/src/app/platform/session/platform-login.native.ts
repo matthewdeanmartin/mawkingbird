@@ -14,12 +14,26 @@ export const NATIVE_SOCIAL = new InjectionToken<NativeSocial | null>('native-soc
       const headers = new Headers(init?.headers);
       if (
         [...headers.keys()].some(
-          (key) => !['content-type', 'atproto-accept-labelers'].includes(key),
+          (key) => !['content-type', 'atproto-accept-labelers', 'atproto-proxy'].includes(key),
         )
       ) {
         throw new Error(
           'This Bluesky service is not supported by native transport yet. See Help > Open logs.',
         );
+      }
+      let body = typeof init?.body === 'string' ? JSON.parse(init.body) : null;
+      if (init?.body instanceof Blob) {
+        const mime = headers.get('content-type') ?? init.body.type;
+        if (
+          new URL(url).pathname !== '/xrpc/com.atproto.repo.uploadBlob' ||
+          !/^image\/(jpeg|png|webp|gif)$/.test(mime) ||
+          !init.body.size ||
+          init.body.size > 1_000_000
+        ) {
+          throw new Error('Choose a JPEG, PNG, GIF or WebP image up to 1 MB.');
+        }
+        const { fileBase64 } = await import('../http/native-picture-upload');
+        body = { mime, data: await fileBase64(init.body) };
       }
       const result = await invoke<{
         status: number;
@@ -27,9 +41,10 @@ export const NATIVE_SOCIAL = new InjectionToken<NativeSocial | null>('native-soc
         headers: Record<string, string>;
       }>('bluesky_request', {
         handle,
+        service: headers.get('atproto-proxy'),
         url,
         method: init?.method ?? 'GET',
-        body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
+        body,
         labelers: (headers.get('atproto-accept-labelers') ?? '')
           .split(',')
           .map((s) => s.trim())

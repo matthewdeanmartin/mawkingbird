@@ -103,7 +103,7 @@ export class RadioPlayer {
         (this.linked.candidate(post) ||
           this.services
             .arrange(postExternalMedia(post))
-            .some((source) => !!source.embed && source.type !== 'video') ||
+            .some((source) => (!!source.embed || source.externalOnly) && source.type !== 'video') ||
           // Most music on Mastodon is a YouTube link on a post about music.
           youtubeMusic(post).length > 0)),
   );
@@ -411,7 +411,12 @@ export class RadioPlayer {
     return [
       ...tracks,
       ...postExternalMedia(post)
-        .filter((source) => source.type === 'audio' && !!source.embed && !source.controllable)
+        .filter(
+          (source) =>
+            source.type === 'audio' &&
+            (!!source.embed || source.externalOnly) &&
+            !source.controllable,
+        )
         .map((source) => this.externalTrack(post, source))
         .filter((track) => !keys.has(track.key) && !!keys.add(track.key)),
     ];
@@ -427,7 +432,12 @@ export class RadioPlayer {
       this.radioSources(post)[0] ??
       this.services
         .arrange(postExternalMedia(post))
-        .find((source) => source.type === 'audio' && !!source.embed && !source.controllable);
+        .find(
+          (source) =>
+            source.type === 'audio' &&
+            (!!source.embed || source.externalOnly) &&
+            !source.controllable,
+        );
     return external ? [this.externalTrack(post, external)] : [];
   }
   installDock(component: Type<unknown>): void {
