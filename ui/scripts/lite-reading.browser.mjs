@@ -166,7 +166,9 @@ test.beforeAll(async () => {
       return;
     }
     try {
-      const pathname = url.pathname.startsWith(buildPath) ? '/' + url.pathname.slice(buildPath.length) : url.pathname;
+      const pathname = url.pathname.startsWith(buildPath)
+        ? '/' + url.pathname.slice(buildPath.length)
+        : url.pathname;
       let file = path.resolve(root, '.' + decodeURIComponent(pathname));
       if (!file.startsWith(root + path.sep)) file = path.join(root, 'index.html');
       try {
@@ -241,49 +243,101 @@ test('Lite Settings changes the interface language and Back restores the origina
   await expect(page.locator('app-lite-search app-status-card')).toContainText('🦜');
 });
 
-test('phone profile, Inbox and private Chat work through the production entry point', async ({page}) => {
-  const other = {...otherAccount, url: base + '/@other', note:'<p>Community librarian</p>', locked:true};
-  const relationship = {id:other.id,following:false,requested:false,followed_by:false,muting:false,blocking:false};
+test('phone profile, Inbox and private Chat work through the production entry point', async ({
+  page,
+}) => {
+  const other = {
+    ...otherAccount,
+    url: base + '/@other',
+    note: '<p>Community librarian</p>',
+    locked: true,
+  };
+  const relationship = {
+    id: other.id,
+    following: false,
+    requested: false,
+    followed_by: false,
+    muting: false,
+    blocking: false,
+  };
   let submitted;
   let approved = false;
-  const dm = {...post(100, account), visibility:'direct', content:'<p>@other موعد المكتبة</p>', mentions:[{id:other.id, acct:other.acct, username:other.username, url:other.url}]};
+  const dm = {
+    ...post(100, account),
+    visibility: 'direct',
+    content: '<p>@other موعد المكتبة</p>',
+    mentions: [{ id: other.id, acct: other.acct, username: other.username, url: other.url }],
+  };
   actionFixture = async (req, url) => {
     switch (url.pathname) {
-      case '/api/v1/accounts/2': return other;
-      case '/api/v1/accounts/relationships': return [relationship];
-      case '/api/v1/accounts/2/follow': relationship.requested = true; return relationship;
-      case '/api/v1/notifications': return approved ? [] : [{id:'99',type:'follow_request',account:other,created_at:dm.created_at}];
-      case '/api/v1/follow_requests/2/authorize': approved = true; return relationship;
-      case '/api/v2/search': return {accounts:[other],statuses:[],hashtags:[]};
+      case '/api/v1/accounts/2':
+        return other;
+      case '/api/v1/accounts/relationships':
+        return [relationship];
+      case '/api/v1/accounts/2/follow':
+        relationship.requested = true;
+        return relationship;
+      case '/api/v1/notifications':
+        return [
+          ...(approved
+            ? []
+            : [{ id: '99', type: 'follow_request', account: other, created_at: dm.created_at }]),
+          {
+            id: '98',
+            type: 'mention',
+            account: other,
+            status: post(61, other),
+            created_at: dm.created_at,
+          },
+        ];
+      case '/api/v1/follow_requests/2/authorize':
+        approved = true;
+        return relationship;
+      case '/api/v2/search':
+        return { accounts: [other], statuses: [], hashtags: [] };
       case '/api/v1/statuses':
         if (req.method !== 'POST') return undefined;
-        { const chunks = []; for await (const part of req) chunks.push(part);
-          submitted = JSON.parse(Buffer.concat(chunks).toString('utf8')); }
+        {
+          const chunks = [];
+          for await (const part of req) chunks.push(part);
+          submitted = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+        }
+        return submitted.in_reply_to_id ? { ...dm, id: '101', content: '<p>@other شكراً</p>' } : dm;
+      case '/api/v1/statuses/100':
         return dm;
-      case '/api/v1/statuses/100': return dm;
-      case '/api/v1/statuses/100/context': return {ancestors:[],descendants:[]};
-      default: return undefined;
+      case '/api/v1/statuses/100/context':
+        return { ancestors: [], descendants: [] };
+      case '/api/v1/statuses/101/context':
+        return { ancestors: [dm], descendants: [] };
+      default:
+        return undefined;
     }
   };
   const lite = base + buildPath + 'm/';
   await page.goto(lite + 'search?q=library');
-  await page.locator('app-lite-search a').filter({hasText:'Other Reader'}).click();
+  await page.locator('app-lite-search a').filter({ hasText: 'Other Reader' }).click();
   await expect(page.locator('app-lite-profile')).toContainText('Community librarian');
-  await page.getByRole('button',{name:'Follow',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Requested',exact:true})).toBeVisible();
+  await page.getByRole('button', { name: 'Follow', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Requested', exact: true })).toBeVisible();
   await page.goBack();
   await expect(page.locator('input[name="q"]')).toHaveValue('library');
   await page.locator('a[href$="/m/notifications"]').first().click();
-  await page.getByRole('button',{name:'Approve',exact:true}).click();
-  await expect(page.locator('.lite-notification')).toContainText('Follow request approved.');
+  await page.getByRole('button', { name: 'Approve', exact: true }).click();
+  await expect(
+    page.locator('.lite-notification').filter({ hasText: 'Follow request approved.' }),
+  ).toBeVisible();
   expect(approved).toBe(true);
+  await page.locator('.lite-notification a[href$="/m/statuses/61"]').click();
+  await expect(page.locator('app-lite-thread .focus')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('app-lite-notifications')).toBeVisible();
   await page.locator('header a[href$="/m/settings"]').click();
   await page.locator('app-locale-picker .language-trigger').click();
   await page.locator('app-locale-picker button[data-value="ar"]').click();
-  await expect(page.locator('html')).toHaveAttribute('dir','rtl');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.locator('a[href$="/m/conversations"]').first().click();
   await expect(page.locator('app-lite-conversations')).toContainText('لا توجد محادثات بعد.');
-  await page.getByRole('link',{name:'رسالة جديدة'}).click();
+  await page.getByRole('link', { name: 'رسالة جديدة' }).click();
   const chat = page.locator('app-lite-chat-editor');
   await chat.locator('form input').fill('@other');
   await chat.locator('form button').click();
@@ -292,8 +346,18 @@ test('phone profile, Inbox and private Chat work through the production entry po
   await chat.locator('textarea').fill('@other موعد المكتبة');
   await chat.locator('button.compose-submit').click();
   await expect(page).toHaveURL(/message=100/);
-  expect(submitted).toMatchObject({visibility:'direct',status:'@other موعد المكتبة'});
-  await expect(page.locator('app-lite-private-thread app-status-card')).toContainText('موعد المكتبة');
+  expect(submitted).toMatchObject({ visibility: 'direct', status: '@other موعد المكتبة' });
+  await expect(page.locator('app-lite-private-thread app-status-card')).toContainText(
+    'موعد المكتبة',
+  );
+  await chat.locator('textarea').fill('@other شكراً');
+  await chat.locator('button.compose-submit').click();
+  await expect(page).toHaveURL(/message=101/);
+  expect(submitted).toMatchObject({
+    visibility: 'direct',
+    status: '@other شكراً',
+    in_reply_to_id: '100',
+  });
 });
 
 test('Lite Home translates on view and keeps the original when the translator fails', async ({

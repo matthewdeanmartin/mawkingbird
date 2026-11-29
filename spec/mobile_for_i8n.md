@@ -16,7 +16,9 @@ A reader on an English-heavy server should be able to find posts written in anot
 
 M1 and M2 shipped to Actions with 20 focused Search tests and 58 Settings and privacy tests passing locally. The protected Search label was translated into all 56 non-English locales. Both client builds on the first push stopped at the Lite budget, about 3.5 kB over 2,140 kB. [Client build run](https://github.com/matthewdeanmartin/mawkingbird/actions/runs/46316274231)
 
-M3 and M4 are implemented locally. Lite Home honors the reading choice from onboarding or Settings, and the header opens a signed-in account chooser that protects unsent drafts. Focused tests, scoped lint, static checks, design inventory, a composer design story and the route audit passed. The report dialog now loads when opened. Actions will measure the production bundle and exercise the mobile browser journeys on the next push.
+M3 and M4 passed client validation and Canary staging. Moving the report dialog behind its action brought the measured Canary Lite bundle to 2,132.12 kB. [Canary build and test deployment](https://github.com/matthewdeanmartin/mawkingbird/actions/runs/46318226628)
+
+M5 and M6 are live on Canary at commit `4d4edc712f`. Profiles offer relationship and safety actions, Inbox supports follow requests and mentions, and Chat opens and replies to private conversations. The 12 new Lite labels were translated into all 56 non-English locales. After moving the image lightbox and quotes dialog behind their actions, the deployed build measured 2,130.54 kB against the 2,140 kB Lite limit. Client validation and deployment passed. M7 covers the remaining interface translations and the final review. [Canary deployment](https://github.com/matthewdeanmartin/mawkingbird/actions/runs/46320044747) · [Client validation](https://github.com/matthewdeanmartin/mawkingbird/actions/runs/46320044715)
 
 | Pair | Sprint | Phone journey |
 | --- | --- | --- |

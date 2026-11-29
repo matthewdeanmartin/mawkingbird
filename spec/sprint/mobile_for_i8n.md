@@ -23,7 +23,7 @@ Implementation and acceptance checks for the [mobile roadmap](../mobile_for_i8n.
 - [x] Let readers revisit the decision in Lite Settings, see the translation target, and tap Translate on an eligible post. Reuse the full app’s feed-language control and filtering behavior on Lite Home. The proposed search rule gives an explicitly selected original language precedence for that search.
 - **Acceptance.** Exercise all three choices on a fresh profile. Verify Next requires an answer and the selected behavior survives reload. With auto-translate selected, use a supported engine on a touch device and an unavailable-engine fixture to verify the original remains readable on failure. Verify preexisting saved choices survive the change.
 
-The focused onboarding, settings and language tests passed. The production phone fixture covers translation on view, a translator failure and recovering the saved reading choice after reload. Its browser run is pending.
+The focused onboarding, settings and language tests passed. The production phone fixture covers translation on view, a translator failure and recovering the saved reading choice after reload. The mobile browser job passed on the M3–M4 push.
 
 ## M4 · Account switching
 
@@ -31,18 +31,22 @@ The focused onboarding, settings and language tests passed. The production phone
 - [x] Protect an unsent draft on switch. Reload account-specific feeds, inbox, conversations, actions and pseudonymity settings under the new account.
 - **Acceptance.** Switch between accounts with overlapping post IDs while a request is in flight. Verify the new account’s identity before composing or acting. Check Back, a pending draft, the Outbox and privacy settings for cross-account exposure.
 
-The Lite tests cover draft save failure, account handoff and draft recovery. The phone fixture also checks overlapping Home post IDs, Back and per-account pseudonymity. Its browser run is pending.
+The Lite tests cover draft save failure, account handoff and draft recovery. The phone fixture also checks overlapping Home post IDs, Back and per-account pseudonymity. The mobile browser job passed on the M3–M4 push.
 
 ## M5 · Profiles
 
-- [ ] Display the bio and relationship state. Offer Follow, Requested or Unfollow as appropriate, plus Mute and Block using the existing account actions, confirmations and error handling. Honor current pseudonymity behavior for private follows.
+- [x] Display the bio and relationship state. Offer Follow, Requested or Unfollow as appropriate, plus Mute and Block using the existing account actions, confirmations and error handling. Honor current pseudonymity behavior for private follows.
 - **Acceptance.** Open a person from Lite Search, read their bio, follow a public account and request a locked account. Check mute and block, including a failed action. Return to the same filtered search and verify the acting account after a switch.
+
+The production phone fixture searches for a locked account, reads its bio, requests to follow and returns to the same query. Focused component tests cover a failed block and a successful retry, and keeping a private follow on the device when relationship lookup fails.
 
 ## M6 · Inbox and Chat
 
-- [ ] In Inbox, open mentions in their thread, reply, and accept or decline a follow request. Show success or retry on the affected row. Give a successfully loaded empty inbox an explicit empty state.
-- [ ] In Chat, open a conversation, reply and start a new direct message. Show the account, recipients and direct visibility before sending. Include an empty-state entry to start a conversation.
+- [x] In Inbox, open mentions in their thread, reply, and accept or decline a follow request. Show success or retry on the affected row. Give a successfully loaded empty inbox an explicit empty state.
+- [x] In Chat, open a conversation, reply and start a new direct message. Show the account, recipients and direct visibility before sending. Include an empty-state entry to start a conversation.
 - **Acceptance.** From an empty Chat, start a message, open the conversation and reply. From Inbox, resolve a request and respond to a mention. Check that failure leaves the action recoverable and retrying a pending send uses the existing delivery state. Repeat across two accounts and in a right-to-left locale.
+
+The same phone fixture approves a follow request, opens a mention, then starts and replies to an Arabic direct message. It checks the sender, recipients, direct visibility and reply ID on the production Canary build. Focused tests cover a declined request after an error, restoring the row receipt on Back, and excluding unrelated private and public branches from a conversation.
 
 ## M7 · Translate the epic
 

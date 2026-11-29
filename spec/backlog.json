@@ -7,7 +7,7 @@
       "area": "Mobile web",
       "status": "Unfinished",
       "summary": "The mobile_for_i8n epic covers original-language search, Lite Settings, an explicit reading choice and everyday account actions.",
-      "remaining": "M1–M4 are implemented. The next push checks the Lite bundle budget and browser journeys. M5 and M6 cover profiles, Inbox and Chat. M7 translates the epic with an LLM.",
+      "remaining": "M1–M6 are live on Canary. Actions measured 2,130.54 of 2,140 kB for Lite. M7 covers the remaining epic translations, multilingual review and final comprehensive checks.",
       "documents": [
         "mobile_for_i8n.md",
         "sprint/mobile_for_i8n.md"
@@ -15,7 +15,7 @@
       "evidence": [],
       "attention": "Later",
       "reviewed": "2026-11-29",
-      "verification": "Roadmap proposal informed by source review and local mobile-browser spot checks"
+      "verification": "Focused tests, production mobile-browser journey, locale coverage and local Canary bundle measurement"
     },
     {
       "id": "misskey-core",

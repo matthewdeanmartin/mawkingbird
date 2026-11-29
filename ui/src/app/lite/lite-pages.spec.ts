@@ -365,6 +365,31 @@ describe('Lite pages', () => {
     await vi.waitFor(() => expect(button(/unblock/i)).toBeDefined());
   });
 
+  it('keeps a private follow on this device even when the public relationship is unavailable', async () => {
+    TestBed.inject(Auth).setAccount(status('me', '', '1').account);
+    params.next(convertToParamMap({ id: '42' }));
+    const f = render(LiteProfile);
+    (await request('/api/v1/accounts/42')).flush(status('post', '', '42').account);
+    f.detectChanges();
+    (await request((req) => req.url.endsWith('/relationships'))).flush(
+      {},
+      { status: 503, statusText: 'Unavailable' },
+    );
+    f.detectChanges();
+    const local = f.nativeElement.querySelector(
+      'app-lite-profile-actions button[aria-pressed]',
+    ) as HTMLButtonElement;
+    expect(local.getAttribute('aria-pressed')).toBe('false');
+    local.click();
+    f.detectChanges();
+    expect(local.getAttribute('aria-pressed')).toBe('true');
+    httpMock.expectNone('/api/v1/accounts/42/follow');
+    local.click();
+    f.detectChanges();
+    expect(local.getAttribute('aria-pressed')).toBe('false');
+    httpMock.expectNone('/api/v1/accounts/42/unfollow');
+  });
+
   it('trusts the handle over an id from another server', async () => {
     params.next(convertToParamMap({ id: '42', handle: '@bob@far.example' }));
     const f = render(LiteProfile);
@@ -457,7 +482,9 @@ describe('Lite pages', () => {
     (
       f.nativeElement.querySelector('app-compose button.compose-submit') as HTMLButtonElement
     ).click();
-    (await request('/api/v2/instance')).flush({configuration: {statuses: {max_characters: 500}}});
+    (await request('/api/v2/instance')).flush({
+      configuration: { statuses: { max_characters: 500 } },
+    });
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     const sent = await request((req) => req.method === 'POST' && req.url === '/api/v1/statuses');
     expect(sent.request.body).toMatchObject({
@@ -465,7 +492,12 @@ describe('Lite pages', () => {
       status: '@alice meet at the library',
     });
     sent.flush({ ...status('42', textarea.value, '1'), visibility: 'direct' });
-    await vi.waitFor(() => expect(navigate).toHaveBeenCalledWith(['/m/conversations'], {queryParams: {message:'42'}, replaceUrl: true}));
+    await vi.waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith(['/m/conversations'], {
+        queryParams: { message: '42' },
+        replaceUrl: true,
+      }),
+    );
   });
 
   it('shows only private messages with the selected audience when opening a chat link', async () => {
