@@ -7,19 +7,19 @@
  * untranslatable**, and if adding a language stays a JSON file rather than a
  * project. This script is what enforces the first half.
  *
- * Three rules, and the difference between them is the whole design:
+ * The rules distinguish source validation, protected areas and overall coverage:
  *
  *   1. **Hardcoded user-visible text** in a migrated directory. FATAL.
  *   2. **A key used but missing from `en.json`, or an orphan in it.** FATAL —
  *      this is what stops a typo shipping as `footer.privcy` in production.
- *   3. **Non-English coverage.** REPORTED, NEVER FATAL.
+ *   2b. **Missing translations in Lite, Core, Radio or Twitter Import.** FATAL.
+ *   3. **Overall non-English coverage.** REPORTED, NEVER FATAL.
  *
  * Rule 3 is deliberate and load-bearing. If a feature could not merge until all
  * 60 locales had its strings, every feature would block on translation and the
- * gate would be bypassed within a month. Instead a new key ships in English the
- * day it lands and falls back per-key (Transloco `useFallbackTranslation`), so a
- * Finnish reader sees one English button rather than a broken page. Coverage is
- * a number to watch, not a wall.
+ * gate would be bypassed within a month. Outside the required areas, new
+ * strings can ship with per-key English fallback (Transloco
+ * `useFallbackTranslation`).
  *
  * ## The MIGRATED allowlist
  *
@@ -583,15 +583,7 @@ for (const code of localeCodes) {
   }
 }
 
-// ---- Rule 2b: core screens are translated in every shipped locale ----
-//
-// Owner workflow (2026-11-28, spec/sprint/i18n-catchup-2026-11.md): new features
-// ship in English; core screens are kept translated in every shipped language;
-// everything else is caught up when there is time. Lite (/m/) is part of the
-// core and is already complete everywhere, so its keys are fatal now. The rest
-// of the core is reported, and becomes fatal (CORE_FATAL) once sprint I2 has
-// caught every locale up.
-const CORE_FATAL = false;
+// ---- Rule 2b: require complete coverage of the protected UI in each locale ----
 const CORE_PREFIXES = [
   'shell.',
   'pages.home.',
@@ -602,7 +594,25 @@ const CORE_PREFIXES = [
   'pages.write.',
   'pages.login',
   'settings.profile.',
+  'firstRun.',
+  'loginChooser.',
+  'addAccount.',
+  'compose.',
 ];
+const RADIO_PREFIXES = [
+  'radio.',
+  'findSingles.',
+  'playlist.',
+  'playlists.',
+  'singles.',
+  'studio.',
+  'trackResult.',
+  'podcastKits.',
+  'listen.',
+  'share.',
+  'settings.radio.',
+];
+const TWITTER_IMPORT_PREFIXES = ['unbird.', 'twitterImport.', 'settings.importExport.twitter.'];
 const LITE_PREFIXES = ['lite.', 'offlineBanner.', 'shell.connection.', 'outbox.', 'connection.'];
 const LITE_KEYS = [
   // The Lite nav and headings reuse the full app's short names.
@@ -635,32 +645,54 @@ const liteKeys = Object.keys(en).filter(
   (key) => LITE_KEYS.includes(key) || LITE_PREFIXES.some((prefix) => key.startsWith(prefix)),
 );
 const liteKeySet = new Set(liteKeys);
-const coreKeys = Object.keys(en).filter(
-  (key) => !liteKeySet.has(key) && CORE_PREFIXES.some((prefix) => key.startsWith(prefix)),
-);
-const coreGaps = [];
-for (const code of localeCodes) {
-  const dict = loadLocale(code) ?? {};
-  const missing = liteKeys.filter((key) => !(key in dict));
-  if (missing.length > 0) {
-    problems.push(
-      `${code}.json is missing ${missing.length} Lite key(s): ${missing.slice(0, 8).join(', ')}` +
-        `${missing.length > 8 ? ', …' : ''} (core screens are translated in every locale; see Rule 2b)`,
-    );
-  }
-  const coreMissing = coreKeys.filter((key) => !(key in dict)).length;
-  if (coreMissing > 0) {
-    if (CORE_FATAL) {
-      problems.push(`${code}.json is missing ${coreMissing} core-screen key(s) (Rule 2b)`);
-    } else {
-      coreGaps.push(`${code} ${coreMissing}`);
+const requiredPrefixAreas = [
+  { name: 'Core screens', prefixes: CORE_PREFIXES },
+  { name: 'Radio', prefixes: RADIO_PREFIXES },
+  { name: 'Twitter Import', prefixes: TWITTER_IMPORT_PREFIXES },
+].map(({ name, prefixes }) => ({
+  name,
+  keys: Object.keys(en).filter(
+    (key) =>
+      !liteKeySet.has(key) &&
+      context[key]?.translate !== false &&
+      prefixes.some((prefix) => key.startsWith(prefix)),
+  ),
+  gaps: [],
+}));
+
+const requiredAreas = [{ name: 'Lite', keys: liteKeys, gaps: [] }, ...requiredPrefixAreas];
+const hasTranslation = (dictionary, key) =>
+  typeof dictionary[key] === 'string' && dictionary[key].trim().length > 0;
+
+const localeRegistry = readFileSync(join(APP_DIR, 'i18n', 'locale.ts'), 'utf8');
+for (const list of ['PRODUCTION_LOCALES', 'IN_PROGRESS_LOCALES']) {
+  const declaration = localeRegistry.match(
+    new RegExp(`export const ${list} = \\[([\\s\\S]*?)\\] as const`),
+  );
+  if (!declaration) throw new Error(`Cannot read ${list} in i18n/locale.ts`);
+  for (const [, code] of declaration[1].matchAll(/'([^']+)'/g)) {
+    if (code !== 'en' && !localeCodes.includes(code)) {
+      problems.push(`Missing dictionary: ${code}.json`);
     }
   }
 }
-if (coreGaps.length > 0) {
-  console.log(
-    `Core-screen keys missing (Rule 2b, not yet fatal; ${coreKeys.length} keys): ${coreGaps.join(', ')}`,
-  );
+
+for (const code of localeCodes) {
+  const dict = loadLocale(code) ?? {};
+  for (const { name, keys, gaps } of requiredAreas) {
+    const missing = keys.filter((key) => !hasTranslation(dict, key));
+    if (!missing.length) continue;
+    gaps.push(`${code} ${missing.length}`);
+    problems.push(
+      `${code}.json is missing ${missing.length} required ${name} key(s): ` +
+        missing.slice(0, 8).join(', ') +
+        (missing.length > 8 ? ', …' : ''),
+    );
+  }
+}
+for (const { name, keys, gaps } of requiredAreas) {
+  const status = gaps.length ? `missing ${gaps.join(', ')}` : 'complete';
+  console.log(`${name} coverage (${keys.length} keys): ${status}`);
 }
 
 if (problems.length > 0) {
@@ -700,7 +732,7 @@ console.log(
 if (localeCodes.length > 0) {
   const coverage = localeCodes.map((code) => {
     const dict = loadLocale(code) ?? {};
-    const done = translatable.filter((key) => key in dict).length;
+    const done = translatable.filter((key) => hasTranslation(dict, key)).length;
     return `${code} ${Math.round((done / total) * 100)}%`;
   });
   // Never fatal: an incomplete locale falls back to English key by key, which is

@@ -33,11 +33,14 @@ time, common languages first (`spec/sprint/i18n-catchup-2026-11.md`). Existing
 languages stay. A new one needs a reason (a starter kit, Feed Builder page or real
 traffic) and the owner's say-so.
 
-`check:i18n` Rule 2b (`scripts/check-i18n.mjs`) enforces it. Lite keys
-(`LITE_PREFIXES`, `LITE_KEYS`) are fatal in every locale. The rest of the core
-(`CORE_PREFIXES`) is reported as one line, and becomes fatal (`CORE_FATAL`) once
-every locale has caught up. Merge new core copy through `make i18n-merge`
-(tracked locales need a `--source=` snapshot, as `make i18n-batch` writes).
+`check:i18n` Rule 2b (`scripts/check-i18n.mjs`) requires nonblank translations
+for every Lite, Core, Radio and Twitter Import string in every locale. Twitter
+Import covers Unbird and the classic archive importer. The check prints missing
+counts by locale and area. Run `npm run check:i18n` from `ui/`. Client CI runs it
+before building.
+
+Merge new core copy through `make i18n-merge`. Tracked locales need the
+`--source=` snapshot from `make i18n-batch`.
 
 ## Bot work order
 

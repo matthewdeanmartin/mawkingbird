@@ -227,8 +227,14 @@ export const LOCALE_RULES = {
       {
         id: 'narrow-space',
         why: 'French typography puts a narrow no-break space (U+202F) before : ; ? !',
-        check(value) {
-          const hits = proseOnly(value).match(/[^\s\u202f\u00a0][;?!:]/g) || [];
+        check(value, { key }) {
+          const prose = proseOnly(value);
+          // This hint displays copyable search operators in plain text.
+          const text =
+            key === 'pages.search.media.hint'
+              ? prose.replace(/\bhas:(?:audio|video|image)\b/g, ' ')
+              : prose;
+          const hits = text.match(/[^\s\u202f\u00a0][;?!:]/g) || [];
           // 14:30 is a clock, not a colon needing a space.
           const real = hits.filter((h) => !/\d:\d/.test(h));
           return real.length ? `missing narrow space before ${real.join(' ')}` : null;
