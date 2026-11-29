@@ -1,1 +1,0 @@
-var o={"language-en":{title:`简体中文 Mastodon`,description:`在 Mastodon 上用简体中文阅读和发帖。通过浏览器客户端 Mawkingbird 设置你阅读的语言和默认发帖语言。`,prerenderCheck:{heading:`简体中文 Mastodon`,copy:`阅读语言`}},"learn-english":{title:`用 Mastodon 学英语`,description:`用 Mastodon 上的日常帖子练习英语。Mawkingbird 可以把译文显示在原文下方。`,prerenderCheck:{heading:`用 Mastodon 学英语`,copy:`译文显示在原文下方`}}};export{o as default};
