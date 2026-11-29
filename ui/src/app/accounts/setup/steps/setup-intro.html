@@ -1,3 +1,6 @@
+@if (postLink(); as link) {
+  <a mbButton variant="link" [routerLink]="link">View post</a>
+}
 @switch (phase()) {
   @case ('posted') {
     <p class="setup-lead-small">
@@ -26,12 +29,16 @@
       <textarea
         mbControl
         name="intro"
+        [disabled]="phase() === 'posting'"
         rows="6"
         [value]="text()"
-        (input)="text.set($any($event.target).value)"
+        (input)="setText($any($event.target).value)"
       ></textarea>
     </mb-field>
 
+    <p class="setup-aside">
+      Post or Next publishes your introduction. Skip continues without posting.
+    </p>
     <p class="setup-aside">
       People decide whom to follow by what they write, so you’re a writer here. Add hashtags for the
       subjects you’ll post about. Many people also follow #introduction to welcome newcomers.

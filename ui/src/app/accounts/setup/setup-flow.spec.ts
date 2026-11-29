@@ -13,18 +13,18 @@ describe('setup flow', () => {
       'profile',
       'languages',
       'findable',
-      'movers',
       'follow',
       'intro',
+      'movers',
       'done',
     ]);
     expect(ids({ first: false })).toEqual([
       'purpose',
       'profile',
       'findable',
-      'movers',
       'follow',
       'intro',
+      'movers',
       'done',
     ]);
   });
@@ -56,7 +56,8 @@ describe('setup flow', () => {
   it('walks next, back and progress over visible steps only', () => {
     const flow = new SetupFlow({ first: false, movers: 'bluesky' }, { answered: [] });
     expect(flow.after('movers')).toBe('bluesky');
-    expect(flow.before('follow')).toBe('bluesky');
+    expect(flow.before('movers')).toBe('intro');
+    expect(flow.after('bluesky')).toBe('done');
     expect(flow.before('purpose')).toBeNull();
     expect(flow.after('done')).toBeNull();
     expect(flow.progress('profile')).toEqual({ index: 2, total: 8 });

@@ -9,7 +9,7 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { MbButton } from '../../design-system/button/button';
 import { MbProgress } from '../../design-system/progress/progress';
@@ -48,6 +48,7 @@ import { SetupBlueskyIntro } from './steps/setup-bluesky-intro';
 @Component({
   selector: 'app-account-setup',
   imports: [
+    RouterLink,
     MbButton,
     MbProgress,
     MbNotice,
@@ -75,6 +76,13 @@ export class AccountSetup {
   private readonly prefs = inject(ClientPrefs);
   private readonly server = inject(Server);
   protected readonly state = inject(SetupState);
+
+  protected readonly introLink = computed(() => {
+    const intro = this.state.record().intro;
+    if (intro?.id) return ['/statuses', intro.id];
+    const parts = intro?.uri?.split('/');
+    return parts ? ['/bsky/profile', parts[2], 'post', parts[4]] : null;
+  });
 
   protected readonly brand = environment.brand;
   protected readonly logoSrc = computed(() => brandLogoSrc(this.prefs.artStyle()));
@@ -128,7 +136,7 @@ export class AccountSetup {
   /** Apply what this step chose, record it, and go on. */
   protected async next(): Promise<void> {
     const step = this.step();
-    if (!step || this.busy()) return;
+    if (!step || this.busy() || this.state.posting()) return;
     this.busy.set(true);
     this.error.set('');
     try {
@@ -146,7 +154,7 @@ export class AccountSetup {
   /** Leave this step's settings as they were and go on. */
   protected skip(): void {
     const step = this.step();
-    if (step && !this.busy()) this.advance(step.id);
+    if (step && !this.busy() && !this.state.posting()) this.advance(step.id);
   }
 
   private advance(id: string): void {
@@ -158,6 +166,7 @@ export class AccountSetup {
   }
 
   protected back(): void {
+    if (this.state.posting()) return;
     const step = this.step();
     const before = step && this.state.flow().before(step.id);
     if (before) {
@@ -168,6 +177,7 @@ export class AccountSetup {
 
   /** Leave setup. Progress stays; Settings → Public profile resumes it. */
   protected exit(): void {
+    if (this.state.posting()) return;
     void this.router.navigateByUrl(takeLoginNext());
   }
 

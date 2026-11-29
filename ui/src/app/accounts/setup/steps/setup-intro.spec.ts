@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Api } from '../../../platform/api/api';
 import { ClientPrefs } from '../../../platform/storage/client-prefs';
@@ -27,7 +27,7 @@ describe('setup intro', () => {
       pin: vi.fn(() => of({ id: 's1' })),
       verifyCredentials: vi.fn(() => of({})),
     };
-    save = vi.fn(() => ({ ok: true }));
+    save = vi.fn(() => ({ durable: true }));
     TestBed.configureTestingModule({
       providers: [
         SetupState,
@@ -78,5 +78,29 @@ describe('setup intro', () => {
     page.saveForLater();
     expect(save).toHaveBeenCalledWith(expect.objectContaining({ segments: ['hello'] }));
     expect(api['postStatus']).not.toHaveBeenCalled();
+  });
+  it('Next publishes text once, and a later Next does not duplicate it', async () => {
+    const { page } = render();
+    page.text.set('hello');
+    await TestBed.inject(SetupState).commit?.();
+    await TestBed.inject(SetupState).commit?.();
+    expect(api['postStatus']).toHaveBeenCalledTimes(1);
+    expect(TestBed.inject(SetupState).record().intro?.id).toBe('s1');
+  });
+
+  it('Next stays on the step when publishing fails', async () => {
+    api['postStatus'].mockReturnValue(throwError(() => new Error('offline')));
+    const { page } = render();
+    page.text.set('hello');
+    await expect(TestBed.inject(SetupState).commit?.()).rejects.toThrow();
+    expect(page.phase()).toBe('write');
+  });
+
+  it('does not claim an unsuccessful draft save succeeded', () => {
+    save.mockReturnValue({ durable: false });
+    const { page } = render();
+    page.text.set('hello');
+    page.saveForLater();
+    expect(page.phase()).toBe('write');
   });
 });

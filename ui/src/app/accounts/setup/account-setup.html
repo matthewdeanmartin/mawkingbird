@@ -76,6 +76,9 @@
           <app-setup-bluesky-intro />
         }
         @case ('done') {
+          @if (introLink(); as link) {
+            <a mbButton variant="link" [routerLink]="link">View your introduction</a>
+          }
           <p class="setup-lead">Change any of this later in Settings → Public profile.</p>
         }
         @default {
@@ -94,7 +97,9 @@
       <span class="setup-spacer"></span>
       @if (!isDone()) {
         <button mbButton variant="link" type="button" (click)="skip()">Skip</button>
-        <button mbButton type="button" [disabled]="busy()" (click)="next()">Next</button>
+        <button mbButton type="button" [disabled]="busy() || state.posting()" (click)="next()">
+          Next
+        </button>
       } @else {
         <button mbButton type="button" (click)="next()">Go to Home</button>
       }

@@ -3747,6 +3747,11 @@
       "file": "ui/src/app/design-system/language-picker/language-picker.ts",
       "disposition": "shared implementation",
       "nextStep": "Shared searchable language picker: native-name ordering, pinned special choices, bounded Popover, regular/compact triggers, keyboard navigation, disabled/error/hint state and crawlable language links. Covered by language-picker stories, unit and browser tests."
+    },
+    {
+      "file": "ui/src/app/accounts/setup/steps/setup-twitter.ts",
+      "disposition": "adopted scope",
+      "nextStep": "Archive readiness uses the shared Radio Group; the existing archive importer opens only when ready. Deferred import uses a normal link to the archive page."
     }
   ]
 }

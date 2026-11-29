@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
   "filesScanned": 2230,
-  "filesWithCandidates": 749,
+  "filesWithCandidates": 750,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -3097,23 +3097,27 @@
         },
         {
           "pattern": "shared",
-          "line": 86
+          "line": 80
         },
         {
           "pattern": "shared",
-          "line": 92
+          "line": 89
         },
         {
           "pattern": "shared",
-          "line": 96
-        },
-        {
-          "pattern": "shared",
-          "line": 97
+          "line": 95
         },
         {
           "pattern": "shared",
           "line": 99
+        },
+        {
+          "pattern": "shared",
+          "line": 100
+        },
+        {
+          "pattern": "shared",
+          "line": 104
         },
         {
           "pattern": "nativeButtons",
@@ -3121,19 +3125,19 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 92
-        },
-        {
-          "pattern": "nativeButtons",
-          "line": 96
-        },
-        {
-          "pattern": "nativeButtons",
-          "line": 97
+          "line": 95
         },
         {
           "pattern": "nativeButtons",
           "line": 99
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 100
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 104
         }
       ]
     },
@@ -3153,31 +3157,35 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 7
+          "line": 2
         },
         {
           "pattern": "shared",
-          "line": 20
+          "line": 10
         },
         {
           "pattern": "shared",
-          "line": 22
+          "line": 23
         },
         {
           "pattern": "shared",
-          "line": 37
+          "line": 25
         },
         {
           "pattern": "shared",
-          "line": 48
+          "line": 44
+        },
+        {
+          "pattern": "shared",
+          "line": 55
         },
         {
           "pattern": "nativeButtons",
-          "line": 7
+          "line": 10
         },
         {
           "pattern": "nativeButtons",
-          "line": 36
+          "line": 43
         }
       ]
     },
@@ -3253,47 +3261,51 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 7
+          "line": 2
         },
         {
           "pattern": "shared",
-          "line": 25
+          "line": 10
         },
         {
           "pattern": "shared",
-          "line": 27
+          "line": 28
         },
         {
           "pattern": "shared",
-          "line": 43
+          "line": 30
         },
         {
           "pattern": "shared",
-          "line": 51
+          "line": 50
         },
         {
           "pattern": "shared",
-          "line": 56
+          "line": 58
         },
         {
           "pattern": "shared",
-          "line": 68
+          "line": 63
+        },
+        {
+          "pattern": "shared",
+          "line": 75
         },
         {
           "pattern": "nativeButtons",
-          "line": 7
+          "line": 10
         },
         {
           "pattern": "nativeButtons",
-          "line": 43
+          "line": 50
         },
         {
           "pattern": "nativeButtons",
-          "line": 51
+          "line": 58
         },
         {
           "pattern": "nativeButtons",
-          "line": 55
+          "line": 62
         }
       ]
     },
@@ -3358,6 +3370,16 @@
         {
           "pattern": "shared",
           "line": 29
+        }
+      ]
+    },
+    {
+      "file": "ui/src/app/accounts/setup/steps/setup-twitter.ts",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 16
         }
       ]
     },

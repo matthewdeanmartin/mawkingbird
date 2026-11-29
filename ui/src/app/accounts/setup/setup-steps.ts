@@ -42,9 +42,13 @@ export const SETUP_STEPS: readonly SetupStep[] = [
   { id: 'profile-bluesky', title: 'Your profile', when: bluesky },
   { id: 'languages', title: 'Your languages', when: (ctx) => mastodon(ctx) && ctx.first },
   { id: 'findable', title: 'Who can find you', when: mastodon },
+  { id: 'follow', title: 'Fill your Home feed', when: mastodon },
+  { id: 'follow-bluesky', title: 'Fill your Home feed', when: bluesky },
+  { id: 'intro', title: 'Introduce yourself', when: mastodon },
+  { id: 'intro-bluesky', title: 'Introduce yourself', when: bluesky },
   {
     id: 'movers',
-    title: 'Were you on Twitter or Bluesky?',
+    title: 'Want to find people you already follow?',
     when: (ctx) => mastodon(ctx) && ctx.purpose !== 'pseudonym',
   },
   {
@@ -57,10 +61,6 @@ export const SETUP_STEPS: readonly SetupStep[] = [
     title: 'Find your Bluesky people',
     when: (ctx) => mastodon(ctx) && ctx.purpose !== 'pseudonym' && ctx.movers === 'bluesky',
   },
-  { id: 'follow', title: 'Fill your Home feed', when: mastodon },
-  { id: 'follow-bluesky', title: 'Fill your Home feed', when: bluesky },
-  { id: 'intro', title: 'Introduce yourself', when: mastodon },
-  { id: 'intro-bluesky', title: 'Introduce yourself', when: bluesky },
   { id: 'done', title: 'You’re all set', when: always },
 ];
 

@@ -6,7 +6,7 @@ import type { SetupMovers as Movers } from '../setup-store';
 const OPTIONS: readonly RadioOption[] = [
   { value: 'twitter', label: 'Twitter', hint: 'Find the people you followed there.' },
   { value: 'bluesky', label: 'Bluesky', hint: 'Find your Bluesky people on Mastodon.' },
-  { value: 'neither', label: 'Neither' },
+  { value: 'neither', label: 'Not now' },
 ];
 
 /**
@@ -19,7 +19,7 @@ const OPTIONS: readonly RadioOption[] = [
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <mb-radio-group
-      label="Before Mastodon I was on"
+      label="Find people from"
       [options]="options"
       [value]="choice()"
       (valueChange)="choice.set($any($event))"

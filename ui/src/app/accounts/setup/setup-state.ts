@@ -60,6 +60,7 @@ export class SetupState {
    * save a draft. Profile and discoverability edits still use server writes.
    */
   readonly pending = signal(false);
+  readonly posting = signal(false);
 
   checkAccount(): void {
     // Bluesky has no approval queue: a new account can act at once.

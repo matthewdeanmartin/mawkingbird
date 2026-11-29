@@ -44,7 +44,7 @@ is the wrong first moment for someone who has never posted.
 | Intro post | **No template.** A blank composer, in their own voice. Prompt questions above it (topics, rough location). Advice: add hashtags for what they'll write about, because people decide whom to follow by what they write. "Everyone is a content creator." After posting, offer to pin. |
 | Exit | Exit lands on Home. Resume lives in **Settings**, as an entry on the account-info pages. No Home banner and no nagging. |
 | Nth account | Ask the account's **purpose**, offer to **copy from another** signed-in account, take the **shorter path** (skip app-wide and explanatory steps). |
-| Movers | One question: "Were you on Twitter or Bluesky?" Twitter → Unbird people matching; Bluesky → the Bluesky ⇄ Mastodon finder. |
+| Movers | Last optional section: "Want to find people you already follow?" Twitter → archive readiness and Unbird people matching; Bluesky → the Bluesky ⇄ Mastodon finder. |
 | Pending accounts | Do what's possible now (local steps), show a calm waiting state, and resume the server steps once the account works. |
 | SEO page | An interactive focused page at `/create-mastodon-account/`. It steers people to **big, open, general servers grouped by language**, 3–5 per language. Small and special-interest servers are for alts. "Pick another server" is the escape hatch. Never show the whole directory. |
 | Server list | A **reviewed snapshot**: a script proposes the list from the joinmastodon.org directory, the owner reviews it, and it's committed as JSON. The page live-checks sign-up state and version. |
@@ -153,11 +153,11 @@ completed). **Nth** means any later account.
 | 3 | `profile` | Always | Display name, picture and bio (as built: header and profile links stay in Settings, to keep the step short). Bio help: "Say what you'll post about. People decide whether to follow from this." Nth (not pseudonym): "Copy from @other" button that prefills fields; nothing is saved until Next. |
 | 4 | `languages` | First only | Languages you read (chips, prefilled from the browser), plus "What language will you mostly post in?" when more than one. Writes app-wide known languages and the server `language`. Absorbs old cards 9 and 15. |
 | 5 | `findable` | Always | Who can find you. See [Findable step](#findable-step). |
-| 6 | `movers` | Always (Nth: skipped if purpose is pseudonym) | **Were you on Twitter or Bluesky?** Twitter · Bluesky · Neither. Opens 6a or 6b. |
-| 6a | `twitter` | movers = Twitter | Embedded Unbird archive drop and people matching (the Unbird people component, not a link out). "No archive yet?" explains how to request one, and offers to continue setup and come back to it in Unbird. |
-| 6b | `bluesky` | movers = Bluesky | The Bluesky ⇄ Mastodon finder (`bridge-friends-import`, direction fixed to Bluesky → Mastodon). |
-| 7 | `follow` | Always | Fill the feed. See [Follow step](#follow-step). |
-| 8 | `intro` | Always | First post. See [Intro step](#intro-step). |
+| 6 | `follow` | Always | Fill the feed. See [Follow step](#follow-step). |
+| 7 | `intro` | Always | First post. See [Intro step](#intro-step). |
+| 8 | `movers` | Unless purpose is pseudonym | **Want to find people you already follow?** Twitter · Bluesky · Not now. |
+| 8a | `twitter` | movers = Twitter | Ask whether the archive is ready. Yes opens the existing uploader and people matching. Not yet gives request guidance and a bookmarkable `/unbird` link; finish setup now. |
+| 8b | `bluesky` | movers = Bluesky | The Bluesky ⇄ Mastodon finder. No archive required. |
 | 9 | `done` | Always | "Your Home feed is ready." Button **Go to Home**. One line: "Change any of this in Settings → Public profile." Marks setup finished. |
 
 Path lengths: first account about 9 screens; Nth account about 6.
@@ -166,8 +166,8 @@ Path lengths: first account about 9 screens; Nth account about 6.
 
 | Purpose | Defaults (pre-selected, applied only on Next) |
 |---|---|
-| Me | Discoverable on, search-engine indexing on, approve followers off, default visibility Public. |
-| Pseudonym | Also turns on Pseudonymity (`Pseudonymity.setEnabled`) and its clean-links/media default. Findable step pre-selects **approve followers on** and **hide from search engines**, with their costs shown. No "copy from" offers anywhere. Movers step skipped. |
+| Me | Discovery and full-text indexing inherit explicit server values; missing values display as on. Follower approval and visibility inherit server values. |
+| Pseudonym | Also turns on Pseudonymity (`Pseudonymity.setEnabled`) and its clean-links/media default. Findable step pre-selects **approve followers on**, **discoverable off**, and **full-text indexing off**, with their costs shown. No "copy from" offers anywhere. Movers step skipped. |
 | Project or organization | Like Me. Bio help mentions linking the website. The Mastodon "bot" flag isn't offered (out of scope). |
 | Topic or alt | Like Me. Follow step leads with the interest the person names. "Copy follows" offered. |
 
@@ -214,7 +214,7 @@ Goal: a Home feed with posts in it on arrival. Never required.
    lists the other signed-in Mastodon account's follows and followed tags,
    all unchecked, with select-all. It follows the checked ones via the same
    bulk-follow path the starter kits use (rate-limit aware).
-6. Twitter or Bluesky follows made in 6a or 6b count toward the counter.
+6. Twitter or Bluesky matching follows the introduction, so it does not delay core setup.
 
 Reuse the bulk-follow machinery from starter kits and Unbird. Don't write a
 third follow queue.
@@ -238,11 +238,12 @@ third follow queue.
   Show the person's interest tags from the follow step as **tap-to-insert**
   chips. Nothing is added unless they tap it. **No `#introduction` chip**: it
   appears only in the advice text.
-- **Post** publishes with the account's default visibility as chosen on the
+- **Post** and **Next** publish nonempty text with the account's default visibility as chosen on the
   findable step. If that isn't Public, one line warns that an intro only
   followers can see reaches almost nobody, with a one-tap "post this one
   publicly".
-- After success: "Pin it to your profile?" **Pin** / **No thanks**. Anyone
+- Text survives navigation and reloads in account-scoped setup progress. Skip never posts. Failed posts stay on the step; successful post IDs survive revisits to prevent duplicate posting.
+- After success, offer **View post**, also on the completion screen. "Pin it to your profile?" **Pin** / **No thanks**. Anyone
   visiting the profile then sees who you are first.
 - Pending account: Post is replaced by **Save for later**, which saves to Write
   → Drafts and shows "We'll offer to post it once your account is approved."

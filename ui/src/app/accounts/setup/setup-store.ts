@@ -9,8 +9,8 @@ import { accountScopeSuffix, scopedKey } from '../../platform/session/account-sc
  * sends an armed account from Home to `/setup`. Everything else is lazy.
  *
  * The storage registry marks this account's progress and answers as private,
- * which keeps them out of settings exports. The intro step saves draft text
- * separately through Drafts.
+ * which keeps them out of settings exports. Introduction text and published
+ * references live here; pending accounts can also save through Drafts.
  */
 export const ACCOUNT_SETUP_KEY = 'mockingbird_account_setup';
 
@@ -37,9 +37,17 @@ export interface SetupRecord {
   /** Step ids that were Next'd or Skipped. */
   answered: string[];
   purpose?: SetupPurpose;
-  /** Answer to "Were you on Twitter or Bluesky?". */
+  /** Answer to "Want to find people you already follow?". */
   movers?: SetupMovers;
   hint?: SetupHint;
+  intro?: {
+    text: string;
+    id?: string;
+    uri?: string;
+    cid?: string;
+    pinned?: boolean;
+    public?: boolean;
+  };
 }
 
 export type SetupPurpose = 'me' | 'pseudonym' | 'project' | 'alt';
@@ -67,6 +75,11 @@ function parse(raw: string | null): SetupRecord | null {
       ...(MOVERS.includes(value['movers'] as string) && {
         movers: value['movers'] as SetupMovers,
       }),
+      ...(!!value['intro'] &&
+        typeof value['intro'] === 'object' &&
+        typeof (value['intro'] as Record<string, unknown>)['text'] === 'string' && {
+          intro: value['intro'] as SetupRecord['intro'],
+        }),
       ...(value['hint'] === 'twitter' && { hint: 'twitter' as const }),
     };
   } catch {

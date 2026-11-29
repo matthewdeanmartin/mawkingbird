@@ -1,4 +1,6 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { MbRadioGroup, type RadioOption } from '../../../design-system/radio-group/radio-group';
 import { UnbirdDrop } from '../../../unbird/unbird-drop';
 import { UnbirdPeople } from '../../../unbird/unbird-people';
 
@@ -9,16 +11,35 @@ import { UnbirdPeople } from '../../../unbird/unbird-people';
  */
 @Component({
   selector: 'app-setup-twitter',
-  imports: [UnbirdDrop, UnbirdPeople],
+  imports: [UnbirdDrop, UnbirdPeople, MbRadioGroup, RouterLink],
   template: `
-    <p class="setup-aside">
-      No archive yet? Ask Twitter for it in its settings; it can take a day. Carry on with setup,
-      and find your people later under Unbird.
-    </p>
-    <app-unbird-drop />
-    <app-unbird-people />
+    <mb-radio-group
+      label="Do you have your Twitter archive?"
+      [options]="options"
+      [value]="ready()"
+      (valueChange)="ready.set($event)"
+    />
+    @if (ready() === 'yes') {
+      <app-unbird-drop />
+      <app-unbird-people />
+    } @else if (ready() === 'no') {
+      <p class="setup-aside">
+        Request your archive in Twitter’s settings. It may take a day or longer.
+      </p>
+      <p class="setup-aside">
+        <a routerLink="/unbird" target="_blank">Open the archive import page</a>, bookmark it, and
+        come back when your archive is ready.
+      </p>
+      <p class="setup-aside">You can finish setup now.</p>
+    }
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './setup-steps.css',
 })
-export class SetupTwitter {}
+export class SetupTwitter {
+  protected readonly ready = signal('');
+  protected readonly options: readonly RadioOption[] = [
+    { value: 'yes', label: 'Yes, I have it' },
+    { value: 'no', label: 'Not yet' },
+  ];
+}

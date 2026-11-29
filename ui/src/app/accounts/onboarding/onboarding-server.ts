@@ -35,8 +35,8 @@ export class MastodonOnboardingServer implements OnboardingServer {
       next: (acc) =>
         this.settings.set({
           locked: acc.locked ?? false,
-          discoverable: acc.discoverable ?? false,
-          indexable: acc.indexable ?? false,
+          discoverable: acc.discoverable ?? true,
+          indexable: acc.indexable ?? true,
           privacy: acc.source?.privacy ?? 'public',
           language: acc.source?.language ?? '',
         }),

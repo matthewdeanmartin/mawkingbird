@@ -110,6 +110,19 @@ describe('setup steps', () => {
     );
   });
 
+  it.each([undefined, false, true])(
+    'findable: missing defaults on and explicit %s is respected',
+    async (value) => {
+      api.verifyCredentials.mockReturnValue(of({ ...ME, discoverable: value, indexable: value }));
+      const fixture = TestBed.createComponent(SetupFindable);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const boxes = fixture.nativeElement.querySelectorAll('input[type="checkbox"]');
+      expect(boxes[0].checked).toBe(value ?? true);
+      expect(boxes[1].checked).toBe(value ?? true);
+    },
+  );
+
   it('findable: a pseudonym starts private, applied only on Next', async () => {
     TestBed.inject(SetupState).save({ purpose: 'pseudonym' });
     const fixture = TestBed.createComponent(SetupFindable);

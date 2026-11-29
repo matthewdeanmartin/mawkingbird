@@ -3813,3 +3813,9 @@ Visual verification also corrected shared Popover RTL positioning: clear the
 browser's default inset before applying the measured left/top. Explicit curated
 endonyms take precedence over Intl fallback names. The Storybook webpack config
 retains Angular's source-map plugin without installing a second emitter.
+
+### 2026-11-28: New-account setup recovery
+
+Reviewed the inventory diff: setup-twitter.ts adds one shared Radio Group candidate.
+Introduction and completion pages reuse shared Button links to the published post.
+Other changes are source offsets; existing dispositions remain unchanged.
