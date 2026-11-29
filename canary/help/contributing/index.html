@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/canary/help/help.css">
 <link rel="stylesheet" href="/canary/help/assets/screenshots.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#guide">Skip to guide</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="/canary/"><img class="brand-mark" src="/canary/mockingbird_hand_104.png" width="36" height="36" alt="">Mawkingbird</a>
@@ -187,11 +187,11 @@ you choose to include before sharing.</p>
 <h2 id="get-the-client-running">Get the client running<a class="headerlink" href="#get-the-client-running" title="Link to this section">#</a></h2>
 <p>Use Git, Node.js 26 (the CI version), npm, and Make. On Windows, use Git Bash.
 The client does not require Python or a running mock server.</p>
-<p><code>bash
-git clone https://github.com/matthewdeanmartin/mawkingbird.git
+<pre><code class="language-bash">git clone https://github.com/matthewdeanmartin/mawkingbird.git
 cd mawkingbird
 make install
-make dev</code></p>
+make dev
+</code></pre>
 <p>Open <code>http://localhost:4200/</code>. Both commands run in the repository root;
 <code>make install</code> uses <code>npm ci</code> and the committed lockfile. Without Make, run
 <code>npm ci</code> and <code>npm start</code> from <code>ui/</code>.</p>
@@ -260,19 +260,18 @@ admin diagnostic build writes to <code>ui/dist-admin</code>.</p>
 before changing screens, text contrast, or settings behavior.</p>
 <h2 id="check-a-client-change">Check a client change<a class="headerlink" href="#check-a-client-change" title="Link to this section">#</a></h2>
 <p>Run these commands from <code>ui/</code>. During development, run the affected spec or area:</p>
-<p>```bash
-npm run test:subset -- src/app/publishing/compose/compose.spec.ts</p>
-<h1 id="or-an-entire-area">Or an entire area:<a class="headerlink" href="#or-an-entire-area" title="Link to this section">#</a></h1>
-<p>npm run test:subset -- src/app/discovery/search
-```</p>
+<pre><code class="language-bash">npm run test:subset -- src/app/publishing/compose/compose.spec.ts
+# Or an entire area:
+npm run test:subset -- src/app/discovery/search
+</code></pre>
 <p>Before handing off a client change, run the full test gate, lint, and standalone
 build. The test gate checks the design control inventory and reconciliation,
 test source inventory, and runtime manifest as well as running tests with
 coverage; do not skip, focus, or remove tests to pass it.</p>
-<p><code>bash
-make test
+<pre><code class="language-bash">make test
 npm run lint
-npm run build:mockingbird</code></p>
+npm run build:mockingbird
+</code></pre>
 <p>The design inventory tracks source line numbers, so HTML, TypeScript and CSS
 edits can require a refresh even when they do not change a control's appearance.
 If <code>design:inventory-check</code> reports drift, run <code>npm run design:audit-controls</code>,
@@ -295,8 +294,8 @@ checks you ran and any remaining failures in your PR.</p>
 <h2 id="integration-tests-against-the-released-mock-server">Integration tests against the released mock server<a class="headerlink" href="#integration-tests-against-the-released-mock-server" title="Link to this section">#</a></h2>
 <p>Install uv and Python 3.13 or newer, then run this from the repository root after
 <code>make install</code>:</p>
-<p><code>bash
-make test-integration</code></p>
+<pre><code class="language-bash">make test-integration
+</code></pre>
 <p>Equivalently, run <code>npm run test:integration</code> from <code>ui/</code>. The runner installs the
 version pinned in <code>ui/integration/requirements.txt</code> from PyPI into an isolated
 environment. It disables local project/config discovery, requires a wheel, and
@@ -324,8 +323,8 @@ checkout. <code>starter-kits:check</code> is a separate live account-consent che
 report remote membership changes.</p>
 <h2 id="edit-the-help-docs">Edit the help docs<a class="headerlink" href="#edit-the-help-docs" title="Link to this section">#</a></h2>
 <p>Edit Markdown under <code>docs/</code> and add new pages to <code>mkdocs.yml</code>. From the repository root, test and build the canonical help site:</p>
-<p><code>bash
-PYTHONUTF8=1 make help-site-test help-site</code></p>
+<pre><code class="language-bash">PYTHONUTF8=1 make help-site-test help-site-check help-site
+</code></pre>
 <p>The help build writes static pages to <code>ui/dist-mockingbird/browser/help</code>. GitHub Pages serves the canonical copy at mawkingbird.com/help/. Read the Docs serves a second copy from the same Markdown and navigation.</p>
 <h2 id="related-services-and-self-hosting">Related services and self-hosting<a class="headerlink" href="#related-services-and-self-hosting" title="Link to this section">#</a></h2>
 <p>The app is static and can be hosted anywhere; see

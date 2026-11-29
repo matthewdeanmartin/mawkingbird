@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="/canary/help/help.css">
 <link rel="stylesheet" href="/canary/help/assets/screenshots.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#guide">Skip to guide</a>
 <header class="topbar"><div class="topbar-inner">
 <a class="brand" href="/canary/"><img class="brand-mark" src="/canary/mockingbird_hand_104.png" width="36" height="36" alt="">Mawkingbird</a>
@@ -87,7 +87,8 @@ followers, plus the followers of each person who boosted it.</p>
 <p>The estimate uses the method published by
 <a href="https://rstockm.github.io/fediwings/?view=methodik" rel="noopener">FediWings</a>. That method is
 fitted to view counts from 510 Instagram stories:</p>
-<p><code>min(G, max(0.0165 × G × (1 + 2B + 2Q)^0.7314 × (1 + L + R)^0.2214, L + B + Q))</code></p>
+<pre><code>min(G, max(0.0165 × G × (1 + 2B + 2Q)^0.7314 × (1 + L + R)^0.2214, L + B + Q))
+</code></pre>
 <p>G is Could have reached, B is boosts, Q is quotes, L is favourites and R is
 replies. A boost or a quote counts as two shares. The result is never more than
 G and never fewer than the people who reacted.</p>
