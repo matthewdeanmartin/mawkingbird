@@ -1,0 +1,1 @@
+import{t as j}from"./chunk-DICxCXCv.js";import{So as S,_s as D,ra as Ge}from"./main-MSFK3BBP.js";function k(){let e=D(Ge),s=D(j),u=D(S);return{usableMastodon:()=>e.isBlueskyPrimary?u.optedIn():!e.isMisskeyPrimary,usableBluesky:()=>s.linked()}}export{k as t};
