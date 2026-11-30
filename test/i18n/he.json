@@ -4704,9 +4704,16 @@
     "cancel": "ביטול"
   },
   "focusedTools": {
+    "analytics.keepBody": "אפשר לפתוח את הנתונים בכל עת בלשונית הנתונים של פרופיל כלשהו ב־Mawkingbird, כולל הפרופיל שלכם.",
+    "analytics.keepTitle": "חזרה לנתונים האלה",
     "bookmarks.or": "או",
     "bookmarks.stop": "עצירה",
     "boosts.onBody": "החזרת שיתופים מכל החשבונות שבמעקב שלך לציר הזמן בדף הבית.",
+    "crosspost.addBluesky": "הוספת Bluesky כדי לפרסם בשתי הרשתות",
+    "crosspost.addMastodon": "הוספת Mastodon כדי לפרסם בשתי הרשתות",
+    "crosspost.both": "כתבו פעם אחת ופרסמו ב־Mastodon וב־Bluesky",
+    "crosspost.bsky": "לנסות ב־Bluesky",
+    "crosspost.fedi": "לנסות ב־Mastodon",
     "handle.back": "חזרה",
     "handle.done": "סיום",
     "handle.people": "{{count}} אנשים",
@@ -4722,10 +4729,23 @@
     "schedule.remove": "הסרה",
     "schedule.retry": "ניסיון נוסף",
     "schedule.unlisted": "ציבורי שקט",
+    "search.bluesky": "חיפוש ב־Bluesky",
+    "search.bskyNeeds": "לחיפוש פוסטים ב־Bluesky צריך להיכנס לחשבון.",
+    "search.bskyNeedsAfter": ", ואז תחזרו לדף הזה. לחיפוש אנשים אין צורך בחשבון.",
+    "search.bskyPeople": "לחיפוש אנשים אין צורך בחשבון.",
+    "search.bskyPeopleAfter": "כדי לחפש גם פוסטים.",
+    "search.bskySignedIn": "נכנסתם עם Bluesky. אפשר לחפש אנשים וגם פוסטים.",
+    "search.bskySignIn": "כניסה עם Bluesky",
     "search.hashtags": "האשטגים",
+    "search.mastodon": "חיפוש ב־Mastodon",
+    "search.mastoNone": "בלי חשבון אפשר למצוא פוסטים לפי האשטאג.",
+    "search.mastoNoneAfter": "כדי לחפש בטקסט המלא של הפוסטים. אחרי הכניסה תחזרו לדף הזה.",
+    "search.mastoSignedIn": "נכנסתם לחשבון. אם השרת תומך בחיפוש בטקסט המלא של הפוסטים, החיפוש ישתמש בו.",
+    "search.mastoSignIn": "כניסה עם Mastodon",
     "search.people": "אנשים",
     "search.posts": "פוסטים",
     "search.search": "חיפוש",
+    "search.what": "מה לחפש",
     "similar.label": "האשטגים"
   },
   "followBundle": {
@@ -5906,7 +5926,15 @@
     "yes": "כן"
   },
   "focusedNextSteps": {
-    "invite.title": "הזמנת חברים"
+    "features.body": "Bluesky ו־RSS, סימניות, כתבות נוחות לקריאה וכלי כתיבה.",
+    "features.title": "אפשרויות נוספות ב־Mawkingbird",
+    "follow.body": "חבילות התחלה נבחרות לפי תחומי עניין.",
+    "follow.title": "מעקב אחר אנשים נוספים",
+    "home.body": "פוסטים מהחשבונות שבמעקב, מהחדשים לישנים.",
+    "home.title": "פתיחת הפיד הביתי",
+    "invite.body": "פוסטים מוכנים שאפשר לשתף כדי לספר איפה למצוא אתכם.",
+    "invite.title": "הזמנת חברים",
+    "title": "Mawkingbird לשימוש יומיומי ב־Mastodon"
   },
   "funding": {
     "title": "מימון"

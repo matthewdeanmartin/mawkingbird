@@ -4814,8 +4814,15 @@
     "cancel": "বাতিল"
   },
   "focusedTools": {
+    "analytics.keepBody": "নিজের বা অন্য কারও প্রোফাইলের পরিসংখ্যান ট্যাব থেকে যেকোনো সময় Mawkingbird-এ পরিসংখ্যান খুলুন।",
+    "analytics.keepTitle": "এই পরিসংখ্যান আবার দেখুন",
     "bookmarks.or": "অথবা",
     "bookmarks.stop": "থামান",
+    "crosspost.addBluesky": "দুই নেটওয়ার্কে পোস্ট করতে Bluesky যোগ করুন",
+    "crosspost.addMastodon": "দুই নেটওয়ার্কে পোস্ট করতে Mastodon যোগ করুন",
+    "crosspost.both": "একবার লিখে Mastodon ও Bluesky-এ পোস্ট করুন",
+    "crosspost.bsky": "Bluesky-এ চেষ্টা করুন",
+    "crosspost.fedi": "Mastodon-এ চেষ্টা করুন",
     "handle.back": "ফিরে যান",
     "handle.done": "হয়ে গেছে",
     "handle.people": "{{count}} জন",
@@ -4831,10 +4838,23 @@
     "schedule.remove": "সরান",
     "schedule.retry": "আবার চেষ্টা করুন",
     "schedule.unlisted": "সীমিত প্রচারে সর্বজনীন",
+    "search.bluesky": "Bluesky-এ খুঁজুন",
+    "search.bskyNeeds": "Bluesky-এ পোস্ট খুঁজতে সাইন ইন করতে হয়।",
+    "search.bskyNeedsAfter": ", তারপর এই পৃষ্ঠায় ফিরে আসবেন। মানুষ খুঁজতে অ্যাকাউন্ট লাগবে না।",
+    "search.bskyPeople": "মানুষ খুঁজতে অ্যাকাউন্ট লাগবে না।",
+    "search.bskyPeopleAfter": "পোস্টও খুঁজতে পারবেন।",
+    "search.bskySignedIn": "Bluesky দিয়ে সাইন ইন করেছেন। পোস্ট ও মানুষ দুটোই খুঁজতে পারেন।",
+    "search.bskySignIn": "Bluesky দিয়ে সাইন ইন করুন",
     "search.hashtags": "হ্যাশট্যাগ",
+    "search.mastodon": "Mastodon-এ খুঁজুন",
+    "search.mastoNone": "অ্যাকাউন্ট ছাড়াই হ্যাশট্যাগ দিয়ে পোস্ট খুঁজতে পারেন।",
+    "search.mastoNoneAfter": "পোস্টের লেখা খুঁজতে। সাইন ইন করার পর এই পৃষ্ঠায় ফিরে আসবেন।",
+    "search.mastoSignedIn": "সাইন ইন করেছেন। আপনার সার্ভারে পোস্টের লেখা খোঁজার সুবিধা থাকলে তা ব্যবহার করা হবে।",
+    "search.mastoSignIn": "Mastodon দিয়ে সাইন ইন করুন",
     "search.people": "মানুষ",
     "search.posts": "পোস্ট",
     "search.search": "খুঁজুন",
+    "search.what": "যা খুঁজতে চান",
     "similar.label": "হ্যাশট্যাগ"
   },
   "followBundle": {
@@ -5957,5 +5977,16 @@
     "tab.catalogue": "আমার অডিও",
     "tab.compose": "নতুন অডিও পোস্ট",
     "title": "স্টুডিও"
+  },
+  "focusedNextSteps": {
+    "features.body": "Bluesky ও RSS, বুকমার্ক, সহজে পড়ার মতো নিবন্ধ ও লেখার টুল।",
+    "features.title": "Mawkingbird-এ আর কী করা যায় দেখুন",
+    "follow.body": "আগ্রহ অনুযায়ী বাছাই করা স্টার্টার প্যাক।",
+    "follow.title": "আরও মানুষকে অনুসরণ করুন",
+    "home.body": "আপনার অনুসরণ করা মানুষের নতুন পোস্ট আগে।",
+    "home.title": "প্রধান ফিড খুলুন",
+    "invite.body": "কোথায় আপনাকে পাওয়া যাবে তা জানাতে তৈরি পোস্ট।",
+    "invite.title": "বন্ধুদের আমন্ত্রণ জানান",
+    "title": "Mawkingbird দিয়ে Mastodon ব্যবহার করুন"
   }
 }

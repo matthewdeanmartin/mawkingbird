@@ -4028,7 +4028,16 @@
     "cancel": "Prekliči"
   },
   "focusedTools": {
+    "analytics.keepBody": "Kadar koli jih lahko odprete v Mawkingbirdu ali na zavihku Statistika katerega koli profila, tudi svojega.",
+    "analytics.keepTitle": "Shrani to statistiko",
     "bookmarks.stop": "Ustavi",
+    "connectBluesky": "Poveži Bluesky",
+    "connectMastodon": "Poveži Mastodon",
+    "crosspost.addBluesky": "Dodaj Bluesky za objavljanje v obeh omrežjih",
+    "crosspost.addMastodon": "Dodaj Mastodon za objavljanje v obeh omrežjih",
+    "crosspost.both": "Napišite enkrat in objavite na Mastodonu in Blueskyju",
+    "crosspost.bsky": "Preizkusi na Blueskyju",
+    "crosspost.fedi": "Preizkusi na Mastodonu",
     "handle.back": "Nazaj",
     "handle.done": "Končano",
     "handle.status.checking": "Preverjanje…",
@@ -4042,11 +4051,23 @@
     "schedule.remove": "Odstrani",
     "schedule.retry": "Poskusi znova",
     "schedule.send.other": "Načrtuj objave ({{count}})",
+    "search.bluesky": "Išči na Blueskyju",
+    "search.bskyNeeds": "Za iskanje objav na Blueskyju se prijavite.",
+    "search.bskyNeedsAfter": ", nato se vrnete sem. Osebe lahko iščete brez računa.",
+    "search.bskyPeople": "Osebe lahko iščete brez računa.",
+    "search.bskyPeopleAfter": "za iskanje objav.",
+    "search.bskySignedIn": "Prijavljeni ste z Blueskyjem. Iščete lahko objave in osebe.",
     "search.bskySignIn": "Prijava z Blueskyjem",
     "search.hashtags": "Ključniki",
+    "search.mastodon": "Išči na Mastodonu",
+    "search.mastoNone": "Brez računa lahko iščete objave po ključniku.",
+    "search.mastoNoneAfter": "za iskanje besed v objavah. Po prijavi se vrnete sem.",
+    "search.mastoSignedIn": "Po prijavi lahko iščete besede v objavah, če to podpira vaš strežnik.",
+    "search.mastoSignIn": "Prijavite se z Mastodonom",
     "search.people": "Osebe",
     "search.posts": "Objave",
     "search.search": "Išči",
+    "search.what": "Kaj želite najti?",
     "similar.label": "Ključniki"
   },
   "language": {
@@ -5971,5 +5992,16 @@
     "pick": "Ključniki za utišanje",
     "saving": "Ustvarjanje filtra…",
     "title": "Utišaj ključnike"
+  },
+  "analyticsLookup": {
+    "blueskyOnly": "Podatki o javnih objavah računa {{handle}} na Blueskyju brez delitev.",
+    "hint": "Vnesite javno uporabniško ime, na primer @alice@mastodon.social ali alice.bsky.social. Prijava ni potrebna.",
+    "invalid": "Vnesite celotno uporabniško ime, na primer @alice@mastodon.social ali alice.bsky.social.",
+    "label": "Uporabniško ime na Mastodonu ali Blueskyju",
+    "looking": "Iskanje računa {{handle}}…",
+    "mine": "Moja statistika",
+    "notFound": "Računa {{handle}} ni bilo mogoče prebrati s strežnika. Račun morda ne obstaja ali pa strežnik ne deli javnih podatkov.",
+    "publicOnly": "Podatki o javnih objavah in sledilcih računa {{handle}} z njegovega strežnika.",
+    "show": "Prikaži statistiko"
   }
 }

@@ -4811,8 +4811,15 @@
     "cancel": "Nuligi"
   },
   "focusedTools": {
+    "analytics.keepBody": "En Mawkingbird, malfermu iam ajn la statistikan langeton de iu ajn profilo, inkluzive de la via.",
+    "analytics.keepTitle": "Revidi ĉi tiujn statistikojn",
     "bookmarks.or": "aŭ",
     "bookmarks.stop": "Haltigi",
+    "crosspost.addBluesky": "Aldonu Bluesky por afiŝi en ambaŭ retoj",
+    "crosspost.addMastodon": "Aldonu Mastodon por afiŝi en ambaŭ retoj",
+    "crosspost.both": "Skribu unufoje, afiŝu en Mastodon kaj Bluesky",
+    "crosspost.bsky": "Provi ĉe Bluesky",
+    "crosspost.fedi": "Provi ĉe Mastodon",
     "cw.expand": "Aŭtomate malfermi enhavajn avertojn",
     "cw.media": "Aŭtomate montri sentemajn aŭdvidaĵojn",
     "cw.off": "malŝaltita",
@@ -4833,11 +4840,23 @@
     "schedule.retry": "Reprovi",
     "schedule.send.other": "Plani {{count}} afiŝojn",
     "schedule.unlisted": "Malpli videbla publika",
+    "search.bluesky": "Serĉi en Bluesky",
+    "search.bskyNeeds": "Por serĉi afiŝojn en Bluesky, necesas ensaluti.",
+    "search.bskyNeedsAfter": ", kaj vi revenos ĉi tien. Serĉo de homoj ne postulas konton.",
+    "search.bskyPeople": "Serĉo de homoj ne postulas konton.",
+    "search.bskyPeopleAfter": "por serĉi ankaŭ afiŝojn.",
+    "search.bskySignedIn": "Vi ensalutis per Bluesky. Vi povas serĉi homojn kaj afiŝojn.",
     "search.bskySignIn": "Ensaluti per Bluesky",
     "search.hashtags": "Kradvortoj",
+    "search.mastodon": "Serĉi en Mastodon",
+    "search.mastoNone": "Sen konto vi povas trovi afiŝojn per kradvorto.",
+    "search.mastoNoneAfter": "por serĉi en la plena teksto de afiŝoj. Poste vi revenos ĉi tien.",
+    "search.mastoSignedIn": "Vi ensalutis. Se via servilo subtenas plentekstan serĉon de afiŝoj, la serĉo uzos ĝin.",
+    "search.mastoSignIn": "Ensaluti per Mastodon",
     "search.people": "Homoj",
     "search.posts": "Afiŝoj",
     "search.search": "Serĉi",
+    "search.what": "Kion serĉi",
     "similar.label": "Kradvortoj"
   },
   "followBundle": {
@@ -5984,5 +6003,16 @@
   },
   "downloadImages": {
     "looking": "Serĉado…"
+  },
+  "focusedNextSteps": {
+    "features.body": "Bluesky kaj RSS, legosignoj, legeblaj artikoloj kaj verkiloj.",
+    "features.title": "Vidi la aliajn eblojn de Mawkingbird",
+    "follow.body": "Elektitaj komencpakaĵoj laŭ interesoj.",
+    "follow.title": "Sekvi pli da homoj",
+    "home.body": "Afiŝoj de la homoj, kiujn vi sekvas, plej novaj unue.",
+    "home.title": "Malfermi la hejman fluon",
+    "invite.body": "Pretaj afiŝoj por diri al ili, kie trovi vin.",
+    "invite.title": "Inviti viajn amikojn",
+    "title": "Uzi Mawkingbird ĉiutage por Mastodon"
   }
 }

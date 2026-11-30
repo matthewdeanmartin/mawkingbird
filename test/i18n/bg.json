@@ -4005,7 +4005,16 @@
     "cancel": "Отказ"
   },
   "focusedTools": {
+    "analytics.keepBody": "Отваряй я по всяко време в Mawkingbird или в раздела „Статистика“ на всеки профил, включително и твоя.",
+    "analytics.keepTitle": "Запази статистиката",
     "bookmarks.stop": "Спри",
+    "connectBluesky": "Свържи Bluesky",
+    "connectMastodon": "Свържи Mastodon",
+    "crosspost.addBluesky": "Добави Bluesky, за да публикуваш и в двете мрежи",
+    "crosspost.addMastodon": "Добави Mastodon, за да публикуваш и в двете мрежи",
+    "crosspost.both": "Напиши веднъж, публикувай в Mastodon и Bluesky",
+    "crosspost.bsky": "Опитай в Bluesky",
+    "crosspost.fedi": "Опитай в Mastodon",
     "cw.display.hideAll": "скрий всички",
     "cw.display.showAll": "покажи всички",
     "cw.expand": "Отваряй автоматично предупрежденията за съдържание",
@@ -4037,11 +4046,23 @@
     "schedule.send.other": "Насрочи {{count}} публикации",
     "schedule.unit": "Единица",
     "schedule.when": "Кога",
+    "search.bluesky": "Търси в Bluesky",
+    "search.bskyNeeds": "За да търсиш публикации в Bluesky, трябва да влезеш.",
+    "search.bskyNeedsAfter": ", след което ще се върнеш тук. Можеш да търсиш хора без профил.",
+    "search.bskyPeople": "Можеш да търсиш хора без профил.",
+    "search.bskyPeopleAfter": "за да търсиш и публикации.",
+    "search.bskySignedIn": "Влязъл си с Bluesky. Можеш да търсиш публикации и хора.",
     "search.bskySignIn": "Влез с Bluesky",
     "search.hashtags": "Хаштагове",
+    "search.mastodon": "Търси в Mastodon",
+    "search.mastoNone": "Без профил можеш да търсиш публикации по хаштаг.",
+    "search.mastoNoneAfter": "за да търсиш думи в публикациите. После ще се върнеш тук.",
+    "search.mastoSignedIn": "След вход можеш да търсиш думи в публикациите, ако сървърът ти поддържа такова търсене.",
+    "search.mastoSignIn": "влез с Mastodon",
     "search.people": "Хора",
     "search.posts": "Публикации",
     "search.search": "Потърси",
+    "search.what": "Какво да търсиш",
     "similar.label": "Хаштагове",
     "working": "Обработваме…"
   },
@@ -5989,5 +6010,16 @@
   },
   "lists": {
     "listOnly": "Само в списъка"
+  },
+  "analyticsLookup": {
+    "blueskyOnly": "Данни за публичните публикации на {{handle}} в Bluesky, без препубликуванията.",
+    "hint": "Използвай публичен адрес, например @alice@mastodon.social или alice.bsky.social. Можеш да го провериш без вход.",
+    "invalid": "Въведи пълен потребителски адрес, например @alice@mastodon.social или alice.bsky.social.",
+    "label": "Потребителски адрес в Mastodon или Bluesky",
+    "looking": "Търсене на {{handle}}…",
+    "mine": "Моята статистика",
+    "notFound": "Сървърът не върна данни за {{handle}}. Профилът може да не съществува или сървърът да не споделя публични данни.",
+    "publicOnly": "Данни за публичните публикации и последователите на {{handle}} от съответния сървър.",
+    "show": "Покажи статистиката"
   }
 }

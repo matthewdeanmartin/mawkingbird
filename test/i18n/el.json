@@ -5401,7 +5401,14 @@
     "cancel": "Ακύρωση"
   },
   "focusedTools": {
+    "analytics.keepBody": "Άνοιξε την καρτέλα «Στατιστικά» σε οποιοδήποτε προφίλ στο Mawkingbird, ακόμη και στο δικό σου.",
+    "analytics.keepTitle": "Προβολή στατιστικών ξανά",
     "bookmarks.or": "ή",
+    "crosspost.addBluesky": "Πρόσθεσε το Bluesky για δημοσίευση και στα δύο",
+    "crosspost.addMastodon": "Πρόσθεσε το Mastodon για δημοσίευση και στα δύο",
+    "crosspost.both": "Γράψε μία φορά και δημοσίευσε στο Mastodon και το Bluesky",
+    "crosspost.bsky": "Δοκίμασε στο Bluesky",
+    "crosspost.fedi": "Δοκίμασε στο Mastodon",
     "cw.off": "ανενεργό",
     "cw.on": "στο",
     "handle.steps": "Βήματα",
@@ -5412,8 +5419,21 @@
     "schedule.private": "Μόνο ακόλουθοι",
     "schedule.retry": "Δοκίμασε ξανά",
     "schedule.unlisted": "Ήσυχη δημόσια",
+    "search.bluesky": "Αναζήτηση στο Bluesky",
+    "search.bskyNeeds": "Η αναζήτηση αναρτήσεων στο Bluesky απαιτεί σύνδεση.",
+    "search.bskyNeedsAfter": "και θα επιστρέψεις εδώ. Για αναζήτηση ατόμων δεν χρειάζεται λογαριασμός.",
+    "search.bskyPeople": "Για αναζήτηση ατόμων δεν χρειάζεται λογαριασμός.",
+    "search.bskyPeopleAfter": "για να ψάξεις και αναρτήσεις.",
+    "search.bskySignedIn": "Έχεις συνδεθεί με Bluesky. Μπορείς να ψάξεις για αναρτήσεις και άτομα.",
+    "search.bskySignIn": "Σύνδεση με Bluesky",
     "search.hashtags": "Hashtag",
-    "search.posts": "Αναρτήσεις"
+    "search.mastodon": "Αναζήτηση στο Mastodon",
+    "search.mastoNone": "Χωρίς λογαριασμό μπορείς να βρεις αναρτήσεις με hashtag.",
+    "search.mastoNoneAfter": "για να ψάξεις μέσα στο κείμενο των αναρτήσεων. Έπειτα θα επιστρέψεις εδώ.",
+    "search.mastoSignedIn": "Έχεις συνδεθεί. Αν ο διακομιστής σου υποστηρίζει αναζήτηση πλήρους κειμένου, θα χρησιμοποιηθεί για τις αναρτήσεις.",
+    "search.mastoSignIn": "Σύνδεση με Mastodon",
+    "search.posts": "Αναρτήσεις",
+    "search.what": "Τι θέλεις να βρεις;"
   },
   "followBundle": {
     "cancel": "Κλείσιμο"
