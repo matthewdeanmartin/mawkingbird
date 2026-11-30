@@ -1688,6 +1688,7 @@
     "kits.byTopic": "By topic, with hashtags and servers as well:",
     "kits.communities": "Communities",
     "people.directory": "Directory",
+    "people.language": "By language",
     "people.more": "More",
     "people.search": "Search",
     "people.suggested": "Suggested",
@@ -2721,6 +2722,24 @@
     "select.group.current": "Chosen",
     "select.group.yours": "Your languages",
     "select.more": "All languages…"
+  },
+  "languageDiscovery": {
+    "actionFailed": "That didn’t work. Try again.",
+    "choose": "Choose a language",
+    "count": "People shown: {{count}}",
+    "empty": "No matching accounts found in this search.",
+    "find": "Find people posting in {{language}}",
+    "heading": "Build your own starter kit",
+    "installNative": "Install Mawkingbird Native",
+    "language": "Posting language",
+    "login": "Log in with Mastodon to search.",
+    "more": "Find more people",
+    "partial": "Some results couldn’t be checked. Try again.",
+    "pitch": "Find people posting in your language and choose who to follow.",
+    "possible": "Possible language match",
+    "retry": "Try again",
+    "searching": "Finding people…",
+    "showMore": "Show more"
   },
   "languagePicker": {
     "empty": "No matching languages",
