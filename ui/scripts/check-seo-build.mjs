@@ -199,9 +199,9 @@ const articles = new Map([
   ['funding', /Nothing below is a revenue model/],
   ['legal', /Credits & Privacy/],
 ]);
-const titles = new Set();
+const titles = new Map();
 const cards = new Set();
-const descriptions = new Set();
+const descriptions = new Map();
 // /blog/ no longer redirects to /legal/: it is Blog mode, an app route.
 await assert.rejects(readFile(path.join(root, 'blog', 'index.html'), 'utf8'));
 const publicPaths = new Set(pages.filter(Boolean));
@@ -622,8 +622,17 @@ for (const page of pages) {
   assert.equal(doc.querySelector('link[rel="canonical"]')?.getAttribute('href'), canonical);
   assert.equal(doc.querySelector('meta[property="og:url"]')?.getAttribute('content'), canonical);
   assert.equal(doc.querySelector('meta[name="robots"]')?.getAttribute('content'), 'index, follow');
-  titles.add(doc.title);
-  descriptions.add(doc.querySelector('meta[name="description"]')?.getAttribute('content'));
+  assert.ok(
+    !titles.has(doc.title),
+    `${page || '/'} shares its title with ${titles.get(doc.title) || '/'}: ${doc.title}`,
+  );
+  titles.set(doc.title, page);
+  const description = doc.querySelector('meta[name="description"]')?.getAttribute('content');
+  assert.ok(
+    !descriptions.has(description),
+    `${page || '/'} shares its description with ${descriptions.get(description) || '/'}: ${description}`,
+  );
+  descriptions.set(description, page);
   if (page)
     assert.equal(
       doc.querySelector('meta[property="og:title"]')?.getAttribute('content'),

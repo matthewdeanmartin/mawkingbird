@@ -8,6 +8,17 @@ import { languageDiscoveryRoutes } from './language-discovery-routes';
 import languages from './language-pages.json';
 
 describe('public language discovery', () => {
+  it('gives every language page its own title and description, including Akan and Twi', () => {
+    const titles = languageDiscoveryRoutes.map(
+      (route) => `${route.title} | ${route.data?.['seoKeywordTitle']}`,
+    );
+    const descriptions = languageDiscoveryRoutes.map((route) => route.data?.['seoDescription']);
+    expect(new Set(titles).size).toBe(languageDiscoveryRoutes.length);
+    expect(new Set(descriptions).size).toBe(languageDiscoveryRoutes.length);
+    expect(languages.ak).toBe('Akan');
+    expect(languages.tw).toBe('Twi');
+  });
+
   it('offers a crawlable page for every posting language', () => {
     expect(Object.keys(languages).sort()).toEqual([...LANGUAGE_CODES].sort());
     expect(languageDiscoveryRoutes).toHaveLength(LANGUAGE_CODES.length + 1);
