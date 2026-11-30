@@ -11,6 +11,8 @@
  *    current deployment and the GitHub Pages 404 deep-link restore keeps working.
  *  - A short list of unhashed shell files (boot.js, translations, icons, the
  *    manifest) is network-first with the saved copy as a fallback.
+ *  - Content-hashed dictionaries pass through: their loader owns a persistent
+ *    cache from the first request, before this worker even controls the page.
  *  - Everything else passes through untouched: API calls, other sites, the
  *    connectivity probe, and the /canary/, /test/, /help/ and /news/ subtrees,
  *    which are other deployments or static sites with their own lifecycles.
@@ -166,14 +168,18 @@
     return root.caches.open(names.shell).then(function (cache) {
       return Promise.all(
         urls.map(function (url) {
-          return fetch(url)
-            .then(function (response) {
-              if (response.ok) return cache.put(url.split('?')[0], response);
-              return null;
-            })
-            .catch(function () {
-              /* Retry on the next use. */
-            });
+          var key = url.split('?')[0];
+          return cache.match(key).then(function (hit) {
+            if (hit) return null;
+            return fetch(url)
+              .then(function (response) {
+                if (response.ok) return cache.put(key, response);
+                return null;
+              })
+              .catch(function () {
+                /* Retry on the next use. */
+              });
+          });
         }),
       );
     });
