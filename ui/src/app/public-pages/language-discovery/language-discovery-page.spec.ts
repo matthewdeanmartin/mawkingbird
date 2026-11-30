@@ -7,7 +7,7 @@ import { ActivatedRoute, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { describe, expect, it } from 'vitest';
 import { LanguageDiscoveryPage } from './language-discovery-page';
-import languages from './language-pages.json';
+import languages from '../../language/language-names.json';
 
 describe('language discovery public document', () => {
   for (const [code, name, heading] of [

@@ -29,10 +29,7 @@ const html = await readFile(new URL('index.csr.html', root), 'utf8');
 // Tool pages come from the one registry the app's routes and prerendering use.
 const focusedTools = await loadFocusedTools();
 const discoveryLanguages = JSON.parse(
-  await readFile(
-    new URL('../src/app/public-pages/language-discovery/language-pages.json', import.meta.url),
-    'utf8',
-  ),
+  await readFile(new URL('../src/app/language/language-names.json', import.meta.url), 'utf8'),
 );
 const discoveryPages = [
   'build-your-own-starter-kit',

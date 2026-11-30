@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import languages from './language-pages.json';
+import languages from '../../language/language-names.json';
 
 export const languageDiscoveryRoutes: Routes = [
   { code: '', name: '' },

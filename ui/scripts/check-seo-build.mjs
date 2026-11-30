@@ -8,10 +8,7 @@ const root = path.resolve(import.meta.dirname, '../dist-mockingbird/browser');
 const focusedTools = await loadFocusedTools();
 const discoveryLanguages = JSON.parse(
   await readFile(
-    path.resolve(
-      import.meta.dirname,
-      '../src/app/public-pages/language-discovery/language-pages.json',
-    ),
+    path.resolve(import.meta.dirname, '../src/app/language/language-names.json'),
     'utf8',
   ),
 );
@@ -24,7 +21,6 @@ const LANGUAGE_INDEXES = await toolIndexLanguages();
 // The language whose index lives at this folder, if any.
 const indexLanguage = (page) => LANGUAGE_INDEXES.find((lang) => languageFolder(lang) === page);
 const pages = [
-  ...discoveryPages,
   '',
   'features',
   'for/readers',
@@ -47,6 +43,8 @@ const pages = [
   'create-bluesky-account',
   'funding',
   'legal',
+  // prepare-seo-index appends discovery after the base sitemap, before tools.
+  ...discoveryPages,
   'tools',
   ...LANGUAGE_INDEXES.map(languageFolder),
   ...focusedTools.map((tool) => tool.path),
@@ -692,10 +690,15 @@ assert.ok(image.length < 200_000, 'mockingbird_hand.png is under 200 KB');
 const sitemap = new JSDOM(await readFile(path.join(root, 'sitemap.xml'), 'utf8'), {
   contentType: 'text/xml',
 }).window.document;
-assert.deepEqual(
-  [...sitemap.querySelectorAll('loc')].map((node) => node.textContent),
-  pages.map((page) => `https://mawkingbird.com/${page ? page + '/' : ''}`),
-);
+const sitemapLocations = [...sitemap.querySelectorAll('loc')].map((node) => node.textContent);
+assert.equal(sitemapLocations.length, pages.length, 'sitemap lists every public page exactly once');
+for (const [index, page] of pages.entries()) {
+  assert.equal(
+    sitemapLocations[index],
+    `https://mawkingbird.com/${page ? page + '/' : ''}`,
+    `sitemap entry ${index + 1} matches the public page registry`,
+  );
+}
 // The sitemap's alternates match the pages' own.
 for (const url of sitemap.querySelectorAll('url')) {
   const page = url

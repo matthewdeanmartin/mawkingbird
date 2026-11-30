@@ -4,7 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MbButton } from '../../design-system/button/button';
 import { LanguageDiscovery } from '../../discovery/language-discovery/language-discovery';
-import languages from './language-pages.json';
+import languages from '../../language/language-names.json';
 
 @Component({
   selector: 'app-language-discovery-page',

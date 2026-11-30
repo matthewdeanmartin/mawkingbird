@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import englishNames from './language-names.json';
 import {
   bareLanguageCode,
   foldForSearch,
@@ -29,6 +30,27 @@ describe('language catalog', () => {
   it('keeps an endonym only when it differs from the displayed name', () => {
     expect(languageOption('ms', 'en').endonym).toBe('Melayu');
     expect(languageOption('eo', 'en').endonym).toBeUndefined();
+  });
+
+  it('keeps Twi distinct from Akan in names, endonyms and the finder', () => {
+    expect(languageName('ak', 'en')).toBe('Akan');
+    expect(languageOption('tw', 'en')).toEqual({ code: 'tw', name: 'Twi' });
+    expect(searchLanguages('Twi', 'en')[0]?.code).toBe('tw');
+  });
+
+  it('names and finds every supported language when the browser lacks its display name', () => {
+    const names = vi.spyOn(Intl.DisplayNames.prototype, 'of').mockReturnValue(undefined);
+    try {
+      for (const [code, name] of Object.entries(englishNames)) {
+        expect(languageName(code, 'en'), code).toBe(name);
+        expect(
+          searchLanguages(name, 'en').some((option) => option.code === code),
+          code,
+        ).toBe(true);
+      }
+    } finally {
+      names.mockRestore();
+    }
   });
 
   it('folds accents and case for matching', () => {

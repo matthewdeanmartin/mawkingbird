@@ -8,9 +8,10 @@
  * and a **separate finder** ({@link searchLanguages}) where typing "Malay",
  * "Melayu" or "ms" finds Malay.
  *
- * Names come from `Intl.DisplayNames`, so no name table ships: the reader's
- * locale, the language's own name (endonym) and English are all searchable.
+ * Names come from `Intl.DisplayNames`, with English fallbacks for browsers with
+ * smaller language tables. Local names, endonyms and English are searchable.
  */
+import englishNames from './language-names.json';
 
 /** ISO 639-1, as Mastodon's LanguagesHelper::ISO_639_1 accepts them. */
 const ISO_639_1 = (
@@ -32,16 +33,8 @@ const ISO_639_3 =
 /** Every code a post may carry, in no particular order. */
 export const LANGUAGE_CODES: readonly string[] = [...ISO_639_1, ...ISO_639_3];
 
-/** Names Intl does not know (constructed languages, mostly). English only. */
-const FALLBACK_NAMES: Record<string, string> = {
-  jbo: 'Lojban',
-  ldn: 'Láadan',
-  lfn: 'Lingua Franca Nova',
-  tok: 'Toki Pona',
-  zba: 'Balaibalan',
-  cnr: 'Montenegrin',
-  bh: 'Bihari',
-};
+/** Also used by public pages; Chromium omits many names that Node knows. */
+const FALLBACK_NAMES: Readonly<Record<string, string>> = englishNames;
 
 /** Lower-case, accent-free, so "melayu" finds "Melayu" and "espanol" finds "español". */
 export function foldForSearch(text: string): string {
@@ -69,9 +62,12 @@ function displayNames(locale: string): Intl.DisplayNames | null {
 }
 
 function nameIn(code: string, locale: string): string | undefined {
+  // Intl canonicalizes tw to ak. Preserve the separate Mastodon posting language
+  // in the picker and live search, as on its public discovery page.
+  if (code === 'tw') return 'Twi';
   try {
     const name = displayNames(locale)?.of(code);
-    return name && name.toLowerCase() !== code ? name : undefined;
+    return name && name !== code ? name : undefined;
   } catch {
     return undefined;
   }

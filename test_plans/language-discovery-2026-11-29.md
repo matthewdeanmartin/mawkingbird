@@ -40,3 +40,20 @@ test accounts for Follow, Unfollow, Mute and Block.
 
 2026-11-29: Procedure added; live OAuth, federation results, Native and deployed
 SEO checks await the candidate build. No real-account follow was performed.
+
+2026-11-30: Local automated verification passed on Node 26 / Windows:
+
+- Production `build:seo -- --base-href / --progress=false`, including all 1,772
+  public-page HTML checks, unique metadata, sitemap entries and bundle gates.
+- Complete `test:seo:browser`, including the hub and all 206 language pages with
+  JavaScript enabled/disabled at desktop and phone widths, login return links,
+  and the existing translated tools and public-page checks.
+- 1,130 tests across language handling, language discovery, public discovery
+  pages and login destinations; static checks, scoped lint, design inventory,
+  deep-link audit and formatting checks.
+- Lite total: 2,129.09 kB against the unchanged 2,140 kB budget.
+
+Fixed sitemap-check ordering, shared browser/server English language-name
+fallbacks (including distinct Akan/Twi names), and stale browser-test selectors
+for eight translated tool-index language menus. Live OAuth, federation results,
+Follow/Mute/Block, Native and deployed-site checks remain unperformed locally.

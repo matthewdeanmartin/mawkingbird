@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { LANGUAGE_CODES } from '../../language/language-catalog';
+import { LANGUAGE_CODES, languageName } from '../../language/language-catalog';
 import {
   destinationNeedsMastodon,
   loginDestination,
 } from '../../platform/session/login-destination';
 import { languageDiscoveryRoutes } from './language-discovery-routes';
-import languages from './language-pages.json';
+import languages from '../../language/language-names.json';
 
 describe('public language discovery', () => {
+  it('uses the same language names in public headings and client search controls', () => {
+    for (const [code, name] of Object.entries(languages)) {
+      expect(languageName(code, 'en'), code).toBe(name);
+    }
+  });
   it('gives every language page its own title and description, including Akan and Twi', () => {
     const titles = languageDiscoveryRoutes.map(
       (route) => `${route.title} | ${route.data?.['seoKeywordTitle']}`,

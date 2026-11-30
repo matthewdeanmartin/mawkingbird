@@ -1,5 +1,5 @@
 import { FOCUSED_APPS } from '../../shell/mode-nav';
-import discoveryLanguages from '../../public-pages/language-discovery/language-pages.json';
+import discoveryLanguages from '../../language/language-names.json';
 
 function isLanguageDiscovery(path: string): boolean {
   return (

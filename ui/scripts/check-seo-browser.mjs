@@ -5,6 +5,16 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 import { artifactDir } from './artifacts.mjs';
 
+async function assertLanguageMenu(page, code, name) {
+  const picker = page.locator('app-language-versions');
+  const trigger = picker.getByRole('button', { name: `${name}: ${name}`, exact: true });
+  await trigger.click();
+  assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+  const current = picker.locator(`a[hreflang="${code}"][aria-current="page"]`);
+  await current.waitFor({ state: 'visible' });
+  assert.equal(await current.count(), 1);
+}
+
 // Feed Builder people lists come from SIG data that is curated by hand. A refresh
 // that drops one to three accounts is ordinary curation, not a bug. A bigger drop,
 // losing more than half, or an empty list means the import or the page broke.
@@ -78,6 +88,51 @@ try {
   browser = await chromium.launch({ headless: true });
   const origin = `http://127.0.0.1:${server.address().port}`;
   await mkdir(results, { recursive: true });
+  // Exercise both the crawler document and the deferred language picker, including
+  // the Akan/Twi distinction that Intl.DisplayNames can collapse in the client.
+  const discoveryLanguages = JSON.parse(
+    await readFile(new URL('../src/app/language/language-names.json', import.meta.url), 'utf8'),
+  );
+  for (const javaScriptEnabled of [false, true]) {
+    const context = await browser.newContext({ javaScriptEnabled, locale: 'en-US' });
+    await context.route('**/*', (route) =>
+      new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+    );
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    for (const code of ['', ...Object.keys(discoveryLanguages)]) {
+      const slug = `build-your-own-starter-kit${code ? '/' + code : ''}`;
+      const heading = code
+        ? `Find people posting in ${discoveryLanguages[code]}`
+        : 'Build your own starter kit';
+      await page.goto(`${origin}/${slug}/`);
+      await page.getByRole('heading', { level: 1, name: heading, exact: true }).waitFor();
+      if (javaScriptEnabled) await page.locator('app-language-discovery').waitFor();
+      assert.equal(
+        await page.locator('app-account-result-card').count(),
+        0,
+        `${slug} has no anonymous search results`,
+      );
+      if (code) {
+        const search = page.getByRole('link', { name: heading, exact: true });
+        await search.waitFor();
+        const href = new URL(await search.getAttribute('href'), origin);
+        assert.equal(href.pathname, '/login');
+        assert.equal(href.searchParams.get('next'), `/${slug}?search=1`);
+      }
+      for (const width of [1100, 375]) {
+        await page.setViewportSize({ width, height: 900 });
+        assert.ok(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          `${slug}: no overflow at ${width}px`,
+        );
+      }
+    }
+    assert.deepEqual(errors, [], 'language discovery pages have no runtime errors');
+    await context.close();
+  }
+  console.log('Language discovery browser checks passed (static/client, desktop/mobile).');
   // The search visitor gets the Mastodon answer before any client pitch, even
   // without JavaScript. Anonymous is a browsing choice, not a ban on later login.
   for (const mode of ['no-js', 'fresh', 'anonymous', 'implicit']) {
@@ -1013,8 +1068,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(ukrainianPaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'Українська', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="uk"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'uk', 'Українська');
     }
     await page.screenshot({
       path: path.join(results, `seo-uk-${javaScriptEnabled ? 'client' : 'static'}.png`),
@@ -1078,8 +1132,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(hindiPaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'हिन्दी', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="hi"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'hi', 'हिन्दी');
     }
     await page.screenshot({
       path: path.join(results, `seo-hi-${javaScriptEnabled ? 'client' : 'static'}.png`),
@@ -1143,8 +1196,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(dutchPaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'Nederlands', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="nl"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'nl', 'Nederlands');
     }
     await page.screenshot({
       path: path.join(results, `seo-nl-${javaScriptEnabled ? 'client' : 'static'}.png`),
@@ -1208,8 +1260,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(indonesianPaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'Bahasa Indonesia', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="id"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'id', 'Bahasa Indonesia');
     }
     await page.screenshot({
       path: path.join(results, `seo-id-${javaScriptEnabled ? 'client' : 'static'}.png`),
@@ -1273,8 +1324,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(russianPaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'Русский', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="ru"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'ru', 'Русский');
     }
     await page.screenshot({
       path: path.join(results, `seo-ru-${javaScriptEnabled ? 'client' : 'static'}.png`),
@@ -1338,8 +1388,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(swedishPaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'Svenska', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="sv"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'sv', 'Svenska');
     }
     await page.screenshot({
       path: path.join(results, `seo-sv-${javaScriptEnabled ? 'client' : 'static'}.png`),
@@ -1403,8 +1452,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(vietnamesePaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'Tiếng Việt', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="vi"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'vi', 'Tiếng Việt');
     }
     await page.screenshot({
       path: path.join(results, `seo-vi-${javaScriptEnabled ? 'client' : 'static'}.png`),
@@ -1468,8 +1516,7 @@ try {
       .waitFor();
     assert.equal(await page.locator('.tool-list a').count(), Object.keys(turkishPaths).length);
     if (javaScriptEnabled) {
-      await page.getByRole('button', { name: 'Türkçe', exact: true }).click();
-      assert.equal(await page.locator('a[hreflang="tr"][aria-current="page"]').count(), 1);
+      await assertLanguageMenu(page, 'tr', 'Türkçe');
     }
     await page.screenshot({
       path: path.join(results, `seo-tr-${javaScriptEnabled ? 'client' : 'static'}.png`),
