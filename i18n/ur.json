@@ -5376,8 +5376,15 @@
     "cancel": "منسوخ کریں"
   },
   "focusedTools": {
+    "analytics.keepBody": "Mawkingbird میں کسی بھی پروفائل، بشمول اپنی پروفائل، کے اعداد و شمار والے ٹیب سے انہیں کسی بھی وقت کھولیں۔",
+    "analytics.keepTitle": "یہ اعداد و شمار دوبارہ دیکھیں",
     "bookmarks.or": "یا",
     "bookmarks.stop": "روکیں",
+    "crosspost.addBluesky": "دونوں پر پوسٹ کرنے کے لیے Bluesky شامل کریں",
+    "crosspost.addMastodon": "دونوں پر پوسٹ کرنے کے لیے Mastodon شامل کریں",
+    "crosspost.both": "ایک بار لکھیں اور Mastodon اور Bluesky پر پوسٹ کریں",
+    "crosspost.bsky": "Bluesky پر آزمائیں",
+    "crosspost.fedi": "Mastodon پر آزمائیں",
     "handle.back": "واپس",
     "handle.done": "ہو گیا",
     "handle.people": "{{count}} لوگ",
@@ -5393,10 +5400,23 @@
     "schedule.remove": "ہٹائیں",
     "schedule.retry": "پھر کوشش کریں",
     "schedule.unlisted": "خاموش عوامی",
+    "search.bluesky": "Bluesky پر تلاش کریں",
+    "search.bskyNeeds": "Bluesky پر پوسٹس تلاش کرنے کے لیے سائن ان ضروری ہے۔",
+    "search.bskyNeedsAfter": "، پھر اسی صفحے پر واپس آ جائیں گے۔ لوگ تلاش کرنے کے لیے اکاؤنٹ ضروری نہیں۔",
+    "search.bskyPeople": "لوگ تلاش کرنے کے لیے اکاؤنٹ ضروری نہیں۔",
+    "search.bskyPeopleAfter": "تاکہ پوسٹس بھی تلاش کر سکیں۔",
+    "search.bskySignedIn": "آپ Bluesky سے سائن ان ہیں۔ پوسٹس اور لوگ دونوں تلاش کر سکتے ہیں۔",
+    "search.bskySignIn": "Bluesky سے سائن ان کریں",
     "search.hashtags": "ہیش ٹیگز",
+    "search.mastodon": "Mastodon پر تلاش کریں",
+    "search.mastoNone": "اکاؤنٹ کے بغیر ہیش ٹیگ سے پوسٹس تلاش کر سکتے ہیں۔",
+    "search.mastoNoneAfter": "تاکہ پوسٹس کا پورا متن تلاش کر سکیں۔ اس کے بعد اسی صفحے پر واپس آ جائیں گے۔",
+    "search.mastoSignedIn": "آپ سائن ان ہیں۔ اگر سرور پر پوسٹس کا پورا متن تلاش کرنے کی سہولت ہے تو اسے استعمال کیا جائے گا۔",
+    "search.mastoSignIn": "Mastodon سے سائن ان کریں",
     "search.people": "لوگ",
     "search.posts": "پوسٹس",
     "search.search": "تلاش",
+    "search.what": "کیا تلاش کرنا ہے",
     "similar.label": "ہیش ٹیگز"
   },
   "followBundle": {
@@ -6516,5 +6536,16 @@
     "tab.catalogue": "میری آڈیو",
     "tab.compose": "نئی آڈیو پوسٹ",
     "title": "اسٹوڈیو"
+  },
+  "focusedNextSteps": {
+    "features.body": "Bluesky اور RSS، بک مارکس، پڑھنے میں آسان مضامین اور لکھنے کے ٹولز۔",
+    "features.title": "دیکھیں Mawkingbird میں اور کیا کر سکتے ہیں",
+    "follow.body": "دلچسپی کے لحاظ سے منتخب اسٹارٹر پیک۔",
+    "follow.title": "مزید لوگوں کو فالو کریں",
+    "home.body": "جنہیں آپ فالو کرتے ہیں ان کی پوسٹس، نئی پوسٹس پہلے۔",
+    "home.title": "ہوم فیڈ کھولیں",
+    "invite.body": "تیار پوسٹس جن سے دوستوں کو بتا سکتے ہیں کہ آپ کہاں ملیں گے۔",
+    "invite.title": "دوستوں کو دعوت دیں",
+    "title": "Mawkingbird سے روزانہ Mastodon استعمال کریں"
   }
 }
