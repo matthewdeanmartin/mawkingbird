@@ -62,8 +62,7 @@ import { youtuberRoutes } from './app/public-pages/youtubers/youtuber-routes';
 import { feedBuilderRoutes } from './app/feeds/feed-builder/feed-builder-routes';
 import { languageDiscoveryRoutes } from './app/public-pages/language-discovery/language-discovery-routes';
 import { providePublicPageUrls } from './app/public-pages/public-page-urls';
-import { provideI18n } from './app/i18n/i18n.config';
-import { ServerTranslocoLoader } from './app/i18n/i18n.server';
+import { provideI18nForServer } from './app/i18n/i18n.server';
 
 // Only public content executes at build time. The browser still bootstraps the
 // normal client, including its existing root dispatcher. No account data or
@@ -302,7 +301,7 @@ export default (context: BootstrapContext) =>
     PublicRoot,
     {
       providers: [
-        ...provideI18n(ServerTranslocoLoader),
+        ...provideI18nForServer(),
         provideRouter(publicRoutes),
         providePublicPageUrls(publicRoutes),
         { provide: TitleStrategy, useClass: PageTitleStrategy },
