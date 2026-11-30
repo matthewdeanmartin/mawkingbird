@@ -1,1 +1,0 @@
-import{dr as V,lr as Q,mo as k,or as $,sr as C,vr as j}from"./main-34YDQSTX.js";export{V as ACCOUNT_ORIGIN,Q as AUTH_ORIGIN,C as MawkingbirdSession,$ as accountOrigin,j as authOrigin,k as corsProxyOrigin};
