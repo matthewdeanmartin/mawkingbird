@@ -91,7 +91,7 @@
     "dict:jmdict": "node scripts/build-dictionaries.mjs jmdict",
     "dict:cedict": "node scripts/build-dictionaries.mjs cedict",
     "check:dead-code": "knip --include files,dependencies,unlisted,binaries,unresolved",
-    "check:dictionary-cache": "node scripts/pack-i18n.mjs && node --test scripts/pack-i18n.test.mjs scripts/service-worker-cache.test.mjs"
+    "check:dictionary-cache": "node scripts/pack-i18n.mjs && node --test scripts/pack-i18n.test.mjs scripts/service-worker-cache.test.mjs scripts/offline-copy-ready.test.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",

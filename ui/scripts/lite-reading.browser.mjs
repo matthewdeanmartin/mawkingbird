@@ -5,6 +5,8 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+import { offlineCopyReady } from './offline-copy-ready.mjs';
 
 const root = path.resolve(import.meta.dirname, '../dist-mockingbird/browser');
 const mime = {
@@ -18,6 +20,7 @@ const mime = {
 let server;
 let base;
 let buildPath;
+let englishDictionaryPath;
 let actionFixture;
 let failContext = false;
 let translationFixture = false;
@@ -83,6 +86,12 @@ function post(id, owner = account) {
 }
 
 test.beforeAll(async () => {
+  // Derive the exact hashed asset from this build, not a possibly stale source manifest.
+  const english = JSON.stringify(
+    JSON.parse(await readFile(path.join(root, 'i18n/en.json'), 'utf8')),
+  );
+  englishDictionaryPath = `i18n/hashed/en.${createHash('sha256').update(english).digest('hex')}.json`;
+  await stat(path.join(root, englishDictionaryPath));
   const html = await readFile(path.join(root, 'index.html'), 'utf8');
   buildPath = html.match(/<base href="(\/[^"]*)"/)?.[1] ?? '/';
   server = createServer(async (req, res) => {
@@ -660,26 +669,7 @@ test('Lite Home translates on view and keeps the original when the translator fa
 
 async function waitForOfflineCopy(page) {
   await expect
-    .poll(
-      () =>
-        page.evaluate(async () => {
-          if (!navigator.serviceWorker.controller) return false;
-          const shell = await caches.open('mawkingbird-root-shell');
-          if (
-            !(await shell.match('__shell__')) ||
-            !(await shell.match('/boot.js')) ||
-            !(await shell.match('/i18n/en.json', { ignoreSearch: true }))
-          )
-            return false;
-          const build = await caches.open('mawkingbird-root-build');
-          const scripts = performance
-            .getEntriesByType('resource')
-            .map((entry) => entry.name)
-            .filter((url) => /[-.][a-z0-9_-]{8}\.(js|css)$/i.test(url));
-          return (await Promise.all(scripts.map((url) => build.match(url)))).every(Boolean);
-        }),
-      { timeout: 15_000 },
-    )
+    .poll(() => page.evaluate(offlineCopyReady, englishDictionaryPath), { timeout: 15_000 })
     .toBe(true);
 }
 
