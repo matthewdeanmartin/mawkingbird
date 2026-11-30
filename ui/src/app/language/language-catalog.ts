@@ -115,7 +115,12 @@ export function searchLanguages(query: string, locale: string, limit = 12): Lang
   for (const code of LANGUAGE_CODES) {
     const option = languageOption(code, locale);
     const english = languageName(code, 'en');
-    const haystack = [option.name, option.endonym ?? '', english].map(foldForSearch);
+    const haystack = [
+      option.name,
+      option.endonym ?? '',
+      english,
+      ...(code === 'tl' ? ['Filipino', 'Pilipino', 'fil'] : []),
+    ].map(foldForSearch);
     let score = -1;
     if (code === q) score = 0;
     else if (haystack.some((h) => h === q)) score = 1;

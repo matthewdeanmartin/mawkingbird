@@ -140,5 +140,8 @@
   "sewing-and-textile-crafts": {
     "en": "sewing-and-textile-crafts-on-mastodon",
     "de": "de/naehen-und-textile-handarbeiten-auf-mastodon"
+  },
+  "notable-danish-speakers": {
+    "da": "da/kendte-stemmer-paa-mastodon"
   }
 }

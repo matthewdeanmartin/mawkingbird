@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-09-08T12:16:04+00:00",
+  "generatedAt": "2026-11-30T03:29:32+00:00",
   "packs": [
     {
       "slug": "animals-and-pets",
@@ -18471,6 +18471,153 @@
           "bot": false,
           "lang": "it",
           "id": "93833"
+        }
+      ]
+    },
+    {
+      "slug": "community-voices",
+      "lang": "sl",
+      "title": {
+        "en": "Community voices",
+        "sl": "Ljudje, ki pišejo slovensko"
+      },
+      "blurb": {
+        "en": "People posting about technology, culture, everyday life and more.",
+        "sl": "Spoznajte ljudi, ki v slovenščini pišejo o tehnologiji, kulturi, vsakdanjem življenju in drugih temah."
+      },
+      "icon": "💬",
+      "accounts": [
+        {
+          "acct": "len@toot.si",
+          "displayName": "Len :tootsie: 🍉",
+          "note": "<p>Co-host of monthly <a href=\"https://toot.si/tags/radio\" class=\"mention hashtag\" rel=\"tag\">#<span>radio</span></a> show / <a href=\"https://toot.si/tags/podcast\" class=\"mention hashtag\" rel=\"tag\">#<span>podcast</span></a> Techno Enema, <a href=\"https://toot.si/tags/emacs\" class=\"mention hashtag\" rel=\"tag\">#<span>emacs</span></a>, <a href=\"https://toot.si/tags/dactyl\" class=\"mention hashtag\" rel=\"tag\">#<span>dactyl</span></a>, <a href=\"https://toot.si/tags/diy\" class=\"mention hashtag\" rel=\"tag\">#<span>diy</span></a>, <a href=\"https://toot.si/tags/guix\" class=\"mention hashtag\" rel=\"tag\">#<span>guix</span></a>, working with <a href=\"https://toot.si/tags/drupal\" class=\"mention hashtag\" rel=\"tag\">#<span>drupal</span></a> also <a href=\"https://toot.si/tags/communist\" class=\"mention hashtag\" rel=\"tag\">#<span>communist</span></a> and nudist. Part of <a href=\"https://toot.si/tags/kompot\" class=\"mention hashtag\" rel=\"tag\">#<span>kompot</span></a> <a href=\"https://toot.si/tags/LibreHosting\" class=\"mention hashtag\" rel=\"tag\">#<span>LibreHosting</span></a> collective. <a href=\"https://toot.si/tags/fediverse\" class=\"mention hashtag\" rel=\"tag\">#<span>fediverse</span></a> enthusiast = fedinaut. also <a href=\"https://toot.si/tags/cats\" class=\"mention hashtag\" rel=\"tag\">#<span>cats</span></a> and <a href=\"https://toot.si/tags/mushrooms\" class=\"mention hashtag\" rel=\"tag\">#<span>mushrooms</span></a>, <a href=\"https://toot.si/tags/foss\" class=\"mention hashtag\" rel=\"tag\">#<span>foss</span></a></p><p>My toots are in English and Slovene.</p><p>bookwyrm: <span class=\"h-card\" translate=\"no\"><a href=\"https://bookwyrm.social/user/len\" class=\"u-url mention\">@<span>len</span></a></span><br />pixelfed: <span class=\"h-card\" translate=\"no\"><a href=\"https://jugopiksel.top/gregorSamsa\" class=\"u-url mention\">@<span>gregorSamsa</span></a></span> (admin)</p>",
+          "url": "https://toot.si/@len",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/000/019/389/original/de2d02b4a763368c.jpg",
+          "followers": 921,
+          "bot": false,
+          "lang": "sl",
+          "id": "19389"
+        },
+        {
+          "acct": "noctuaminervae@toot.si",
+          "displayName": "Owlet of Minerva",
+          "note": "<p>The owlet toots (hoots?) at dusk on <a href=\"https://toot.si/tags/science\" class=\"mention hashtag\" rel=\"tag\">#<span>science</span></a>, <a href=\"https://toot.si/tags/religion\" class=\"mention hashtag\" rel=\"tag\">#<span>religion</span></a> and <a href=\"https://toot.si/tags/politics\" class=\"mention hashtag\" rel=\"tag\">#<span>politics</span></a>. The human does translation, studies religion, enjoys <a href=\"https://toot.si/tags/SF\" class=\"mention hashtag\" rel=\"tag\">#<span>SF</span></a> and obscure puns, worries about <a href=\"https://toot.si/tags/climate\" class=\"mention hashtag\" rel=\"tag\">#<span>climate</span></a> change. Lives life in plain text; maintains community pages for <a href=\"https://toot.si/tags/OrgMode\" class=\"mention hashtag\" rel=\"tag\">#<span>OrgMode</span></a>. <a href=\"https://toot.si/tags/Migrant\" class=\"mention hashtag\" rel=\"tag\">#<span>Migrant</span></a>; citizen of Ljubljana.</p>",
+          "url": "https://toot.si/@noctuaminervae",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/108/194/168/503/479/892/original/c9c4b1af23dd353c.png",
+          "followers": 626,
+          "bot": false,
+          "lang": "sl",
+          "id": "108194168503479892"
+        },
+        {
+          "acct": "jkmcnk@mastodon.social",
+          "displayName": "jaKa Močnik",
+          "note": "<p>an unkindness of ravens in a trench coat.</p><p>sails the seas. tricks computers into things. knows nothing. festively benevolent. preferable to vegetables. bauhausian. a sad bush. clean on opsec. funding secured. mediocre gamer. left behind.</p>",
+          "url": "https://mastodon.social/@jkmcnk",
+          "avatar": "https://files.mastodon.social/accounts/avatars/000/419/613/original/90125681a219debb.png",
+          "followers": 588,
+          "bot": false,
+          "lang": "sl",
+          "id": "419613"
+        },
+        {
+          "acct": "pengovsky@toot.si",
+          "displayName": "pengovsky",
+          "note": "<p>agent provocatoot</p>",
+          "url": "https://toot.si/@pengovsky",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/000/023/373/original/679f9c2e3abbd01f.jpg",
+          "followers": 398,
+          "bot": false,
+          "lang": "sl",
+          "id": "23373"
+        },
+        {
+          "acct": "mihamarkic@mastodon.social",
+          "displayName": "Miha Markič",
+          "note": "<p>.net consultant, C# and recently also Kotlin and some Swift developer, ex C# MVP(2004-18), DevExpress MVP, LLBLGenPro Partner. Also tinkering with Kotlin and Jetpack Compose, Swift and SwiftUI, microcontrollers and 3D printing.</p>",
+          "url": "https://mastodon.social/@mihamarkic",
+          "avatar": "https://files.mastodon.social/accounts/avatars/001/030/236/original/a24ed1555089b678.jpg",
+          "followers": 387,
+          "bot": false,
+          "lang": "sl",
+          "id": "1030236"
+        },
+        {
+          "acct": "mitja_i@toot.si",
+          "displayName": "Mitja V. Iskrić",
+          "note": "<p>Father, husband, librarian <br />IT, open science, Star Trek<br />Ljubljana 💚 🇸🇮 🇪🇺</p><p>🏛️ <span class=\"h-card\" translate=\"no\"><a href=\"https://mastodon.social/@CTK_UL\" class=\"u-url mention\">@<span>CTK_UL</span></a></span></p><p><a href=\"https://toot.si/tags/CitizenScience\" class=\"mention hashtag\" rel=\"tag\">#<span>CitizenScience</span></a> <a href=\"https://toot.si/tags/LIBER\" class=\"mention hashtag\" rel=\"tag\">#<span>LIBER</span></a> <a href=\"https://toot.si/tags/ECSA\" class=\"mention hashtag\" rel=\"tag\">#<span>ECSA</span></a> <a href=\"https://toot.si/tags/OpenAccess\" class=\"mention hashtag\" rel=\"tag\">#<span>OpenAccess</span></a> <a href=\"https://toot.si/tags/FAIRData\" class=\"mention hashtag\" rel=\"tag\">#<span>FAIRData</span></a> <a href=\"https://toot.si/tags/Librarianship\" class=\"mention hashtag\" rel=\"tag\">#<span>Librarianship</span></a> <a href=\"https://toot.si/tags/LIS\" class=\"mention hashtag\" rel=\"tag\">#<span>LIS</span></a> <a href=\"https://toot.si/tags/fedi22\" class=\"mention hashtag\" rel=\"tag\">#<span>fedi22</span></a></p><p>Tudi na Bluesky: <a href=\"https://bsky.app/profile/mitja.v.iskric.net\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">bsky.app/profile/mitja.v.iskri</span><span class=\"invisible\">c.net</span></a></p>",
+          "url": "https://toot.si/@mitja_i",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/109/297/625/994/690/515/original/faca6d89bb967ad5.jpg",
+          "followers": 293,
+          "bot": false,
+          "lang": "sl",
+          "id": "109297625994690515"
+        },
+        {
+          "acct": "dvladar@mastodon.social",
+          "displayName": "dvladar",
+          "note": "<p>overall tech enthusiast, likes music/cats :) BTW: mine tweets are - in Slovene and English ;) - personal account. Also <a href=\"https://github.com/dvladar/razumeti_slo_zeleznice\" target=\"_blank\" rel=\"nofollow noopener\" translate=\"no\"><span class=\"invisible\">https://</span><span class=\"ellipsis\">github.com/dvladar/razumeti_sl</span><span class=\"invisible\">o_zeleznice</span></a></p>",
+          "url": "https://mastodon.social/@dvladar",
+          "avatar": "https://files.mastodon.social/accounts/avatars/106/675/407/581/778/387/original/a78453a35e444904.png",
+          "followers": 273,
+          "bot": false,
+          "lang": "sl",
+          "id": "106675407581778387"
+        },
+        {
+          "acct": "galar@toot.si",
+          "displayName": "galar",
+          "note": "<p>Programer. Ekonomski migrant. Vernik v logiko. Stalno krneki duhovičim. </p><p>Ostale lastnosti: LGBTQ+ ally, moški, on &amp; he/him, Slovenija, Britanija, EU, Ukrajina, cepljen, maske, uteži, tek, plavanje, računalniki, videoigrice, znanost, znanstvena fantastika, prosti trg, climate anxiety</p>",
+          "url": "https://toot.si/@galar",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/109/296/459/868/058/246/original/d5ab7e1608165dfe.jpg",
+          "followers": 264,
+          "bot": false,
+          "lang": "sl",
+          "id": "109296459868058246"
+        },
+        {
+          "acct": "mclion@toot.si",
+          "displayName": "Marko McLion",
+          "note": "<p>I write. Stories and code. Sometimes I torture people with <a href=\"https://toot.si/tags/scrum\" class=\"mention hashtag\" rel=\"tag\">#<span>scrum</span></a> as a <a href=\"https://toot.si/tags/scrummaster\" class=\"mention hashtag\" rel=\"tag\">#<span>scrummaster</span></a>.</p>",
+          "url": "https://toot.si/@mclion",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/109/298/357/095/172/237/original/6e663f46b1eb1762.jpg",
+          "followers": 114,
+          "bot": false,
+          "lang": "sl",
+          "id": "109298357095172237"
+        },
+        {
+          "acct": "avian@toot.si",
+          "displayName": "avian",
+          "note": "<p>Šel bom na sonce na kavo in bil srečen.</p>",
+          "url": "https://toot.si/@avian",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/000/021/846/original/a0d340281fe86d70.jpg",
+          "followers": 57,
+          "bot": false,
+          "lang": "sl",
+          "id": "21846"
+        },
+        {
+          "acct": "alesrosina@toot.si",
+          "displayName": "Aleš",
+          "note": "",
+          "url": "https://toot.si/@alesrosina",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/109/337/284/574/254/044/original/6c7d8872659e52df.png",
+          "followers": 43,
+          "bot": false,
+          "lang": "sl",
+          "id": "109337284574254044"
+        },
+        {
+          "acct": "ibanez@toot.si",
+          "displayName": "Ibanez",
+          "note": "",
+          "url": "https://toot.si/@Ibanez",
+          "avatar": "https://cdn.masto.host/tootsi/accounts/avatars/115/974/689/174/129/850/original/b4529c296e13bf87.jpg",
+          "followers": 22,
+          "bot": false,
+          "lang": "sl",
+          "id": "115974689174129850"
         }
       ]
     }

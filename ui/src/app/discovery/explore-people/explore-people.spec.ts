@@ -41,7 +41,7 @@ describe('ExplorePeople', () => {
   it('opens on a people-only search, with a tab for each other way', () => {
     TestBed.inject(Auth).enterAnonymous('https://mastodon.social');
     const host = render();
-    expect(tabs(host)).toEqual(['Search', 'Directory', 'More']);
+    expect(tabs(host)).toEqual(['Search', 'Directory', 'More', 'By language']);
     expect(host.querySelector('app-search')).not.toBeNull();
     expect(host.querySelector('.type-toolbar')).toBeNull();
     // Only the open tab is rendered, so the directory costs nothing until opened.
@@ -63,7 +63,7 @@ describe('ExplorePeople', () => {
   it('adds Suggested for a signed-in Mastodon account', () => {
     TestBed.inject(Auth).setToken('token');
     const host = render();
-    expect(tabs(host)).toEqual(['Search', 'Suggested', 'Directory', 'More']);
+    expect(tabs(host)).toEqual(['Search', 'Suggested', 'Directory', 'More', 'By language']);
     open(host, 'Suggested');
     expect(host.querySelector('app-server-suggestions')).not.toBeNull();
   });

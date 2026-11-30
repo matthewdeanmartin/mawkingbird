@@ -49,6 +49,7 @@ export const TOPIC_CATEGORY: Record<FeedTopic, HubCategory> = {
   'ukrainian-culture': 'culture',
   'ukrainian-technology': 'tech',
   'dutch-culture': 'culture',
+  'notable-danish-speakers': 'international-regions',
   vietnam: 'international-regions',
   malaysia: 'international-regions',
   bicycling: 'games-and-sport',
@@ -118,6 +119,27 @@ const EN: HubNavWords = {
 };
 
 export const HUB_NAV_WORDS: Partial<Record<PageLanguage, HubNavWords>> = {
+  da: {
+    categories: {
+      'international-regions': 'Sprog og regioner',
+      tech: 'Teknologi',
+      science: 'Videnskab',
+      society: 'Samfund',
+      culture: 'Kunst og kultur',
+      music: 'Musik',
+      'games-and-sport': 'Spil og sport',
+      nature: 'Natur og dyr',
+      'home-and-garden': 'Hjem og have',
+      'food-and-drink': 'Mad og drikke',
+    },
+    allTopics: 'Alle emner',
+    railLabel: 'Kategorier',
+    openRail: 'Kategorier',
+    closeRail: 'Luk kategorier',
+    language: 'Sprog',
+    everyLanguage: 'Alle sprog',
+    inEnglish: 'på engelsk',
+  },
   el: {
     categories: {
       'international-regions': 'Διεθνείς περιοχές',

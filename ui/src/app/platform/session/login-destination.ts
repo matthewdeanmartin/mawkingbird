@@ -1,4 +1,13 @@
 import { FOCUSED_APPS } from '../../shell/mode-nav';
+import discoveryLanguages from '../../public-pages/language-discovery/language-pages.json';
+
+function isLanguageDiscovery(path: string): boolean {
+  return (
+    path === '/build-your-own-starter-kit' ||
+    (Object.hasOwn(discoveryLanguages, path.replace(/^\/build-your-own-starter-kit\//, '')) &&
+      path.startsWith('/build-your-own-starter-kit/'))
+  );
+}
 
 /**
  * App pages that pick up after sign-in besides the mini-apps: Unbird keeps the
@@ -50,7 +59,11 @@ export function loginDestination(next: string | null | undefined): string {
   // is not a plain path ("//host", "https:…", "\\host") fails the path test.
   const queryAt = next.indexOf('?');
   const path = barePath((queryAt < 0 ? next : next.slice(0, queryAt)).split('#')[0]);
-  if (!FOCUSED_APPS.some((app) => app.root === path) && !RETURN_PAGES.includes(path))
+  if (
+    !FOCUSED_APPS.some((app) => app.root === path) &&
+    !RETURN_PAGES.includes(path) &&
+    !isLanguageDiscovery(path)
+  )
     return '/home';
   if (queryAt < 0) return path;
   const query = next.slice(queryAt + 1).split('#')[0];
@@ -60,7 +73,11 @@ export function loginDestination(next: string | null | undefined): string {
 /** Whether a destination is a mini-app only a Mastodon sign-in opens. */
 export function destinationNeedsMastodon(destination: string | null): boolean {
   const path = destination?.split('?')[0];
-  return FOCUSED_APPS.some((app) => app.root === path && app.signIn === 'mastodon');
+  return (
+    !!path &&
+    (isLanguageDiscovery(barePath(path)) ||
+      FOCUSED_APPS.some((app) => app.root === path && app.signIn === 'mastodon'))
+  );
 }
 
 /**

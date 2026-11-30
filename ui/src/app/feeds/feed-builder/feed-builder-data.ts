@@ -76,6 +76,7 @@ export const DATA_LOADERS: Record<string, Loader> = {
   'ukrainian-culture.uk': () => import('./data/ukrainian-culture.uk.json'),
   'ukrainian-technology.uk': () => import('./data/ukrainian-technology.uk.json'),
   'dutch-culture.nl': () => import('./data/dutch-culture.nl.json'),
+  'notable-danish-speakers.da': () => import('./data/notable-danish-speakers.da.json'),
   'vietnam.vi': () => import('./data/vietnam.vi.json'),
   'malaysia.ms': () => import('./data/malaysia.ms.json'),
   'bicycling.en': () => import('./data/bicycling.en.json'),

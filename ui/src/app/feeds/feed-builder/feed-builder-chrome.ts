@@ -1105,7 +1105,79 @@ const lt: FeedChrome = {
   ],
 };
 
+const da: FeedChrome = {
+  eyebrow: 'Startpakke til Mastodon',
+  openApp: 'Åbn Mawkingbird',
+  hub: 'Alle fællesskaber',
+  tagsHeading: 'Hashtags at følge',
+  tagsIntro: 'Følg et hashtag for at få opslag med det i dit feed. Åbn det for at læse med.',
+  englishTag: 'Engelsk',
+  futureHeading: 'Hjælp disse hashtags i gang',
+  futureIntro: 'Brug og følg disse hashtags, når du skriver på dansk.',
+  futureBeside: (source) => `den danske udgave af #${source}`,
+  futureNew: 'nyt',
+  futureStarting: 'på vej',
+  caution: {
+    spam: 'Mange salgsopslag. Se opslagene, før du følger.',
+    'off-topic': 'Bruges også til andre emner. Se opslagene, før du følger.',
+  },
+  shelves: {
+    youtube: {
+      heading: 'Personer med en YouTube-kanal',
+      intro: 'Følg deres opslag på Mastodon og deres videoer på YouTube.',
+    },
+    notable: {
+      heading: 'Offentlige stemmer',
+      intro: 'Forskere, forfattere, udviklere og andre med offentligt arbejde.',
+    },
+    community: {
+      heading: 'Stemmer i fællesskabet',
+      intro: 'Personer, der deler deres interesser på Mastodon.',
+    },
+  },
+  fame: {
+    wikidata: 'Wikidata',
+    wikipedia: 'Wikipedia',
+    'youtube-10k': 'YouTube: 10.000+',
+    'followers-2500': '2.500+ følgere',
+    'followers-625': '625+ følgere',
+  },
+  elsewhere: {
+    bluesky: 'Bluesky',
+    youtube: 'YouTube',
+    twitch: 'Twitch',
+    patreon: 'Patreon',
+    podcast: 'Podcast',
+    website: 'Hjemmeside',
+  },
+  youtube: (band) => (band ? `YouTube-kanal, ${band} abonnenter` : 'YouTube-kanal'),
+  feedCopy: 'deler nye videoer',
+  activity: (posts) => `${posts.toLocaleString('da')} opslag denne uge på mastodon.social`,
+  serversHeading: 'Fællesskabets servere',
+  serversIntro: 'Du kan følge personer på andre servere fra din egen Mastodon-konto.',
+  chooseHeading: 'Om udvalget',
+  choose: [
+    'Personerne har offentligt arbejde og skriver jævnligt på dansk. Flere skriver også på andre sprog.',
+    'Vi respekterer fravalg af synlighed og ønsker om at blive fjernet.',
+  ],
+  helpHeading: 'Brug for hjælp?',
+  help: 'Skriv til os, hvis du har spørgsmål eller ønsker at få din profil fjernet.',
+  helpLink: '@mawkingbird@mastodon.social',
+  faqHeading: 'Spørgsmål',
+  readTag: (tag) => `Læs #${tag} i Mawkingbird`,
+  peopleHeading: 'Personer at følge',
+  groupColumn: 'Gruppe',
+  countColumn: 'Personer',
+  everyone: 'Alle',
+  alsoYoutubeHeading: 'Også på YouTube',
+  alsoYoutubeIntro: (n, total) =>
+    `${n} af de ${total} personer har også en YouTube-kanal. Følg dem på Mastodon, abonnér på deres videoer eller begge dele.`,
+  otherLanguages: 'Andre sprog',
+  updated: (date) => `Opdateret ${date}`,
+};
+
 export const FEED_CHROME: Partial<Record<PageLanguage, FeedChrome>> = {
+  da,
   lt,
   hu,
   el,

@@ -28,6 +28,16 @@ const root = new URL('../dist-mockingbird/browser/', import.meta.url);
 const html = await readFile(new URL('index.csr.html', root), 'utf8');
 // Tool pages come from the one registry the app's routes and prerendering use.
 const focusedTools = await loadFocusedTools();
+const discoveryLanguages = JSON.parse(
+  await readFile(
+    new URL('../src/app/public-pages/language-discovery/language-pages.json', import.meta.url),
+    'utf8',
+  ),
+);
+const discoveryPages = [
+  'build-your-own-starter-kit',
+  ...Object.keys(discoveryLanguages).map((code) => `build-your-own-starter-kit/${code}`),
+];
 const registryFiles = await registrySources();
 // Feed Builder topic pages ("starter kits"): one per topic and language, with
 // the hub at /communities/. Paths and their language sets come from one file.
@@ -259,6 +269,7 @@ const alternates = (page) => {
     .join('');
 };
 const entries = [
+  ...discoveryPages.map((page) => `${page}/`),
   ...indexPages,
   ...focusedTools.map((tool) => `${tool.path}/`),
   ...feedHubs.map((hub) => `${hub.path}/`),
@@ -315,6 +326,8 @@ function withLastmod(xml) {
     if (ytKitPage) return [`${yt}youtuber-kit.ts`, ...ytShared, `${yt}data/${ytKitPage.lang}.json`];
     if (podcastPages.some((path) => `${path}/` === page)) return ['src/app/public-pages/podcasts/'];
     const feed = 'src/app/feeds/feed-builder/';
+    if (discoveryPages.some((path) => `${path}/` === page))
+      return ['src/app/public-pages/language-discovery/', 'src/app/discovery/language-discovery/'];
     if (feedHubs.some((hub) => `${hub.path}/` === page)) return [feed];
     const feedPage = feedPages.find((entry) => `${entry.path}/` === page);
     if (feedPage)

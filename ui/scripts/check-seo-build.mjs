@@ -6,11 +6,25 @@ import { languageFolder, loadFocusedTools, toolIndexLanguages } from './focused-
 
 const root = path.resolve(import.meta.dirname, '../dist-mockingbird/browser');
 const focusedTools = await loadFocusedTools();
+const discoveryLanguages = JSON.parse(
+  await readFile(
+    path.resolve(
+      import.meta.dirname,
+      '../src/app/public-pages/language-discovery/language-pages.json',
+    ),
+    'utf8',
+  ),
+);
+const discoveryPages = [
+  'build-your-own-starter-kit',
+  ...Object.keys(discoveryLanguages).map((code) => `build-your-own-starter-kit/${code}`),
+];
 // Each translated language's index, at /<lang>/.
 const LANGUAGE_INDEXES = await toolIndexLanguages();
 // The language whose index lives at this folder, if any.
 const indexLanguage = (page) => LANGUAGE_INDEXES.find((lang) => languageFolder(lang) === page);
 const pages = [
+  ...discoveryPages,
   '',
   'features',
   'for/readers',
@@ -199,7 +213,33 @@ for (const page of pages) {
     '/',
     'SEO publishing uses root base href',
   );
-  if (hubAt(page)) {
+  if (discoveryPages.includes(page)) {
+    const code = page.split('/')[1];
+    const heading = code
+      ? `Find people posting in ${discoveryLanguages[code]}`
+      : 'Build your own starter kit';
+    assert.equal(doc.querySelectorAll('h1').length, 1, `${page} has one heading`);
+    assert.ok(
+      doc.querySelector('h1').textContent.includes(heading),
+      `${page} names the selected language`,
+    );
+    assert.ok(doc.body.textContent.includes('choose who to follow'), `${page} explains the tool`);
+    assert.equal(
+      doc.querySelector('app-account-result-card'),
+      null,
+      `${page} exposes no account results`,
+    );
+    for (const language of Object.keys(discoveryLanguages))
+      assert.ok(
+        doc.querySelector(`a[href="/build-your-own-starter-kit/${language}/"]`),
+        `${page} links ${language}`,
+      );
+    if (code)
+      assert.ok(
+        doc.querySelector('a[href^="/login?"]')?.getAttribute('href')?.includes(code),
+        `${page} preserves language at login`,
+      );
+  } else if (hubAt(page)) {
     // English lists every topic page; a language's hub lists its own pages and
     // the English hub. All hubs are alternates of one another.
     const hub = hubAt(page);

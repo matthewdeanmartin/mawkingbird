@@ -26,6 +26,23 @@ export interface HubCopy {
 }
 
 export const HUB_COPY: Partial<Record<PageLanguage, HubCopy>> = {
+  da: {
+    title: 'Mastodon-fællesskaber og danske stemmer',
+    heading: 'Find dit fællesskab på Mastodon',
+    description:
+      'Find personer, der skriver på dansk, og fællesskaber om dine interesser. Se offentlige opslag, og vælg, hvem du vil følge.',
+    eyebrow: 'Fællesskaber',
+    openApp: 'Åbn Mawkingbird',
+    intro: [
+      'Start med danske stemmer fra forskning, kultur, teknologi og samfundsdebat.',
+      'Se opslagene uden en konto. Log ind med Mastodon for at følge dit udvalg.',
+    ],
+    moreHeading: 'Flere muligheder',
+    allLanguages: 'Alle emner og sprog',
+    tools: 'Gratis værktøjer til Mastodon og Bluesky',
+    help: 'Hjælp (på engelsk)',
+    features: 'Om Mawkingbird (på engelsk)',
+  },
   el: {
     title: 'Κοινότητες Mastodon ανά ενδιαφέρον',
     heading: 'Κοινότητες Mastodon ανά ενδιαφέρον',

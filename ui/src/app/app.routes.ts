@@ -1,4 +1,5 @@
 import { inject, Type } from '@angular/core';
+import { languageDiscoveryRoutes } from './public-pages/language-discovery/language-discovery-routes';
 import { setupGuard } from './accounts/setup/setup.guard';
 import { discoveryWindowGuard } from './wellness/discovery-guard';
 import {
@@ -315,6 +316,7 @@ export const routes: Routes = [
     children: feedBuilderSignedInChildren(entry),
   })),
   ...feedBuilderRoutes,
+  ...languageDiscoveryRoutes,
   ...feedBuilderPreviewRoutes,
   {
     path: 'og-preview',

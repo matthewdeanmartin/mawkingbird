@@ -1,0 +1,86 @@
+<section class="language-discovery">
+  @if (showHeading()) {
+    <h2>{{ 'languageDiscovery.heading' | transloco }}</h2>
+  }
+  <p>{{ 'languageDiscovery.pitch' | transloco }}</p>
+  <div class="discovery-controls">
+    <app-language-select
+      [value]="language()"
+      [label]="'languageDiscovery.language' | transloco"
+      [anyLabel]="'languageDiscovery.choose' | transloco"
+      (valueChange)="select($event)"
+    />
+    @if (signedIn()) {
+      <button mbButton [disabled]="!language() || discovery.busy()" (click)="search(true)">
+        {{ 'languageDiscovery.find' | transloco: { language: name() } }}
+      </button>
+    } @else if (language()) {
+      <a mbButton routerLink="/login" [queryParams]="returnHere()" rel="nofollow">
+        {{ 'languageDiscovery.find' | transloco: { language: name() } }}
+      </a>
+    }
+  </div>
+  @if (!signedIn()) {
+    <p class="muted">{{ 'languageDiscovery.login' | transloco }}</p>
+  } @else {
+    @if (discovery.busy()) {
+      <p role="status">{{ 'languageDiscovery.searching' | transloco }}</p>
+    }
+    @if (discovery.partial()) {
+      <p role="status">{{ 'languageDiscovery.partial' | transloco }}</p>
+      <button mbButton variant="outline" [disabled]="discovery.busy()" (click)="search(true)">
+        {{ 'languageDiscovery.retry' | transloco }}
+      </button>
+      @if (browser) {
+        <p>
+          <a routerLink="/settings/app">{{ 'languageDiscovery.installNative' | transloco }}</a>
+        </p>
+      }
+    }
+    @if (actionFailed()) {
+      <p role="alert">{{ 'languageDiscovery.actionFailed' | transloco }}</p>
+    }
+    @if (adult.offerForPeople()) {
+      <app-adult-filter-control [value]="adult.filter()" (valueChange)="adult.choose($event)" />
+    }
+    @if (discovery.searched() && !discovery.busy()) {
+      <p role="status">{{ 'languageDiscovery.count' | transloco: { count: items().length } }}</p>
+      @if (!items().length && !discovery.partial()) {
+        <p>{{ 'languageDiscovery.empty' | transloco }}</p>
+      }
+    }
+    @for (item of items(); track item.account.id) {
+      @if (adult.collapsedAccount(item.account.id); as verdict) {
+        <app-adult-collapsed
+          kind="account"
+          [verdict]="verdict"
+          (reveal)="adult.reveal('a:' + item.account.id)"
+        />
+      } @else {
+        <app-account-result-card
+          [item]="item"
+          [relationship]="discovery.relationships()[item.account.id]"
+          [profileLink]="accountLink(item.account)"
+          [expanded]="expanded().has(item.account.id)"
+          [followBusy]="busyAccounts().has(item.account.id)"
+          [showModerationMenu]="true"
+          [reason]="item.possible ? ('languageDiscovery.possible' | transloco) : null"
+          (follow)="follow($event)"
+          (unfollow)="follow($event, true)"
+          (toggleExpand)="toggle(item.account.id)"
+          (muteAccount)="moderate($event.account, $event.seconds)"
+          (blockAccount)="moderate($event)"
+        />
+      }
+    }
+    @if (hasMoreLoaded()) {
+      <button mbButton variant="outline" (click)="limit.set(limit() + 25)">
+        {{ 'languageDiscovery.showMore' | transloco }}
+      </button>
+    } @else if (discovery.more()) {
+      <button mbButton variant="outline" [disabled]="discovery.busy()" (click)="search()">
+        {{ 'languageDiscovery.more' | transloco }}
+      </button>
+    }
+  }
+</section>

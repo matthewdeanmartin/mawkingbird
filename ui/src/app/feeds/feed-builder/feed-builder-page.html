@@ -30,8 +30,9 @@
         <p class="no-account muted">
           {{ controls.noAccount }}
           @for (domain of signUpServers; track domain; let last = $last) {
-            <a mbContentLink [href]="'https://' + domain + '/about'" rel="noopener">{{ domain }}</a
-            >{{ last ? '.' : ',' }}
+            <a mbContentLink [href]="'https://' + domain + '/about'" rel="noopener">{{
+              domain
+            }}</a>{{ last ? '.' : ',' }}
           }
           <a mbContentLink [routerLink]="handleGenerator">{{ controls.pickHandle }}</a>
         </p>
@@ -39,67 +40,69 @@
     }
   </div>
 
-  <section aria-labelledby="tags-heading">
-    <h2 id="tags-heading">{{ chrome.tagsHeading }}</h2>
-    <p>{{ chrome.tagsIntro }}</p>
-    @if (inShell) {
-      <div class="bulk-actions">
-        <button
-          mbButton
-          type="button"
-          [disabled]="!tagsToFollow().length || followingTags()"
-          (click)="followSelectedTags()"
-        >
-          {{ controls.followSelectedTags(tagsToFollow().length) }}
-        </button>
-        @if (tagsAlreadyFollowed()) {
-          <span class="muted">{{ controls.alreadyFollowing(tagsAlreadyFollowed()) }}</span>
-        }
-        <button mbButton variant="link" type="button" (click)="setAllTags(true)">
-          {{ controls.selectAll }}
-        </button>
-        <button mbButton variant="link" type="button" (click)="setAllTags(false)">
-          {{ controls.selectNone }}
-        </button>
-      </div>
-    }
-    <ul class="tag-list">
-      @for (tag of tags; track tag.name) {
-        <li>
-          @if (inShell) {
-            <mb-checkbox
-              [label]="'#' + tag.name"
-              [checked]="selection.tagOn(key, tag.name)"
-              (checkedChange)="selection.setTag(key, tag.name, $event)"
-            />
-            <a mbContentLink [routerLink]="['/tags', tag.name]" [attr.lang]="tag.lang">{{
-              chrome.readTag(tag.name)
-            }}</a>
-          } @else {
-            <a mbContentLink [routerLink]="['/tags', tag.name]" [attr.lang]="tag.lang"
-              >#{{ tag.name }}</a
-            >
+  @if (tags.length) {
+    <section aria-labelledby="tags-heading">
+      <h2 id="tags-heading">{{ chrome.tagsHeading }}</h2>
+      <p>{{ chrome.tagsIntro }}</p>
+      @if (inShell) {
+        <div class="bulk-actions">
+          <button
+            mbButton
+            type="button"
+            [disabled]="!tagsToFollow().length || followingTags()"
+            (click)="followSelectedTags()"
+          >
+            {{ controls.followSelectedTags(tagsToFollow().length) }}
+          </button>
+          @if (tagsAlreadyFollowed()) {
+            <span class="muted">{{ controls.alreadyFollowing(tagsAlreadyFollowed()) }}</span>
           }
-          @if (foreign(tag)) {
-            <mb-badge>{{ chrome.englishTag }}</mb-badge>
-          }
-          @defer (on viewport) {
-            <app-tag-activity [tag]="tag.name" [format]="chrome.activity" />
-          } @placeholder {
-            <span></span>
-          }
-          @if (inShell) {
-            <ng-container
-              *ngTemplateOutlet="tagFollow; context: { $implicit: tag.name }"
-            ></ng-container>
-          }
-          @if (tag.caution) {
-            <p class="caution">{{ chrome.caution[tag.caution] }}</p>
-          }
-        </li>
+          <button mbButton variant="link" type="button" (click)="setAllTags(true)">
+            {{ controls.selectAll }}
+          </button>
+          <button mbButton variant="link" type="button" (click)="setAllTags(false)">
+            {{ controls.selectNone }}
+          </button>
+        </div>
       }
-    </ul>
-  </section>
+      <ul class="tag-list">
+        @for (tag of tags; track tag.name) {
+          <li>
+            @if (inShell) {
+              <mb-checkbox
+                [label]="'#' + tag.name"
+                [checked]="selection.tagOn(key, tag.name)"
+                (checkedChange)="selection.setTag(key, tag.name, $event)"
+              />
+              <a mbContentLink [routerLink]="['/tags', tag.name]" [attr.lang]="tag.lang">{{
+                chrome.readTag(tag.name)
+              }}</a>
+            } @else {
+              <a mbContentLink [routerLink]="['/tags', tag.name]" [attr.lang]="tag.lang"
+                >#{{ tag.name }}</a
+              >
+            }
+            @if (foreign(tag)) {
+              <mb-badge>{{ chrome.englishTag }}</mb-badge>
+            }
+            @defer (on viewport) {
+              <app-tag-activity [tag]="tag.name" [format]="chrome.activity" />
+            } @placeholder {
+              <span></span>
+            }
+            @if (inShell) {
+              <ng-container
+                *ngTemplateOutlet="tagFollow; context: { $implicit: tag.name }"
+              ></ng-container>
+            }
+            @if (tag.caution) {
+              <p class="caution">{{ chrome.caution[tag.caution] }}</p>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
 
   @if (futureTags.length) {
     <section aria-labelledby="future-heading">

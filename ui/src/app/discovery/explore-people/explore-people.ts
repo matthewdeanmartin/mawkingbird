@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { LanguageDiscovery } from '../language-discovery/language-discovery';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { MbTab, MbTabs } from '../../design-system/tabs/tabs';
 import { Auth } from '../../platform/session/auth';
@@ -13,8 +14,9 @@ import { Search } from '../search/search';
 // i18n exploreMore.people.suggested: Suggested
 // i18n exploreMore.people.directory: Directory
 // i18n exploreMore.people.more: More
+// i18n exploreMore.people.language: By language
 
-export type PeopleTab = 'search' | 'suggested' | 'directory' | 'more';
+export type PeopleTab = 'search' | 'suggested' | 'directory' | 'language' | 'more';
 
 /** The Find Friends rows the More tab lists, in this order. */
 const MORE_WAYS = ['offsite-directories', 'contacts', 'import'] as const;
@@ -41,7 +43,16 @@ export function resetPeopleTab(): void {
  */
 @Component({
   selector: 'app-explore-people',
-  imports: [Directory, MbTab, MbTabs, RouterLink, Search, ServerSuggestions, TranslocoPipe],
+  imports: [
+    Directory,
+    LanguageDiscovery,
+    MbTab,
+    MbTabs,
+    RouterLink,
+    Search,
+    ServerSuggestions,
+    TranslocoPipe,
+  ],
   template: `
     <mb-tabs
       [label]="'exploreMore.people.tabs' | transloco"
@@ -82,6 +93,11 @@ export function resetPeopleTab(): void {
           </section>
         }
       </ng-template>
+      <ng-template mbTab value="language" [label]="'exploreMore.people.language' | transloco">
+        @if (tab() === 'language') {
+          <app-language-discovery />
+        }
+      </ng-template>
     </mb-tabs>
   `,
   // Find Friends' row styles, reused so the two lists look alike.
@@ -90,11 +106,19 @@ export function resetPeopleTab(): void {
 })
 export class ExplorePeople {
   private auth = inject(Auth);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   /** As on Find Friends: suggestions need a signed-in Mastodon account. */
   protected readonly offersSuggestions = computed(
     () => this.auth.kind() === 'mastodon' && !!this.auth.token(),
   );
-  private readonly chosen = signal<PeopleTab>(lastTab);
+  private readonly chosen = signal<PeopleTab>(
+    this.route.snapshot.queryParamMap.get('people') === 'language' ||
+      (!this.route.snapshot.queryParamMap.has('people') &&
+        this.route.snapshot.queryParamMap.has('language'))
+      ? 'language'
+      : lastTab,
+  );
   /** Suggested falls back to Search where it is not offered. */
   protected readonly tab = computed<PeopleTab>(() =>
     this.chosen() === 'suggested' && !this.offersSuggestions() ? 'search' : this.chosen(),
@@ -106,5 +130,11 @@ export class ExplorePeople {
   protected select(value: string): void {
     lastTab = value as PeopleTab;
     this.chosen.set(lastTab);
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { people: value },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 }

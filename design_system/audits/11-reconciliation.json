@@ -6,6 +6,16 @@
   "owner": "The next contributor changing each surface, with a maintainer-selected reviewer. No unassigned backlog is an approved exception.",
   "entries": [
     {
+      "file": "ui/src/app/discovery/language-discovery/language-discovery.html",
+      "disposition": "adopted scope",
+      "nextStep": "Uses shared Buttons, Language Select, Account Result Card and adult controls. Live plan checks phone layout, follow state and profile return."
+    },
+    {
+      "file": "ui/src/app/public-pages/language-discovery/language-discovery-page.ts",
+      "disposition": "adopted scope",
+      "nextStep": "Public entry uses shared Button and deferred discovery controls. A native disclosure keeps language links available to crawlers; deployed SEO and phone checks are in the live plan."
+    },
+    {
       "file": "ui/src/app/lite/lite-accounts.ts",
       "disposition": "adopted scope",
       "nextStep": "Lite offers signed-in account choices as shared Buttons, reached through the active account in the header. Screen sharing filters the choices."

@@ -1,5 +1,19 @@
 # Sprint 6 opening consolidation audit
 
+## Language discovery, 2026-11-29
+
+Added two control candidates: the discovery template and its public landing page.
+They reuse Button, Language Select, Account Result Card, adult-content controls
+and the existing People tab strip. Public language links remain crawlable inside
+a native disclosure. The communities hub adds a Content Link. Reviewed inventory:
+2,265 source files, 761 candidate files. Existing Danish changes are preserved.
+
+## Danish language notables, 2026-11-29
+
+Added the Danish people-only kit and hub using existing controls. Empty hashtag
+sections are hidden. Refreshed the inventory; no new control candidates or
+classifications were introduced.
+
 ## Localized tool indexes and language guides
 
 The shared localized tools index uses the existing language picker, content

@@ -356,6 +356,8 @@ export interface Context {
 }
 
 export interface Relationship {
+  blocked_by?: boolean;
+  domain_blocking?: boolean;
   id: string;
   following: boolean;
   followed_by: boolean;

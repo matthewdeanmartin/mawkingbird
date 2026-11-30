@@ -1,4 +1,5 @@
 import { Location, NgTemplateOutlet } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   afterNextRender,
   Component,
@@ -61,6 +62,7 @@ interface HubTopicView {
 @Component({
   selector: 'app-feed-builder-hub',
   imports: [
+    TranslocoPipe,
     RouterLink,
     NgTemplateOutlet,
     AppOnlyLinkRel,

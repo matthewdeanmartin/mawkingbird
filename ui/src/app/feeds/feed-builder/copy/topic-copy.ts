@@ -19,6 +19,7 @@ const COPY_LOADERS: Record<
   FeedTopic,
   () => Promise<{ COPY: Partial<Record<PageLanguage, TopicCopy>> }>
 > = {
+  'notable-danish-speakers': () => import('./notable-danish-speakers'),
   photography: () => import('./photography'),
   'cooking-and-baking': () => import('./cooking-and-baking'),
   'history-and-archaeology': () => import('./history-and-archaeology'),

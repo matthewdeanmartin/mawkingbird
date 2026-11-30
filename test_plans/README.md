@@ -17,6 +17,7 @@ its “Not run” labels are recorded status, not a fresh assessment.
 
 | Plan | Covers | Status |
 | --- | --- | --- |
+| [Language discovery](language-discovery-2026-11-29.md) | Language landing pages, login return, Explore, live results and individual Follow on web/Native | Awaiting candidate build |
 | [Dictionary bandwidth cache](dictionary-bandwidth-cache.md) | Reloads, changed dictionaries, phones and retired deployment fallback | Awaiting deployed build |
 | [Bluesky-first Lite](bluesky-first-lite.md) | Phone OAuth, switching, replies and private Chat on Canary | Awaiting live account |
 | [Native 0.4.0 Mastodon and Misskey](native-social-040.md) | Disposable provider transports, installed desktop and web workflows | Host fixtures exercised. Candidate open. |

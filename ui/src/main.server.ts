@@ -60,6 +60,7 @@ import { audienceRoutes } from './app/public-pages/features/audience-routes';
 import { podcastRoutes } from './app/public-pages/podcasts/podcast-routes';
 import { youtuberRoutes } from './app/public-pages/youtubers/youtuber-routes';
 import { feedBuilderRoutes } from './app/feeds/feed-builder/feed-builder-routes';
+import { languageDiscoveryRoutes } from './app/public-pages/language-discovery/language-discovery-routes';
 import { providePublicPageUrls } from './app/public-pages/public-page-urls';
 import { provideI18n } from './app/i18n/i18n.config';
 import { ServerTranslocoLoader } from './app/i18n/i18n.server';
@@ -202,6 +203,7 @@ const publicRoutes: Route[] = [
   ...youtuberRoutes,
   ...podcastRoutes,
   ...feedBuilderRoutes,
+  ...languageDiscoveryRoutes,
   { path: '', pathMatch: 'full', component: ClientEntry },
   {
     path: 'features',
@@ -318,6 +320,10 @@ export default (context: BootstrapContext) =>
             { path: 'create-bluesky-account', renderMode: RenderMode.Prerender },
             ...tools.map(({ path }) => ({ path, renderMode: RenderMode.Prerender as const })),
             ...feedBuilderRoutes.map((route) => ({
+              path: route.path ?? '',
+              renderMode: RenderMode.Prerender as const,
+            })),
+            ...languageDiscoveryRoutes.map((route) => ({
               path: route.path ?? '',
               renderMode: RenderMode.Prerender as const,
             })),

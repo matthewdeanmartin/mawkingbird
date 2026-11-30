@@ -50,6 +50,16 @@ const at = (path: string) => feedBuilderPageAt(path) as FeedBuilderEntry;
 describe('Feed Builder topic pages', () => {
   afterEach(() => vi.restoreAllMocks());
 
+  it('renders the Danish people-only kit with fifteen people and native controls', async () => {
+    const el = await render(at('da/kendte-stemmer-paa-mastodon'));
+    expect(el.querySelector('main')?.getAttribute('lang')).toBe('da');
+    expect(el.querySelector('h1')?.textContent).toContain('Danske stemmer på Mastodon');
+    expect(el.querySelectorAll('.people li')).toHaveLength(15);
+    expect(el.querySelector('section[aria-labelledby="tags-heading"]')).toBeNull();
+    expect(el.textContent).toContain('Personer at følge');
+    expect(el.textContent).toContain('Log ind med Mastodon');
+  });
+
   for (const [lang, path, heading, count, peopleLabel] of [
     [
       'el',
