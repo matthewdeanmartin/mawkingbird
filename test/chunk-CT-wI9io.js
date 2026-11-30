@@ -1,1 +1,0 @@
-import{a as y,i as l,n as d,r as f,t as c}from"./chunk-BBzff9rO.js";import"./chunk-BCVvmRXf.js";import"./main-QV235M2D.js";export{d as DATA_LOADERS,c as SHELF_ORDER,y as collectionPage,f as loadPageData,l as shelves};
