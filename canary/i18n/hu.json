@@ -5404,7 +5404,14 @@
     "cancel": "Mégse"
   },
   "focusedTools": {
+    "analytics.keepBody": "A Mawkingbirdben bármelyik profil Statisztikák lapját megnyithatod, a sajátodat is.",
+    "analytics.keepTitle": "Statisztikák megnyitása később",
     "bookmarks.or": "vagy",
+    "crosspost.addBluesky": "Add hozzá a Blueskyt a közzétételhez mindkét helyen",
+    "crosspost.addMastodon": "Add hozzá a Mastodont a közzétételhez mindkét helyen",
+    "crosspost.both": "Írd meg egyszer, és tedd közzé a Mastodonon és a Blueskyn",
+    "crosspost.bsky": "Próbáld ki a Blueskyn",
+    "crosspost.fedi": "Próbáld ki a Mastodonon",
     "cw.off": "ki",
     "cw.on": "itt:",
     "handle.steps": "Lépések",
@@ -5414,8 +5421,21 @@
     "schedule.posts": "Bejegyzések",
     "schedule.retry": "Újrapróbálkozás",
     "schedule.unlisted": "Csendes nyilvános",
+    "search.bluesky": "Keresés a Blueskyn",
+    "search.bskyNeeds": "Bejegyzések kereséséhez be kell jelentkezned a Blueskyjal.",
+    "search.bskyNeedsAfter": ", és visszatérsz ide. Emberek kereséséhez nem kell fiók.",
+    "search.bskyPeople": "Emberek kereséséhez nem kell fiók.",
+    "search.bskyPeopleAfter": ", ha bejegyzéseket is keresnél.",
+    "search.bskySignedIn": "Bejelentkeztél a Blueskyjal. Bejegyzéseket és embereket is kereshetsz.",
+    "search.bskySignIn": "Bejelentkezés a Blueskyjal",
     "search.hashtags": "Hashtagek",
-    "search.posts": "Bejegyzések"
+    "search.mastodon": "Keresés a Mastodonon",
+    "search.mastoNone": "Fiók nélkül hashtag alapján kereshetsz bejegyzéseket.",
+    "search.mastoNoneAfter": "a bejegyzések szövegében való kereséshez. Ezután visszatérsz ide.",
+    "search.mastoSignedIn": "Bejelentkeztél. Ha a kiszolgálód támogatja a teljes szöveges keresést, a bejegyzések keresése ezt használja.",
+    "search.mastoSignIn": "Bejelentkezés a Mastodonnal",
+    "search.posts": "Bejegyzések",
+    "search.what": "Mit keresel?"
   },
   "followBundle": {
     "cancel": "Bezárás"

@@ -6247,6 +6247,7 @@
     "includeBoosts": "包含转发",
     "loadedOnly": "这个来源无法从这里继续往回找，所以只包含个人资料中已加载的帖子。",
     "loadFailed": "无法加载这个个人资料的帖子，请再试一次。",
+    "nativeNone": "这条帖子没有可保存的图片。",
     "nothing": "没有符合这些选项的内容。",
     "open": "下载媒体……",
     "openFailed": "无法打开下载窗口，请再试一次。",
@@ -8241,5 +8242,16 @@
     "close": "关闭",
     "subtitle": "此账号属于哪个网络？",
     "title": "添加账号"
+  },
+  "analyticsLookup": {
+    "blueskyOnly": "来自 {{handle}} 在 Bluesky 的公开帖子，转发除外。",
+    "hint": "输入公开账号，例如 @alice@mastodon.social 或 alice.bsky.social。无需登录。",
+    "invalid": "输入完整的用户名，例如 @alice@mastodon.social 或 alice.bsky.social。",
+    "label": "Mastodon 或 Bluesky 用户名",
+    "looking": "正在查询 {{handle}}…",
+    "mine": "我的统计数据",
+    "notFound": "无法从服务器读取 {{handle}}。账号可能不存在，或服务器没有公开数据。",
+    "publicOnly": "来自 {{handle}} 服务器上的公开帖子和关注者信息。",
+    "show": "查看统计数据"
   }
 }

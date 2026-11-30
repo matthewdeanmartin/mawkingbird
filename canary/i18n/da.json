@@ -5394,7 +5394,14 @@
     "cancel": "Annuller"
   },
   "focusedTools": {
+    "analytics.keepBody": "Åbn fanen Statistik på en hvilken som helst profil i Mawkingbird, også din egen.",
+    "analytics.keepTitle": "Find statistikken igen",
     "connectGithub": "Tilslut GitHub",
+    "crosspost.addBluesky": "Tilføj Bluesky for at udgive begge steder",
+    "crosspost.addMastodon": "Tilføj Mastodon for at udgive begge steder",
+    "crosspost.both": "Skriv én gang, og udgiv på Mastodon og Bluesky",
+    "crosspost.bsky": "Prøv på Bluesky",
+    "crosspost.fedi": "Prøv på Mastodon",
     "cw.expand": "Udvid indholdsadvarsler automatisk",
     "cw.media": "Vis følsomme medier automatisk",
     "handle.back": "Tilbage",
@@ -5409,10 +5416,22 @@
     "schedule.remove": "Fjern",
     "schedule.retry": "Prøv igen",
     "schedule.send.other": "Planlæg {{count}} opslag",
+    "search.bluesky": "Søg på Bluesky",
+    "search.bskyNeeds": "Log ind med Bluesky for at søge efter opslag.",
+    "search.bskyNeedsAfter": ", så kommer du tilbage hertil. Du kan søge efter personer uden en konto.",
+    "search.bskyPeople": "Du kan søge efter personer uden en konto.",
+    "search.bskyPeopleAfter": "for også at søge efter opslag.",
+    "search.bskySignedIn": "Du er logget ind med Bluesky og kan søge efter både opslag og personer.",
     "search.bskySignIn": "Log ind med Bluesky",
+    "search.mastodon": "Søg på Mastodon",
+    "search.mastoNone": "Uden en konto kan du finde opslag efter hashtag.",
+    "search.mastoNoneAfter": "for at søge i opslagsteksten. Derefter kommer du tilbage hertil.",
+    "search.mastoSignedIn": "Du er logget ind. Hvis din server tilbyder fuldtekstsøgning, bruges den til at finde opslag.",
+    "search.mastoSignIn": "Log ind med Mastodon",
     "search.people": "Personer",
     "search.posts": "Opslag",
-    "search.search": "Søg"
+    "search.search": "Søg",
+    "search.what": "Hvad vil du finde?"
   },
   "followBundle": {
     "cancel": "Luk",

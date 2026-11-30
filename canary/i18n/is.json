@@ -4317,7 +4317,16 @@
     "cancel": "Hætta við"
   },
   "focusedTools": {
+    "analytics.keepBody": "Skoðaðu hana hvenær sem er í Mawkingbird eða á flipanum Tölfræði á hvaða prófíl sem er, þar á meðal þínum.",
+    "analytics.keepTitle": "Vista þessa tölfræði",
     "bookmarks.stop": "Stöðva",
+    "connectBluesky": "Tengja Bluesky",
+    "connectMastodon": "Tengja Mastodon",
+    "crosspost.addBluesky": "Bæta við Bluesky til að birta á báðum netum",
+    "crosspost.addMastodon": "Bæta við Mastodon til að birta á báðum netum",
+    "crosspost.both": "Skrifaðu einu sinni og birtu á Mastodon og Bluesky",
+    "crosspost.bsky": "Prófa á Bluesky",
+    "crosspost.fedi": "Prófa á Mastodon",
     "cw.off": "slökkt",
     "handle.back": "Til baka",
     "handle.done": "Lokið",
@@ -4334,11 +4343,23 @@
     "schedule.retry": "Reyna aftur",
     "schedule.send.other": "Tímasetja {{count}} færslur",
     "schedule.unlisted": "Opinbert, óskráð",
+    "search.bluesky": "Leita á Bluesky",
+    "search.bskyNeeds": "Skráðu þig inn til að leita að færslum á Bluesky.",
+    "search.bskyNeedsAfter": ", þá kemurðu beint aftur hingað. Þú getur leitað að fólki án reiknings.",
+    "search.bskyPeople": "Þú getur leitað að fólki án reiknings.",
+    "search.bskyPeopleAfter": "til að leita líka að færslum.",
+    "search.bskySignedIn": "Þú ert skráð inn með Bluesky og getur leitað að færslum og fólki.",
     "search.bskySignIn": "Skrá inn með Bluesky",
     "search.hashtags": "Myllumerki",
+    "search.mastodon": "Leita á Mastodon",
+    "search.mastoNone": "Án reiknings geturðu leitað að færslum eftir myllumerki.",
+    "search.mastoNoneAfter": "til að leita að orðum í færslum. Þú kemur svo beint aftur hingað.",
+    "search.mastoSignedIn": "Eftir innskráningu geturðu leitað að orðum í færslum ef netþjónninn þinn styður það.",
+    "search.mastoSignIn": "Skráðu þig inn með Mastodon",
     "search.people": "Fólk",
     "search.posts": "Færslur",
     "search.search": "Leita",
+    "search.what": "Hvað viltu finna?",
     "similar.label": "Myllumerki"
   },
   "language": {
@@ -5969,5 +5990,16 @@
   },
   "watchParties": {
     "trending": "Vinsæl myllumerki"
+  },
+  "analyticsLookup": {
+    "blueskyOnly": "Byggt á opinberum færslum {{handle}} á Bluesky. Endurbirtingar eru undanskildar.",
+    "hint": "Notaðu opinbert auðkenni, til dæmis @alice@mastodon.social eða alice.bsky.social. Engin innskráning er nauðsynleg.",
+    "invalid": "Sláðu inn fullt notandaauðkenni, til dæmis @alice@mastodon.social eða alice.bsky.social.",
+    "label": "Notandaauðkenni á Mastodon eða Bluesky",
+    "looking": "Leita að {{handle}}…",
+    "mine": "Tölfræðin mín",
+    "notFound": "Ekki tókst að lesa {{handle}} af netþjóninum. Reikningurinn gæti verið horfinn eða netþjónninn birtir ekki opinber gögn.",
+    "publicOnly": "Byggt á opinberum færslum og fylgjendum {{handle}} á viðkomandi netþjóni.",
+    "show": "Sýna tölfræði"
   }
 }
