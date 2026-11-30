@@ -21,11 +21,14 @@ interface StoredValue<T> {
 
 /** IndexedDB keeps non-extractable DPoP CryptoKeys intact, never in localStorage. */
 export class BlueskyOAuthDatabase {
-  private readonly db: Promise<IDBDatabase>;
+  private db?: Promise<IDBDatabase>;
 
-  constructor(clientId: string) {
-    this.db = new Promise((resolve, reject) => {
-      const request = indexedDB.open(oauthDatabaseName(clientId), 1);
+  constructor(private readonly clientId: string) {}
+
+  /** Open only when a store operation is ready to observe any rejection. */
+  private open(): Promise<IDBDatabase> {
+    return (this.db ??= new Promise((resolve, reject) => {
+      const request = indexedDB.open(oauthDatabaseName(this.clientId), 1);
       request.onupgradeneeded = () => {
         request.result.createObjectStore('session');
         request.result.createObjectStore('state');
@@ -35,7 +38,7 @@ export class BlueskyOAuthDatabase {
         resolve(request.result);
       };
       request.onerror = () => reject(request.error);
-    });
+    }));
   }
 
   store<T extends { dpopKey: Key }>(name: 'session' | 'state') {
@@ -85,7 +88,7 @@ export class BlueskyOAuthDatabase {
     mode: IDBTransactionMode,
     action: (store: IDBObjectStore) => IDBRequest<T>,
   ): Promise<T> {
-    const db = await this.db;
+    const db = await this.open();
     return new Promise((resolve, reject) => {
       const tx = db.transaction(name, mode, { durability: 'strict' });
       const request = action(tx.objectStore(name));

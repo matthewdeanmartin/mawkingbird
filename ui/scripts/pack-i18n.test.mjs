@@ -29,6 +29,12 @@ test('all supported production npm builds generate and select the manifest', () 
   for (const hook of ['prebuild', 'prebuild:mockingbird', 'prebuild:seo']) {
     assert.ok(scripts[hook].startsWith('node scripts/pack-i18n.mjs &&'));
   }
+  for (const hook of ['prestart', 'pretest:api:live']) {
+    assert.equal(scripts[hook], 'node scripts/pack-i18n.mjs');
+  }
+  const integration = readFileSync(join(ui, 'scripts/run-integration.sh'), 'utf8');
+  assert.match(integration, /node scripts\/pack-i18n\.mjs/);
+  assert.ok(integration.indexOf('node scripts/pack-i18n.mjs') < integration.indexOf('uv run'));
   const configs = JSON.parse(readFileSync(join(ui, 'angular.json'), 'utf8')).projects.ui.architect
     .build.configurations;
   for (const name of ['production', 'mockingbird']) {
