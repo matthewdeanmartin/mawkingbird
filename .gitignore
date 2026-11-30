@@ -221,3 +221,7 @@ __marimo__/
 /.help-site
 # Static news preview (make news NEWS_OUT=.news-site)
 /.news-site
+
+# Content-addressed dictionary build artifacts (npm prebuild hooks).
+/ui/public/i18n/hashed/
+/ui/src/app/i18n/dictionary-manifest.generated.ts

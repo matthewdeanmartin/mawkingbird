@@ -40,6 +40,9 @@ describe('service worker routing', () => {
   });
 
   it('leaves the probe, data files, APIs and other sites alone', () => {
+    // The loader owns these bytes even before a service worker controls the page.
+    expect(kind('/i18n/hashed/en.abc123.json')).toBe('pass');
+    expect(kind('/canary/i18n/hashed/zh-Hant.abc123.json', 'no-cors', '/canary/')).toBe('pass');
     expect(kind('/probe.txt?t=1')).toBe('pass');
     expect(kind('/mastodon-servers.json')).toBe('pass');
     expect(kind('/dict/en.json')).toBe('pass');

@@ -7,6 +7,20 @@ decisions: `spec/low-bandwidth-offline.md`, Sprint 4.
 
 ## What it does
 
+Content-hashed dictionaries (`i18n/hashed/<lang>.<sha256>.json`) pass through
+the worker. Their loader owns a separate deployment-scoped Cache API store,
+`mawkingbird-dictionaries:<deployment URL>`, capped at 12 entries with no timed
+expiry. It works before worker registration and independently of the offline
+shell setting. Only demanded languages are downloaded; unchanged contents keep
+the same URL across releases. Storage denial falls back to HTTP. Retired asset
+404s fall back to the current unhashed file without caching under the old hash.
+The startup save step checks its cache before fetching legacy shell resources.
+
+`npm run build`, `build:mockingbird`, and `build:seo` generate dictionary assets
+and the production manifest. Before a direct production `ng build`, run
+`node scripts/pack-i18n.mjs`. Development and Native use their original local
+dictionaries. See [deployed checks](../../test_plans/dictionary-bandwidth-cache.md).
+
 | Request                                                         | Handling                                                                                         |
 | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | Hashed build files (`main-…`, `chunk-…`, `styles-…`, `media/…`) | Cache first; saved the first time they are used (max 600, oldest dropped). Never fetched ahead.  |

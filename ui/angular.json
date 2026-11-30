@@ -108,7 +108,13 @@
                   "maximumError": "10kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/i18n/dictionary-manifest.ts",
+                  "with": "src/app/i18n/dictionary-manifest.generated.ts"
+                }
+              ]
             },
             "seo": {
               "server": "src/main.server.ts",
@@ -134,6 +140,10 @@
                 {
                   "replace": "src/app/mock-api.ts",
                   "with": "src/app/mock-api.mockingbird.ts"
+                },
+                {
+                  "replace": "src/app/i18n/dictionary-manifest.ts",
+                  "with": "src/app/i18n/dictionary-manifest.generated.ts"
                 }
               ],
               "budgets": [
@@ -152,8 +162,16 @@
             },
             "native": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "900kB", "maximumError": "1MB" },
-                { "type": "anyComponentStyle", "maximumWarning": "16kB", "maximumError": "24kB" }
+                {
+                  "type": "initial",
+                  "maximumWarning": "900kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "16kB",
+                  "maximumError": "24kB"
+                }
               ],
               "outputPath": "dist-native",
               "baseHref": "/",

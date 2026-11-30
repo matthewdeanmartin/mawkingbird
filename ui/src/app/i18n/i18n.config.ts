@@ -14,11 +14,12 @@
  * See sprint/ui-i18n-0-overview.md for the full reasoning.
  */
 
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   EnvironmentProviders,
   inject,
   Injectable,
+  InjectionToken,
   isDevMode,
   provideAppInitializer,
   Type,
@@ -29,7 +30,7 @@ import {
   TranslocoLoader,
   translocoConfig,
 } from '@jsverse/transloco';
-import { Observable } from 'rxjs';
+import { catchError, defer, firstValueFrom, Observable, throwError } from 'rxjs';
 import {
   FALLBACK_LOCALE,
   IN_PROGRESS_LOCALES,
@@ -37,17 +38,22 @@ import {
   TranslocoLocaleSync,
 } from './locale';
 import { externalFetch } from '../platform/http/external-fetch';
-import { BUILD_INFO } from '../platform/build/build-info';
+import { RUNTIME_POLICY } from '../platform/build/runtime-policy';
+import { DICTIONARY_MANIFEST } from './dictionary-manifest';
+import { DictionaryCache } from './dictionary-cache';
 
-/** Dictionaries and JS must belong to the same release, including on canary. */
+export const DICTIONARY_FILES = new InjectionToken<Readonly<Record<string, string>>>(
+  'dictionary-files',
+  { providedIn: 'root', factory: () => DICTIONARY_MANIFEST },
+);
+
+/** An unchanged dictionary keeps its URL across unrelated releases. */
 export function translationUrl(
   lang: string,
   base: string,
-  version: string | null = BUILD_INFO.commit ?? BUILD_INFO.builtAt,
+  files: Readonly<Record<string, string>> = DICTIONARY_MANIFEST,
 ): string {
-  const url = new URL(`i18n/${lang}.json`, base);
-  if (version) url.searchParams.set('v', version);
-  return url.toString();
+  return new URL(files[lang] ?? `i18n/${lang}.json`, base).toString();
 }
 
 /**
@@ -64,10 +70,28 @@ export function translationUrl(
 @Injectable({ providedIn: 'root' })
 export class HttpTranslocoLoader implements TranslocoLoader {
   private http = inject(HttpClient);
+  private files = inject(DICTIONARY_FILES);
+  private policy = inject(RUNTIME_POLICY);
+  private cache = new DictionaryCache();
 
   getTranslation(lang: string): Observable<Translation> {
-    const url = translationUrl(lang, document.baseURI);
-    return this.http.get<Translation>(url, { context: externalFetch() });
+    const base = document.baseURI;
+    const files = this.policy.hostedServices ? this.files : {};
+    const url = translationUrl(lang, base, files);
+    const fetchDictionary = () => this.http.get<Translation>(url, { context: externalFetch() });
+    if (!files[lang]) return fetchDictionary();
+    return defer(() => this.cache.load(url, base, () => firstValueFrom(fetchDictionary()))).pipe(
+      catchError((error: unknown) => {
+        // An old open tab can outlive its deployment. Do not cache newer contents
+        // under the missing old hash; the next app load will use the new manifest.
+        if (error instanceof HttpErrorResponse && error.status === 404) {
+          return this.http.get<Translation>(translationUrl(lang, base, {}), {
+            context: externalFetch(),
+          });
+        }
+        return throwError(() => error);
+      }),
+    );
   }
 }
 

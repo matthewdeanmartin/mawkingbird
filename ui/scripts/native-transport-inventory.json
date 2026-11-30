@@ -516,6 +516,7 @@
     "HTTP GET `https://sponsor.ajay.app/api/skipSegments/${prefix}`",
     "HTTP GET href",
     "HTTP GET request.url",
+    "HTTP GET translationUrl(lang, base, {})",
     "HTTP GET url",
     "HTTP PATCH '/api/v1/accounts/update_credentials'",
     "HTTP PATCH '/api/v1/profile'",

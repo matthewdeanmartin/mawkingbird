@@ -2,6 +2,11 @@
  * The inventory of everything this app keeps in `localStorage`, classified by
  * how dangerous it is to let it leave the browser.
  *
+ * The separate Cache API store `mawkingbird-dictionaries:<deployment URL>`
+ * holds at most 12 public content-addressed translation responses. It is
+ * refetchable bandwidth cache, contains no account data, and is never exported.
+ * See i18n/dictionary-cache.ts; it is independent of the offline shell setting.
+ *
  * This exists because settings export is going somewhere specific: a user
  * publishing their Mawkingbird setup as a **public gist** and pointing other
  * people at it. That makes "is this safe to write to a file?" a question with
