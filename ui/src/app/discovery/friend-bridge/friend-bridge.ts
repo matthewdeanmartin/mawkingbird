@@ -7,6 +7,7 @@ import { FriendBridgeWorkbench } from './friend-bridge-workbench';
 import { provideRouteLanguage } from '../../i18n/page-language';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
+import { toolTemplateCopy } from '../../public-pages/focused-apps/tool-template-copy';
 import { originalPath, toolPageAt } from '../../public-pages/focused-tools';
 import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
 
@@ -46,9 +47,11 @@ const COPY: Record<BridgeNetwork, Omit<BridgeCopy, 'root'>> = {
   ],
   templateUrl: './friend-bridge.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  providers: [provideRouteLanguage()],
   styleUrl: '../../public-pages/focused-apps/focused-page.css',
 })
 export class FriendBridge {
+  protected readonly tool = toolTemplateCopy();
   protected readonly route = inject(ActivatedRoute);
   /** Set on the signed-in route, where the shell supplies header and account menu. */
   protected readonly inShell = this.route.snapshot.data['inShell'] === true;
@@ -57,6 +60,10 @@ export class FriendBridge {
     root: `/${toolPageAt(stepPaths(this.route))?.path ?? 'bluesky-to-mastodon'}`,
   };
   protected readonly returnHere = { next: this.copy.root };
+
+  protected bridgeText(source: string): string {
+    return this.tool.text(source).replaceAll('{from}', this.copy.from).replaceAll('{to}', this.copy.to);
+  }
 }
 
 /** The paths of a route's steps, root first. */

@@ -1926,6 +1926,11 @@
       "nextStep": "Public prerendered index of focused-tools.json: MbContentLink and MbButton in the header and footer note, tool cards as plain router links styled like FocusedNextSteps. Keep new controls on shared widgets."
     },
     {
+      "file": "ui/src/app/public-pages/tools/tools-index.localized.html",
+      "disposition": "adopted scope",
+      "nextStep": "Localized indexes use the shared language picker, content link and app entry. Use shared controls for new actions."
+    },
+    {
       "file": "ui/src/app/public-pages/tools/tools-index.de.html",
       "disposition": "adopted scope",
       "nextStep": "German twin of tools-index.html (/de/ page, same component class): the same controls with German words. Change both together. Public prerendered index of focused-tools.json: MbContentLink and MbButton in the header and footer note, tool cards as plain router links styled like FocusedNextSteps. Keep new controls on shared widgets."

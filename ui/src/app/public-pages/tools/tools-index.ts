@@ -11,6 +11,9 @@ import {
 } from '../focused-tools';
 import { AppOnlyLinkRel } from '../public-page-urls';
 import { CommunitiesLink } from '../../feeds/feed-builder/communities-link';
+import { languageDirection } from '../../i18n/page-language';
+import type { ToolsIndexLanguage } from '../seo';
+import TOOLS_INDEXES from './tools-index-metadata.json';
 
 /**
  * /tools: every focused tool page, grouped, from the same registry that routes
@@ -43,6 +46,21 @@ function groupsIn(titles: Record<FocusedToolGroup, string>) {
     title: titles[group.id],
     tools: tools.filter((tool) => tool.group === group.id),
   })).filter((group) => group.tools.length);
+}
+
+@Component({
+  selector: 'app-localized-tools-index',
+  imports: [RouterLink, AppOnlyLinkRel, MbContentLink, LanguageVersions, OpenApp, CommunitiesLink],
+  templateUrl: './tools-index.localized.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['../focused-apps/focused-page.css', './tools-index.css'],
+})
+export class LocalizedToolsIndex extends ToolsIndex {
+  protected readonly lang = inject(ActivatedRoute).snapshot.data['lang'] as ToolsIndexLanguage;
+  protected readonly direction = languageDirection(this.lang ?? 'en');
+  private readonly metadata = TOOLS_INDEXES[this.lang];
+  protected readonly copy = this.metadata && 'groups' in this.metadata ? this.metadata : undefined;
+  protected override readonly groups = this.copy ? groupsIn(this.copy.groups) : [];
 }
 
 /**

@@ -1,5 +1,12 @@
 # Sprint 6 opening consolidation audit
 
+## Localized tool indexes and language guides
+
+The shared localized tools index uses the existing language picker, content
+link and app entry. Language guides link to their tools index with MbContentLink.
+Tool templates keep their workbenches and controls. The inventory lists 2,253
+source files and 759 candidate files, including the shared tools index template.
+
 ## Interface languages, 2026-11-29
 
 The production picker adds nineteen interface languages. Thirty-eight localized

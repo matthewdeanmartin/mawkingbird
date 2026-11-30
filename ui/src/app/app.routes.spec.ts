@@ -12,7 +12,8 @@ import {
   toolLanguage,
 } from './public-pages/focused-tools';
 import { ToolsIndex } from './public-pages/tools/tools-index';
-import { FRONT_PAGE_TAGLINE, TOOLS_INDEXES } from './public-pages/seo';
+import { FRONT_PAGE_TAGLINE } from './public-pages/seo';
+import TOOLS_INDEXES from './public-pages/tools/tools-index-metadata.json';
 import { FOCUSED_TOOLS } from './public-pages/focused-tools-all';
 
 /**
@@ -386,7 +387,8 @@ describe('application routes', () => {
       // Its language's own subclass, unless one class carries every language.
       const original = FOCUSED_TOOLS.find((entry) => entry.id === tool.translationOf)!;
       const english = await toolPageLoader(original)();
-      if (TOOL_PAGE_MODULES[original.path].oneForAll) expect(component, tool.path).toBe(english);
+      if (TOOL_PAGE_MODULES[original.path].oneForAll || tool.templateCopy)
+        expect(component, tool.path).toBe(english);
       else expect(component, tool.path).not.toBe(english);
     }
   });

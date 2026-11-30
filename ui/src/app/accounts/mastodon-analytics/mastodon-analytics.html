@@ -1,20 +1,27 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">Mastodon analytics</p>
-    <h1>Mastodon analytics for your account</h1>
+    <p class="eyebrow">{{ tool.text('Mastodon analytics') }}</p>
+    <h1>{{ tool.text('Mastodon analytics for your account') }}</h1>
     <p>
-      See how your posts do and who is listening. Type any public Mastodon or Bluesky handle to see
-      its numbers, no account needed.
+      {{
+        tool.text(
+          'See how your posts do and who is listening. Type any public Mastodon or Bluesky handle to see its numbers, no account needed.'
+        )
+      }}
       @if (!inShell) {
-        Sign in with Mastodon to see your own, worked out right here from your posts and followers.
+        {{
+          tool.text(
+            'Sign in with Mastodon to see your own, worked out right here from your posts and followers.'
+          )
+        }}
       }
     </p>
   </div>
@@ -28,7 +35,7 @@
     @defer (on immediate) {
       <app-mastodon-analytics-panel />
     } @placeholder {
-      <p class="muted">Loading your analytics…</p>
+      <p class="muted">{{ tool.text('Loading your analytics…') }}</p>
     }
   } @else {
     <!-- Deferred: a lookup reads another server, never while prerendering. -->
@@ -39,39 +46,60 @@
     }
     <ol class="steps">
       <li>
-        <h2>Your best posts</h2>
-        <p>Top posts, favourites, boosts and replies per post, and an estimate of your reach.</p>
-      </li>
-      <li>
-        <h2>Your audience</h2>
+        <h2>{{ tool.text('Your best posts') }}</h2>
         <p>
-          How many of the people you follow and who follow you are still active, and who you talk to
-          most.
+          {{
+            tool.text(
+              'Top posts, favourites, boosts and replies per post, and an estimate of your reach.'
+            )
+          }}
         </p>
       </li>
       <li>
-        <h2>Your habits</h2>
-        <p>When you post, how often, in which languages and about what, on a posting calendar.</p>
+        <h2>{{ tool.text('Your audience') }}</h2>
+        <p>
+          {{
+            tool.text(
+              'How many of the people you follow and who follow you are still active, and who you talk to most.'
+            )
+          }}
+        </p>
+      </li>
+      <li>
+        <h2>{{ tool.text('Your habits') }}</h2>
+        <p>
+          {{
+            tool.text(
+              'When you post, how often, in which languages and about what, on a posting calendar.'
+            )
+          }}
+        </p>
       </li>
     </ol>
     <div class="sign-in-choices">
-      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere"
-        >Sign in with Mastodon to see yours</a
-      >
+      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">{{
+        tool.text('Sign in with Mastodon to see yours')
+      }}</a>
     </div>
   }
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Where is my data sent?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Where is my data sent?') }}</h3>
     <p>
-      Nowhere new. Your posts and followers are read from your own Mastodon server and the numbers
-      are calculated in this browser. Mawkingbird keeps no copy.
+      {{
+        tool.text(
+          'Nowhere new. Your posts and followers are read from your own Mastodon server and the numbers are calculated in this browser. Mawkingbird keeps no copy.'
+        )
+      }}
     </p>
-    <h3>Why is reach an estimate?</h3>
+    <h3>{{ tool.text('Why is reach an estimate?') }}</h3>
     <p>
-      Mastodon does not count views. Reach is estimated from your followers and how they interact,
-      and the page says so next to the number.
+      {{
+        tool.text(
+          'Mastodon does not count views. Reach is estimated from your followers and how they interact, and the page says so next to the number.'
+        )
+      }}
     </p>
   </section>
 </main>

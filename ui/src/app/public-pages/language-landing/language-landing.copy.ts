@@ -2060,8 +2060,8 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
       'Mastodon पर हिन्दी पढ़ें और लिखें। अपनी पढ़ने वाली भाषाएँ चुनें और सीखने वाली भाषा के लिए अनुवाद जोड़ें। साइन इन करके सेटिंग की समीक्षा करें और एक साथ लागू करें।',
     claims: [
       {
-        title: 'हिन्दी में टूल',
-        body: 'यह पेज और इसके टूल हिन्दी में हैं। पूरे ऐप का हिन्दी अनुवाद अभी प्रीव्यू में है; सार्वजनिक ऐप की भाषा यहाँ नहीं बदलती।',
+        title: 'Mawkingbird हिन्दी में इस्तेमाल करें',
+        body: 'ऐप का इंटरफ़ेस इस ब्राउज़र में हिन्दी में इस्तेमाल करें।',
       },
       {
         title: 'केवल वे भाषाएँ जिन्हें आप पढ़ते हैं',
@@ -2082,8 +2082,8 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
         a: 'हाँ। हिन्दी पोस्ट पढ़ और लिख सकते हैं और पोस्ट की भाषा हिन्दी चुन सकते हैं। इस पेज से पढ़ने वाली भाषाएँ और फ़िल्टर सेट करें।',
       },
       {
-        q: 'क्या पूरा Mawkingbird ऐप हिन्दी में है?',
-        a: 'ऐप का हिन्दी अनुवाद अभी प्रीव्यू में है। यह सार्वजनिक पेज और इसके टूल हिन्दी में हैं। यह सूची पूरे ऐप की भाषा नहीं बदलती।',
+        q: 'क्या Mawkingbird का इंटरफ़ेस हिन्दी में उपलब्ध है?',
+        a: 'हाँ। नीचे हिन्दी इंटरफ़ेस का विकल्प चुनें और लागू करें दबाएँ।',
       },
       {
         q: 'कहाँ पंजीकरण करें?',
@@ -2100,9 +2100,15 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
       },
     ],
     checklist: {
-      title: 'हिन्दी पढ़ने के लिए Mawkingbird सेट करें',
+      title: 'Mawkingbird में हिन्दी के लिए सेटिंग',
       intro: 'चुनें क्या लागू करना है। लागू करें दबाने तक कुछ नहीं बदलेगा।',
       items: [
+        {
+          setting: 'interface',
+          label: 'Mawkingbird हिन्दी में इस्तेमाल करें',
+          hint: 'इस ब्राउज़र में ऐप की भाषा हिन्दी करें।',
+          checked: true,
+        },
         {
           setting: 'known',
           label: 'हिन्दी पढ़नी है',
@@ -2789,8 +2795,8 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
       'Läs och skriv svenska på Mastodon. Välj språken du läser och lägg till översättning för språk du lär dig. Logga in för att granska och använda inställningarna samtidigt.',
     claims: [
       {
-        title: 'Verktyg på svenska',
-        body: 'Den här sidan och dess verktyg är på svenska. Appens svenska översättning finns ännu bara i förhandsversionen. Den här listan ändrar inte den offentliga appens språk.',
+        title: 'Använd Mawkingbird på svenska',
+        body: 'Använd Mawkingbirds gränssnitt på svenska i den här webbläsaren.',
       },
       {
         title: 'Bara språken du läser',
@@ -2811,8 +2817,8 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
         a: 'Ja. Du kan läsa och skriva svenska inlägg och ange svenska som inläggsspråk. På den här sidan väljer du lässpråk och filter.',
       },
       {
-        q: 'Finns hela Mawkingbird på svenska?',
-        a: 'Appens svenska översättning finns ännu bara i förhandsversionen. Den här offentliga sidan och dess verktyg är på svenska, men listan ändrar inte hela appens språk.',
+        q: 'Kan jag använda Mawkingbird på svenska?',
+        a: 'Ja. Välj svenska för appen nedan och tryck på Tillämpa.',
       },
       {
         q: 'Var registrerar jag mig?',
@@ -2829,9 +2835,15 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
       },
     ],
     checklist: {
-      title: 'Ställ in Mawkingbird för att läsa svenska',
+      title: 'Ställ in Mawkingbird för svenska',
       intro: 'Välj vad du vill använda. Inget ändras förrän du trycker på Tillämpa.',
       items: [
+        {
+          setting: 'interface',
+          label: 'Använd Mawkingbird på svenska',
+          hint: 'Byt appens språk i den här webbläsaren.',
+          checked: true,
+        },
         {
           setting: 'known',
           label: 'Jag läser svenska',
@@ -2968,8 +2980,8 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
       'Đọc và viết tiếng Việt trên Mastodon. Chọn ngôn ngữ bạn đọc và thêm bản dịch cho ngôn ngữ đang học. Đăng nhập để xem trước và áp dụng các thiết lập cùng lúc.',
     claims: [
       {
-        title: 'Công cụ bằng tiếng Việt',
-        body: 'Trang này và các công cụ được viết bằng tiếng Việt. Bản dịch toàn ứng dụng còn ở giai đoạn xem trước. Danh sách này không đổi ngôn ngữ của ứng dụng công khai.',
+        title: 'Dùng Mawkingbird bằng tiếng Việt',
+        body: 'Dùng giao diện Mawkingbird bằng tiếng Việt trong trình duyệt này.',
       },
       {
         title: 'Chỉ ngôn ngữ bạn đọc',
@@ -2990,8 +3002,8 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
         a: 'Có. Bạn có thể đọc và viết bài tiếng Việt, đặt tiếng Việt làm ngôn ngữ bài đăng. Trang này giúp chọn ngôn ngữ đọc và bộ lọc.',
       },
       {
-        q: 'Toàn bộ Mawkingbird đã có tiếng Việt chưa?',
-        a: 'Bản dịch ứng dụng còn ở giai đoạn xem trước. Trang công khai này và các công cụ có tiếng Việt, nhưng danh sách không đổi ngôn ngữ toàn ứng dụng.',
+        q: 'Có thể dùng Mawkingbird bằng tiếng Việt không?',
+        a: 'Có. Chọn dùng Mawkingbird bằng tiếng Việt bên dưới rồi nhấn Áp dụng.',
       },
       {
         q: 'Đăng ký ở đâu?',
@@ -3011,9 +3023,15 @@ export const LANGUAGE_LANDING_COPY: Record<string, LanguageLandingCopy> = {
       },
     ],
     checklist: {
-      title: 'Thiết lập Mawkingbird để đọc tiếng Việt',
+      title: 'Thiết lập Mawkingbird cho tiếng Việt',
       intro: 'Chọn điều bạn muốn dùng. Chưa có gì thay đổi cho đến khi nhấn Áp dụng.',
       items: [
+        {
+          setting: 'interface',
+          label: 'Dùng Mawkingbird bằng tiếng Việt',
+          hint: 'Đổi ngôn ngữ giao diện trong trình duyệt này.',
+          checked: true,
+        },
         {
           setting: 'known',
           label: 'Tôi đọc tiếng Việt',

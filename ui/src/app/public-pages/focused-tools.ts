@@ -1,6 +1,6 @@
 import type { SupportedLocale } from '../i18n/locale';
 import tools from './focused-tools.json';
-import translatedPaths from './tool-translations/paths.json';
+import packedPaths from './tool-translations/paths.generated.json';
 
 /**
  * The focused mini-apps (public tool pages; spec in ops/engineering/seo.md), as one list.
@@ -58,6 +58,7 @@ export interface ToolPage {
 /** A tool page with its words: what a page title, meta tags and lists need. */
 export interface FocusedTool extends ToolPage {
   pageCopy?: ToolLandingCopy;
+  templateCopy?: ToolTemplateCopy;
   /** Route title and prerendered `<title>` ("… · Mawkingbird"). */
   title: string;
   /** Meta description, identical in the browser and the prerender. */
@@ -69,10 +70,14 @@ export interface FocusedTool extends ToolPage {
 /** A translation's own words (`tool-translations/<lang>.json`, by English id). */
 export interface ToolCopy {
   pageCopy?: ToolLandingCopy;
+  templateCopy?: ToolTemplateCopy;
   title: string;
   description: string;
   prerenderCheck: { heading: string; copy: string };
 }
+
+/** Translations for the visible strings of a shared tool template. */
+export type ToolTemplateCopy = Readonly<Record<string, string>>;
 
 /** Public copy for a tool whose template is shared by its translations. */
 export interface ToolLandingCopy {
@@ -98,7 +103,7 @@ export function languageFolder(lang: PageLanguage): string {
 }
 
 /** The languages tool pages are translated into, from `paths.json`. */
-export type TranslatedLanguage = keyof typeof translatedPaths;
+export type TranslatedLanguage = keyof typeof packedPaths.languages;
 
 /** Tool translations are independent of starter-kit page languages. */
 export type ToolLanguage = 'en' | TranslatedLanguage;
@@ -119,10 +124,21 @@ export const FOCUSED_TOOL_GROUPS: readonly { id: FocusedToolGroup; title: string
 export const ENGLISH_TOOLS: readonly FocusedTool[] = tools as FocusedTool[];
 
 /** Each translated language's paths, by English id. */
-export const TRANSLATED_PATHS = translatedPaths as Record<
-  TranslatedLanguage,
-  Record<string, string>
->;
+export const TRANSLATED_PATHS = unpackPaths();
+
+function unpackPaths(): Record<TranslatedLanguage, Record<string, string>> {
+  const slugs = packedPaths.slugs.split('|').map((slug) =>
+    slug.replace(/[A-Z]/g, (letter) => packedPaths.words[letter.charCodeAt(0) - 65]),
+  );
+  const width = slugs.length.toString(36).length;
+  return Object.fromEntries(Object.entries(packedPaths.languages).map(([lang, positions]) => [
+    lang,
+    Object.fromEntries(ENGLISH_TOOLS.flatMap(({ id }, i) => {
+      const position = Number.parseInt(positions.slice(i * width, (i + 1) * width), 36);
+      return position ? [[id, `${lang.toLowerCase()}/${slugs[position - 1]}`]] : [];
+    })),
+  ])) as Record<TranslatedLanguage, Record<string, string>>;
+}
 
 /** A translated page, from its original and its path. */
 export function translatedPage(

@@ -10,6 +10,9 @@ import {
 } from './focused-tools';
 import { IN_PROGRESS_LOCALES, PRODUCTION_LOCALES } from '../i18n/locale';
 import { FOCUSED_TOOLS, TOOL_COPY } from './focused-tools-all';
+import sourcePaths from './tool-translations/paths.json';
+import { TOOLS_INDEX_LANGUAGES } from './seo';
+import TOOLS_INDEXES from './tools/tools-index-metadata.json';
 import { withCopy } from './tool-copy';
 
 describe('FOCUSED_TOOLS', () => {
@@ -67,6 +70,8 @@ describe('FOCUSED_TOOLS', () => {
   });
 
   it('gives every translated path its words, and words only to translated paths', () => {
+    expect(TRANSLATED_PATHS).toEqual(sourcePaths);
+    expect(TOOLS_INDEX_LANGUAGES).toEqual(Object.keys(TOOLS_INDEXES));
     expect(Object.keys(TOOL_COPY).sort()).toEqual(Object.keys(TRANSLATED_PATHS).sort());
     const englishIds = ENGLISH_TOOLS.map((tool) => tool.id);
     for (const [lang, paths] of Object.entries(TRANSLATED_PATHS)) {
@@ -101,6 +106,17 @@ describe('FOCUSED_TOOLS', () => {
         }
       }
     }
+  });
+
+  it('gives every production language both language guides and a tools index', () => {
+    for (const id of ['language-en', 'learn-english']) {
+      const languages = FOCUSED_TOOLS.filter((tool) => (tool.translationOf ?? tool.id) === id)
+        .map(toolLanguage);
+      expect(languages, id).toEqual(expect.arrayContaining([...PRODUCTION_LOCALES]));
+    }
+    expect(['en', ...Object.keys(TOOLS_INDEXES)]).toEqual(
+      expect.arrayContaining([...PRODUCTION_LOCALES]),
+    );
   });
 
   it('files every tool under a /tools heading', () => {

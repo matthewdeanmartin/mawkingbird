@@ -5,7 +5,8 @@ import { RouterStateSnapshot } from '@angular/router';
 import { languageDirection, PageLanguageState } from '../i18n/page-language';
 import { languageFolder } from './focused-tools';
 import type { PageAlternate } from './focused-tools';
-import TOOLS_INDEXES from './tools/tools-index-metadata.json';
+import packedPaths from './tool-translations/paths.generated.json';
+import type toolsIndexMetadata from './tools/tools-index-metadata.json';
 
 export const SITE_ORIGIN = 'https://mawkingbird.com';
 // Client first, a few headline features after. Google replaced the vaguer
@@ -49,17 +50,24 @@ export const FUNDING_DESCRIPTION =
 export const TOOLS_DESCRIPTION =
   'Free single-purpose tools for Mastodon and Bluesky: pick a handle, find your Twitter, Bluesky and phone contacts, schedule posts, and tidy up your account.';
 /**
- * Each translated language's tool index, which is also its folder's own page
- * (/de/, /fr/, …): title and meta description. Its component is
- * `ToolsIndex<Lang>` (tools-index.ts); routes and prerender come from here.
+ * Each translated tools index lives at its language folder. The route
+ * languages are available at startup. Titles and descriptions load on demand.
  */
-export { TOOLS_INDEXES };
-export type ToolsIndexLanguage = keyof typeof TOOLS_INDEXES;
+export type ToolsIndexLanguage = keyof typeof toolsIndexMetadata;
+export const TOOLS_INDEX_LANGUAGES = packedPaths.indexes as ToolsIndexLanguage[];
+
+export function hasSharedToolsIndex(lang: ToolsIndexLanguage): boolean {
+  return packedPaths.sharedIndexes.includes(lang);
+}
+
+export function loadToolsIndexMetadata(lang: ToolsIndexLanguage) {
+  return import('./tools/tools-index-metadata.json').then(({ default: metadata }) => metadata[lang]);
+}
 
 /** /tools and every language's index are one page in several languages. */
 export const TOOLS_INDEX_ALTERNATES: PageAlternate[] = [
   { lang: 'en', path: 'tools' },
-  ...(Object.keys(TOOLS_INDEXES) as ToolsIndexLanguage[]).map((lang) => ({
+  ...TOOLS_INDEX_LANGUAGES.map((lang) => ({
     lang,
     path: languageFolder(lang),
   })),

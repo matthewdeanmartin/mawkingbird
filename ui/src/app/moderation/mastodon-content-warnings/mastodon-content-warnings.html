@@ -1,30 +1,37 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">Content warnings</p>
-    <h1>How to turn off content warnings on Mastodon</h1>
-    <p>On your Mastodon website, open Preferences → Appearance.</p>
+    <p class="eyebrow">{{ tool.text('Content warnings') }}</p>
+    <h1>{{ tool.text('How to turn off content warnings on Mastodon') }}</h1>
+    <p>{{ tool.text('On your Mastodon website, open Preferences → Appearance.') }}</p>
     <p>
-      Turn on "Always expand posts marked with content warnings", and set "Media display" to "Show
-      all", then click "Save changes". Those settings belong to your server and are followed by its
-      website and some apps.
+      {{
+        tool.text(
+          'Turn on &quot;Always expand posts marked with content warnings&quot;, and set &quot;Media display&quot; to &quot;Show all&quot;, then click &quot;Save changes&quot;. Those settings belong to your server and are followed by its website and some apps.'
+        )
+      }}
     </p>
     <p>
-      No Mawkingbird login is needed. You may need to sign in on your own Mastodon server. Mobile
-      and other apps may have separate settings.
+      {{
+        tool.text(
+          'No Mawkingbird login is needed. You may need to sign in on your own Mastodon server. Mobile and other apps may have separate settings.'
+        )
+      }}
     </p>
   </div>
 
   <section class="panel server-guide" aria-labelledby="cw-settings-title">
-    <h2 id="cw-settings-title">Open your Mastodon settings</h2>
-    <span hidden #invalidServer>Enter a server domain or a full Mastodon handle.</span>
+    <h2 id="cw-settings-title">{{ tool.text('Open your Mastodon settings') }}</h2>
+    <span hidden #invalidServer>{{
+      tool.text('Enter a server domain or a full Mastodon handle.')
+    }}</span>
     <mb-field
       label="Your Mastodon server or handle"
       hint="For example: mastodon.social or &#64;name&#64;mastodon.social"
@@ -42,9 +49,9 @@
     </mb-field>
     @if (preferencesUrl(); as url) {
       <p>
-        <a mbButton [href]="url" target="_blank" rel="noopener noreferrer"
-          >Open your Mastodon settings</a
-        >
+        <a mbButton [href]="url" target="_blank" rel="noopener noreferrer">{{
+          tool.text('Open your Mastodon settings')
+        }}</a>
       </p>
       <p class="muted">{{ url }}</p>
     }
@@ -53,12 +60,18 @@
   <section class="panel mawkingbird-option" aria-labelledby="cw-optional-title">
     <h2 id="cw-optional-title">Mawkingbird</h2>
     <p>
-      Optional: read in Mawkingbird, an independent Mastodon client. Its switches affect only
-      Mawkingbird in this browser; they do not change your Mastodon website or other apps.
+      {{
+        tool.text(
+          'Optional: read in Mawkingbird, an independent Mastodon client. Its switches affect only Mawkingbird in this browser; they do not change your Mastodon website or other apps.'
+        )
+      }}
     </p>
     <p>
-      Keep warnings closed for strangers and open for friends: trust individual people, or everyone
-      you follow.
+      {{
+        tool.text(
+          'Keep warnings closed for strangers and open for friends: trust individual people, or everyone you follow.'
+        )
+      }}
     </p>
 
     @if (inShell) {
@@ -66,30 +79,42 @@
       @defer (on immediate) {
         <app-content-warnings-workbench />
       } @placeholder {
-        <p class="muted">Loading your settings…</p>
+        <p class="muted">{{ tool.text('Loading your settings…') }}</p>
       }
     } @else {
       <div class="sign-in-choices">
-        <a mbButton variant="outline" routerLink="/login/mastodon" [queryParams]="returnHere"
-          >Try Mawkingbird with your Mastodon account</a
-        >
+        <a mbButton variant="outline" routerLink="/login/mastodon" [queryParams]="returnHere">{{
+          tool.text('Try Mawkingbird with your Mastodon account')
+        }}</a>
       </div>
     }
   </section>
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Why can't Mawkingbird change my server's setting?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text("Why can't Mawkingbird change my server's setting?") }}</h3>
     <p>
-      Mastodon lets apps read those preferences but not change them, so Mawkingbird has switches of
-      its own. Once you are signed in, this page shows what your server's are set to.
+      {{
+        tool.text(
+          "Mastodon lets apps read those preferences but not change them, so Mawkingbird has switches of its own. Once you are signed in, this page shows what your server's are set to."
+        )
+      }}
     </p>
-    <h3>Will I still know a post had a warning?</h3>
-    <p>Yes. The warning text stays above the post; only the click to open it goes away.</p>
-    <h3>Does this change what other people see?</h3>
+    <h3>{{ tool.text('Will I still know a post had a warning?') }}</h3>
     <p>
-      No. It only changes how posts open for you. Authors' warnings stay on their posts for everyone
-      else.
+      {{
+        tool.text(
+          'Yes. The warning text stays above the post; only the click to open it goes away.'
+        )
+      }}
+    </p>
+    <h3>{{ tool.text('Does this change what other people see?') }}</h3>
+    <p>
+      {{
+        tool.text(
+          "No. It only changes how posts open for you. Authors' warnings stay on their posts for everyone else."
+        )
+      }}
     </p>
   </section>
 </main>

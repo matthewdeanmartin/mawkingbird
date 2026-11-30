@@ -5350,7 +5350,14 @@
     "cancel": "Zrušit"
   },
   "focusedTools": {
+    "analytics.keepBody": "V Mawkingbirdu můžeš kdykoli otevřít kartu Statistiky na kterémkoli profilu, včetně svého.",
+    "analytics.keepTitle": "Zobrazit statistiky později",
     "bookmarks.or": "nebo",
+    "crosspost.addBluesky": "Přidej Bluesky a publikuj na obou sítích",
+    "crosspost.addMastodon": "Přidej Mastodon a publikuj na obou sítích",
+    "crosspost.both": "Napiš jednou a publikuj na Mastodonu i Bluesky",
+    "crosspost.bsky": "Vyzkoušej na Bluesky",
+    "crosspost.fedi": "Vyzkoušej na Mastodonu",
     "cw.off": "vypnuto",
     "handle.steps": "Kroky",
     "schedule.cancel": "Zrušit",
@@ -5359,8 +5366,21 @@
     "schedule.private": "Jen sledující",
     "schedule.retry": "Zkusit znovu",
     "schedule.unlisted": "Veřejné mimo časové osy",
+    "search.bluesky": "Hledání na Bluesky",
+    "search.bskyNeeds": "Hledání příspěvků na Bluesky vyžaduje přihlášení.",
+    "search.bskyNeedsAfter": "a vrátíš se sem. K hledání lidí nepotřebuješ účet.",
+    "search.bskyPeople": "K hledání lidí nepotřebuješ účet.",
+    "search.bskyPeopleAfter": "a můžeš hledat i příspěvky.",
+    "search.bskySignedIn": "Přihlášení přes Bluesky proběhlo. Můžeš hledat lidi i příspěvky.",
+    "search.bskySignIn": "Přihlásit se přes Bluesky",
     "search.hashtags": "Hashtagy",
-    "search.posts": "Příspěvky"
+    "search.mastodon": "Hledání na Mastodonu",
+    "search.mastoNone": "Bez účtu můžeš příspěvky hledat podle hashtagu.",
+    "search.mastoNoneAfter": "a budeš moct hledat v textu příspěvků. Po přihlášení se vrátíš sem.",
+    "search.mastoSignedIn": "Přihlášení proběhlo. Pokud tvůj server nabízí vyhledávání v celém textu příspěvků, použije se.",
+    "search.mastoSignIn": "Přihlásit se přes Mastodon",
+    "search.posts": "Příspěvky",
+    "search.what": "Co chceš najít?"
   },
   "followBundle": {
     "cancel": "Zavřít"

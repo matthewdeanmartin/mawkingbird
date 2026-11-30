@@ -6,6 +6,7 @@ import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angul
 import { of } from 'rxjs';
 import { describe, expect, it, vi } from 'vitest';
 import { toolPageLoader } from '../../app.routes';
+import { languageDirection } from '../../i18n/page-language';
 import { toolLanguage } from '../focused-tools';
 import { FOCUSED_TOOLS } from '../focused-tools-all';
 
@@ -58,6 +59,12 @@ describe('Translated tool pages', () => {
 
       expect(root.querySelector('main')?.getAttribute('lang')).toBe(toolLanguage(tool));
       expect(root.querySelector('h1')?.textContent).toContain(tool.prerenderCheck.heading);
+      if (tool.templateCopy) {
+        expect(root.textContent).toContain(tool.prerenderCheck.copy);
+        expect(root.querySelector('main')?.getAttribute('dir')).toBe(
+          languageDirection(toolLanguage(tool)),
+        );
+      }
       if (tool.translationOf) {
         const english = FOCUSED_TOOLS.find((entry) => entry.id === tool.translationOf)!;
         expect(root.querySelector(`a[hreflang="en"][href="/${english.path}"]`)?.textContent).toBe(

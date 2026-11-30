@@ -1,4 +1,4 @@
-<main class="focused-page" [attr.lang]="copy.lang" [attr.dir]="copy.lang === 'ar' ? 'rtl' : null">
+<main class="focused-page" [attr.lang]="copy.lang" [attr.dir]="direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
@@ -52,4 +52,9 @@
       </p>
     }
   </section>
+  @if (!inShell && toolsTitle) {
+    <p>
+      <a mbContentLink [routerLink]="toolsPath">{{ toolsTitle }}</a>
+    </p>
+  }
 </main>

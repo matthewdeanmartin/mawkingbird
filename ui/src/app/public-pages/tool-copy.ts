@@ -83,6 +83,7 @@ export async function withCopy(page: ToolPage): Promise<FocusedTool> {
   return {
     ...page,
     ...(copy.pageCopy ? { pageCopy: copy.pageCopy } : {}),
+    ...(copy.templateCopy ? { templateCopy: copy.templateCopy } : {}),
     title: copy.title,
     description: copy.description,
     prerenderCheck: { ...copy.prerenderCheck, tool: original.prerenderCheck.tool },

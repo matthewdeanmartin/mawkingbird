@@ -2,12 +2,15 @@ import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MbButton } from '../../design-system/button/button';
 import { MbContentLink } from '../../design-system/metadata/metadata';
-import { provideRouteLanguage } from '../../i18n/page-language';
+import { languageDirection, provideRouteLanguage } from '../../i18n/page-language';
 import { LanguageChecklist } from './language-checklist';
 import { LANGUAGE_LANDING_COPY, LanguageLandingCopy } from './language-landing.copy';
 import { LanguageVersions } from '../focused-apps/language-versions';
 import { OpenApp } from '../focused-apps/open-app';
 import { AppOnlyLinkRel } from '../public-page-urls';
+import { languageFolder } from '../focused-tools';
+import type { ToolsIndexLanguage } from '../seo';
+import TOOLS_INDEXES from '../tools/tools-index-metadata.json';
 
 /**
  * A language landing page (`mastodon-auf-deutsch`, `mastodon-in-english`,
@@ -63,6 +66,9 @@ export class LanguageLanding {
   /** Set on the signed-in route, where the shell supplies header and account menu. */
   protected readonly inShell = this.route.data['inShell'] === true;
   protected readonly copy: LanguageLandingCopy = pageCopy(this.route.pathFromRoot);
+  protected readonly direction = languageDirection(this.copy.lang);
+  protected readonly toolsTitle = TOOLS_INDEXES[this.copy.lang as ToolsIndexLanguage]?.title;
+  protected readonly toolsPath = '/' + languageFolder(this.copy.lang);
   protected readonly returnHere = { next: `/${this.copy.path}` };
 }
 

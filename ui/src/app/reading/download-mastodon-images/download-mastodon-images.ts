@@ -7,6 +7,7 @@ import { MediaDownloadWorkbench } from './media-download-workbench';
 import { DOWNLOAD_IMAGES_COPY } from './download-mastodon-images.copy';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
+import { toolTemplateCopy } from '../../public-pages/focused-apps/tool-template-copy';
 import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
 
 /**
@@ -39,10 +40,32 @@ import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
 })
 export class DownloadMastodonImages {
   private readonly data = inject(ActivatedRoute).snapshot.data;
+  private readonly tool = toolTemplateCopy();
   /** Set on the signed-in route, where the shell supplies header and account menu. */
   protected readonly inShell = this.data['inShell'] === true;
-  protected readonly lang: keyof typeof DOWNLOAD_IMAGES_COPY =
+  private readonly legacyLang: keyof typeof DOWNLOAD_IMAGES_COPY =
     this.data['lang'] in DOWNLOAD_IMAGES_COPY ? this.data['lang'] : 'en';
-  protected readonly copy = DOWNLOAD_IMAGES_COPY[this.lang];
+  protected readonly lang = this.tool.localized ? this.tool.lang : this.legacyLang;
+  protected readonly direction = this.tool.direction;
+  protected readonly copy = this.tool.localized
+    ? localizedDownloadCopy(this.tool.next ?? DOWNLOAD_IMAGES_COPY.en.path, this.tool.text)
+    : DOWNLOAD_IMAGES_COPY[this.legacyLang];
   protected readonly returnHere = { next: this.copy.path };
+}
+
+function localizedDownloadCopy(path: string, text: (source: string) => string) {
+  const { openApp, eyebrow, heading, intro, loading, steps, signIn, questionsTitle, questions } =
+    DOWNLOAD_IMAGES_COPY.en;
+  return {
+    path,
+    openApp: text(openApp),
+    eyebrow: text(eyebrow),
+    heading: text(heading),
+    intro: text(intro),
+    loading: text(loading),
+    steps: steps.map(({ title, body }) => ({ title: text(title), body: text(body) })),
+    signIn: text(signIn),
+    questionsTitle: text(questionsTitle),
+    questions: questions.map(({ q, a }) => ({ q: text(q), a: text(a) })),
+  };
 }

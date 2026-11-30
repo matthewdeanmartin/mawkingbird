@@ -6,6 +6,7 @@ import { SearchLauncher, SearchNetwork } from './search-launcher';
 import { provideRouteLanguage } from '../../i18n/page-language';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
+import { toolTemplateCopy } from '../../public-pages/focused-apps/tool-template-copy';
 import { originalPath, toolPageAt } from '../../public-pages/focused-tools';
 import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
 
@@ -30,9 +31,11 @@ import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
   ],
   templateUrl: './network-search.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  providers: [provideRouteLanguage()],
   styleUrls: ['../../public-pages/focused-apps/focused-page.css', './network-search.css'],
 })
 export class NetworkSearch {
+  protected readonly tool = toolTemplateCopy();
   protected readonly route = inject(ActivatedRoute);
   /** Set on the signed-in route, where the shell supplies header and account menu. */
   protected readonly inShell = this.route.snapshot.data['inShell'] === true;

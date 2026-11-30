@@ -1,0 +1,34 @@
+<main class="focused-page" [attr.lang]="lang" [attr.dir]="direction">
+  <header>
+    <a mbContentLink routerLink="/">Mawkingbird</a>
+    <app-language-versions />
+    <app-open-app>{{ copy?.openApp }}</app-open-app>
+  </header>
+
+  @if (copy; as index) {
+    <div class="intro">
+      <h1>{{ index.title }}</h1>
+      <p>{{ index.description }}</p>
+    </div>
+  }
+
+  @for (group of groups; track group.id) {
+    <section class="tool-group" [attr.aria-labelledby]="'tools-' + group.id">
+      <h2 [id]="'tools-' + group.id">{{ group.title }}</h2>
+      <ul class="tool-list">
+        @for (tool of group.tools; track tool.path) {
+          <li>
+            <a [routerLink]="'/' + tool.path">
+              <strong>{{ tool.title }}</strong>
+              <span>{{ tool.description }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (lang) {
+    <app-communities-link [lang]="lang" />
+  }
+</main>

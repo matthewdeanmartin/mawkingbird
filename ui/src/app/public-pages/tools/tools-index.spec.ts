@@ -3,7 +3,7 @@ import { ActivatedRoute, provideRouter } from '@angular/router';
 import { describe, expect, it } from 'vitest';
 import { ENGLISH_TOOLS, FOCUSED_TOOL_GROUPS } from '../focused-tools';
 import { FOCUSED_TOOLS } from '../focused-tools-all';
-import { ToolsIndex } from './tools-index';
+import { LocalizedToolsIndex, ToolsIndex } from './tools-index';
 import * as indexes from './tools-index';
 
 describe('ToolsIndex', () => {
@@ -32,5 +32,29 @@ describe('ToolsIndex', () => {
     expect(root.querySelectorAll('.tool-list a')).toHaveLength(ENGLISH_TOOLS.length);
     for (const translation of FOCUSED_TOOLS.filter((tool) => tool.translationOf))
       expect(root.querySelector(`.tool-list a[href="/${translation.path}"]`)).toBeNull();
+  });
+
+  it('renders a shared Arabic index with right-to-left tool links', () => {
+    const tools = FOCUSED_TOOLS.filter((tool) => tool.lang === 'ar');
+    TestBed.configureTestingModule({
+      imports: [LocalizedToolsIndex],
+      providers: [
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { data: { lang: 'ar', tools }, pathFromRoot: [] } },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(LocalizedToolsIndex);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector('main')?.getAttribute('dir')).toBe('rtl');
+    expect(root.querySelectorAll('.tool-list a')).toHaveLength(tools.length);
+    for (const tool of tools) {
+      expect(root.querySelector(`.tool-list a[href="/${tool.path}"] strong`)?.textContent).toBe(
+        tool.title,
+      );
+    }
   });
 });

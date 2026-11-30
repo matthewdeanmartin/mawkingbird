@@ -6,6 +6,7 @@ import { BoostsWorkbench } from './boosts-workbench';
 import { provideRouteLanguage } from '../../i18n/page-language';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
+import { toolTemplateCopy } from '../../public-pages/focused-apps/tool-template-copy';
 import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
 
 /**
@@ -29,12 +30,14 @@ import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
   ],
   templateUrl: './turn-off-boosts-mastodon.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  providers: [provideRouteLanguage()],
   styleUrl: '../../public-pages/focused-apps/focused-page.css',
 })
 export class TurnOffBoostsMastodon {
+  protected readonly tool = toolTemplateCopy();
   /** Set on the signed-in route, where the shell supplies header and account menu. */
   protected readonly inShell = inject(ActivatedRoute).snapshot.data['inShell'] === true;
-  protected readonly returnHere = { next: '/turn-off-boosts-mastodon' };
+  protected readonly returnHere = { next: this.tool.next ?? '/turn-off-boosts-mastodon' };
 }
 
 /**

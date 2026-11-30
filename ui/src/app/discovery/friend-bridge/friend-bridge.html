@@ -1,20 +1,25 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">{{ copy.from }} to {{ copy.to }}</p>
-    <h1>Find your {{ copy.from }} follows on {{ copy.to }}</h1>
+    <p class="eyebrow">{{ bridgeText('{from} to {to}') }}</p>
+    <h1>{{ bridgeText('Find your {from} follows on {to}') }}</h1>
     <p>
-      Many of the people you follow on {{ copy.from }} are on {{ copy.to }} too. This finds them and
-      lets you follow them there.
+      {{
+        bridgeText(
+          'Many of the people you follow on {from} are on {to} too. This finds them and lets you follow them there.'
+        )
+      }}
       @if (!inShell) {
-        Sign in with either account, connect the other, and see who is already there.
+        {{
+          tool.text('Sign in with either account, connect the other, and see who is already there.')
+        }}
       }
     </p>
   </div>
@@ -28,67 +33,89 @@
     @defer (on immediate) {
       <app-friend-bridge-workbench [source]="copy.source" [root]="copy.root" />
     } @placeholder {
-      <p class="muted">Loading the finder…</p>
+      <p class="muted">{{ tool.text('Loading the finder…') }}</p>
     }
   } @else {
     <ol class="steps">
       <li>
-        <h2>Sign in to both</h2>
+        <h2>{{ tool.text('Sign in to both') }}</h2>
         <p>
-          Sign in with your Mastodon or your Bluesky account, then connect the other one on the next
-          screen.
+          {{
+            tool.text(
+              'Sign in with your Mastodon or your Bluesky account, then connect the other one on the next screen.'
+            )
+          }}
         </p>
       </li>
       <li>
-        <h2>Read who you follow</h2>
+        <h2>{{ tool.text('Read who you follow') }}</h2>
         <p>
-          Everyone you follow on {{ copy.from }} who wrote their {{ copy.to }} handle in their bio
-          is matched straight away, at no cost.
+          {{
+            bridgeText(
+              'Everyone you follow on {from} who wrote their {to} handle in their bio is matched straight away, at no cost.'
+            )
+          }}
         </p>
       </li>
       <li>
-        <h2>Search for the rest, then follow</h2>
+        <h2>{{ tool.text('Search for the rest, then follow') }}</h2>
         <p>
-          Look up the others by name, as many as you choose, then follow the ones you recognise with
-          one button.
+          {{
+            tool.text(
+              'Look up the others by name, as many as you choose, then follow the ones you recognise with one button.'
+            )
+          }}
         </p>
       </li>
     </ol>
     <div class="sign-in-choices">
-      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">Sign in with Mastodon</a>
-      <a mbButton variant="outline" routerLink="/login/bluesky" [queryParams]="returnHere"
-        >Sign in with Bluesky</a
-      >
+      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">{{
+        tool.text('Sign in with Mastodon')
+      }}</a>
+      <a mbButton variant="outline" routerLink="/login/bluesky" [queryParams]="returnHere">{{
+        tool.text('Sign in with Bluesky')
+      }}</a>
     </div>
   }
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Will it follow people without asking?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Will it follow people without asking?') }}</h3>
     <p>
-      No. People who named their other handle themselves are ticked for you; guesses from a name
-      search are not. Nothing is followed until you press Follow.
+      {{
+        tool.text(
+          'No. People who named their other handle themselves are ticked for you; guesses from a name search are not. Nothing is followed until you press Follow.'
+        )
+      }}
     </p>
-    <h3>Why are some people missing?</h3>
+    <h3>{{ tool.text('Why are some people missing?') }}</h3>
     <p>
-      Only people who mention their {{ copy.to }} handle, or whose name finds them in a search, can
-      be matched. Someone with a common name and no handle in their bio may not turn up.
+      {{
+        bridgeText(
+          'Only people who mention their {to} handle, or whose name finds them in a search, can be matched. Someone with a common name and no handle in their bio may not turn up.'
+        )
+      }}
     </p>
-    <h3>Can I go the other way?</h3>
+    <h3>{{ tool.text('Can I go the other way?') }}</h3>
     <p>
-      Yes:
+      {{ tool.text('Yes:') }}
       @if (copy.source === 'bluesky') {
-        <a mbContentLink routerLink="/mastodon-to-bluesky">find your Mastodon follows on Bluesky</a
-        >.
+        <a mbContentLink [routerLink]="tool.link('/mastodon-to-bluesky')">{{
+          tool.text('find your Mastodon follows on Bluesky')
+        }}</a>.
       } @else {
-        <a mbContentLink routerLink="/bluesky-to-mastodon">find your Bluesky follows on Mastodon</a
-        >.
+        <a mbContentLink [routerLink]="tool.link('/bluesky-to-mastodon')">{{
+          tool.text('find your Bluesky follows on Mastodon')
+        }}</a>.
       }
     </p>
-    <h3>Where are my sign-ins kept?</h3>
+    <h3>{{ tool.text('Where are my sign-ins kept?') }}</h3>
     <p>
-      In this browser. Mawkingbird talks to your Mastodon server and to Bluesky directly; there is
-      no Mawkingbird server in between holding your accounts.
+      {{
+        tool.text(
+          'In this browser. Mawkingbird talks to your Mastodon server and to Bluesky directly; there is no Mawkingbird server in between holding your accounts.'
+        )
+      }}
     </p>
   </section>
 </main>

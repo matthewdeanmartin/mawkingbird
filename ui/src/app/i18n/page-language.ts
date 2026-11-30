@@ -38,7 +38,7 @@ export function provideRouteLanguage(): Provider {
   return {
     provide: TRANSLOCO_LANG,
     useFactory: () => {
-      const lang = inject(ActivatedRoute).snapshot.data['lang'] as string | undefined;
+      const lang = inject(ActivatedRoute).snapshot?.data?.['lang'] as string | undefined;
       return lang && lang !== 'en' ? `${lang}|static` : null;
     },
   };

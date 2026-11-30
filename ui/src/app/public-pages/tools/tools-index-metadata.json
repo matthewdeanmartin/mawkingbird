@@ -83,5 +83,551 @@
     "title": "Mastodon と Bluesky の無料ツール",
     "description": "Mastodon と Bluesky の無料ツール集：Twitter のフォローの引き継ぎ、投稿の予約、画像の一括ダウンロード、似ているハッシュタグ探しなど。すべてブラウザーで動きます。",
     "lead": "ちょっとした作業に便利なツール"
+  },
+  "et": {
+    "title": "Tasuta tööriistad Mastodoni ja Bluesky jaoks",
+    "description": "Leia tuttavaid, ajasta postitusi, otsi Twitteri arhiivist ja halda oma kontot otse brauseris.",
+    "lead": "Leia tuttavaid, ajasta postitusi või otsi neid otse brauseris.",
+    "openApp": "Ava rakendus",
+    "groups": {
+      "start": "Alustamine",
+      "languages": "Keeled",
+      "search": "Otsing",
+      "people": "Inimesed",
+      "post": "Postitamine",
+      "account": "Konto"
+    }
+  },
+  "fi": {
+    "title": "Ilmaiset työkalut Mastodonille ja Blueskylle",
+    "description": "Etsi tuttuja, ajasta julkaisuja, tee hakuja Twitter-arkistostasi ja hallitse tiliäsi selaimessa.",
+    "lead": "Etsi tuttuja, ajasta julkaisuja tai hae julkaisuja suoraan selaimessa.",
+    "openApp": "Avaa sovellus",
+    "groups": {
+      "start": "Alkuun",
+      "languages": "Kielet",
+      "search": "Haku",
+      "people": "Ihmiset",
+      "post": "Julkaiseminen",
+      "account": "Tili"
+    }
+  },
+  "lt": {
+    "title": "Nemokami „Mastodon“ ir „Bluesky“ įrankiai",
+    "description": "Naršyklėje rask pažįstamus, suplanuok įrašus, naršyk „Twitter“ archyvą ir tvarkyk paskyrą.",
+    "lead": "Rask pažįstamus, suplanuok įrašus arba ieškok jų tiesiai naršyklėje.",
+    "openApp": "Atverti programėlę",
+    "groups": {
+      "start": "Pradžia",
+      "languages": "Kalbos",
+      "search": "Paieška",
+      "people": "Žmonės",
+      "post": "Skelbimas",
+      "account": "Paskyra"
+    }
+  },
+  "lv": {
+    "title": "Bezmaksas rīki Mastodon un Bluesky",
+    "description": "Atrodi paziņas, ieplāno ierakstus, pārmeklē savu Twitter arhīvu un sakārto kontu pārlūkā.",
+    "lead": "Atrodi paziņas, ieplāno publikācijas vai meklē ierakstus savā pārlūkā.",
+    "openApp": "Atvērt lietotni",
+    "groups": {
+      "start": "Darba sākšana",
+      "languages": "Valodas",
+      "search": "Meklēšana",
+      "people": "Cilvēki",
+      "post": "Publicēšana",
+      "account": "Konts"
+    }
+  },
+  "nb": {
+    "title": "Gratis verktøy for Mastodon og Bluesky",
+    "description": "Finn kjente, planlegg innlegg, søk i Twitter-arkivet og rydd opp på kontoen din rett i nettleseren.",
+    "lead": "Finn kjente, planlegg innlegg eller søk etter innlegg rett i nettleseren.",
+    "openApp": "Åpne appen",
+    "groups": {
+      "start": "Kom i gang",
+      "languages": "Språk",
+      "search": "Søk",
+      "people": "Folk",
+      "post": "Publisering",
+      "account": "Konto"
+    }
+  },
+  "bn": {
+    "title": "Mastodon ও Bluesky-এর টুল",
+    "description": "Mastodon ও Bluesky-এর জন্য ব্রাউজার ক্লায়েন্ট। পোস্ট খুঁজুন, পরিচিতদের খুঁজে নিন এবং আপনার অ্যাকাউন্ট সামলান।",
+    "lead": "পোস্ট, মানুষ ও হ্যাশট্যাগ খুঁজুন, পোস্টের সময় ঠিক করুন এবং ভাষার সেটিংস বদলান।",
+    "openApp": "অ্যাপ খুলুন",
+    "groups": {
+      "start": "Mastodon-এ শুরু করুন",
+      "languages": "আপনার ভাষা",
+      "search": "খোঁজ",
+      "people": "মানুষ খুঁজুন",
+      "post": "পোস্ট",
+      "account": "অ্যাকাউন্ট সামলান"
+    }
+  },
+  "eo": {
+    "title": "Iloj por Mastodon kaj Bluesky",
+    "description": "Retumila kliento por Mastodon kaj Bluesky. Serĉu afiŝojn, trovu konatojn kaj administru vian konton.",
+    "lead": "Serĉu afiŝojn, homojn kaj kradvortojn, planu afiŝojn kaj agordu viajn lingvojn.",
+    "openApp": "Malfermi la aplikaĵon",
+    "groups": {
+      "start": "Komenci ĉe Mastodon",
+      "languages": "Viaj lingvoj",
+      "search": "Serĉi",
+      "people": "Trovi homojn",
+      "post": "Afiŝi",
+      "account": "Administri vian konton"
+    }
+  },
+  "fa": {
+    "title": "ابزارهای Mastodon و Bluesky",
+    "description": "برنامه‌ای در مرورگر برای Mastodon و Bluesky. نوشته‌ها و آشنایان را پیدا کنید و حساب خود را مدیریت کنید.",
+    "lead": "نوشته‌ها، افراد و هشتگ‌ها را پیدا کنید، زمان انتشار نوشته‌ها را تعیین کنید و زبان‌ها را تنظیم کنید.",
+    "openApp": "باز کردن برنامه",
+    "groups": {
+      "start": "شروع در Mastodon",
+      "languages": "زبان‌های شما",
+      "search": "جست‌وجو",
+      "people": "یافتن افراد",
+      "post": "انتشار",
+      "account": "مدیریت حساب"
+    }
+  },
+  "he": {
+    "title": "כלים ל־Mastodon ול־Bluesky",
+    "description": "אפליקציה בדפדפן ל־Mastodon ול־Bluesky. חפשו פוסטים, מצאו אנשים שאתם מכירים ונהלו את החשבון.",
+    "lead": "חפשו פוסטים, אנשים והאשטאגים, תזמנו פוסטים ושנו את הגדרות השפה.",
+    "openApp": "פתיחת האפליקציה",
+    "groups": {
+      "start": "מתחילים ב־Mastodon",
+      "languages": "השפות שלכם",
+      "search": "חיפוש",
+      "people": "מציאת אנשים",
+      "post": "פרסום",
+      "account": "ניהול החשבון"
+    }
+  },
+  "ur": {
+    "title": "Mastodon اور Bluesky کے ٹولز",
+    "description": "Mastodon اور Bluesky کے لیے براؤزر ایپ۔ پوسٹس اور جان پہچان کے لوگ تلاش کریں اور اپنا اکاؤنٹ سنبھالیں۔",
+    "lead": "پوسٹس، لوگ اور ہیش ٹیگ تلاش کریں، پوسٹس کا وقت مقرر کریں اور زبان کی ترتیبات بدلیں۔",
+    "openApp": "ایپ کھولیں",
+    "groups": {
+      "start": "Mastodon پر شروع کریں",
+      "languages": "آپ کی زبانیں",
+      "search": "تلاش",
+      "people": "لوگ تلاش کریں",
+      "post": "پوسٹ کریں",
+      "account": "اکاؤنٹ سنبھالیں"
+    }
+  },
+  "bg": {
+    "title": "Инструменти за Mastodon и Bluesky",
+    "description": "Търси публикации, намирай хора и управлявай профила си с инструментите на Mawkingbird.",
+    "lead": "Избери инструмент за Mastodon или Bluesky.",
+    "openApp": "Отвори приложението",
+    "groups": {
+      "start": "Първи стъпки",
+      "languages": "Езици",
+      "search": "Търсене",
+      "people": "Хора",
+      "post": "Публикуване",
+      "account": "Профил"
+    }
+  },
+  "ca": {
+    "title": "Eines per a Mastodon i Bluesky",
+    "description": "Cerca publicacions, troba persones i gestiona el compte amb les eines de Mawkingbird.",
+    "lead": "Tria una eina per a Mastodon o Bluesky.",
+    "openApp": "Obre l’aplicació",
+    "groups": {
+      "start": "Primers passos",
+      "languages": "Idiomes",
+      "search": "Cerca",
+      "people": "Persones",
+      "post": "Publicació",
+      "account": "Compte"
+    }
+  },
+  "is": {
+    "title": "Verkfæri fyrir Mastodon og Bluesky",
+    "description": "Leitaðu að færslum og fólki og stjórnaðu reikningnum þínum með verkfærum Mawkingbird.",
+    "lead": "Veldu verkfæri fyrir Mastodon eða Bluesky.",
+    "openApp": "Opna forritið",
+    "groups": {
+      "start": "Fyrstu skref",
+      "languages": "Tungumál",
+      "search": "Leit",
+      "people": "Fólk",
+      "post": "Birting",
+      "account": "Reikningur"
+    }
+  },
+  "sk": {
+    "title": "Nástroje pre Mastodon a Bluesky",
+    "description": "Vyhľadávajte príspevky, nachádzajte ľudí a spravujte účet s nástrojmi Mawkingbird.",
+    "lead": "Vyberte si nástroj pre Mastodon alebo Bluesky.",
+    "openApp": "Otvoriť aplikáciu",
+    "groups": {
+      "start": "Prvé kroky",
+      "languages": "Jazyky",
+      "search": "Vyhľadávanie",
+      "people": "Ľudia",
+      "post": "Publikovanie",
+      "account": "Účet"
+    }
+  },
+  "sl": {
+    "title": "Orodja za Mastodon in Bluesky",
+    "description": "Poiščite objave in ljudi ter upravljajte račun z orodji Mawkingbird.",
+    "lead": "Izberite orodje za Mastodon ali Bluesky.",
+    "openApp": "Odpri aplikacijo",
+    "groups": {
+      "start": "Prvi koraki",
+      "languages": "Jeziki",
+      "search": "Iskanje",
+      "people": "Ljudje",
+      "post": "Objavljanje",
+      "account": "Račun"
+    }
+  },
+  "ar": {
+    "title": "أدوات مجانية لماستودون وبلوسكاي",
+    "description": "ابحث في ماستودون وبلوسكاي، وجدوِل منشورات ماستودون، وتصفّح أرشيف تويتر من متصفحك.",
+    "lead": "أدوات لماستودون وبلوسكاي",
+    "openApp": "افتح التطبيق",
+    "groups": {
+      "start": "ابدأ باستخدام ماستودون",
+      "languages": "لغاتك",
+      "search": "البحث",
+      "people": "العثور على معارفك",
+      "post": "النشر",
+      "account": "إدارة حسابك"
+    }
+  },
+  "ms": {
+    "title": "Alat percuma untuk Mastodon dan Bluesky",
+    "description": "Cari siaran di Mastodon dan Bluesky, jadualkan siaran Mastodon dan semak arkib Twitter anda dalam pelayar.",
+    "lead": "Alat untuk Mastodon dan Bluesky",
+    "openApp": "Buka aplikasi",
+    "groups": {
+      "start": "Mula menggunakan Mastodon",
+      "languages": "Bahasa anda",
+      "search": "Carian",
+      "people": "Cari kenalan",
+      "post": "Siaran",
+      "account": "Urus akaun"
+    }
+  },
+  "zh-Hans": {
+    "title": "Mastodon 和 Bluesky 免费工具",
+    "description": "在浏览器里搜索 Mastodon 和 Bluesky、为 Mastodon 帖子定时发布，或查阅你的 Twitter 存档。",
+    "lead": "Mastodon 和 Bluesky 工具",
+    "openApp": "打开应用",
+    "groups": {
+      "start": "开始使用 Mastodon",
+      "languages": "语言设置",
+      "search": "搜索",
+      "people": "查找好友",
+      "post": "发帖",
+      "account": "管理账号"
+    }
+  },
+  "af": {
+    "title": "Nutsgoed vir Mastodon en Bluesky",
+    "description": "’n Blaaierkliënt vir Mastodon en Bluesky. Soek plasings, kry mense wat jy ken en bestuur jou rekening.",
+    "lead": "Soek plasings, mense en hutsmerke, skeduleer plasings en stel jou tale in.",
+    "openApp": "Maak die toepassing oop",
+    "groups": {
+      "start": "Begin op Mastodon",
+      "languages": "Jou tale",
+      "search": "Soek",
+      "people": "Kry mense",
+      "post": "Plaas",
+      "account": "Bestuur jou rekening"
+    }
+  },
+  "kk": {
+    "title": "Mastodon және Bluesky құралдары",
+    "description": "Mastodon және Bluesky желілеріне арналған браузер қолданбасы. Жазбалар мен таныстарыңызды іздеңіз және аккаунтыңызды басқарыңыз.",
+    "lead": "Жазбаларды, адамдарды және хэштегтерді табыңыз, жазбаларды жоспарлаңыз және тіл баптауларын өзгертіңіз.",
+    "openApp": "Қолданбаны ашу",
+    "groups": {
+      "start": "Mastodon-да бастау",
+      "languages": "Тілдеріңіз",
+      "search": "Іздеу",
+      "people": "Адамдарды табу",
+      "post": "Жариялау",
+      "account": "Аккаунтты басқару"
+    }
+  },
+  "sw": {
+    "title": "Zana za Mastodon na Bluesky",
+    "description": "Programu ya kivinjari ya Mastodon na Bluesky. Tafuta machapisho na watu unaowajua, kisha dhibiti akaunti yako.",
+    "lead": "Tafuta machapisho, watu na lebo za reli, ratibu machapisho na badili mipangilio ya lugha.",
+    "openApp": "Fungua programu",
+    "groups": {
+      "start": "Anza kutumia Mastodon",
+      "languages": "Lugha zako",
+      "search": "Tafuta",
+      "people": "Tafuta watu",
+      "post": "Chapisha",
+      "account": "Dhibiti akaunti yako"
+    }
+  },
+  "uz": {
+    "title": "Mastodon va Bluesky vositalari",
+    "description": "Mastodon va Bluesky uchun brauzer ilovasi. Postlarni va tanishlaringizni toping, hisobingizni boshqaring.",
+    "lead": "Postlar, odamlar va heshteglarni toping, postlarni rejalashtiring va til sozlamalarini oʻzgartiring.",
+    "openApp": "Ilovani ochish",
+    "groups": {
+      "start": "Mastodon’da boshlash",
+      "languages": "Tillaringiz",
+      "search": "Qidirish",
+      "people": "Odamlarni topish",
+      "post": "Post eʼlon qilish",
+      "account": "Hisobni boshqarish"
+    }
+  },
+  "yo": {
+    "title": "Àwọn irinṣẹ́ fún Mastodon àti Bluesky",
+    "description": "Ohun èlò aṣàwákiri fún Mastodon àti Bluesky. Wá àtẹ̀jáde, rí àwọn tí o mọ̀, kí o sì ṣètò àkọọ́lẹ̀ rẹ.",
+    "lead": "Wá àtẹ̀jáde, ènìyàn àti àmì kókó, yan ìgbà tí àtẹ̀jáde yóò jáde, kí o sì ṣètò èdè rẹ.",
+    "openApp": "Ṣí ohun èlò náà",
+    "groups": {
+      "start": "Bẹ̀rẹ̀ lórí Mastodon",
+      "languages": "Àwọn èdè rẹ",
+      "search": "Wá",
+      "people": "Wá ènìyàn",
+      "post": "Tẹ̀ jáde",
+      "account": "Ṣètò àkọọ́lẹ̀ rẹ"
+    }
+  },
+  "az": {
+    "title": "Mastodon və Bluesky üçün alətlər",
+    "description": "Mawkingbird alətləri ilə paylaşımları axtarın, insanları tapın və hesabınızı idarə edin.",
+    "lead": "Mastodon və ya Bluesky üçün alət seçin.",
+    "openApp": "Tətbiqi açmaq",
+    "groups": {
+      "start": "İlk addımlar",
+      "languages": "Dillər",
+      "search": "Axtarış",
+      "people": "İnsanlar",
+      "post": "Paylaşım",
+      "account": "Hesab"
+    }
+  },
+  "ha": {
+    "title": "Kayan aikin Mastodon da Bluesky",
+    "description": "Ku binciki wallafe-wallafe, ku nemo mutane, ku kuma sarrafa asusunku da kayan aikin Mawkingbird.",
+    "lead": "Ku zaɓi kayan aikin Mastodon ko Bluesky.",
+    "openApp": "Buɗe manhaja",
+    "groups": {
+      "start": "Farawa",
+      "languages": "Harsuna",
+      "search": "Bincike",
+      "people": "Mutane",
+      "post": "Wallafawa",
+      "account": "Asusu"
+    }
+  },
+  "km": {
+    "title": "ឧបករណ៍សម្រាប់ Mastodon និង Bluesky",
+    "description": "ស្វែងរកការបង្ហោះ និងមនុស្ស ហើយគ្រប់គ្រងគណនីរបស់អ្នកជាមួយឧបករណ៍របស់ Mawkingbird។",
+    "lead": "ជ្រើសឧបករណ៍សម្រាប់ Mastodon ឬ Bluesky។",
+    "openApp": "បើកកម្មវិធី",
+    "groups": {
+      "start": "ចាប់ផ្ដើម",
+      "languages": "ភាសា",
+      "search": "ស្វែងរក",
+      "people": "មនុស្ស",
+      "post": "បង្ហោះ",
+      "account": "គណនី"
+    }
+  },
+  "ky": {
+    "title": "Mastodon жана Bluesky үчүн куралдар",
+    "description": "Mawkingbird куралдары менен жазмаларды издеңиз, адамдарды табыңыз жана аккаунтуңузду башкарыңыз.",
+    "lead": "Mastodon же Bluesky үчүн курал тандаңыз.",
+    "openApp": "Колдонмону ачуу",
+    "groups": {
+      "start": "Алгачкы кадамдар",
+      "languages": "Тилдер",
+      "search": "Издөө",
+      "people": "Адамдар",
+      "post": "Жарыялоо",
+      "account": "Аккаунт"
+    }
+  },
+  "mn": {
+    "title": "Mastodon болон Bluesky-ийн хэрэгслүүд",
+    "description": "Mawkingbird-ийн хэрэгслээр нийтлэл, хүн хайж, бүртгэлээ удирдана уу.",
+    "lead": "Mastodon эсвэл Bluesky-ийн хэрэгсэл сонгоно уу.",
+    "openApp": "Аппыг нээх",
+    "groups": {
+      "start": "Эхлэх",
+      "languages": "Хэл",
+      "search": "Хайлт",
+      "people": "Хүмүүс",
+      "post": "Нийтлэх",
+      "account": "Бүртгэл"
+    }
+  },
+  "am": {
+    "title": "ነፃ የMastodon እና Bluesky መሣሪያዎች",
+    "description": "በአሳሽዎ ጓደኞችን ያግኙ፣ ልጥፎችን ለበኋላ ያቅዱ እና የTwitter ማኅደርዎን ይፈልጉ።",
+    "lead": "በአሳሽዎ ሰዎችን ያግኙ፣ ልጥፎችን ይፈልጉ እና መለያዎን ያስተዳድሩ።",
+    "openApp": "መተግበሪያውን ይክፈቱ",
+    "groups": {
+      "start": "መጀመሪያ",
+      "languages": "ቋንቋዎች",
+      "search": "ፍለጋ",
+      "people": "ሰዎች",
+      "post": "ልጥፎች",
+      "account": "መለያ"
+    }
+  },
+  "ka": {
+    "title": "უფასო ხელსაწყოები Mastodon-ისა და Bluesky-სთვის",
+    "description": "იპოვეთ მეგობრები, დაგეგმეთ პოსტები და მოძებნეთ ჩანაწერები Twitter-ის არქივში პირდაპირ ბრაუზერიდან.",
+    "lead": "იპოვეთ ადამიანები და პოსტები და მართეთ თქვენი ანგარიში ბრაუზერში.",
+    "openApp": "აპის გახსნა",
+    "groups": {
+      "start": "დაწყება",
+      "languages": "ენები",
+      "search": "ძიება",
+      "people": "ადამიანები",
+      "post": "გამოქვეყნება",
+      "account": "ანგარიში"
+    }
+  },
+  "ro": {
+    "title": "Instrumente gratuite pentru Mastodon și Bluesky",
+    "description": "Găsește prieteni, programează postări și caută în arhiva ta Twitter direct din browser.",
+    "lead": "Caută oameni și postări sau gestionează-ți contul direct din browser.",
+    "openApp": "Deschide aplicația",
+    "groups": {
+      "start": "Primii pași",
+      "languages": "Limbi",
+      "search": "Căutare",
+      "people": "Persoane",
+      "post": "Publicare",
+      "account": "Cont"
+    }
+  },
+  "tg": {
+    "title": "Абзорҳои ройгон барои Mastodon ва Bluesky",
+    "description": "Дар браузер дӯстонро ёбед, нашри навиштаҳоро ба нақша гиред ва бойгонии Twitter-ро ҷустуҷӯ кунед.",
+    "lead": "Дӯстонро ёбед, навиштаҳоро ҷустуҷӯ кунед ва ҳисоби худро идора кунед.",
+    "openApp": "Кушодани барнома",
+    "groups": {
+      "start": "Оғоз",
+      "languages": "Забонҳо",
+      "search": "Ҷустуҷӯ",
+      "people": "Одамон",
+      "post": "Нашр",
+      "account": "Ҳисоб"
+    }
+  },
+  "tk": {
+    "title": "Mastodon we Bluesky üçin mugt gurallar",
+    "description": "Brauzeriňizde dostlaryňyzy tapyň, ýazgylary meýilleşdiriň we Twitter arhiwiňizden gözläň.",
+    "lead": "Adamlary tapyň, ýazgylary gözläň we hasabyňyzy brauzerde dolandyryň.",
+    "openApp": "Programmanyň açylmagy",
+    "groups": {
+      "start": "Başlamak",
+      "languages": "Diller",
+      "search": "Gözleg",
+      "people": "Adamlar",
+      "post": "Çap etmek",
+      "account": "Hasap"
+    }
+  },
+  "cs": {
+    "title": "Nástroje pro Mastodon a Bluesky",
+    "description": "Klient pro Mastodon a Bluesky v prohlížeči. Najdi příspěvky a známé a spravuj svůj účet.",
+    "lead": "Hledej příspěvky, lidi a hashtagy, plánuj příspěvky a nastav si jazyky.",
+    "openApp": "Otevřít aplikaci",
+    "groups": {
+      "start": "Začni s Mastodonem",
+      "languages": "Tvoje jazyky",
+      "search": "Hledání",
+      "people": "Najdi lidi",
+      "post": "Publikování",
+      "account": "Správa účtu"
+    }
+  },
+  "da": {
+    "title": "Værktøjer til Mastodon og Bluesky",
+    "description": "En browserklient til Mastodon og Bluesky. Find opslag og folk, du kender, og administrer din konto.",
+    "lead": "Find opslag, personer og hashtags, planlæg opslag og vælg dine sprog.",
+    "openApp": "Åbn appen",
+    "groups": {
+      "start": "Kom i gang på Mastodon",
+      "languages": "Dine sprog",
+      "search": "Søgning",
+      "people": "Find personer",
+      "post": "Udgiv opslag",
+      "account": "Administrer din konto"
+    }
+  },
+  "el": {
+    "title": "Εργαλεία για Mastodon και Bluesky",
+    "description": "Εφαρμογή περιηγητή για Mastodon και Bluesky. Βρες αναρτήσεις και γνωστούς και διαχειρίσου τον λογαριασμό σου.",
+    "lead": "Βρες αναρτήσεις, άτομα και hashtag, προγραμμάτισε αναρτήσεις και όρισε τις γλώσσες σου.",
+    "openApp": "Άνοιγμα εφαρμογής",
+    "groups": {
+      "start": "Ξεκίνα στο Mastodon",
+      "languages": "Οι γλώσσες σου",
+      "search": "Αναζήτηση",
+      "people": "Βρες άτομα",
+      "post": "Δημοσίευση",
+      "account": "Διαχείριση λογαριασμού"
+    }
+  },
+  "hu": {
+    "title": "Eszközök a Mastodonhoz és a Blueskyhoz",
+    "description": "Böngészős kliens a Mastodonhoz és a Blueskyhoz. Keress bejegyzéseket és ismerősöket, és kezeld a fiókodat.",
+    "lead": "Keress bejegyzéseket, embereket és hashtageket, időzíts bejegyzéseket, és állítsd be a nyelveidet.",
+    "openApp": "Alkalmazás megnyitása",
+    "groups": {
+      "start": "Kezdő lépések a Mastodonon",
+      "languages": "Nyelveid",
+      "search": "Keresés",
+      "people": "Emberek keresése",
+      "post": "Közzététel",
+      "account": "Fiókkezelés"
+    }
+  },
+  "th": {
+    "title": "เครื่องมือสำหรับ Mastodon และ Bluesky",
+    "description": "แอปสำหรับ Mastodon และ Bluesky ที่ใช้ผ่านเบราว์เซอร์ได้ ค้นหาโพสต์และคนที่รู้จัก แล้วจัดการบัญชีของคุณ",
+    "lead": "ค้นหาโพสต์ ผู้คน และแฮชแท็ก ตั้งเวลาโพสต์ และกำหนดภาษาที่ต้องการใช้",
+    "openApp": "เปิดแอป",
+    "groups": {
+      "start": "เริ่มใช้ Mastodon",
+      "languages": "ภาษาของคุณ",
+      "search": "ค้นหา",
+      "people": "ค้นหาผู้คน",
+      "post": "โพสต์",
+      "account": "จัดการบัญชี"
+    }
+  },
+  "fil": {
+    "title": "Mga tool para sa Mastodon at Bluesky",
+    "description": "Maghanap ng mga post at tao at pamahalaan ang account mo gamit ang mga tool ng Mawkingbird.",
+    "lead": "Pumili ng tool para sa Mastodon o Bluesky.",
+    "openApp": "Buksan ang app",
+    "groups": {
+      "start": "Pagsisimula",
+      "languages": "Mga wika",
+      "search": "Paghahanap",
+      "people": "Mga tao",
+      "post": "Pagpo-post",
+      "account": "Account"
+    }
   }
 }

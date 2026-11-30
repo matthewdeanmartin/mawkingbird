@@ -52,7 +52,13 @@ import {
   toolComponentName,
   toolLanguage,
 } from './public-pages/focused-tools';
-import { toolDescription, toolLanding, toolTitle, toolsResolver } from './public-pages/tool-copy';
+import {
+  toolDescription,
+  toolLanding,
+  toolTitle,
+  toolsResolver,
+  withCopy,
+} from './public-pages/tool-copy';
 import { audienceRoutes } from './public-pages/features/audience-routes';
 import { podcastRoutes } from './public-pages/podcasts/podcast-routes';
 import { youtuberRoutes } from './public-pages/youtubers/youtuber-routes';
@@ -70,9 +76,11 @@ import {
   FUNDING_DESCRIPTION,
   TOOLS_DESCRIPTION,
   TOOLS_INDEX_ALTERNATES,
-  TOOLS_INDEXES,
+  TOOLS_INDEX_LANGUAGES,
   ToolsIndexLanguage,
   TOOL_TITLE_LEADS,
+  hasSharedToolsIndex,
+  loadToolsIndexMetadata,
 } from './public-pages/seo';
 
 /**
@@ -144,8 +152,7 @@ function focusedAppRoutes(app: {
       data: {
         seoIndexable: true,
         seoTitleLead: app.seoTitleLead,
-        seoKeywordTitle:
-          app.seoKeywordTitle ?? TOOLS_INDEXES[app.lang as ToolsIndexLanguage]?.title,
+        seoKeywordTitle: app.seoKeywordTitle,
         seoImage: 'tools',
         ...(typeof app.seoDescription === 'string' ? { seoDescription: app.seoDescription } : {}),
         lang: app.lang,
@@ -154,6 +161,12 @@ function focusedAppRoutes(app: {
       resolve: {
         ...landing,
         ...(typeof app.seoDescription === 'string' ? {} : { seoDescription: app.seoDescription }),
+        ...(!app.seoKeywordTitle && TOOLS_INDEX_LANGUAGES.includes(app.lang as ToolsIndexLanguage)
+          ? {
+              seoKeywordTitle: () =>
+                loadToolsIndexMetadata(app.lang as ToolsIndexLanguage).then((meta) => meta.title),
+            }
+          : {}),
       },
       loadComponent: app.page,
     },
@@ -272,7 +285,13 @@ export function toolPageLoader(tool: ToolPage): NonNullable<Route['loadComponent
   const page = original && TOOL_PAGE_MODULES[original.path];
   if (!page) throw new Error(`No page module for ${tool.path}`);
   const name = toolComponentName(page, toolLanguage(tool));
-  return () => page.load().then((module) => (module as Record<string, Type<unknown>>)[name]);
+  return () =>
+    page.load().then(async (module) => {
+      const components = module as Record<string, Type<unknown>>;
+      if (components[name]) return components[name];
+      if ((await withCopy(tool)).templateCopy) return components[page.component];
+      throw new Error(`No ${toolLanguage(tool)} component for ${tool.path}`);
+    });
 }
 
 /** Sends /favourites to the Likes view of the bookmarks hub. */
@@ -330,26 +349,30 @@ export const routes: Routes = [
     loadComponent: () => import('./public-pages/tools/tools-index').then((m) => m.ToolsIndex),
   },
   // Each language's index, which is also its folder's own page (/de/, /fr/, …).
-  ...(Object.keys(TOOLS_INDEXES) as ToolsIndexLanguage[]).map((lang): Route => ({
+  ...TOOLS_INDEX_LANGUAGES.map((lang): Route => ({
     path: languageFolder(lang),
     pathMatch: 'full',
-    title: TOOLS_INDEXES[lang].title,
+    title: () => loadToolsIndexMetadata(lang).then((meta) => meta.title),
     data: {
       seoIndexable: true,
-      seoTitleLead: TOOLS_INDEXES[lang].lead,
-      seoKeywordTitle: TOOLS_INDEXES[lang].title,
       seoImage: 'tools',
-      seoDescription: TOOLS_INDEXES[lang].description,
       lang,
       seoAlternates: TOOLS_INDEX_ALTERNATES,
     },
-    resolve: { tools: toolsResolver(lang) },
+    resolve: {
+      tools: toolsResolver(lang),
+      seoTitleLead: () => loadToolsIndexMetadata(lang).then((meta) => meta.lead),
+      seoKeywordTitle: () => loadToolsIndexMetadata(lang).then((meta) => meta.title),
+      seoDescription: () => loadToolsIndexMetadata(lang).then((meta) => meta.description),
+    },
     loadComponent: () =>
       import('./public-pages/tools/tools-index').then(
         (m) =>
-          (m as Record<string, Type<unknown>>)[
-            toolComponentName({ component: 'ToolsIndex' }, lang)
-          ],
+          hasSharedToolsIndex(lang)
+            ? m.LocalizedToolsIndex
+            : (m as Record<string, Type<unknown>>)[
+                toolComponentName({ component: 'ToolsIndex' }, lang)
+              ],
       ),
   })),
   // Recovery works before signing in, without changing the active account.
@@ -549,10 +572,7 @@ export const routes: Routes = [
       seoTitleLead: english && TOOL_TITLE_LEADS[english.id],
       seoKeywordTitle: english?.title,
       seoDescription: english?.description ?? toolDescription(tool),
-      landing:
-        tool.translationOf === 'twitter-archive-tools' || tool.translationOf === 'find-interactions'
-          ? toolLanding(tool)
-          : undefined,
+      landing: tool.translationOf ? toolLanding(tool) : undefined,
       lang: toolLanguage(tool),
       alternates: toolAlternates(tool),
       match: tool.signIn === 'any' ? signedInMatch : mastodonSignedInMatch,

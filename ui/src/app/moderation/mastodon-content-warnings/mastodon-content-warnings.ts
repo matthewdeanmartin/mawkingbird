@@ -18,6 +18,7 @@ import { ContentWarningsWorkbench } from './content-warnings-workbench';
 import { provideRouteLanguage } from '../../i18n/page-language';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
+import { toolTemplateCopy } from '../../public-pages/focused-apps/tool-template-copy';
 import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
 
 /**
@@ -43,15 +44,17 @@ import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
   ],
   templateUrl: './mastodon-content-warnings.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  providers: [provideRouteLanguage()],
   styleUrls: [
     '../../public-pages/focused-apps/focused-page.css',
     './mastodon-content-warnings.css',
   ],
 })
 export class MastodonContentWarnings {
+  protected readonly tool = toolTemplateCopy();
   /** Set on the signed-in route, where the shell supplies header and account menu. */
   protected readonly inShell = inject(ActivatedRoute).snapshot.data['inShell'] === true;
-  protected readonly returnHere = { next: '/turn-off-content-warnings-mastodon' };
+  protected readonly returnHere = { next: this.tool.next ?? '/turn-off-content-warnings-mastodon' };
   private readonly auth = isPlatformBrowser(inject(PLATFORM_ID)) ? inject(Auth) : null;
   // Only a connected Mastodon account identifies the visitor's own server.
   // Anonymous browsing may have selected somebody else's public server.

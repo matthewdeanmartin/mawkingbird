@@ -1,6 +1,6 @@
 # Per-language landing pages
 
-Status: proposal, 2026-10-31, revised after review. Nothing built yet.
+Original proposal from 2026-10-31. See [Public pages and SEO](../ops/engineering/seo.md#pages-in-other-languages) for the implemented URL structure, copy format, and rollout procedure.
 
 Goal: be the Mastodon app people find when they search in their own language,
 and set them up for their languages in one sitting. German first; English

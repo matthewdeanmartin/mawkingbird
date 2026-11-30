@@ -1,19 +1,21 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">Hashtag finder</p>
-    <h1>Similar hashtags on Mastodon</h1>
+    <p class="eyebrow">{{ tool.text('Hashtag finder') }}</p>
+    <h1>{{ tool.text('Similar hashtags on Mastodon') }}</h1>
     <p>
-      Type a hashtag, or a few, and see the hashtags people use alongside them, ranked by how often
-      they turn up on the same recent posts. Use them to be found by more people, or to find more to
-      follow. No account needed.
+      {{
+        tool.text(
+          'Type a hashtag, or a few, and see the hashtags people use alongside them, ranked by how often they turn up on the same recent posts. Use them to be found by more people, or to find more to follow. No account needed.'
+        )
+      }}
     </p>
   </div>
 
@@ -23,56 +25,72 @@
       [inviteLink]="inShell ? '/mastodon-similar-hashtags/invite' : '/invites'"
     />
   } @placeholder {
-    <p class="muted">Loading…</p>
+    <p class="muted">{{ tool.text('Loading…') }}</p>
   }
 
   @if (!inShell) {
     <ol class="steps">
       <li>
-        <h2>Enter hashtags</h2>
-        <p>One, or several that mean the same thing, like #dog and #dogs.</p>
+        <h2>{{ tool.text('Enter hashtags') }}</h2>
+        <p>{{ tool.text('One, or several that mean the same thing, like #dog and #dogs.') }}</p>
       </li>
       <li>
-        <h2>Recent posts are sampled</h2>
-        <p>The latest 200 posts carrying any of them, read from mastodon.social.</p>
-      </li>
-      <li>
-        <h2>See what travels with them</h2>
+        <h2>{{ tool.text('Recent posts are sampled') }}</h2>
         <p>
-          Ranked by how often each hashtag appears on those posts. Sample more for a wider view.
+          {{ tool.text('The latest 200 posts carrying any of them, read from mastodon.social.') }}
+        </p>
+      </li>
+      <li>
+        <h2>{{ tool.text('See what travels with them') }}</h2>
+        <p>
+          {{
+            tool.text(
+              'Ranked by how often each hashtag appears on those posts. Sample more for a wider view.'
+            )
+          }}
         </p>
       </li>
     </ol>
     <div class="sign-in-choices">
-      <a mbButton variant="outline" routerLink="/login/mastodon" [queryParams]="returnHere"
-        >Sign in with Mastodon to use your own server</a
-      >
+      <a mbButton variant="outline" routerLink="/login/mastodon" [queryParams]="returnHere">{{
+        tool.text('Sign in with Mastodon to use your own server')
+      }}</a>
     </div>
   }
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Which hashtags should I use on Mastodon?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Which hashtags should I use on Mastodon?') }}</h3>
     <p>
-      Mastodon has no algorithm deciding who sees your post: people find it by following a hashtag
-      or searching for it. Use the hashtags those people already use, which is what this list shows,
-      and write them in CamelCase (#DogsOfMastodon) so screen readers can say them.
+      {{
+        tool.text(
+          'Mastodon has no algorithm deciding who sees your post: people find it by following a hashtag or searching for it. Use the hashtags those people already use, which is what this list shows, and write them in CamelCase (#DogsOfMastodon) so screen readers can say them.'
+        )
+      }}
     </p>
-    <h3>How is "similar" worked out?</h3>
+    <h3>{{ tool.text('How is &quot;similar&quot; worked out?') }}</h3>
     <p>
-      By counting. Every hashtag on the sampled posts is tallied, once per post, and the ones you
-      asked about are left out. A hashtag on 40 of 200 posts ranks above one on 5.
+      {{
+        tool.text(
+          'By counting. Every hashtag on the sampled posts is tallied, once per post, and the ones you asked about are left out. A hashtag on 40 of 200 posts ranks above one on 5.'
+        )
+      }}
     </p>
-    <h3>Why compare several hashtags at once?</h3>
+    <h3>{{ tool.text('Why compare several hashtags at once?') }}</h3>
     <p>
-      People split one topic across spellings: #dog and #dogs, #photo and #photography. Entering
-      them together samples posts carrying any of them, so the list covers the whole conversation.
+      {{
+        tool.text(
+          'People split one topic across spellings: #dog and #dogs, #photo and #photography. Entering them together samples posts carrying any of them, so the list covers the whole conversation.'
+        )
+      }}
     </p>
-    <h3>Why do the results differ between servers?</h3>
+    <h3>{{ tool.text('Why do the results differ between servers?') }}</h3>
     <p>
-      Each Mastodon server only sees posts from people its own users follow, so a big, busy server
-      gives the broadest picture. Signed in, the sample comes from your own server, which shows what
-      your corner of the network uses.
+      {{
+        tool.text(
+          'Each Mastodon server only sees posts from people its own users follow, so a big, busy server gives the broadest picture. Signed in, the sample comes from your own server, which shows what your corner of the network uses.'
+        )
+      }}
     </p>
   </section>
 </main>

@@ -8,7 +8,10 @@ type PreviewLanguage = keyof typeof copy;
 export const previewLanguageLandings = Object.fromEntries(
   (Object.keys(copy) as PreviewLanguage[]).flatMap((lang) => {
     const { local, english, reading, posting, translation, checklist, ...shared } = copy[lang];
-    const { known, posting: postingLabel, hideForeign, learning, ...checklistCopy } = checklist;
+    const checklistConfig: typeof checklist & { interface?: { label: string; hint: string } } =
+      checklist;
+    const { known, posting: postingLabel, hideForeign, learning, interface: interfaceOption, ...checklistCopy } =
+      checklistConfig;
     const paths = TRANSLATED_PATHS[lang];
     const common = { ...shared, lang, target: lang, learning: 'en' as const };
     const learningItem = {
@@ -28,6 +31,9 @@ export const previewLanguageLandings = Object.fromEntries(
         ...checklistCopy,
         showNextSteps: false,
         items: [
+          ...(interfaceOption
+            ? [{ setting: 'interface' as const, ...interfaceOption, checked: true }]
+            : []),
           { setting: 'known', label: known, hint: reading.title, checked: true },
           { setting: 'posting', label: postingLabel, hint: posting.body, checked: true },
           { setting: 'hideForeign', label: hideForeign, hint: reading.body, checked: true },

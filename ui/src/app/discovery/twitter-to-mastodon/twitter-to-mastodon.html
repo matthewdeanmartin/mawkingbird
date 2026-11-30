@@ -1,19 +1,21 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">Twitter to Mastodon</p>
-    <h1>Import your Twitter follows to Mastodon</h1>
+    <p class="eyebrow">{{ tool.text('Twitter to Mastodon') }}</p>
+    <h1>{{ tool.text('Import your Twitter follows to Mastodon') }}</h1>
     <p>
-      Find the people you followed on Twitter who are already on Mastodon, and follow them again in
-      a few clicks. The archive files are read in this browser, not uploaded in full. After you sign
-      in, searches for handles found in them go to your Mastodon server.
+      {{
+        tool.text(
+          'Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.'
+        )
+      }}
     </p>
   </div>
 
@@ -32,44 +34,59 @@
       <app-twitter-import-next-steps [signedIn]="inShell" />
     </app-unbird-landing>
   } @placeholder {
-    <p class="muted">Loading the importer…</p>
+    <p class="muted">{{ tool.text('Loading the importer…') }}</p>
   }
 
   <ol class="steps">
     <li>
-      <h2>Download your Twitter archive</h2>
+      <h2>{{ tool.text('Download your Twitter archive') }}</h2>
       <p>
-        On Twitter, open Settings → Your account → Download an archive of your data. It can take a
-        day or more to arrive. There is no need to unzip it.
+        {{
+          tool.text(
+            'On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.'
+          )
+        }}
       </p>
     </li>
     <li>
-      <h2>Drop it here</h2>
+      <h2>{{ tool.text('Drop it here') }}</h2>
       <p>
-        Mawkingbird opens only the few files it needs, on your device, and lists the people you
-        followed, replied to and mentioned, closest first.
+        {{
+          tool.text(
+            'Mawkingbird opens only the few files it needs, on your device, and lists the people you followed, replied to and mentioned, closest first.'
+          )
+        }}
       </p>
     </li>
     <li>
-      <h2>Follow them on Mastodon</h2>
+      <h2>{{ tool.text('Follow them on Mastodon') }}</h2>
       <p>
-        No account yet? See which servers your people chose; signing up brings you straight back.
-        Every follow is a button you press.
+        {{
+          tool.text(
+            'No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.'
+          )
+        }}
       </p>
     </li>
   </ol>
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Is my archive uploaded anywhere?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Is my archive uploaded anywhere?') }}</h3>
     <p>
-      The archive files stay in your browser. After you sign in, this page sends searches for
-      handles found in them to your Mastodon server.
+      {{
+        tool.text(
+          'The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.'
+        )
+      }}
     </p>
-    <h3>Does it follow anyone automatically?</h3>
+    <h3>{{ tool.text('Does it follow anyone automatically?') }}</h3>
     <p>
-      No. A matching username is a likely match, not proof, so every follow is a button you press.
-      You can also download the list as a CSV and keep it.
+      {{
+        tool.text(
+          'No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.'
+        )
+      }}
     </p>
   </section>
 </main>

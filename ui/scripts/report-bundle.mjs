@@ -7,6 +7,7 @@ export const STARTUP_EXCLUSIONS = [
   'src/app/platform/storage/storage-registry-notes.ts',
   'src/app/observability/api-docs.generated.ts',
   'src/app/discovery/starter-kits.ts',
+  'src/app/public-pages/tools/tools-index-metadata.json',
   // Feed Builder topic pages: data, copy and shared words load with their page.
   'src/app/feeds/feed-builder/data/',
   'src/app/feeds/feed-builder/copy/',

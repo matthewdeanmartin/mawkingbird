@@ -4895,9 +4895,16 @@
     "title": "نقطهٔ تمرکز"
   },
   "focusedTools": {
+    "analytics.keepBody": "در Mawkingbird هر زمان می‌توانید آمار را از زبانهٔ «آمار» نمایهٔ خود یا دیگران باز کنید.",
+    "analytics.keepTitle": "بازگشت به این آمار",
     "bookmarks.or": "یا",
     "bookmarks.stop": "توقف",
     "connectGithub": "اتصال به گیت‌هاب",
+    "crosspost.addBluesky": "برای انتشار در هر دو، Bluesky را اضافه کنید",
+    "crosspost.addMastodon": "برای انتشار در هر دو، Mastodon را اضافه کنید",
+    "crosspost.both": "یک بار بنویسید و در Mastodon و Bluesky منتشر کنید",
+    "crosspost.bsky": "در Bluesky امتحان کنید",
+    "crosspost.fedi": "در Mastodon امتحان کنید",
     "cw.expand": "باز کردن خودکار هشدارهای محتوا",
     "cw.media": "نمایش خودکار رسانهٔ حساس",
     "cw.off": "خاموش",
@@ -4922,10 +4929,23 @@
     "schedule.retry": "تلاش دوباره",
     "schedule.send.other": "زمان‌بندی {{count}} نوشته",
     "schedule.unlisted": "عمومی کم‌دید",
+    "search.bluesky": "جست‌وجو در Bluesky",
+    "search.bskyNeeds": "برای جست‌وجوی نوشته‌ها در Bluesky باید وارد شوید.",
+    "search.bskyNeedsAfter": "، سپس به همین صفحه برمی‌گردید. جست‌وجوی افراد به حساب نیاز ندارد.",
+    "search.bskyPeople": "جست‌وجوی افراد به حساب نیاز ندارد.",
+    "search.bskyPeopleAfter": "تا نوشته‌ها را هم جست‌وجو کنید.",
+    "search.bskySignedIn": "با Bluesky وارد شده‌اید. اکنون می‌توانید افراد و نوشته‌ها را جست‌وجو کنید.",
+    "search.bskySignIn": "ورود با Bluesky",
     "search.hashtags": "هشتگ‌ها",
+    "search.mastodon": "جست‌وجو در Mastodon",
+    "search.mastoNone": "بدون حساب می‌توانید نوشته‌ها را از روی هشتگشان پیدا کنید.",
+    "search.mastoNoneAfter": "برای جست‌وجو در متن نوشته‌ها. پس از ورود به همین صفحه برمی‌گردید.",
+    "search.mastoSignedIn": "وارد شده‌اید. اگر سرورتان امکان جست‌وجو در متن نوشته‌ها را داشته باشد، از آن استفاده می‌شود.",
+    "search.mastoSignIn": "ورود با Mastodon",
     "search.people": "افراد",
     "search.posts": "نوشته‌ها",
     "search.search": "جست‌وجو",
+    "search.what": "مورد جست‌وجو",
     "similar.label": "هشتگ‌ها",
     "working": "در حال انجام…"
   },
@@ -6477,7 +6497,15 @@
     "looking": "در حال یافتن…"
   },
   "focusedNextSteps": {
-    "invite.title": "دوستانتان را دعوت کنید"
+    "features.body": "Bluesky و RSS، نشانک‌ها، مقاله‌های خوانا و ابزارهای نوشتن.",
+    "features.title": "امکانات دیگر Mawkingbird را ببینید",
+    "follow.body": "بسته‌های آغازین برگزیده بر اساس علاقه.",
+    "follow.title": "افراد بیشتری را دنبال کنید",
+    "home.body": "نوشته‌های کسانی که دنبال می‌کنید، از تازه به قدیمی.",
+    "home.title": "باز کردن فید خانه",
+    "invite.body": "نوشته‌های آماده برای گفتن اینکه کجا پیدایتان کنند.",
+    "invite.title": "دعوت از دوستان",
+    "title": "استفادهٔ روزمره از Mastodon با Mawkingbird"
   },
   "footer": {
     "buildLog": "گزارش ساخت",

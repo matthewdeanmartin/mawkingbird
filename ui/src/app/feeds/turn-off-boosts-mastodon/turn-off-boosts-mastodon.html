@@ -1,20 +1,27 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">Mastodon boosts</p>
-    <h1>Turn off boosts on Mastodon for everyone you follow</h1>
+    <p class="eyebrow">{{ tool.text('Mastodon boosts') }}</p>
+    <h1>{{ tool.text('Turn off boosts on Mastodon for everyone you follow') }}</h1>
     <p>
-      Boosts are Mastodon's retweets. Keep following everyone, but see only what they write
-      themselves.
+      {{
+        tool.text(
+          "Boosts are Mastodon's retweets. Keep following everyone, but see only what they write themselves."
+        )
+      }}
       @if (!inShell) {
-        Mastodon lets you hide boosts one account at a time; this does it for all of them at once.
+        {{
+          tool.text(
+            'Mastodon lets you hide boosts one account at a time; this does it for all of them at once.'
+          )
+        }}
       }
     </p>
   </div>
@@ -28,57 +35,75 @@
     @defer (on immediate) {
       <app-boosts-workbench />
     } @placeholder {
-      <p class="muted">Loading…</p>
+      <p class="muted">{{ tool.text('Loading…') }}</p>
     }
   } @else {
     <ol class="steps">
       <li>
-        <h2>Sign in with Mastodon</h2>
-        <p>Your follows are read from your own Mastodon server.</p>
+        <h2>{{ tool.text('Sign in with Mastodon') }}</h2>
+        <p>{{ tool.text('Your follows are read from your own Mastodon server.') }}</p>
       </li>
       <li>
-        <h2>See how many it changes</h2>
+        <h2>{{ tool.text('See how many it changes') }}</h2>
         <p>
-          Before anything happens you are told how many of the people you follow still have boosts
-          on.
+          {{
+            tool.text(
+              'Before anything happens you are told how many of the people you follow still have boosts on.'
+            )
+          }}
         </p>
       </li>
       <li>
-        <h2>Confirm, and watch it work</h2>
+        <h2>{{ tool.text('Confirm, and watch it work') }}</h2>
         <p>
-          Each account is updated in turn, with a progress bar. You can stop part-way and carry on
-          later.
+          {{
+            tool.text(
+              'Each account is updated in turn, with a progress bar. You can stop part-way and carry on later.'
+            )
+          }}
         </p>
       </li>
     </ol>
     <div class="sign-in-choices">
-      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere"
-        >Sign in with Mastodon to turn off boosts</a
-      >
+      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">{{
+        tool.text('Sign in with Mastodon to turn off boosts')
+      }}</a>
     </div>
   }
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Does this unfollow anyone?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Does this unfollow anyone?') }}</h3>
     <p>
-      No. You keep following everyone, and their own posts and replies still reach your home
-      timeline. Only their boosts stop.
+      {{
+        tool.text(
+          'No. You keep following everyone, and their own posts and replies still reach your home timeline. Only their boosts stop.'
+        )
+      }}
     </p>
-    <h3>Can I undo it?</h3>
+    <h3>{{ tool.text('Can I undo it?') }}</h3>
     <p>
-      Yes. The same page turns boosts back on for everyone, and you can switch them on for a single
-      account from that person's profile.
+      {{
+        tool.text(
+          "Yes. The same page turns boosts back on for everyone, and you can switch them on for a single account from that person's profile."
+        )
+      }}
     </p>
-    <h3>What about people I follow later?</h3>
+    <h3>{{ tool.text('What about people I follow later?') }}</h3>
     <p>
-      New follows start with boosts on, as Mastodon always does. Run this again whenever you like;
-      it only changes the accounts that need it.
+      {{
+        tool.text(
+          'New follows start with boosts on, as Mastodon always does. Run this again whenever you like; it only changes the accounts that need it.'
+        )
+      }}
     </p>
-    <h3>Why does it take a while?</h3>
+    <h3>{{ tool.text('Why does it take a while?') }}</h3>
     <p>
-      Mastodon has no "everyone at once" setting, so each account you follow is changed one by one.
-      A long follow list takes a few minutes.
+      {{
+        tool.text(
+          'Mastodon has no &quot;everyone at once&quot; setting, so each account you follow is changed one by one. A long follow list takes a few minutes.'
+        )
+      }}
     </p>
   </section>
 </main>

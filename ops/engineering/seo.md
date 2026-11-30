@@ -528,10 +528,11 @@ redirect.
 
 English tools are `focused-tools.json`. A translation stores only what
 differs: its path in `public-pages/tool-translations/paths.json` (by English id) and its
-title, description and prerender phrases in `public-pages/tool-translations/<lang>.json`.
+title, description, prerender phrases and shared-template copy in
+`public-pages/tool-translations/<lang>.json`.
 Tab, sign-in, group, sources and tool selector come from the original, and its
-id is `<original>-<lang>`. Only the paths load with the app (about a kilobyte
-per language), so routes, `hreflang`, the language switch and the sign-in
+id is `<original>-<lang>`. The browser starts with a compact path index
+(`tool-translations/paths.generated.json`) so routes, `hreflang`, the language switch and the sign-in
 allowlist know every version; a translated page's title and description
 resolve on the way in (`tool-copy.ts`), and each language index resolves its
 list the same way. The server and specs use `focused-tools-all.ts` (every
@@ -547,15 +548,14 @@ Japanese, Korean and Chinese pages keep the English slug (`ja/download-mastodon-
 Japanese sites usually do, since romanised Japanese or pinyin is not what anyone searches. The first two German pages briefly lived at the root;
 `app.routes.ts` redirects those two old paths.
 
-- **Page copy** (heading, intro, steps, Questions) is written in the page
-  itself, one language per file, not in the app dictionaries: it is what search
-  engines read, the prerender loads no dictionaries, and each set serves one
-  language's readers only. A tool page gets a subclass of its component per
-  language (`CrosspostDe`, `CrosspostFr`, same file) with its own
-  `<page>.<lang>.html`, which overrides the sign-in return path. Routes and
-  prerender find it by name: `TOOL_PAGE_MODULES` (`app.routes.ts`) and
-  `toolModules` (`main.server.ts`) list each English page once, and
-  `toolComponentName()` adds the language (`zh-Hant` → `ZhHant`). Pages that
+- **Page copy** (heading, intro, steps, Questions) goes in the public page's
+  copy because it must be present in the prerendered HTML. For tools with shared
+  templates, `templateCopy` in that locale's JSON maps the English strings
+  passed to `tool.text()` to their translations. Keep placeholders, such as
+  `{from}` and `{to}` in the follow finder, in the translated strings. The
+  shared component also uses the locale's URL for sign-in returns. Older
+  editions can still supply a subclass and its own template. Both route
+  loaders prefer an existing language-specific subclass. Pages that
   keep a copy file instead (`download-mastodon-images.copy.ts`,
   `language-landing.copy.ts`) are `oneForAll`: one class, every language. Twitter
   Archive Tools and Find Interactions also share their templates. Their localized
@@ -589,12 +589,12 @@ Japanese sites usually do, since romanised Japanese or pinyin is not what anyone
 - **Portuguese copy** is Brazilian, like the app’s pt dictionary: você, arquivo, usuário, baixar, celular, and Mastodon’s Brazilian terms (publicação, marcadores, seguidores, silenciar, avisos de conteúdo); "boosts (republicações)" on the boosts page. `hreflang` is `pt`, since there is no European Portuguese version to tell apart.
 - **Chinese copy** is Traditional, Taiwan style like the app’s zh-Hant dictionary: polite 您, Mastodon’s own terms (嘟文, 轉嘟, 書籤, 跟隨者, 靜音, 封鎖, 內容警告), a space between Chinese and Latin words, and 長毛象 beside Mastodon on the landing pages. Strict line breaking under `:lang(zh)`. Mastodon tags Chinese posts `zh` while the interface locale is `zh-Hant`, so a landing copy can set `content` for the posting and known language.
 - **Turkish copy** uses informal sen and the existing glossary: gönderi, yer imi, takip et, sessize al and engelle. Turkish slugs under `/tr/` omit accents while the copy preserves Turkish characters. Nouns after counts remain singular in both one/other messages. Turkish is already a production app locale, so its language checklist includes the interface-language switch.
-- **Vietnamese copy** uses neutral, concise language and the existing glossary: bài đăng, dấu trang, theo dõi, ẩn and chặn. Pages retain English tool slugs under `/vi/`. Count messages use invariant Vietnamese nouns. Vietnamese remains a preview app locale; public tools pin Vietnamese explicitly and the language checklist offers reading/posting/filter settings without an interface-language switch.
-- **Swedish copy** uses informal du and the existing glossary: inlägg, bokmärke, tysta, blockera, flöde and innehållsvarning. Swedish slugs under `/sv/` omit å/ä/ö while copy preserves them. The app locale remains preview-only: public tools pin Swedish explicitly, and the language checklist offers reading/posting/filter settings without an interface-language switch.
+- **Vietnamese copy** uses neutral, concise language and the existing glossary: bài đăng, dấu trang, theo dõi, ẩn and chặn. Pages retain English tool slugs under `/vi/`. Count messages use invariant Vietnamese nouns.
+- **Swedish copy** uses informal du and the existing glossary: inlägg, bokmärke, tysta, blockera, flöde and innehållsvarning. Swedish slugs under `/sv/` omit å/ä/ö while copy preserves them.
 - **Russian copy** uses informal ты, keeps игнорировать distinct from заблокировать, and explains бусты as репосты. Pages keep English tool slugs under `/ru/`. Count-neutral totals and abbreviated time units avoid incorrect Russian plurals in shared one/other messages. Russian is already a production app locale; its checklist includes the interface switch.
 - **Indonesian copy** uses informal kamu/-mu, postingan, markah, bisukan, blokir, tagar and linimasa from the locked glossary, with Indonesian slugs under `/id/`. Count messages keep the same noun form for one/other. Indonesian is already a production app locale, so its language checklist includes the interface switch.
 - **Dutch copy** uses informal je, with bericht, bladwijzer, dempen, blokkeren and inhoudswaarschuwing from the existing glossary. Pages use Dutch slugs under `/nl/`. Dutch is already a production app locale, so the language checklist includes its interface-language switch.
-- **Hindi copy** uses आप and the existing Hindi glossary, with English slugs under `/hi/`. Hindi remains a preview-only app locale: public tools pin their own subtree to Hindi, while the Hindi language checklist offers known/posting/filter settings without an interface-language switch or a promise of a complete Hindi app.
+- **Hindi copy** uses आप and the existing Hindi glossary, with English slugs under `/hi/`.
 - **`<html lang>`** follows the page on public (indexable) routes: `Seo`
   publishes the route's `lang` to `PageLanguageState`, which
   `TranslocoLocaleSync` prefers over the interface language. The signed-in
@@ -605,10 +605,10 @@ Japanese sites usually do, since romanised Japanese or pinyin is not what anyone
   `xhtml:link`. `check-seo-build.mjs` asserts both, plus `<html lang>`.
 - /tools and the features page list English pages only. Each language's
   index is its folder's own page (`/de/`, `/fr/`, `/ja/`): its title and
-  description are in `tools/tools-index-metadata.json`, exposed as
-  `TOOLS_INDEXES` by `seo.ts`. Its component
-  `ToolsIndex<Lang>` with its own template and headings, and routes,
-  prerender, sitemap and SEO checks come from that table and `paths.json`.
+  description are in `tools/tools-index-metadata.json`. The browser loads
+  that copy when a reader opens a localized index or tool. New indexes also
+  set `openApp` and `groups` for `LocalizedToolsIndex`. Routes, prerender,
+  sitemap and SEO checks come from that table and `paths.json`.
   All of them and /tools are one `hreflang` set. Every tool page and index carries `LanguageVersions` in its header: one compact menu (a shared `MbPopover`) whose button names the current language and whose panel links every version, the current one marked. Tool pages read their versions from the registry, indexes from `TOOLS_INDEX_ALTERNATES`, so a new language needs no header edits. The links stay in the document while the menu is closed, so the prerender keeps a crawlable link to each version.
 - The tools' own strings are translation keys under `focusedTools.*`. Their
   Invite links come from the page's own route (`toolInviteLink()`), so a
@@ -625,7 +625,10 @@ Language landing pages (`mastodon-in-english`, `de/mastodon-auf-deutsch`,
 out, the reader's language settings as one checklist once signed in (the same
 services as Settings → Internationalization; nothing changes before Apply;
 only the posting language is written to the server), then the way home. Their
-copy, checklist included, is in `language-landing.copy.ts`.
+copy, checklist included, is in `language-landing.copy.ts` and
+`preview-language-landings.json`. Set `checklist.interface` for a shipped UI
+locale on its local reading page. The English-learning page keeps its single
+learning setting.
 
 ### Adding a language
 
@@ -634,19 +637,26 @@ copy, checklist included, is in `language-landing.copy.ts`.
    (`focused-tools-all.ts`): one line each.
 2. `public-pages/tool-translations/paths.json` (a slug per tool) and
    `public-pages/tool-translations/<lang>.json` (title, description, prerender phrases).
-3. A `<page>.<lang>.html` and a `<Class><Lang>` subclass for each tool page
-   (generate them with the same pattern as the existing ones), and the
-   language's entries in `download-mastodon-images.copy.ts` and
-   `language-landing.copy.ts`.
-4. For a complete tools edition, add the index metadata in
-   `tools/tools-index-metadata.json` and a `ToolsIndex<Lang>` with its headings and
-   `tools-index.<lang>.html`. Individual landing pages and tools can be published
-   before a language gets a tools index. Those pages are discoverable from their
-   English counterparts and the sitemap.
+3. Translate every string in the tool's shared template and confirm that the
+   heading and the copy named in its prerender checks appear on the page.
+   Translate both the reading and English-learning landings. Preserve every
+   published URL when editing an existing edition.
+4. Add the tools index title, description, lead, app link label and group
+   headings in `tools/tools-index-metadata.json`. The index lists that locale's
+   registered tools and its communities hub, if one exists.
 5. The tools' strings in `public/i18n/<lang>.json` (the `focusedTools`,
    `downloadImages`, `mediaDownload`, `focusedNextSteps` groups and the app
    parts the tools embed), then `npm run i18n:extract` and `check:i18n`.
-6. Inventory, gates and a live check, as for any page.
+6. From `ui/`, run `npm run seo:pack-paths` after changing the path registry or
+   index languages. The production build verifies that the generated index
+   matches the source. Run `npm run test:subset -- src/app/app.routes.spec.ts
+   src/app/public-pages/focused-tools.spec.ts
+   src/app/public-pages/focused-apps/translated-pages.spec.ts`. For the
+   production check, `make test-seo` and `npm run test:seo:browser` verify the
+   prerendered HTML, canonical URLs, reciprocal `hreflang` and crawlable links.
+7. After deployment, inspect the localized URLs and sitemap in Search Console.
+   Track impressions and search queries for the tools index, the language
+   guides, and the individual tools in each locale.
 
 To add a mini-app: one entry in `focused-tools.json` (with `sources` if its
 directory under `src/app/pages/` is not named after its path), its module and

@@ -18,10 +18,11 @@ import {
   FUNDING_DESCRIPTION,
   TOOLS_DESCRIPTION,
   TOOLS_INDEX_ALTERNATES,
-  TOOLS_INDEXES,
+  hasSharedToolsIndex,
   ToolsIndexLanguage,
   TOOL_TITLE_LEADS,
 } from './app/public-pages/seo';
+import TOOLS_INDEXES from './app/public-pages/tools/tools-index-metadata.json';
 import { Type } from '@angular/core';
 import {
   FocusedTool,
@@ -177,9 +178,10 @@ function toolComponent(tool: FocusedTool): Type<unknown> {
   const original = FOCUSED_TOOLS.find((entry) => entry.id === (tool.translationOf ?? tool.id));
   const page = original && toolModules[original.path];
   if (!page) throw new Error(`No page module for ${tool.path}`);
-  const component = (page.module as Record<string, Type<unknown>>)[
-    toolComponentName(page, toolLanguage(tool))
-  ];
+  const components = page.module as Record<string, Type<unknown>>;
+  const component =
+    components[toolComponentName(page, toolLanguage(tool))] ??
+    (tool.templateCopy ? components[page.component] : undefined);
   if (!component) throw new Error(`No ${toolLanguage(tool)} component for ${tool.path}`);
   return component;
 }
@@ -192,7 +194,7 @@ const tools = FOCUSED_TOOLS.map((tool) => ({
   lang: toolLanguage(tool),
   alternates: toolAlternates(tool),
   component: toolComponent(tool),
-  toolLanding: tool.pageCopy ? tool : undefined,
+  toolLanding: tool.translationOf ? tool : undefined,
 }));
 
 const publicRoutes: Route[] = [
@@ -228,9 +230,11 @@ const publicRoutes: Route[] = [
   ...(Object.keys(TOOLS_INDEXES) as ToolsIndexLanguage[]).map((lang): Route => ({
     path: languageFolder(lang),
     pathMatch: 'full',
-    component: (toolsIndexPage as Record<string, Type<unknown>>)[
-      toolComponentName({ component: 'ToolsIndex' }, lang)
-    ],
+    component: hasSharedToolsIndex(lang)
+      ? toolsIndexPage.LocalizedToolsIndex
+      : (toolsIndexPage as Record<string, Type<unknown>>)[
+          toolComponentName({ component: 'ToolsIndex' }, lang)
+        ],
     title: TOOLS_INDEXES[lang].title,
     data: {
       seoIndexable: true,

@@ -1,19 +1,21 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">GitHub to Mastodon</p>
-    <h1>Find your GitHub friends on Mastodon</h1>
+    <p class="eyebrow">{{ tool.text('GitHub to Mastodon') }}</p>
+    <h1>{{ tool.text('Find your GitHub friends on Mastodon') }}</h1>
     <p>
-      Many developers list their Mastodon account on GitHub. Mawkingbird checks the people you
-      follow on GitHub, and the owners of repositories you starred, and lets you follow them on
-      Mastodon.
+      {{
+        tool.text(
+          'Many developers list their Mastodon account on GitHub. Mawkingbird checks the people you follow on GitHub, and the owners of repositories you starred, and lets you follow them on Mastodon.'
+        )
+      }}
     </p>
   </div>
 
@@ -26,42 +28,56 @@
     @defer (on immediate) {
       <app-github-friends-workbench />
     } @placeholder {
-      <p class="muted">Loading the finder…</p>
+      <p class="muted">{{ tool.text('Loading the finder…') }}</p>
     }
   } @else {
     <ol class="steps">
       <li>
-        <h2>Sign in with Mastodon</h2>
-        <p>Following happens on your own Mastodon account, so that comes first.</p>
-      </li>
-      <li>
-        <h2>Connect GitHub</h2>
+        <h2>{{ tool.text('Sign in with Mastodon') }}</h2>
         <p>
-          Paste a GitHub personal access token; the page shows how to make one. GitHub does not let
-          browser apps sign in any other way, and the token stays in this browser.
+          {{ tool.text('Following happens on your own Mastodon account, so that comes first.') }}
         </p>
       </li>
       <li>
-        <h2>Find and follow</h2>
+        <h2>{{ tool.text('Connect GitHub') }}</h2>
         <p>
-          Profile links to Mastodon come first, then a limited username search. Each match shows its
-          evidence, and you choose who to follow.
+          {{
+            tool.text(
+              'Paste a GitHub personal access token; the page shows how to make one. GitHub does not let browser apps sign in any other way, and the token stays in this browser.'
+            )
+          }}
+        </p>
+      </li>
+      <li>
+        <h2>{{ tool.text('Find and follow') }}</h2>
+        <p>
+          {{
+            tool.text(
+              'Profile links to Mastodon come first, then a limited username search. Each match shows its evidence, and you choose who to follow.'
+            )
+          }}
         </p>
       </li>
     </ol>
     <div class="sign-in-choices">
-      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">Sign in with Mastodon</a>
+      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">{{
+        tool.text('Sign in with Mastodon')
+      }}</a>
     </div>
   }
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Where does my GitHub token go?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Where does my GitHub token go?') }}</h3>
     <p>
-      It is stored in this browser and sent only to <code>api.github.com</code>, never to
-      Mawkingbird. Revoke it on GitHub whenever you like.
+      {{ tool.text('It is stored in this browser and sent only to') }}
+      <code>{{ tool.text('api.github.com') }}</code>{{
+        tool.text(', never to Mawkingbird. Revoke it on GitHub whenever you like.')
+      }}
     </p>
-    <h3>Does it follow anyone automatically?</h3>
-    <p>No. Every follow is a button you press, next to the evidence for the match.</p>
+    <h3>{{ tool.text('Does it follow anyone automatically?') }}</h3>
+    <p>
+      {{ tool.text('No. Every follow is a button you press, next to the evidence for the match.') }}
+    </p>
   </section>
 </main>

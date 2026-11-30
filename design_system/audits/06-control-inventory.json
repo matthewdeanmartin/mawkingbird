@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2251,
-  "filesWithCandidates": 758,
+  "filesScanned": 2253,
+  "filesWithCandidates": 759,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -411,7 +411,7 @@
         },
         {
           "pattern": "shared",
-          "line": 58
+          "line": 70
         }
       ]
     },
@@ -1207,7 +1207,7 @@
         },
         {
           "pattern": "shared",
-          "line": 58
+          "line": 80
         }
       ]
     },
@@ -6135,7 +6135,7 @@
         },
         {
           "pattern": "shared",
-          "line": 55
+          "line": 68
         }
       ]
     },
@@ -6531,19 +6531,19 @@
         },
         {
           "pattern": "shared",
-          "line": 58
+          "line": 72
         },
         {
           "pattern": "shared",
-          "line": 59
+          "line": 75
         },
         {
           "pattern": "shared",
-          "line": 81
+          "line": 103
         },
         {
           "pattern": "shared",
-          "line": 84
+          "line": 107
         }
       ]
     },
@@ -6951,7 +6951,7 @@
         },
         {
           "pattern": "shared",
-          "line": 47
+          "line": 55
         }
       ]
     },
@@ -7315,19 +7315,19 @@
         },
         {
           "pattern": "shared",
-          "line": 47
+          "line": 60
         },
         {
           "pattern": "shared",
-          "line": 83
+          "line": 113
         },
         {
           "pattern": "shared",
-          "line": 100
+          "line": 137
         },
         {
           "pattern": "nativeButtons",
-          "line": 47
+          "line": 60
         }
       ]
     },
@@ -11695,7 +11695,7 @@
         },
         {
           "pattern": "shared",
-          "line": 55
+          "line": 68
         }
       ]
     },
@@ -12673,19 +12673,19 @@
         },
         {
           "pattern": "shared",
-          "line": 28
+          "line": 35
         },
         {
           "pattern": "shared",
-          "line": 34
+          "line": 41
         },
         {
           "pattern": "shared",
-          "line": 45
+          "line": 52
         },
         {
           "pattern": "shared",
-          "line": 73
+          "line": 86
         }
       ]
     },
@@ -13115,7 +13115,7 @@
         },
         {
           "pattern": "shared",
-          "line": 54
+          "line": 64
         }
       ]
     },
@@ -15826,6 +15826,10 @@
         {
           "pattern": "shared",
           "line": 50
+        },
+        {
+          "pattern": "shared",
+          "line": 57
         }
       ]
     },
@@ -16104,6 +16108,16 @@
         {
           "pattern": "shared",
           "line": 37
+        }
+      ]
+    },
+    {
+      "file": "ui/src/app/public-pages/tools/tools-index.localized.html",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 3
         }
       ]
     },
@@ -17575,11 +17589,11 @@
         },
         {
           "pattern": "shared",
-          "line": 52
+          "line": 68
         },
         {
           "pattern": "shared",
-          "line": 53
+          "line": 71
         }
       ]
     },
@@ -18109,7 +18123,7 @@
         },
         {
           "pattern": "shared",
-          "line": 53
+          "line": 63
         }
       ]
     },
@@ -18737,7 +18751,7 @@
         },
         {
           "pattern": "shared",
-          "line": 55
+          "line": 68
         }
       ]
     },
@@ -20147,7 +20161,7 @@
         },
         {
           "pattern": "shared",
-          "line": 56
+          "line": 66
         }
       ]
     },
@@ -20565,11 +20579,11 @@
         },
         {
           "pattern": "shared",
-          "line": 54
+          "line": 67
         },
         {
           "pattern": "shared",
-          "line": 57
+          "line": 70
         }
       ]
     },

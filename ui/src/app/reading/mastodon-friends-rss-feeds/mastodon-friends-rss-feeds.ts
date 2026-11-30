@@ -6,6 +6,7 @@ import { FriendFeedsWorkbench } from './friend-feeds-workbench';
 import { provideRouteLanguage } from '../../i18n/page-language';
 import { LanguageVersions } from '../../public-pages/focused-apps/language-versions';
 import { OpenApp } from '../../public-pages/focused-apps/open-app';
+import { toolTemplateCopy } from '../../public-pages/focused-apps/tool-template-copy';
 import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
 
 /**
@@ -28,12 +29,14 @@ import { AppOnlyLinkRel } from '../../public-pages/public-page-urls';
   ],
   templateUrl: './mastodon-friends-rss-feeds.html',
   changeDetection: ChangeDetectionStrategy.Eager,
+  providers: [provideRouteLanguage()],
   styleUrl: '../../public-pages/focused-apps/focused-page.css',
 })
 export class MastodonFriendsRssFeeds {
+  protected readonly tool = toolTemplateCopy();
   /** Set on the signed-in route, where the shell supplies header and account menu. */
   protected readonly inShell = inject(ActivatedRoute).snapshot.data['inShell'] === true;
-  protected readonly returnHere = { next: '/mastodon-friends-rss-feeds' };
+  protected readonly returnHere = { next: this.tool.next ?? '/mastodon-friends-rss-feeds' };
 }
 
 /**

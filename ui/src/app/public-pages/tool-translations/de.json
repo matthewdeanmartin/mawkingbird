@@ -245,5 +245,13 @@
       "signInMastodon": "Mit Mastodon anmelden",
       "signInBluesky": "Mit Bluesky anmelden und ältere Beiträge durchsuchen"
     }
+  },
+  "learn-english": {
+    "title": "Englisch lernen mit Mastodon",
+    "description": "Übe Englisch mit Beiträgen aus deinem Mastodon-Feed. Mawkingbird kann die Übersetzung direkt unter dem Original anzeigen.",
+    "prerenderCheck": {
+      "heading": "Englisch lernen mit Mastodon",
+      "copy": "Übersetzung unter dem Original"
+    }
   }
 }

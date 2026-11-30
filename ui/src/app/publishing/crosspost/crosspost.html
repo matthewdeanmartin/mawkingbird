@@ -1,20 +1,23 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
     <p class="eyebrow">Mastodon + Bluesky</p>
-    <h1>Post to Mastodon and Bluesky at the same time</h1>
+    <h1>{{ tool.text('Post to Mastodon and Bluesky at the same time') }}</h1>
     <p>
-      Write once and send the same post to both networks.
+      {{ tool.text('Write once and send the same post to both networks.') }}
       @if (!inShell) {
-        Sign in with whichever account you have, connect the other, and try it from a simple
-        composer.
+        {{
+          tool.text(
+            'Sign in with whichever account you have, connect the other, and try it from a simple composer.'
+          )
+        }}
       }
     </p>
   </div>
@@ -28,45 +31,66 @@
     @defer (on immediate) {
       <app-crosspost-workbench />
     } @placeholder {
-      <p class="muted">Loading the composer…</p>
+      <p class="muted">{{ tool.text('Loading the composer…') }}</p>
     }
   } @else {
     <ol class="steps">
       <li>
-        <h2>Sign in with either network</h2>
-        <p>Use your Mastodon account or your Bluesky account. You only need one to start.</p>
-      </li>
-      <li>
-        <h2>Connect the other one</h2>
+        <h2>{{ tool.text('Sign in with either network') }}</h2>
         <p>
-          Signed in with Mastodon, connect Bluesky by approving access on Bluesky itself. Signed in
-          with Bluesky, add your Mastodon server.
+          {{
+            tool.text(
+              'Use your Mastodon account or your Bluesky account. You only need one to start.'
+            )
+          }}
         </p>
       </li>
       <li>
-        <h2>Write once, post to both</h2>
-        <p>The composer sends your post to both networks. Try it with a first post.</p>
+        <h2>{{ tool.text('Connect the other one') }}</h2>
+        <p>
+          {{
+            tool.text(
+              'Signed in with Mastodon, connect Bluesky by approving access on Bluesky itself. Signed in with Bluesky, add your Mastodon server.'
+            )
+          }}
+        </p>
+      </li>
+      <li>
+        <h2>{{ tool.text('Write once, post to both') }}</h2>
+        <p>
+          {{
+            tool.text('The composer sends your post to both networks. Try it with a first post.')
+          }}
+        </p>
       </li>
     </ol>
     <div class="sign-in-choices">
-      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">Sign in with Mastodon</a>
-      <a mbButton variant="outline" routerLink="/login/bluesky" [queryParams]="returnHere"
-        >Sign in with Bluesky</a
-      >
+      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">{{
+        tool.text('Sign in with Mastodon')
+      }}</a>
+      <a mbButton variant="outline" routerLink="/login/bluesky" [queryParams]="returnHere">{{
+        tool.text('Sign in with Bluesky')
+      }}</a>
     </div>
   }
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Is the Bluesky copy exactly the same?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Is the Bluesky copy exactly the same?') }}</h3>
     <p>
-      The text is. The Bluesky copy is always public, and polls and content warnings stay on the
-      Mastodon copy, because Bluesky has no equivalent.
+      {{
+        tool.text(
+          'The text is. The Bluesky copy is always public, and polls and content warnings stay on the Mastodon copy, because Bluesky has no equivalent.'
+        )
+      }}
     </p>
-    <h3>Where are my sign-ins kept?</h3>
+    <h3>{{ tool.text('Where are my sign-ins kept?') }}</h3>
     <p>
-      In this browser. Mawkingbird talks to your Mastodon server and to Bluesky directly; there is
-      no Mawkingbird server in between holding your accounts.
+      {{
+        tool.text(
+          'In this browser. Mawkingbird talks to your Mastodon server and to Bluesky directly; there is no Mawkingbird server in between holding your accounts.'
+        )
+      }}
     </p>
   </section>
 </main>

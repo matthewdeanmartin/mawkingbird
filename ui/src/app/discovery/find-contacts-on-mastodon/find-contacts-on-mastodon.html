@@ -1,20 +1,27 @@
-<main class="focused-page" lang="en">
+<main class="focused-page" [attr.lang]="tool.lang" [attr.dir]="tool.direction">
   @if (!inShell) {
     <header>
       <a mbContentLink routerLink="/">Mawkingbird</a>
       <app-language-versions />
-      <app-open-app>Open the app</app-open-app>
+      <app-open-app>{{ tool.text('Open the app') }}</app-open-app>
     </header>
   }
 
   <div class="intro">
-    <p class="eyebrow">Contacts</p>
-    <h1>Find your phone contacts on Mastodon</h1>
+    <p class="eyebrow">{{ tool.text('Contacts') }}</p>
+    <h1>{{ tool.text('Find your phone contacts on Mastodon') }}</h1>
     <p>
-      Some of the people in your address book are already on Mastodon. This looks for them and lets
-      you follow the ones you recognise.
+      {{
+        tool.text(
+          'Some of the people in your address book are already on Mastodon. This looks for them and lets you follow the ones you recognise.'
+        )
+      }}
       @if (!inShell) {
-        Sign in with Mastodon, pick your contacts or upload a contacts file, and see who turns up.
+        {{
+          tool.text(
+            'Sign in with Mastodon, pick your contacts or upload a contacts file, and see who turns up.'
+          )
+        }}
       }
     </p>
   </div>
@@ -28,55 +35,71 @@
     @defer (on immediate) {
       <app-contacts-workbench />
     } @placeholder {
-      <p class="muted">Loading the finder…</p>
+      <p class="muted">{{ tool.text('Loading the finder…') }}</p>
     }
   } @else {
     <ol class="steps">
       <li>
-        <h2>Sign in with Mastodon</h2>
-        <p>The search runs through your own Mastodon server.</p>
+        <h2>{{ tool.text('Sign in with Mastodon') }}</h2>
+        <p>{{ tool.text('The search runs through your own Mastodon server.') }}</p>
       </li>
       <li>
-        <h2>Choose your contacts</h2>
+        <h2>{{ tool.text('Choose your contacts') }}</h2>
         <p>
-          On an Android phone in Chrome, pick people straight from your contacts. Anywhere else,
-          upload a contacts file exported from Google Contacts.
+          {{
+            tool.text(
+              'On an Android phone in Chrome, pick people straight from your contacts. Anywhere else, upload a contacts file exported from Google Contacts.'
+            )
+          }}
         </p>
       </li>
       <li>
-        <h2>Follow the ones you know</h2>
+        <h2>{{ tool.text('Follow the ones you know') }}</h2>
         <p>
-          Each match shows why it was suggested. Follow people one at a time; nothing is followed
-          for you.
+          {{
+            tool.text(
+              'Each match shows why it was suggested. Follow people one at a time; nothing is followed for you.'
+            )
+          }}
         </p>
       </li>
     </ol>
     <div class="sign-in-choices">
-      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere"
-        >Sign in with Mastodon to find your contacts</a
-      >
+      <a mbButton routerLink="/login/mastodon" [queryParams]="returnHere">{{
+        tool.text('Sign in with Mastodon to find your contacts')
+      }}</a>
     </div>
   }
 
   <section class="questions">
-    <h2>Questions</h2>
-    <h3>Are my contacts uploaded?</h3>
+    <h2>{{ tool.text('Questions') }}</h2>
+    <h3>{{ tool.text('Are my contacts uploaded?') }}</h3>
     <p>
-      No. Your contacts stay in this browser. Only search terms made from them, such as a name or a
-      username, are sent to your own Mastodon server, and nothing is saved when you close the page.
+      {{
+        tool.text(
+          'No. Your contacts stay in this browser. Only search terms made from them, such as a name or a username, are sent to your own Mastodon server, and nothing is saved when you close the page.'
+        )
+      }}
     </p>
-    <h3>How do I get a contacts file?</h3>
+    <h3>{{ tool.text('How do I get a contacts file?') }}</h3>
     <p>
-      In Google Contacts, choose Export and pick the Google CSV format, then upload that file here.
+      {{
+        tool.text(
+          'In Google Contacts, choose Export and pick the Google CSV format, then upload that file here.'
+        )
+      }}
     </p>
-    <h3>Why is the match a guess?</h3>
+    <h3>{{ tool.text('Why is the match a guess?') }}</h3>
     <p>
-      Mastodon has no "find by phone number or email" search, so people are matched on clues: a
-      Mastodon handle saved on the contact, their name, the name and domain of their email address,
-      their website. A distinctive name is found easily; a common one may bring up strangers, which
-      is why you follow each person yourself.
+      {{
+        tool.text(
+          'Mastodon has no &quot;find by phone number or email&quot; search, so people are matched on clues: a Mastodon handle saved on the contact, their name, the name and domain of their email address, their website. A distinctive name is found easily; a common one may bring up strangers, which is why you follow each person yourself.'
+        )
+      }}
     </p>
-    <h3>Someone isn't on Mastodon yet?</h3>
-    <p>Invite them: after the search, ready-made invitations are one click away.</p>
+    <h3>{{ tool.text("Someone isn't on Mastodon yet?") }}</h3>
+    <p>
+      {{ tool.text('Invite them: after the search, ready-made invitations are one click away.') }}
+    </p>
   </section>
 </main>

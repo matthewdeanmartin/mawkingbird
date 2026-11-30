@@ -421,7 +421,8 @@ for (const page of pages) {
     // A page written in one language says so, and links its other versions.
     const entry = toolEntries.get(page);
     assert.equal(doc.documentElement.lang, languageOf(entry), `${page} <html lang>`);
-    if (entry.lang === 'ar') assert.equal(doc.documentElement.dir, 'rtl', `${page} <html dir>`);
+    if (['ar', 'fa', 'he', 'ur'].includes(entry.lang))
+      assert.equal(doc.documentElement.dir, 'rtl', `${page} <html dir>`);
     assert.deepEqual(
       [...doc.querySelectorAll('link[rel="alternate"][hreflang]')]
         .map((link) => `${link.getAttribute('hreflang')} ${link.getAttribute('href')}`)
