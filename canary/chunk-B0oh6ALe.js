@@ -1,0 +1,1 @@
+import{Pc as ee,js as Jo}from"./main-MEOS4T4M.js";var t=class n{component=Jo(null);static ɵfac=function(a){return new(a||n)};static ɵprov=ee({token:n,factory:n.ɵfac,providedIn:`root`})};export{t};

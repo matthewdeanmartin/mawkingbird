@@ -1,0 +1,1 @@
+import"./main-MEOS4T4M.js";function n(r,e){let o=window.__TAURI__;return o?o.core.invoke(r,e):Promise.reject(/* @__PURE__ */ new Error(`Native social transport is unavailable.`))}export{n as invokeSocial};

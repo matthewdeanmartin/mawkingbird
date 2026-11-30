@@ -1,0 +1,1 @@
+import{n as k,t as g}from"./chunk-DYc3MNRc.js";import"./main-MEOS4T4M.js";export{g as graphemeLength};
