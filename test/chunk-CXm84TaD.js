@@ -1,1 +1,0 @@
-import{Cr as j,Xa as k,dr as $,fr as C,gr as V,mr as Q}from"./main-XRTNDNC2.js";export{V as ACCOUNT_ORIGIN,Q as AUTH_ORIGIN,C as MawkingbirdSession,$ as accountOrigin,j as authOrigin,k as corsProxyOrigin};
