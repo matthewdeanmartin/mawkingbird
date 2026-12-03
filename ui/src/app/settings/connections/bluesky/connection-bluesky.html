@@ -29,10 +29,29 @@
       <span class="name">{{ session.displayName || session.handle }}</span>
       <span class="muted small">&#64;{{ session.handle }}</span>
     </span>
+    @if (session.authMethod === 'oauth' && !native) {
+      <button
+        mbButton
+        type="button"
+        size="small"
+        [disabled]="upgrading()"
+        (click)="upgradeToOAuth()"
+      >
+        {{ 'settings.connections.bluesky.signInAgain' | transloco }}
+      </button>
+    }
     <button mbButton type="button" variant="outline" size="small" (click)="unlinkBluesky()">
       {{ 'settings.connections.bluesky.unlink' | transloco }}
     </button>
   </div>
+  @if (signedOut()) {
+    <mb-notice tone="error">{{ 'settings.connections.bluesky.signedOut' | transloco }}</mb-notice>
+  }
+  @if (upgradeError() && session.authMethod === 'oauth') {
+    <mb-notice tone="error" announcement="alert">{{
+      'settings.connections.bluesky.upgradeFailed' | transloco
+    }}</mb-notice>
+  }
   <p class="muted small">
     {{
       (session.authMethod === 'oauth'

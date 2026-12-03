@@ -108,6 +108,7 @@ import {
 import { MisskeyCompose } from '../../connections/misskey/misskey-compose';
 import { MisskeyAuth } from '../../connections/misskey/misskey-auth';
 import { TranslationRouter } from '../../translation/translation-router';
+import { stashConnectorReturn } from '../../platform/session/login-destination';
 import { TranslationConnectors } from '../../translation/translation-connectors';
 import { AiBudget, formatUsd } from '../../translation/ai-budget';
 import { MbNotice } from '../../design-system/notice/notice';
@@ -518,10 +519,15 @@ export class Home implements OnInit, OnDestroy {
   protected blueskyReauthWorking = signal(false);
   protected blueskyReauthError = signal(false);
   private blueskyReauthPrompted = false;
+  /**
+   * Ask once per page load, for a linked Bluesky as well as a Bluesky sign-in.
+   * The inline warning sits below the feed, where a reader who is not
+   * scrolling never sees it.
+   */
   private blueskyReauthPrompt = effect(() => {
     if (
-      this.auth.isBlueskyPrimary &&
       this.bskyProvider.authenticationFailed() &&
+      this.bsky.linked() &&
       !this.blueskyReauthPrompted
     ) {
       this.blueskyReauthPrompted = true;
@@ -540,11 +546,15 @@ export class Home implements OnInit, OnDestroy {
     }
     this.blueskyReauthWorking.set(true);
     try {
-      // An OAuth session re-authorises; a retired app-password one moves to
-      // OAuth. Either way it is the same account, signed in on Bluesky's page.
-      await (session.authMethod === 'oauth'
-        ? this.bsky.beginOAuthIdentity(session.did, true)
-        : this.bsky.upgradeToOAuth());
+      // An OAuth identity re-authorises as itself. A linked Bluesky (or a
+      // retired app-password one) is linked again for the same account, and the
+      // callback brings the reader back here.
+      if (this.auth.isBlueskyPrimary && session.authMethod === 'oauth') {
+        await this.bsky.beginOAuthIdentity(session.did, true);
+      } else {
+        if (!this.auth.isBlueskyPrimary) stashConnectorReturn(this.router.url.split(/[?#]/)[0]);
+        await this.bsky.upgradeToOAuth();
+      }
     } catch (error: unknown) {
       this.blueskyReauthWorking.set(false);
       this.blueskyReauthError.set(true);

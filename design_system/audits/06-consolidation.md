@@ -3942,3 +3942,7 @@ Reviewed inventory refresh. Find singles gains a Bluesky tab: Field/Control sele
 ### Radio: playlist threads and Studio on Bluesky (2026-12-03)
 
 Reviewed inventory refresh. Share gains a Field/Control select for the network a playlist thread goes to; the visibility select shows only for Mastodon (share-page.html, 17 to 20 candidates). Studio shows a Connect Mastodon link Button inside its Content State for a Bluesky sign-in (studio-page.html, 16 to 18). A new non-UI file (`reading/radio/radio-accounts.ts`) takes filesScanned from 2268 to 2269.
+
+### Bluesky sign-in recovery (2026-12-03)
+
+Reviewed inventory refresh. Settings → Connections → Bluesky gains a Sign in again Button beside Unlink for an OAuth link, plus two Notices: one when the saved sign-in stopped working, one when Bluesky's page could not be opened (connection-bluesky.html, 12 to 15 shared, 4 to 5 native buttons, all design components). Home and the offline banner have line shifts only. The existing reconciliation entry covers the file.

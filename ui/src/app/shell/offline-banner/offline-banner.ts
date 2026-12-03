@@ -16,6 +16,7 @@ import { MbButton } from '../../design-system/button/button';
 import { ConnectionState } from '../../platform/network/connection-state';
 import { OutboxSummary } from '../../platform/offline/outbox-summary';
 import { ReadCache } from '../../platform/offline/read-cache';
+import { Server } from '../../platform/http/server';
 
 // i18n offlineBanner.offline: You're offline. What's already on screen stays readable.
 // i18n offlineBanner.checking: Checking your connection…
@@ -26,6 +27,8 @@ import { ReadCache } from '../../platform/offline/read-cache';
 // i18n offlineBanner.savedCopyJustNow: Showing a copy saved just now.
 // i18n offlineBanner.serverSaved: Your server didn't answer. Showing a copy saved {{age}}.
 // i18n offlineBanner.serverSavedDevice: Your server didn't answer. Showing posts saved on this device.
+// i18n offlineBanner.namedServerSaved: {{server}} didn't answer. Showing a copy saved {{age}}.
+// i18n offlineBanner.namedServerSavedDevice: {{server}} didn't answer. Showing posts saved on this device.
 // i18n offlineBanner.tryAgain: Try again
 // i18n offlineBanner.dismiss: Dismiss
 // i18n offlineBanner.queued: Waiting to send: {{count}}
@@ -80,11 +83,19 @@ import { ReadCache } from '../../platform/offline/read-cache';
         </div>
       } @else if (readCache.stale(); as copy) {
         <div class="banner" role="status" data-surface="saved">
-          <span>{{
-            copy.savedAt === null
-              ? ('offlineBanner.serverSavedDevice' | transloco)
-              : ('offlineBanner.serverSaved' | transloco: { age: age(copy.savedAt) })
-          }}</span>
+          @if (serverName(copy.url); as server) {
+            <span>{{
+              copy.savedAt === null
+                ? ('offlineBanner.namedServerSavedDevice' | transloco: { server })
+                : ('offlineBanner.namedServerSaved' | transloco: { server, age: age(copy.savedAt) })
+            }}</span>
+          } @else {
+            <span>{{
+              copy.savedAt === null
+                ? ('offlineBanner.serverSavedDevice' | transloco)
+                : ('offlineBanner.serverSaved' | transloco: { age: age(copy.savedAt) })
+            }}</span>
+          }
           <button mbButton variant="outline" size="small" type="button" (click)="reload()">
             {{ 'offlineBanner.tryAgain' | transloco }}
           </button>
@@ -168,6 +179,7 @@ export class OfflineBanner {
   protected readonly lite = inject(LiteMode);
   private readonly meter = inject(ConnectionMeter);
   private readonly auth = inject(Auth);
+  private readonly server = inject(Server);
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
   private readonly document = inject(DOCUMENT);
@@ -177,6 +189,16 @@ export class OfflineBanner {
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (event instanceof NavigationStart) this.readCache.stale.set(null);
     });
+  }
+
+  /** The host that failed to answer, so the reader knows which account's server it was. */
+  protected serverName(url: string): string | null {
+    try {
+      // Most reads are still relative here: the home server is added later.
+      return new URL(url, this.server.baseUrl() || undefined).hostname || null;
+    } catch {
+      return null;
+    }
   }
 
   /** "2 hours ago", in the reader's language. */

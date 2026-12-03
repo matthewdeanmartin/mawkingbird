@@ -751,15 +751,17 @@
           ) | transloco
         }}
       </p>
-      @for (detail of blueskyFeedErrors(); track $index) {
-        <p>{{ detail }}</p>
-      }
+      <!-- The signed-out headline already says it all; the raw error would
+           only repeat it. Other failures keep their detail for the reader. -->
       @if (!blueskySignInRequired()) {
+        @for (detail of blueskyFeedErrors(); track $index) {
+          <p>{{ detail }}</p>
+        }
         <button type="button" class="btn btn-outline" [disabled]="loading()" (click)="load(true)">
           {{ 'pages.home.warnings.blueskyError.retry' | transloco }}
         </button>
       }
-      @if (auth.isBlueskyPrimary) {
+      @if (auth.isBlueskyPrimary || blueskySignInRequired()) {
         <button
           type="button"
           class="btn btn-outline"
@@ -768,7 +770,8 @@
         >
           {{ 'pages.home.warnings.blueskyError.primaryLink' | transloco }}
         </button>
-      } @else {
+      }
+      @if (!auth.isBlueskyPrimary) {
         <a routerLink="/settings/connections/bluesky">{{
           'pages.home.warnings.blueskyError.link' | transloco
         }}</a>

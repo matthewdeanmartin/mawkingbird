@@ -109,6 +109,23 @@ describe('Bluesky-primary Home feed transport', () => {
     http.expectNone((r) => r.url.includes('/api/v1/timelines/home'));
   });
 
+  it('keeps a sign-out through a feed reload, and clears it once Bluesky answers', async () => {
+    const provider = TestBed.inject(BlueskyProvider);
+    provider.errors.set([
+      'The saved Bluesky session is missing or no longer valid. Sign in again.',
+    ]);
+    provider.authenticationFailed.set(true);
+    provider.reset();
+    expect(provider.authenticationFailed()).toBe(true);
+    expect(provider.errors()).toHaveLength(1);
+
+    const page = firstValueFrom(provider.fetchPage());
+    http.expectOne('https://bsky.social/xrpc/app.bsky.feed.getTimeline?limit=20').flush(timeline);
+    await page;
+    expect(provider.authenticationFailed()).toBe(false);
+    expect(provider.errors()).toEqual([]);
+  });
+
   it('recognizes the reported missing-session error even when its SDK subclass was lost', async () => {
     const oauth = TestBed.inject(BlueskyOAuth);
     const cause = new Error('The session was deleted by another process');

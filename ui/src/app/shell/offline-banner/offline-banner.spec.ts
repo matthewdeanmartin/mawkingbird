@@ -6,6 +6,7 @@ import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ConnectionMeter } from '../../platform/network/connection-meter';
 import { ReadCache } from '../../platform/offline/read-cache';
+import { Server } from '../../platform/http/server';
 import { OfflineBanner } from './offline-banner';
 
 describe('OfflineBanner', () => {
@@ -61,6 +62,16 @@ describe('OfflineBanner', () => {
     cache.noteLive('/api/v1/accounts/9/statuses');
     fixture.detectChanges();
     expect(el.querySelector('.banner')).toBeNull();
+  });
+
+  it('names the server that did not answer', () => {
+    TestBed.inject(Server).setBaseUrl('https://mastodon.example');
+    const fixture = TestBed.createComponent(OfflineBanner);
+    TestBed.inject(ReadCache).noteStale('/api/v1/timelines/home', Date.now() - 4 * 60_000);
+    fixture.detectChanges();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain(
+      "mastodon.example didn't answer",
+    );
   });
 
   it('offers Lite after a couple of slow minutes, and "Not now" hides it', () => {

@@ -37,8 +37,10 @@ export class BlueskyProvider implements FeedProvider {
   reset(): void {
     this.cursor = null;
     this.exhausted = false;
-    this.errors.set([]);
-    this.authenticationFailed.set(false);
+    // A signed-out session stays signed out until a request succeeds. Clearing
+    // it on every reload made Home's warning flash and vanish when the
+    // Mastodon half of the feed reloaded.
+    if (!this.authenticationFailed()) this.errors.set([]);
   }
 
   fetchPage(): Observable<Status[]> {
@@ -53,6 +55,10 @@ export class BlueskyProvider implements FeedProvider {
     });
     return defer(() => this.api.getTimeline(this.cursor)).pipe(
       map((timeline) => {
+        if (this.authenticationFailed()) {
+          this.authenticationFailed.set(false);
+          this.errors.set([]);
+        }
         const previousCursor = this.cursor;
         this.cursor = timeline.cursor ?? null;
         if (!this.cursor || this.cursor === previousCursor || !timeline.feed.length) {

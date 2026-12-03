@@ -588,6 +588,30 @@ describe('Home', () => {
     );
   });
 
+  it('asks a reader with a linked Bluesky to sign it in again, and keeps the Settings link', () => {
+    const fixture = setUp();
+    TestBed.inject(BlueskySession).session.set({
+      did: 'did:plc:me',
+      handle: 'me.bsky.social',
+      service: 'https://pds.example',
+      authMethod: 'oauth',
+    });
+    const provider = fixture.debugElement.injector.get(BlueskyProvider);
+    provider.errors.set([
+      'The saved Bluesky session is missing or no longer valid. Sign in again.',
+    ]);
+    provider.authenticationFailed.set(true);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="alertdialog"]')).not.toBeNull();
+    const warning = fixture.nativeElement.querySelector('[data-bluesky-warning]') as HTMLElement;
+    // The headline says it once; the raw error is not repeated under it.
+    expect(warning.textContent).not.toContain('no longer valid');
+    expect([...warning.querySelectorAll('button')].map((b) => b.textContent?.trim())).toContain(
+      'Sign in to Bluesky again',
+    );
+    expect(warning.querySelector('a[href="/settings/connections/bluesky"]')).not.toBeNull();
+  });
+
   it('prompts once for a missing OAuth session, permits cancel, and reauthenticates the same DID without logout', async () => {
     const fixture = setUp();
     vi.spyOn(TestBed.inject(BlueskyApi), 'getFollows').mockReturnValue(

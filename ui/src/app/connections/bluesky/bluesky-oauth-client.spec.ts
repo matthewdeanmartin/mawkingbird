@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { BlueskyOAuthDatabase } from './bluesky-oauth-client';
+import { isExpectedSessionError } from '@atproto/oauth-client-browser';
+import {
+  BlueskyNetworkError,
+  BlueskyOAuthDatabase,
+  sessionSafeFetch,
+} from './bluesky-oauth-client';
 
 describe('Bluesky OAuth database opening', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -60,5 +65,29 @@ describe('Bluesky OAuth database opening', () => {
     expect(open).toHaveBeenCalledTimes(1);
     db.onversionchange();
     expect(db.close).toHaveBeenCalledOnce();
+  });
+});
+
+describe('Bluesky OAuth fetch', () => {
+  it('turns a dropped request into an error that does not delete the session', async () => {
+    const offline = vi.fn(() => Promise.reject(new TypeError('Failed to fetch')));
+    const failure = await sessionSafeFetch(offline)('https://bsky.social/oauth/token').catch(
+      (error: unknown) => error,
+    );
+    expect(failure).toBeInstanceOf(BlueskyNetworkError);
+    // The SDK deletes the stored session for a TypeError; a network failure must not be one.
+    expect(failure).not.toBeInstanceOf(TypeError);
+    expect(isExpectedSessionError(failure)).toBe(false);
+  });
+
+  it('passes answers and other errors through unchanged', async () => {
+    const answer = new Response('{}', { status: 400 });
+    await expect(sessionSafeFetch(() => Promise.resolve(answer))('https://x.test')).resolves.toBe(
+      answer,
+    );
+    const abort = new DOMException('Aborted', 'AbortError');
+    await expect(sessionSafeFetch(() => Promise.reject(abort))('https://x.test')).rejects.toBe(
+      abort,
+    );
   });
 });

@@ -100,6 +100,38 @@ export class BlueskyOAuthDatabase {
   }
 }
 
+/**
+ * A request that never got an answer. Deliberately not a `TypeError`.
+ *
+ * The SDK deletes the saved session when a token refresh throws a `TypeError`
+ * (`isExpectedSessionError`, @atproto/oauth-client 0.9.8), meaning "the stored
+ * session is malformed". But the browser's `fetch` also throws `TypeError` when
+ * the network drops. One dropped refresh on a flaky connection signed the
+ * reader out of Bluesky for good. Renamed, a network failure leaves the session
+ * in place and the next request tries again.
+ */
+export class BlueskyNetworkError extends Error {
+  override readonly name = 'BlueskyNetworkError';
+}
+
+/** `fetch`, with network failures re-thrown as {@link BlueskyNetworkError}. */
+export function sessionSafeFetch(
+  base: typeof globalThis.fetch = globalThis.fetch.bind(globalThis),
+): typeof globalThis.fetch {
+  return async (input, init) => {
+    try {
+      return await base(input, init);
+    } catch (error: unknown) {
+      if (error instanceof TypeError) {
+        throw new BlueskyNetworkError(`Bluesky could not be reached: ${error.message}`, {
+          cause: error,
+        });
+      }
+      throw error;
+    }
+  };
+}
+
 /** Use the SDK's public core API: browser wrapper 0.5.9 hardcodes origin-wide storage. */
 export function createBlueskyOAuthClient(
   options: Pick<
@@ -112,6 +144,7 @@ export function createBlueskyOAuthClient(
   const database = new BlueskyOAuthDatabase(clientId);
   return new OAuthClient({
     ...options,
+    fetch: sessionSafeFetch(),
     responseMode: 'fragment',
     sessionStore: database.store<Session>('session'),
     stateStore: database.store<InternalStateData>('state'),

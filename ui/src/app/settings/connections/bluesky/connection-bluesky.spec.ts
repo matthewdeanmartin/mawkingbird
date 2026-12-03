@@ -199,4 +199,21 @@ describe('ConnectionBluesky app-password phase-out', () => {
     fixture.detectChanges();
     expect(el.textContent).not.toContain('Switch to Bluesky sign-in');
   });
+
+  it('offers an OAuth link Sign in again beside Unlink', () => {
+    session.set({
+      service: 'https://bsky.social',
+      handle: 'me.example',
+      did: 'did:plc:me',
+      authMethod: 'oauth',
+    });
+    const fixture = TestBed.createComponent(ConnectionBluesky);
+    fixture.detectChanges();
+    const buttons = [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')];
+    expect(buttons.map((b) => b.textContent?.trim())).toEqual(
+      expect.arrayContaining(['Sign in again', 'Unlink']),
+    );
+    buttons.find((b) => b.textContent?.trim() === 'Sign in again')!.click();
+    expect(upgradeToOAuth).toHaveBeenCalledOnce();
+  });
 });

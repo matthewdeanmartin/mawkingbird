@@ -10,6 +10,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { BlueskySession } from '../../../connections/bluesky/bluesky-session';
+import { BlueskyProvider } from '../../../connections/bluesky/bluesky-provider';
 import { AnonymousCapabilities } from '../../../accounts/anonymous/anonymous-capabilities';
 import { expiryLabel } from '../expiry-label';
 import { CONNECTION_SCOPE_COPY } from '../connection-catalog';
@@ -23,6 +24,8 @@ const BLUESKY_ENTRYWAY = 'https://bsky.social';
 // i18n settings.connections.bluesky.intro: Your Bluesky timeline is merged into home, and replies, likes and reposts on 🦋 posts go back to Bluesky.
 // i18n settings.connections.bluesky.anonymousNoteSignIn: Works while browsing anonymously; you approve access on Bluesky. Your Bluesky posts merge into Home, and you can reply, like and repost. Bluesky DMs need Chat, which anonymous sessions don't have.
 // i18n settings.connections.bluesky.unlink: Unlink
+// i18n settings.connections.bluesky.signInAgain: Sign in again
+// i18n settings.connections.bluesky.signedOut: Bluesky signed this browser out. Sign in again to bring your Bluesky posts back.
 // i18n settings.connections.bluesky.unlinkNote: Unlinking forgets the tokens here — you can also revoke the app password on bsky.app.
 // i18n settings.connections.bluesky.unlinkNoteOAuth: Unlinking forgets this connection here and asks Bluesky to revoke Mawkingbird's access.
 // i18n settings.connections.bluesky.expiresOn: This link is dropped and the tokens deleted from this browser on {{date}}.
@@ -69,6 +72,8 @@ export class ConnectionBluesky implements OnInit {
   protected native = inject(NATIVE_SOCIAL);
   protected upgrading = signal(false);
   protected upgradeError = signal(false);
+  /** Home found the saved sign-in unusable this page load. */
+  protected signedOut = inject(BlueskyProvider).authenticationFailed;
   private transloco = inject(TranslocoService);
 
   protected bskyLinking = signal(false);
@@ -129,7 +134,10 @@ export class ConnectionBluesky implements OnInit {
       });
   }
 
-  /** Re-authorise the same account with OAuth; the app password goes on return. */
+  /**
+   * Re-authorise the same account on Bluesky's page: an app-password link moves
+   * to OAuth (the app password goes on return); an OAuth one is signed in again.
+   */
   upgradeToOAuth(): void {
     if (this.upgrading()) return;
     this.upgrading.set(true);
