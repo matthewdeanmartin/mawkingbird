@@ -7748,6 +7748,10 @@
     "addTitle": "Lägg till i {{playlist}}",
     "addToPlaylist": "Lägg till i spellista",
     "anonymousFeeds": "Logga in för att söka i ditt hemflöde, dina listor och sparade sökningar.",
+    "bluesky.chooseFeed": "Välj ett flöde eller en lista",
+    "bluesky.feed": "Flöde eller lista",
+    "bluesky.lookIn": "Sök i",
+    "bluesky.noFeeds": "Det här Bluesky-kontot har inga sparade flöden eller listor.",
     "chooseSaved": "Välj en sparad sökning",
     "empty": "Välj var du vill leta och sök sedan.",
     "links": "En eller flera länkar",
@@ -7763,6 +7767,8 @@
     "saveResults": "Spara alla resultat",
     "scope.account": "Konto",
     "scope.accountHint": "Allt som en person har publicerat.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Din startsida på Bluesky, ett konto, en hashtagg eller något av dina flöden eller listor.",
     "scope.catalogue": "Kataloger",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius och Wikimedia Commons.",
     "scope.home": "Hem",
@@ -7953,6 +7959,7 @@
     "title": "Sparade singlar"
   },
   "studio": {
+    "mastodonOnly": "Studio publicerar inlägg på Mastodon. Logga in med ett Mastodon-konto för att använda Studio.",
     "placeholder": "Skriv något om inspelningen…",
     "recording": "Inspelning",
     "tab.catalogue": "Mitt ljud",

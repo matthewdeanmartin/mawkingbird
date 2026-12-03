@@ -5359,6 +5359,10 @@
     "addTitle": "Lisää soittolistalle {{playlist}}",
     "addToPlaylist": "Lisää soittolistalle",
     "anonymousFeeds": "Kirjaudu sisään, niin voit hakea kotisyötteestäsi, listoiltasi ja tallennetuista hauista.",
+    "bluesky.chooseFeed": "Valitse syöte tai lista",
+    "bluesky.feed": "Syöte tai lista",
+    "bluesky.lookIn": "Hae kohteesta",
+    "bluesky.noFeeds": "Tällä Bluesky-tilillä ei ole tallennettuja syötteitä tai listoja.",
     "chooseSaved": "Valitse tallennettu haku",
     "empty": "Valitse ensin hakukohde ja aloita sitten haku.",
     "links": "Yksi tai useampi linkki",
@@ -5374,6 +5378,8 @@
     "saveResults": "Tallenna kaikki tulokset",
     "scope.account": "Tili",
     "scope.accountHint": "Kaikki yhden henkilön julkaisut.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Blueskyn kotinäkymäsi, tili, aihetunniste tai jokin syötteistäsi tai listoistasi.",
     "scope.catalogue": "Luettelot",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius ja Wikimedia Commons.",
     "scope.home": "Koti",
@@ -6049,6 +6055,7 @@
     "subscribe": "Tilaa"
   },
   "studio": {
+    "mastodonOnly": "Studio julkaisee Mastodoniin. Käytä Studiota kirjautumalla Mastodon-tilillä.",
     "placeholder": "Kerro tallenteesta…",
     "recording": "Tallenne",
     "tab.catalogue": "Omat äänet",

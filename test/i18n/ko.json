@@ -7748,6 +7748,10 @@
     "addTitle": "{{playlist}}에 추가",
     "addToPlaylist": "재생목록에 추가",
     "anonymousFeeds": "홈 피드, 목록, 저장된 검색에서 찾으려면 로그인하세요.",
+    "bluesky.chooseFeed": "피드 또는 목록 선택",
+    "bluesky.feed": "피드 또는 목록",
+    "bluesky.lookIn": "검색 위치",
+    "bluesky.noFeeds": "이 Bluesky 계정에는 저장된 피드나 목록이 없습니다.",
     "chooseSaved": "저장된 검색 선택",
     "empty": "찾을 위치를 선택한 뒤 검색하세요.",
     "links": "링크 하나 이상",
@@ -7763,6 +7767,8 @@
     "saveResults": "결과 모두 저장",
     "scope.account": "계정",
     "scope.accountHint": "한 사람이 올린 모든 게시물입니다.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "내 Bluesky 홈, 계정, 해시태그 또는 내 피드나 목록에서 찾을 수 있습니다.",
     "scope.catalogue": "카탈로그",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius, Wikimedia Commons.",
     "scope.home": "홈",
@@ -7953,6 +7959,7 @@
     "title": "저장된 싱글"
   },
   "studio": {
+    "mastodonOnly": "스튜디오는 Mastodon에 게시물을 올립니다. 스튜디오를 사용하려면 Mastodon 계정으로 로그인해 주세요.",
     "placeholder": "이 녹음에 대해 적어 보세요…",
     "recording": "녹음",
     "tab.catalogue": "내 오디오",

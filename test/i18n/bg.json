@@ -4501,6 +4501,10 @@
     "addTitle": "Добави в {{playlist}}",
     "addToPlaylist": "Добави в плейлист",
     "anonymousFeeds": "Влез, за да прегледаш началния си поток, списъците и запазените търсения.",
+    "bluesky.chooseFeed": "Избери поток или списък",
+    "bluesky.feed": "Поток или списък",
+    "bluesky.lookIn": "Търсене в",
+    "bluesky.noFeeds": "Този профил в Bluesky няма запазени потоци или списъци.",
     "chooseSaved": "Избери запазено търсене",
     "empty": "Избери къде да търсиш и започни търсенето.",
     "links": "Една или повече връзки",
@@ -4516,6 +4520,8 @@
     "saveResults": "Запази всички резултати",
     "scope.account": "Профил",
     "scope.accountHint": "Всичко публикувано от един човек.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Началната ти страница в Bluesky, профил, хаштаг или някой от твоите потоци или списъци.",
     "scope.catalogue": "Каталози",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius и Wikimedia Commons.",
     "scope.home": "Начало",
@@ -5599,6 +5605,7 @@
     "source": "Източник"
   },
   "studio": {
+    "mastodonOnly": "Студиото публикува в Mastodon. Влез с профил в Mastodon, за да го използваш.",
     "placeholder": "Напиши нещо за този запис…",
     "recording": "Запис",
     "tab.catalogue": "Моите записи",

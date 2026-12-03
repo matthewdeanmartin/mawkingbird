@@ -4554,6 +4554,10 @@
     "addTitle": "Afegeix a {{playlist}}",
     "addToPlaylist": "Afegeix a la llista de reproducció",
     "anonymousFeeds": "Inicia la sessió per revisar el canal d’inici, les llistes i les cerques desades.",
+    "bluesky.chooseFeed": "Tria un canal o una llista",
+    "bluesky.feed": "Canal o llista",
+    "bluesky.lookIn": "Cerca a",
+    "bluesky.noFeeds": "Aquest compte de Bluesky no té cap canal ni cap llista desats.",
     "chooseSaved": "Tria una cerca desada",
     "empty": "Tria on vols cercar i comença la cerca.",
     "links": "Un o més enllaços",
@@ -4569,6 +4573,8 @@
     "saveResults": "Desa tots els resultats",
     "scope.account": "Compte",
     "scope.accountHint": "Tot el que ha publicat una persona.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "El teu inici de Bluesky, un compte, una etiqueta, un dels teus canals o una de les teves llistes.",
     "scope.catalogue": "Catàlegs",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius i Wikimedia Commons.",
     "scope.home": "Inici",
@@ -4711,6 +4717,7 @@
     "label": "Idioma de la interfície"
   },
   "studio": {
+    "mastodonOnly": "L’estudi publica a Mastodon. Inicia la sessió amb un compte de Mastodon per fer-lo servir.",
     "placeholder": "Escriu alguna cosa sobre aquesta gravació…",
     "recording": "Gravació",
     "tab.catalogue": "El meu àudio",

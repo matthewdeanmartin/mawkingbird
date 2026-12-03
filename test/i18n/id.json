@@ -7748,6 +7748,10 @@
     "addTitle": "Tambahkan ke {{playlist}}",
     "addToPlaylist": "Tambahkan ke daftar putar",
     "anonymousFeeds": "Masuk untuk mencari di feed beranda, daftar, dan pencarian tersimpan.",
+    "bluesky.chooseFeed": "Pilih feed atau daftar",
+    "bluesky.feed": "Feed atau daftar",
+    "bluesky.lookIn": "Cari di",
+    "bluesky.noFeeds": "Akun Bluesky ini tidak memiliki feed atau daftar yang tersimpan.",
     "chooseSaved": "Pilih pencarian tersimpan",
     "empty": "Pilih tempat mencari, lalu lakukan pencarian.",
     "links": "Satu atau lebih tautan",
@@ -7763,6 +7767,8 @@
     "saveResults": "Simpan semua hasil",
     "scope.account": "Akun",
     "scope.accountHint": "Semua postingan dari satu orang.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Beranda Bluesky kamu, akun, tagar, atau salah satu feed atau daftar milikmu.",
     "scope.catalogue": "Katalog",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius, dan Wikimedia Commons.",
     "scope.home": "Beranda",
@@ -7953,6 +7959,7 @@
     "title": "Single tersimpan"
   },
   "studio": {
+    "mastodonOnly": "Studio menerbitkan postingan ke Mastodon. Masuk dengan akun Mastodon untuk menggunakan Studio.",
     "placeholder": "Tulis sesuatu tentang rekaman ini…",
     "recording": "Rekaman",
     "tab.catalogue": "Audioku",

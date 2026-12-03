@@ -7748,6 +7748,10 @@
     "addTitle": "加入「{{playlist}}」",
     "addToPlaylist": "加入播放清單",
     "anonymousFeeds": "登入後即可搜尋首頁動態、清單和已儲存的搜尋。",
+    "bluesky.chooseFeed": "選擇動態消息或清單",
+    "bluesky.feed": "動態消息或清單",
+    "bluesky.lookIn": "搜尋範圍",
+    "bluesky.noFeeds": "這個 Bluesky 帳號沒有儲存任何動態消息或清單。",
     "chooseSaved": "選擇已儲存的搜尋",
     "empty": "選擇搜尋範圍，再開始搜尋。",
     "links": "一個或多個連結",
@@ -7763,6 +7767,8 @@
     "saveResults": "儲存所有結果",
     "scope.account": "帳號",
     "scope.accountHint": "某人發佈的所有貼文。",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "在您的 Bluesky 首頁、某個帳號、標籤，或您自己的動態消息或清單中搜尋。",
     "scope.catalogue": "資源目錄",
     "scope.catalogueHint": "美國國會圖書館、Internet Archive、Openverse、Audius 和維基共享資源。",
     "scope.home": "首頁",
@@ -7953,6 +7959,7 @@
     "title": "已儲存的單曲"
   },
   "studio": {
+    "mastodonOnly": "工作室會將貼文發佈到 Mastodon。若要使用工作室，請以 Mastodon 帳號登入。",
     "placeholder": "為這段錄音寫點介紹…",
     "recording": "錄音",
     "tab.catalogue": "我的音訊",

@@ -7898,6 +7898,10 @@
     "addTitle": "Ajouter à {{playlist}}",
     "addToPlaylist": "Ajouter à la liste de lecture",
     "anonymousFeeds": "Connecte-toi pour chercher dans ton fil d’accueil, tes listes et tes recherches enregistrées.",
+    "bluesky.chooseFeed": "Choisis un flux ou une liste",
+    "bluesky.feed": "Flux ou liste",
+    "bluesky.lookIn": "Chercher dans",
+    "bluesky.noFeeds": "Ce compte Bluesky n’a aucun flux ni aucune liste enregistrés.",
     "chooseSaved": "Choisir une recherche enregistrée",
     "empty": "Choisis où chercher, puis lance la recherche.",
     "links": "Un ou plusieurs liens",
@@ -7913,6 +7917,8 @@
     "saveResults": "Enregistrer tous les résultats",
     "scope.account": "Compte",
     "scope.accountHint": "Tout ce qu’une personne a publié.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Ton accueil Bluesky, un compte, un hashtag, un de tes flux ou une de tes listes.",
     "scope.catalogue": "Catalogues",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius et Wikimedia Commons.",
     "scope.home": "Accueil",
@@ -8006,6 +8012,7 @@
     "title": "Morceaux enregistrés"
   },
   "studio": {
+    "mastodonOnly": "Studio publie sur Mastodon. Connecte-toi avec un compte Mastodon pour utiliser Studio.",
     "placeholder": "Écris quelque chose sur cet enregistrement…",
     "recording": "Enregistrement",
     "tab.catalogue": "Mes enregistrements audio",

@@ -4658,6 +4658,10 @@
     "addTitle": "Voeg by {{playlist}}",
     "addToPlaylist": "Voeg by speellys",
     "anonymousFeeds": "Meld aan om jou tuisstroom, lyste en gestoorde soektogte te deursoek.",
+    "bluesky.chooseFeed": "Kies ’n stroom of lys",
+    "bluesky.feed": "Stroom of lys",
+    "bluesky.lookIn": "Soek in",
+    "bluesky.noFeeds": "Dié Bluesky-rekening het geen gestoorde strome of lyste nie.",
     "chooseSaved": "Kies ’n gestoorde soektog",
     "empty": "Kies waar om te soek en begin soek.",
     "links": "Een of meer skakels",
@@ -4673,6 +4677,8 @@
     "saveResults": "Stoor alle resultate",
     "scope.account": "Rekening",
     "scope.accountHint": "Alles wat een persoon geplaas het.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Jou Bluesky-tuisblad, ’n rekening, ’n hutsmerk of een van jou strome of lyste.",
     "scope.catalogue": "Katalogusse",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius en Wikimedia Commons.",
     "scope.home": "Tuis",
@@ -5690,6 +5696,7 @@
     "source": "Bron"
   },
   "studio": {
+    "mastodonOnly": "Die Ateljee publiseer plasings op Mastodon. Meld aan met ’n Mastodon-rekening om die Ateljee te gebruik.",
     "placeholder": "Sê iets oor dié opname…",
     "recording": "Opname",
     "tab.catalogue": "My klank",

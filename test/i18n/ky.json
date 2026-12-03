@@ -4468,6 +4468,10 @@
     "addTitle": "«{{playlist}}» тизмесине кошуу",
     "addToPlaylist": "Ойнотуу тизмесине кошуу",
     "anonymousFeeds": "Башкы тасмаңыздан, тизмелерден жана сакталган издөөлөрдөн издөө үчүн кириңиз.",
+    "bluesky.chooseFeed": "Тасманы же тизмени тандаңыз",
+    "bluesky.feed": "Тасма же тизме",
+    "bluesky.lookIn": "Кайдан издөө",
+    "bluesky.noFeeds": "Бул Bluesky аккаунтунда сакталган тасма же тизме жок.",
     "chooseSaved": "Сакталган издөөнү тандоо",
     "empty": "Кайдан издөө керектигин тандап, издеңиз.",
     "links": "Бир же бир нече шилтеме",
@@ -4483,6 +4487,8 @@
     "saveResults": "Бардык натыйжаны сактоо",
     "scope.account": "Аккаунт",
     "scope.accountHint": "Бир адамдын бардык жазмасы.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Bluesky’дагы башкы бетиңиз, аккаунт, хэштег же тасмаларыңыздын же тизмелериңиздин бири.",
     "scope.catalogue": "Каталогдор",
     "scope.catalogueHint": "Конгресс китепканасы, Internet Archive, Openverse, Audius жана Wikimedia Commons.",
     "scope.home": "Башкы бет",
@@ -5578,6 +5584,7 @@
     "source": "Баштапкы код"
   },
   "studio": {
+    "mastodonOnly": "Студия Mastodon’го жазма жарыялайт. Студияны колдонуу үчүн Mastodon аккаунту менен кириңиз.",
     "placeholder": "Бул аудио тууралуу оюңузду жазыңыз…",
     "recording": "Аудио",
     "tab.catalogue": "Аудиолорум",

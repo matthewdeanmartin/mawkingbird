@@ -4438,6 +4438,10 @@
     "addTitle": "{{playlist}} pleylistiga qoʻshish",
     "addToPlaylist": "Pleylistga qoʻshish",
     "anonymousFeeds": "Bosh tasma, roʻyxatlar va saqlangan qidiruvlardan qidirish uchun kiring.",
+    "bluesky.chooseFeed": "Tasma yoki roʻyxatni tanlang",
+    "bluesky.feed": "Tasma yoki roʻyxat",
+    "bluesky.lookIn": "Qayerdan qidirish",
+    "bluesky.noFeeds": "Bu Bluesky hisobida saqlangan tasma yoki roʻyxat yoʻq.",
     "chooseSaved": "Saqlangan qidiruvni tanlang",
     "empty": "Qayerdan qidirishni tanlab, qidiruvni boshlang.",
     "links": "Bitta yoki bir nechta havola",
@@ -4453,6 +4457,8 @@
     "saveResults": "Barcha natijalarni saqlash",
     "scope.account": "Hisob",
     "scope.accountHint": "Bir odam eʼlon qilgan barcha postlar.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Blueskydagi bosh sahifangiz, hisob, heshteg yoki tasma va roʻyxatlaringizdan biri.",
     "scope.catalogue": "Kataloglar",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius va Wikimedia Commons.",
     "scope.home": "Bosh sahifa",
@@ -4686,6 +4692,7 @@
     "yourServer": "Serveringiz"
   },
   "studio": {
+    "mastodonOnly": "Studiya Mastodonda post eʼlon qiladi. Studiyadan foydalanish uchun Mastodon hisobingiz bilan kiring.",
     "placeholder": "Bu yozuv haqida biror narsa yozing…",
     "recording": "Yozuv",
     "tab.catalogue": "Audiolarim",

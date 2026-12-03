@@ -5368,6 +5368,10 @@
     "addTitle": "Hozzáadás ehhez: {{playlist}}",
     "addToPlaylist": "Hozzáadás lejátszási listához",
     "anonymousFeeds": "Jelentkezz be, hogy kereshess a kezdőlapi hírfolyamodban, listáidban és mentett kereséseidben.",
+    "bluesky.chooseFeed": "Válassz hírfolyamot vagy listát",
+    "bluesky.feed": "Hírfolyam vagy lista",
+    "bluesky.lookIn": "Keresés helye",
+    "bluesky.noFeeds": "Ehhez a Bluesky-fiókhoz nincs mentett hírfolyam vagy lista.",
     "chooseSaved": "Válassz egy mentett keresést",
     "empty": "Válaszd ki, hol keresel, majd indítsd el a keresést.",
     "links": "Egy vagy több hivatkozás",
@@ -5383,6 +5387,8 @@
     "saveResults": "Minden találat mentése",
     "scope.account": "Fiók",
     "scope.accountHint": "Egy személy összes bejegyzése.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "A Bluesky-kezdőlapod, egy fiók, egy hashtag vagy valamelyik hírfolyamod vagy listád.",
     "scope.catalogue": "Katalógusok",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius és Wikimedia Commons.",
     "scope.home": "Kezdőlap",
@@ -5925,6 +5931,7 @@
     "unavailable": "A podcastcsomagok jelenleg nem érhetők el."
   },
   "studio": {
+    "mastodonOnly": "A stúdió a Mastodonra tesz közzé bejegyzéseket. A használatához jelentkezz be egy Mastodon-fiókkal.",
     "placeholder": "Írj valamit erről a felvételről…",
     "recording": "Felvétel",
     "tab.catalogue": "Saját hanganyagok",

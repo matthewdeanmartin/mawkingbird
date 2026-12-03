@@ -5517,6 +5517,10 @@
     "addTitle": "เพิ่มใน {{playlist}}",
     "addToPlaylist": "เพิ่มในเพลย์ลิสต์",
     "anonymousFeeds": "ลงชื่อเข้าใช้เพื่อค้นในฟีดหน้าหลัก รายการ และการค้นหาที่บันทึกไว้",
+    "bluesky.chooseFeed": "เลือกฟีดหรือรายการ",
+    "bluesky.feed": "ฟีดหรือรายการ",
+    "bluesky.lookIn": "ค้นหาใน",
+    "bluesky.noFeeds": "บัญชี Bluesky นี้ไม่มีฟีดหรือรายการที่บันทึกไว้",
     "chooseSaved": "เลือกการค้นหาที่บันทึกไว้",
     "empty": "เลือกว่าจะค้นที่ไหน แล้วเริ่มค้นหา",
     "links": "หนึ่งลิงก์ขึ้นไป",
@@ -5532,6 +5536,8 @@
     "saveResults": "บันทึกผลลัพธ์ทั้งหมด",
     "scope.account": "บัญชี",
     "scope.accountHint": "โพสต์ทั้งหมดของคนคนเดียว",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "หน้าหลัก Bluesky ของคุณ บัญชี แฮชแท็ก หรือฟีดหรือรายการใดรายการหนึ่งของคุณ",
     "scope.catalogue": "แค็ตตาล็อก",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius และ Wikimedia Commons",
     "scope.home": "หน้าหลัก",
@@ -5982,6 +5988,7 @@
     "warning": "คำเตือนเนื้อหา: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "สตูดิโอเผยแพร่โพสต์ไปยัง Mastodon ลงชื่อเข้าใช้ด้วยบัญชี Mastodon เพื่อใช้สตูดิโอ",
     "placeholder": "เขียนเกี่ยวกับรายการเสียงนี้…",
     "recording": "รายการเสียง",
     "tab.catalogue": "เสียงของฉัน",

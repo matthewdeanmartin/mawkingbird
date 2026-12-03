@@ -4438,6 +4438,10 @@
     "addTitle": "Ongeza kwenye {{playlist}}",
     "addToPlaylist": "Ongeza kwenye orodha ya kucheza",
     "anonymousFeeds": "Ingia ili kutafuta kwenye mlisho wako wa Mwanzo, orodha na utafutaji uliohifadhiwa.",
+    "bluesky.chooseFeed": "Chagua mlisho au orodha",
+    "bluesky.feed": "Mlisho au orodha",
+    "bluesky.lookIn": "Tafuta kwenye",
+    "bluesky.noFeeds": "Akaunti hii ya Bluesky haina milisho wala orodha zilizohifadhiwa.",
     "chooseSaved": "Chagua utafutaji uliohifadhiwa",
     "empty": "Chagua mahali pa kutafuta kisha utafute.",
     "links": "Kiungo kimoja au zaidi",
@@ -4453,6 +4457,8 @@
     "saveResults": "Hifadhi matokeo yote",
     "scope.account": "Akaunti",
     "scope.accountHint": "Kila kitu mtu mmoja alichochapisha.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Ukurasa wako wa mwanzo wa Bluesky, akaunti, lebo ya reli, au mojawapo ya milisho au orodha zako.",
     "scope.catalogue": "Katalogi",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius na Wikimedia Commons.",
     "scope.home": "Mwanzo",
@@ -4686,6 +4692,7 @@
     "yourServer": "Seva yako"
   },
   "studio": {
+    "mastodonOnly": "Studio huchapisha kwenye Mastodon. Ingia kwa akaunti ya Mastodon ili utumie Studio.",
     "placeholder": "Eleza kitu kuhusu rekodi hii…",
     "recording": "Rekodi",
     "tab.catalogue": "Sauti zangu",

@@ -4554,6 +4554,10 @@
     "addTitle": "បន្ថែមទៅ {{playlist}}",
     "addToPlaylist": "បន្ថែមទៅបញ្ជីចាក់",
     "anonymousFeeds": "ចូលគណនីដើម្បីមើលផ្ទាំងព័ត៌មានទំព័រដើម បញ្ជី និងការស្វែងរកដែលបានរក្សាទុក។",
+    "bluesky.chooseFeed": "ជ្រើសផ្ទាំងព័ត៌មាន ឬបញ្ជី",
+    "bluesky.feed": "ផ្ទាំងព័ត៌មាន ឬបញ្ជី",
+    "bluesky.lookIn": "ស្វែងរកក្នុង",
+    "bluesky.noFeeds": "គណនី Bluesky នេះមិនមានផ្ទាំងព័ត៌មាន ឬបញ្ជីដែលបានរក្សាទុកទេ។",
     "chooseSaved": "ជ្រើសការស្វែងរកដែលបានរក្សាទុក",
     "empty": "ជ្រើសទីកន្លែងស្វែងរក រួចស្វែងរក។",
     "links": "តំណមួយ ឬច្រើន",
@@ -4569,6 +4573,8 @@
     "saveResults": "រក្សាទុកលទ្ធផលទាំងអស់",
     "scope.account": "គណនី",
     "scope.accountHint": "ការបង្ហោះទាំងអស់របស់មនុស្សម្នាក់។",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "ទំព័រដើម Bluesky របស់អ្នក គណនីមួយ ហាសថេកមួយ ឬផ្ទាំងព័ត៌មានឬបញ្ជីណាមួយរបស់អ្នក។",
     "scope.catalogue": "កាតាឡុក",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius និង Wikimedia Commons។",
     "scope.home": "ទំព័រដើម",
@@ -4686,6 +4692,7 @@
     "view": "បើក {{name}}"
   },
   "studio": {
+    "mastodonOnly": "ស្ទូឌីយោបង្ហោះទៅ Mastodon។ ចូលដោយប្រើគណនី Mastodon ដើម្បីប្រើស្ទូឌីយោ។",
     "placeholder": "សរសេរអ្វីមួយអំពីសំឡេងនេះ…",
     "recording": "សំឡេងថត",
     "tab.catalogue": "សំឡេងរបស់ខ្ញុំ",

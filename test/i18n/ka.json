@@ -4594,6 +4594,10 @@
     "addTitle": "{{playlist}} სიაში დამატება",
     "addToPlaylist": "დასაკრავ სიაში დამატება",
     "anonymousFeeds": "შედით მთავარ არხში, სიებსა და შენახულ ძიებებში მოსაძებნად.",
+    "bluesky.chooseFeed": "აირჩიეთ არხი ან სია",
+    "bluesky.feed": "არხი ან სია",
+    "bluesky.lookIn": "ძიების ადგილი",
+    "bluesky.noFeeds": "Bluesky-ის ამ ანგარიშზე შენახული არხები ან სიები არ არის.",
     "chooseSaved": "შენახული ძიების არჩევა",
     "empty": "აირჩიეთ, სად მოიძებნოს, შემდეგ დაიწყეთ ძიება.",
     "links": "ერთი ან რამდენიმე ბმული",
@@ -4609,6 +4613,8 @@
     "saveResults": "ყველა შედეგის შენახვა",
     "scope.account": "ანგარიში",
     "scope.accountHint": "ერთი ადამიანის ყველა პოსტი.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "თქვენი Bluesky-ის მთავარი გვერდი, ანგარიში, ჰეშთეგი ან თქვენი რომელიმე არხი თუ სია.",
     "scope.catalogue": "კატალოგები",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius და Wikimedia Commons.",
     "scope.home": "მთავარი",
@@ -5682,6 +5688,7 @@
     "source": "საწყისი კოდი"
   },
   "studio": {
+    "mastodonOnly": "სტუდია პოსტებს Mastodon-ზე აქვეყნებს. სტუდიის გამოსაყენებლად შედით Mastodon-ის ანგარიშით.",
     "placeholder": "დაწერეთ რამე ამ ჩანაწერზე…",
     "recording": "ჩანაწერი",
     "tab.catalogue": "ჩემი აუდიო",

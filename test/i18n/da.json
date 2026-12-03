@@ -5357,6 +5357,10 @@
     "addTitle": "Føj til {{playlist}}",
     "addToPlaylist": "Føj til afspilningsliste",
     "anonymousFeeds": "Log ind for at søge i dit startfeed, dine lister og gemte søgninger.",
+    "bluesky.chooseFeed": "Vælg et feed eller en liste",
+    "bluesky.feed": "Feed eller liste",
+    "bluesky.lookIn": "Søg i",
+    "bluesky.noFeeds": "Denne Bluesky-konto har ingen gemte feeds eller lister.",
     "chooseSaved": "Vælg en gemt søgning",
     "empty": "Vælg, hvor du vil lede, og søg så.",
     "links": "Et eller flere links",
@@ -5372,6 +5376,8 @@
     "saveResults": "Gem alle resultater",
     "scope.account": "Konto",
     "scope.accountHint": "Alt, én person har udgivet.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Din startside på Bluesky, en konto, et hashtag eller et af dine feeds eller lister.",
     "scope.catalogue": "Kataloger",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius og Wikimedia Commons.",
     "scope.home": "Startside",
@@ -5989,6 +5995,7 @@
     "subscribe": "Abonner"
   },
   "studio": {
+    "mastodonOnly": "Studiet udgiver opslag på Mastodon. Log ind med en Mastodon-konto for at bruge studiet.",
     "placeholder": "Skriv noget om denne optagelse…",
     "recording": "Optagelse",
     "tab.catalogue": "Min lyd",

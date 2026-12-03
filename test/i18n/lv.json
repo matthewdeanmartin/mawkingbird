@@ -5516,6 +5516,10 @@
     "addTitle": "Pievienot sarakstam {{playlist}}",
     "addToPlaylist": "Pievienot atskaņošanas sarakstam",
     "anonymousFeeds": "Piesakies, lai meklētu sākumlapas plūsmā, sarakstos un saglabātajos meklējumos.",
+    "bluesky.chooseFeed": "Izvēlies plūsmu vai sarakstu",
+    "bluesky.feed": "Plūsma vai saraksts",
+    "bluesky.lookIn": "Meklēt šeit",
+    "bluesky.noFeeds": "Šajā Bluesky kontā nav saglabātu plūsmu vai sarakstu.",
     "chooseSaved": "Izvēlēties saglabātu meklējumu",
     "empty": "Izvēlies, kur meklēt, un sāc meklēšanu.",
     "links": "Viena vai vairākas saites",
@@ -5531,6 +5535,8 @@
     "saveResults": "Saglabāt visus rezultātus",
     "scope.account": "Konts",
     "scope.accountHint": "Viss, ko publicējis viens cilvēks.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Tava Bluesky sākumlapa, konts, tēmturis vai kāda no tavām plūsmām vai sarakstiem.",
     "scope.catalogue": "Katalogi",
     "scope.catalogueHint": "Kongresa bibliotēka, Internet Archive, Openverse, Audius un Wikimedia Commons.",
     "scope.home": "Sākums",
@@ -6034,6 +6040,7 @@
     "warning": "Satura brīdinājums: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "Studija publicē ierakstus Mastodon. Lai izmantotu studiju, pieraksties ar Mastodon kontu.",
     "placeholder": "Pastāsti par šo audio ierakstu…",
     "recording": "Audio ieraksts",
     "tab.catalogue": "Mani audio ieraksti",
