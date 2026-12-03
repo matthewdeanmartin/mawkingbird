@@ -1,0 +1,1 @@
+import{n as k,t as g}from"./chunk-BgiknmVQ.js";import"./main-MZDSTEGL.js";export{g as graphemeLength};
