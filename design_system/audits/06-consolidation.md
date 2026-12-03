@@ -3930,3 +3930,7 @@ The Lite account chooser identifies a Bluesky session by its handle. Profiles us
 ### Mastodon 5 media and discovery
 
 Collection search uses the existing type toolbar. Collection topics and cover art use labelled inputs. Polls reuse the existing option and duration controls.
+
+### Radio and Bluesky (2026-12-02)
+
+Reviewed inventory refresh. A new non-UI source file (`reading/radio/radio-post-loader.ts`) takes filesScanned from 2267 to 2268; candidate files stay at 761. No controls changed and no reconciliation entries are needed.

@@ -112,7 +112,7 @@
       </ng-template>
     }
   </mb-tabs>
-  @if (!signedIn) {
+  @if (auth.isAnonymous) {
     <p class="lead">{{ 'findSingles.anonymousFeeds' | transloco }}</p>
   }
 

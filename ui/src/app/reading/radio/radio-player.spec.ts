@@ -480,4 +480,19 @@ describe('RadioPlayer', () => {
     expect(track.external).toMatchObject({ provider: 'youtube', controllable: true });
     expect(player.singlesOf(music).map((item) => item.key)).toEqual([track.key]);
   });
+
+  it('plays any YouTube link of a post the listener picked, but keeps it out of scans', () => {
+    const clip = {
+      ...post('clip'),
+      media_attachments: [],
+      content: '<a href="https://youtu.be/jNQXAC9IVRw">A talk</a>',
+    } as Status;
+    player.scan.posts.set([clip]);
+    expect(player.resultTracks()).toEqual([]);
+    const [track] = player.tracks(clip);
+    expect(track.external).toMatchObject({ provider: 'youtube', controllable: true });
+    expect(player.singlesOf(clip).map((item) => item.key)).toEqual([track.key]);
+    // Saved Singles and playlists validate through singleTracks, so it survives a reload.
+    expect(player.singleTracks(clip).map((item) => item.key)).toEqual([track.key]);
+  });
 });

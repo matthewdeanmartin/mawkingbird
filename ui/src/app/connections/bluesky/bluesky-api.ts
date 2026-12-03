@@ -564,9 +564,9 @@ export class BlueskyApi {
     });
   }
 
-  /** Full thread (ancestors + replies) for a post's at-uri. */
-  getPostThread(uri: string): Observable<{ thread: BskyThreadNode }> {
-    const params = new HttpParams().set('uri', uri).set('depth', '50');
+  /** Full thread (ancestors + replies) for a post's at-uri; `depth` 0 is the post alone. */
+  getPostThread(uri: string, depth = 50): Observable<{ thread: BskyThreadNode }> {
+    const params = new HttpParams().set('uri', uri).set('depth', String(depth));
     return this.publicGet<{ thread: BskyThreadNode }>('app.bsky.feed.getPostThread', params);
   }
 

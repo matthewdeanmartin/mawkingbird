@@ -10,8 +10,6 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
-import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
 import { MbButton } from '../../design-system/button/button';
 import { MbContentState } from '../../design-system/content-state/content-state';
 import { MbMenuItem } from '../../design-system/menu/menu-item';
@@ -20,8 +18,7 @@ import { MbToolbar, MbToolbarButton } from '../../design-system/toolbar/toolbar'
 import { PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
 import { Server } from '../../platform/http/server';
 import { Auth } from '../../platform/session/auth';
-import { RadioHandoff } from '../radio-handoff';
-import { listenParams, radioPostRef } from '../radio-links';
+import { listenParams } from '../radio-links';
 import { CATALOGUE_POST } from './catalogue-search';
 import { LinkedAudioResolver } from './linked-audio-resolver';
 import { RadioDock } from './radio-dock';
@@ -34,6 +31,7 @@ import {
   MbItemTitle,
 } from '../../design-system/item-list/item-list';
 import { isContinuous, RadioPlayer, RadioTrack } from './radio-player';
+import { RadioPostLoader } from './radio-post-loader';
 import { RadioPlaylists, SavedRadioPlaylist } from './radio-playlists';
 import { TrackActions } from './track-actions';
 import { SavedSingles } from './saved-singles';
@@ -103,8 +101,7 @@ export class SinglesPage {
   private readonly server = inject(Server);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly handoff = inject(RadioHandoff);
-  private readonly publicApi = inject(AnonymousPublicApi);
+  private readonly posts = inject(RadioPostLoader);
   private readonly linked = inject(LinkedAudioResolver);
   private readonly diagnostics = inject(PageDiagnostics);
   private readonly transloco = inject(TranslocoService);
@@ -135,10 +132,7 @@ export class SinglesPage {
     this.saving.set(true);
     this.message.set('');
     try {
-      const ref = radioPostRef(url);
-      const post =
-        this.handoff.take(url) ??
-        (ref ? await firstValueFrom(this.publicApi.getStatus(ref)) : null);
+      const post = await this.posts.load(url);
       if (!post) throw new Error('Not a post link');
       await this.linked.ready([post]);
       const tracks = this.player.singlesOf(post);

@@ -21,6 +21,37 @@ export function radioPostRef(raw: string | null): AnonymousPublicRef | null {
   }
 }
 
+/** A Bluesky post's public link, by the handle (or DID) in it and its record key. */
+export interface BlueskyPostLink {
+  actor: string;
+  rkey: string;
+  originalUrl: string;
+}
+
+/** `https://bsky.app/profile/<handle or did>/post/<rkey>`, the link every Bluesky post carries. */
+export function blueskyPostRef(raw: string | null): BlueskyPostLink | null {
+  try {
+    const url = new URL(raw ?? '');
+    if (url.protocol !== 'https:' || url.hostname !== 'bsky.app' || url.port) return null;
+    const match = /^\/profile\/([^/]+)\/post\/([A-Za-z0-9._~:-]{1,512})\/?$/.exec(url.pathname);
+    if (!match) return null;
+    const actor = decodeURIComponent(match[1]);
+    if (!/^(did:[a-z]+:[A-Za-z0-9._:%-]+|[A-Za-z0-9.-]+\.[A-Za-z]{2,})$/.test(actor)) return null;
+    return {
+      actor,
+      rkey: match[2],
+      originalUrl: `https://bsky.app/profile/${actor}/post/${match[2]}`,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** The portable link Radio plays a post by: a Mastodon post's, or a Bluesky post's. */
+export function playablePostUrl(raw: string | null): string | null {
+  return radioPostRef(raw)?.originalUrl ?? blueskyPostRef(raw)?.originalUrl ?? null;
+}
+
 export function radioAccount(raw: string | null): { acct: string; server: string } | null {
   const acct = (raw ?? '').trim().replace(/^@/, '');
   const match = /^([^\s@/?#]+)@([a-z0-9.-]+)$/i.exec(acct);

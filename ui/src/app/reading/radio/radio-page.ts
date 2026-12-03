@@ -2,17 +2,15 @@ import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { firstValueFrom } from 'rxjs';
-import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
 import { MbButton } from '../../design-system/button/button';
 import { MbContentState } from '../../design-system/content-state/content-state';
 import { PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
 import { Server } from '../../platform/http/server';
-import { RadioHandoff } from '../radio-handoff';
-import { listenParams, radioAccount, radioPostRef } from '../radio-links';
+import { listenParams, playablePostUrl, radioAccount, radioPostRef } from '../radio-links';
 import { LinkedAudioResolver } from './linked-audio-resolver';
 import { RadioDock } from './radio-dock';
 import { RadioHeader } from './radio-header';
+import { RadioPostLoader } from './radio-post-loader';
 import { isContinuous, RadioPlayer } from './radio-player';
 import { RadioSettings } from './radio-settings';
 
@@ -39,8 +37,7 @@ export class RadioPage {
   readonly player = inject(RadioPlayer);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
-  private readonly handoff = inject(RadioHandoff);
-  private readonly publicApi = inject(AnonymousPublicApi);
+  private readonly posts = inject(RadioPostLoader);
   private readonly linked = inject(LinkedAudioResolver);
   private readonly server = inject(Server);
   private readonly diagnostics = inject(PageDiagnostics);
@@ -56,9 +53,9 @@ export class RadioPage {
     this.player.fullView.set(this.view() === 'radio');
     this.route.queryParamMap.pipe(takeUntilDestroyed(destroy)).subscribe((params) => {
       if (this.view() === 'settings') return;
-      const play = radioPostRef(params.get('play'));
-      if (play?.originalUrl) {
-        void this.playPost(play.originalUrl);
+      const play = playablePostUrl(params.get('play'));
+      if (play) {
+        void this.playPost(play);
         return;
       }
       // Links people shared before Singles and Playlists existed open their new home.
@@ -95,9 +92,8 @@ export class RadioPage {
     this.opening.set(true);
     this.failed.set(false);
     try {
-      const post =
-        this.handoff.take(url) ??
-        (await firstValueFrom(this.publicApi.getStatus(radioPostRef(url)!)));
+      const post = await this.posts.load(url);
+      if (!post) throw new Error('Not a post link');
       await this.linked.ready([post]);
       if (generation !== this.generation) return;
       const tracks = this.player.tracks(post).filter(isContinuous);

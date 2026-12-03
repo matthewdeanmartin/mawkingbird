@@ -96,6 +96,33 @@ export function renderRichText(text: string, facets: BskyFacet[] = []): string {
   return paragraphs || '<p></p>';
 }
 
+/**
+ * The post's hashtags in Mastodon's shape: tag facets in the text plus the
+ * record's outline tags. Radio reads them to tell a music post (#nowplaying).
+ */
+export function postTags(
+  facets: readonly BskyFacet[] = [],
+  outline: readonly string[] = [],
+): { name: string; url: string }[] {
+  const names = new Map<string, string>();
+  const tags = [
+    ...facets.flatMap((facet) =>
+      facet.features.flatMap((feature) =>
+        feature.$type.endsWith('#tag') && feature.tag ? [feature.tag] : [],
+      ),
+    ),
+    ...outline,
+  ];
+  for (const raw of tags) {
+    const name = raw.replace(/^#/, '').trim();
+    if (name && !names.has(name.toLowerCase())) names.set(name.toLowerCase(), name);
+  }
+  return [...names.values()].map((name) => ({
+    name,
+    url: `https://bsky.app/hashtag/${encodeURIComponent(name)}`,
+  }));
+}
+
 /** Bluesky verification as the badge shows it; invalid or absent shows nothing. */
 function verificationOf(state: BskyVerificationState | undefined): Account['bsky_verification'] {
   if (state?.trustedVerifierStatus === 'valid') return 'verifier';
@@ -342,6 +369,7 @@ function adaptQuote(embed: BskyEmbedView | undefined): Quote | null {
       created_at: record.value.createdAt,
       edited_at: null,
       content: renderRichText(record.value.text, record.value.facets),
+      tags: postTags(record.value.facets, record.value.tags),
       spoiler_text: '',
       visibility: 'public',
       url: postUrl(record.author.handle, record.uri),
@@ -417,6 +445,7 @@ export function adaptPost(post: BskyPostView): Status {
     created_at: post.record.createdAt || post.indexedAt,
     edited_at: null,
     content: renderRichText(post.record.text, post.record.facets) + externalCard(post.embed),
+    tags: postTags(post.record.facets, post.record.tags),
     spoiler_text: '',
     visibility: 'public',
     url: postUrl(post.author.handle, post.uri),

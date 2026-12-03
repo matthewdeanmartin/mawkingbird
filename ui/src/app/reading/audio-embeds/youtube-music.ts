@@ -77,8 +77,11 @@ export function musicPost(status: Status): boolean {
   const card = post.card;
   if (card && (/ - Topic$/.test(card.author_name ?? '') || MUSIC_TITLE.test(card.title ?? '')))
     return true;
-  const words = (post.content ?? '').replace(/<[^>]*>/g, ' ');
-  return MUSIC_TEXT.test(words);
+  const content = post.content ?? '';
+  // Bluesky has no preview card here: its link card's title is the link text.
+  for (const [, text] of content.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi))
+    if (MUSIC_TITLE.test(text.replace(/<[^>]*>/g, ''))) return true;
+  return MUSIC_TEXT.test(content.replace(/<[^>]*>/g, ' '));
 }
 
 /** A privacy-enhanced embed whose player answers our messages, starting where the link did. */
@@ -92,11 +95,11 @@ export function youtubeRadioEmbed(videoId: string, start = 0): string {
 }
 
 /**
- * The YouTube links of a music post, as audio Radio can play one after another.
- * Elsewhere they stay videos: Watch and Video mode are unaffected.
+ * A post's YouTube links as audio Radio can play, whatever the post is about.
+ * Only for a post the listener picked (its own Play button, a saved Single);
+ * feed scans use {@link youtubeMusic} so news clips do not fill a queue.
  */
-export function youtubeMusic(status: Status): ExternalMedia[] {
-  if (!musicPost(status)) return [];
+export function youtubeAudio(status: Status): ExternalMedia[] {
   return postExternalMedia(status).flatMap((source) => {
     if (source.provider !== 'youtube') return [];
     const video = youtubeSource(source.url);
@@ -111,4 +114,12 @@ export function youtubeMusic(status: Status): ExternalMedia[] {
       },
     ];
   });
+}
+
+/**
+ * The YouTube links of a music post, as audio Radio can play one after another.
+ * Elsewhere they stay videos: Watch and Video mode are unaffected.
+ */
+export function youtubeMusic(status: Status): ExternalMedia[] {
+  return musicPost(status) ? youtubeAudio(status) : [];
 }

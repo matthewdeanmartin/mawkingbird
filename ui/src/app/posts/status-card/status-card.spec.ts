@@ -629,7 +629,7 @@ describe('StatusCard', () => {
     expect(labels).not.toContain('Embed post…');
   });
 
-  it('offers a portable Radio link for continuous audio and removes it for private posts, video and inline-only players', () => {
+  it('offers a portable Radio link for continuous audio and YouTube, and removes it for private posts and inline-only players', () => {
     const status = makeStatus({
       url: 'https://sea.example/@singer/123',
       content: '<a href="https://soundcloud.com/singer/sea-shanty">Sea shanty</a>',
@@ -661,7 +661,8 @@ describe('StatusCard', () => {
       content: '<a href="https://youtu.be/abcdefghijk">Video</a>',
     });
     fixture.detectChanges();
-    expect(link()).toBeUndefined();
+    // Any YouTube link plays as audio when the reader picks the post, music or not.
+    expect(new URL(link()!.href).searchParams.get('play')).toBe(status.url);
     // Deezer plays inline but cannot report its end, so Radio could not continue.
     fixture.componentRef.setInput('status', {
       ...status,
@@ -680,6 +681,29 @@ describe('StatusCard', () => {
       .queryAll(By.css('mb-toolbar.audio-toolbar button[routerLink="/singles"]'))
       .map((button) => button.injector.get(RouterLink));
     expect(save.map((link) => link.queryParams)).toEqual([{ save: status.url }]);
+  });
+
+  it('offers Play in Radio and Save single on a Bluesky post with a YouTube link', () => {
+    const status = makeStatus({
+      provider: 'bluesky',
+      id: 'bsky:at://did:plc:abc/app.bsky.feed.post/3kq',
+      url: 'https://bsky.app/profile/singer.bsky.social/post/3kq',
+      content:
+        '<p>new one</p><p>🔗 <a href="https://www.youtube.com/watch?v=abcdefghijk">Clip</a></p>',
+    });
+    const fixture = setUp(status);
+    const toolbar = (path: string) =>
+      fixture.debugElement
+        .queryAll(By.css(`mb-toolbar.audio-toolbar button[routerLink="${path}"]`))
+        .map((button) => button.injector.get(RouterLink).queryParams);
+    expect(toolbar('/radio')).toEqual([{ play: status.url }]);
+    expect(toolbar('/singles')).toEqual([{ save: status.url }]);
+    const play = fixture.debugElement.query(
+      By.css('mb-toolbar.audio-toolbar button[routerLink="/radio"]'),
+    );
+    vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
+    (play.nativeElement as HTMLButtonElement).click();
+    expect(TestBed.inject(RadioHandoff).take(status.url!)?.id).toBe(status.id);
   });
 
   it('offers only the subscribed service when a post links the same song on several', () => {

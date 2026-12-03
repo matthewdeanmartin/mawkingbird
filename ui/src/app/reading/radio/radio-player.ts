@@ -19,7 +19,7 @@ import { FollowTrust } from '../../accounts/follow-trust';
 import { Playback, PlaybackHandle } from '../video-player/playback';
 import { RadioOutlet } from '../../shell/radio-outlet';
 import { ExternalMedia, postExternalMedia } from '../audio-embeds/providers';
-import { youtubeMusic } from '../audio-embeds/youtube-music';
+import { youtubeAudio, youtubeMusic } from '../audio-embeds/youtube-music';
 import type { WidgetController, WidgetState } from '../audio-embeds/widget-api';
 import { accountScopeSuffix } from '../../platform/session/account-scope';
 import { ProviderConsent } from '../audio-embeds/provider-consent';
@@ -289,13 +289,14 @@ export class RadioPlayer {
   }
   /**
    * Every track a post offers. Preferences do not apply here: a hidden service's
-   * track that was saved in a playlist on purpose stays playable.
+   * track that was saved in a playlist on purpose stays playable. The listener
+   * picked this post, so any YouTube link counts, music post or not.
    */
   tracks(post: Status): RadioTrack[] {
     const native = this.nativeTracks(post);
     return [
       ...native,
-      ...this.allRadioSources(post).map((external) => this.externalTrack(post, external)),
+      ...this.allRadioSources(post, true).map((external) => this.externalTrack(post, external)),
     ];
   }
   /** Play these tracks from `start`, replacing whatever was playing. */
@@ -388,14 +389,19 @@ export class RadioPlayer {
       this.positions.set(new Map());
     }
   }
-  /** Every continuous provider source a post links, regardless of preferences. */
-  private allRadioSources(post: Status): ExternalMedia[] {
+  /**
+   * Every continuous provider source a post links, regardless of preferences.
+   * `anyYoutube`: the listener picked this post, so its YouTube links count
+   * even when it is not about music.
+   */
+  private allRadioSources(post: Status, anyYoutube = false): ExternalMedia[] {
     const sources = postExternalMedia(post).filter(
       (s) => s.type === 'audio' && s.controllable && s.embed,
     );
     const keys = new Set(sources.map((source) => source.key));
     // A music post's YouTube links play here as audio; elsewhere they stay videos.
-    return [...sources, ...youtubeMusic(post).filter((source) => !keys.has(source.key))];
+    const youtube = anyYoutube ? youtubeAudio(post) : youtubeMusic(post);
+    return [...sources, ...youtube.filter((source) => !keys.has(source.key))];
   }
   /** The sources to offer, ordered and pruned by the listener's service preferences. */
   radioSources(post: Status): ExternalMedia[] {
@@ -423,7 +429,8 @@ export class RadioPlayer {
   }
   /**
    * The Singles to keep from a post: each recording it carries, else its
-   * preferred player — continuous first, then one that plays on its own page.
+   * preferred player — continuous first, then one that plays on its own page,
+   * then a YouTube link on a post that is not about music.
    */
   singlesOf(post: Status): RadioTrack[] {
     const native = this.nativeTracks(post);
@@ -437,7 +444,8 @@ export class RadioPlayer {
             source.type === 'audio' &&
             (!!source.embed || source.externalOnly) &&
             !source.controllable,
-        );
+        ) ??
+      youtubeAudio(post)[0];
     return external ? [this.externalTrack(post, external)] : [];
   }
   installDock(component: Type<unknown>): void {

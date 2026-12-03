@@ -5,6 +5,7 @@ import {
   adaptPost,
   adaptProfile,
   adaptRelationship,
+  postTags,
   renderRichText,
 } from './bluesky-adapter';
 import { BskyFeedItem, BskyPostView, BskyProfile, BskyRef } from './bluesky-types';
@@ -524,5 +525,35 @@ describe('newer Bluesky views (parity sprint 1)', () => {
       },
     });
     expect(account.fields).toEqual([]);
+  });
+});
+
+describe('postTags', () => {
+  it('reads hashtag facets and outline tags once each, as Mastodon tags', () => {
+    const tags = postTags(
+      [
+        {
+          index: { byteStart: 0, byteEnd: 11 },
+          features: [{ $type: 'app.bsky.richtext.facet#tag', tag: 'NowPlaying' }],
+        },
+        {
+          index: { byteStart: 12, byteEnd: 20 },
+          features: [{ $type: 'app.bsky.richtext.facet#link', uri: 'https://x.example' }],
+        },
+      ],
+      ['nowplaying', '#jazz'],
+    );
+    expect(tags).toEqual([
+      { name: 'NowPlaying', url: 'https://bsky.app/hashtag/NowPlaying' },
+      { name: 'jazz', url: 'https://bsky.app/hashtag/jazz' },
+    ]);
+  });
+
+  it('puts them on an adapted post', () => {
+    const post = makePost();
+    post.record.tags = ['music'];
+    expect(adaptPost(post).tags).toEqual([
+      { name: 'music', url: 'https://bsky.app/hashtag/music' },
+    ]);
   });
 });

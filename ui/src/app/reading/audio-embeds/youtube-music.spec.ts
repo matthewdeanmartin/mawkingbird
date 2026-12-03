@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Status } from '../../platform/api/models';
-import { musicPost, youtubeMusic } from './youtube-music';
+import { musicPost, youtubeAudio, youtubeMusic } from './youtube-music';
 
 function post(extra: Partial<Status>): Status {
   return {
@@ -24,6 +24,12 @@ describe('YouTube music', () => {
     ['a Topic channel card', { card: { author_name: 'Sade - Topic', title: 'Smooth Operator' } }],
     ['an official audio title', { card: { title: 'Song (Official Audio)' } }],
     [
+      'a Bluesky link card title',
+      {
+        content: '<p>🔗 <a href="https://youtu.be/jNQXAC9IVRw">Song (Official Audio)</a></p>',
+      },
+    ],
+    [
       'the words around it',
       { content: '<p>Now playing:</p><a href="https://youtu.be/jNQXAC9IVRw">x</a>' },
     ],
@@ -41,5 +47,17 @@ describe('YouTube music', () => {
     expect(source.embed).toBe(
       `https://www.youtube-nocookie.com/embed/jNQXAC9IVRw?enablejsapi=1&playsinline=1&origin=${encodeURIComponent(location.origin)}&start=30`,
     );
+  });
+
+  it('offers any YouTube link as audio when the listener picks the post', () => {
+    const plain = post({});
+    expect(youtubeMusic(plain)).toEqual([]);
+    expect(youtubeAudio(plain)).toEqual([
+      expect.objectContaining({ key: 'youtube:jNQXAC9IVRw', type: 'audio', controllable: true }),
+    ]);
+  });
+
+  it('does not read music words in plain text as a title', () => {
+    expect(musicPost(post({ content: '<p>Live at the venue tonight</p>' }))).toBe(false);
   });
 });

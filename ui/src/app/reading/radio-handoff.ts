@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Status } from '../platform/api/models';
-import { radioPostRef } from './radio-links';
+import { playablePostUrl } from './radio-links';
 
 /**
  * A post the reader asked to play, handed to the lazy Radio page so it does not
@@ -16,6 +16,6 @@ export class RadioHandoff {
   take(url: string): Status | null {
     const post = this.post;
     this.post = null;
-    return post && radioPostRef(post.url ?? null)?.originalUrl === url ? post : null;
+    return post && playablePostUrl(post.url ?? null) === url ? post : null;
   }
 }

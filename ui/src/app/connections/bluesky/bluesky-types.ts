@@ -117,6 +117,8 @@ export interface BskyPostRecord {
    */
   langs?: string[];
   facets?: BskyFacet[];
+  /** Hashtags the author attached without putting them in the text. */
+  tags?: string[];
   labels?: { values?: { val: string }[] };
   reply?: {
     root: { uri: string; cid: string };

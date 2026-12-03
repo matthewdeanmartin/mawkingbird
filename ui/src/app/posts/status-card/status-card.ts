@@ -82,8 +82,8 @@ import { searchExcerpt } from './search-excerpt';
 import { SearchExcerptView } from './search-excerpt-view';
 import { CodeMenuItems } from '../code-blocks/code-menu-items';
 import { MbButton } from '../../design-system/button/button';
-import { listenParams, radioPostRef } from '../../reading/radio-links';
-import { youtubeMusic } from '../../reading/audio-embeds/youtube-music';
+import { listenParams, playablePostUrl } from '../../reading/radio-links';
+import { youtubeAudio } from '../../reading/audio-embeds/youtube-music';
 import { MbToolbar, MbToolbarButton } from '../../design-system/toolbar/toolbar';
 import { externalMedia, postExternalMedia } from '../../reading/audio-embeds/providers';
 import { linkedAudio, locItems } from '../../reading/audio-embeds/linked-audio';
@@ -597,7 +597,7 @@ export class StatusCard {
   readonly radioPost = computed(() => {
     const post = this.display;
     if (!['public', 'unlisted'].includes(post.visibility) || !this.playlistable()) return null;
-    return radioPostRef(post.url)?.originalUrl ?? null;
+    return playablePostUrl(post.url);
   });
   /**
    * The public link "Save single" keeps: any post with a recording, including
@@ -606,7 +606,7 @@ export class StatusCard {
   readonly singlePost = computed(() => {
     const post = this.display;
     if (!['public', 'unlisted'].includes(post.visibility) || !this.listenLink()) return null;
-    return radioPostRef(post.url)?.originalUrl ?? null;
+    return playablePostUrl(post.url);
   });
   // i18n statusCard.openInListen: Open in Listen
   /** Listen page parameters for any post with a recording, including inline-only players. */
@@ -619,7 +619,7 @@ export class StatusCard {
       this.externalPlayers().some(
         (media) => media.type === 'audio' && (!!media.embed || media.externalOnly),
       ) ||
-      youtubeMusic(post).length > 0;
+      youtubeAudio(post).length > 0;
     return audio ? listenParams(post, this.server.baseUrl()) : null;
   });
   private readonly radioHandoff = inject(RadioHandoff);
@@ -641,8 +641,8 @@ export class StatusCard {
       this.externalPlayers().some(
         (media) => media.type === 'audio' && media.controllable && !!media.embed,
       ) ||
-      // A music post's YouTube link plays in Radio as audio.
-      youtubeMusic(this.display).length > 0,
+      // Any YouTube link plays in Radio as audio when the reader picks the post.
+      youtubeAudio(this.display).length > 0,
   );
 
   private readonly services = inject(ProviderPreferences);
