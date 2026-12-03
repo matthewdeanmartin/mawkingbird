@@ -414,3 +414,10 @@ Traced by hand when the manifest was refreshed: 23 tests removed by changes from
   reason: replaced
   now: src/lib/language-detection/language-analysis.spec.ts :: ruling languages out by their letters uses Icelandic word support before excluding it by spelling
   why: Icelandic now has a word table. The replacement checks exclusion on foreign spelling and preservation of actual Icelandic prose; the old no-table premise no longer applies.
+
+## 2026-12-02: Lite account chooser
+
+- test: src/app/lite/lite-pages.spec.ts :: Lite pages The shell says Lite is Mastodon-only for other accounts
+  reason: replaced
+  now: src/app/lite/lite-pages.spec.ts :: Lite pages offers the account chooser for an unsupported identity
+  why: Commit 4ead8751ee replaced the Mastodon-only message with a working account chooser. The replacement checks its destination for the same unsupported identity.

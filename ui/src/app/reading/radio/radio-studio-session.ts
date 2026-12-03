@@ -1,3 +1,4 @@
+import { RUNTIME_POLICY } from '../../platform/build/runtime-policy';
 import { DestroyRef, effect, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom, Observable, Subject, takeUntil, timeout, timer } from 'rxjs';
@@ -35,6 +36,8 @@ export class RadioStudioSession {
   readonly error = signal('');
   readonly storageFailed = signal(false);
   readonly catalogue = signal(this.newCatalogue());
+  readonly cover = signal<File | null>(null);
+  readonly webMedia = inject(RUNTIME_POLICY).hostedServices;
   readonly file = signal<File | null>(null);
   readonly preview = signal('');
   readonly busy = signal(false);
@@ -140,6 +143,7 @@ export class RadioStudioSession {
       return;
     }
     this.releasePreview();
+    this.cover.set(null);
     this.file.set(file);
     this.preview.set(URL.createObjectURL(file));
     this.published.set(null);
@@ -147,6 +151,7 @@ export class RadioStudioSession {
 
   discard(): void {
     this.releasePreview();
+    this.cover.set(null);
     this.file.set(null);
     this.busy.set(false);
     this.locked.set(false);
@@ -187,6 +192,13 @@ export class RadioStudioSession {
         const uploaded = await this.request(this.api.uploadMedia(file), 180_000);
         if (!this.isCurrent(identity)) return null;
         this.media = uploaded;
+      }
+      const cover = this.cover();
+      if (cover) {
+        const updated = await this.request(this.api.updateCoverArt(this.media.id, cover));
+        if (!this.isCurrent(identity)) return null;
+        this.media = updated;
+        this.cover.set(null);
       }
       // Audio processing is asynchronous; never hand over unfinished media.
       let attachment: MediaAttachment = this.media;

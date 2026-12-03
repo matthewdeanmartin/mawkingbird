@@ -303,6 +303,18 @@
               <span aria-hidden="true">{{ readingText().has(m.media.id) ? '…' : '🔤' }}</span>
             </button>
           }
+          @if (canSetCover(m)) {
+            <label
+              >{{ 'compose.coverArt' | transloco }}
+              <input
+                #cover
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                [disabled]="uploading() || submitting()"
+                (change)="setCover(m.media.id, cover)"
+              />
+            </label>
+          }
           @if (canSetFocus(m)) {
             <button
               type="button"
@@ -358,6 +370,7 @@
         <div class="poll-option-row">
           <input
             type="text"
+            [attr.maxlength]="poll.maxCharacters()"
             [ngModel]="opt"
             (ngModelChange)="setPollOption(i, $event)"
             [placeholder]="'compose.choicePlaceholder' | transloco: { index: i + 1 }"
@@ -392,7 +405,7 @@
           {{ 'compose.allowMultiple' | transloco }}
         </label>
         <select [ngModel]="pollExpiresIn()" (ngModelChange)="pollExpiresIn.set(+$event)">
-          @for (e of pollExpiry; track e.seconds) {
+          @for (e of poll.durations(); track e.seconds) {
             <option [value]="e.seconds">{{ e.label }}</option>
           }
         </select>
@@ -1131,18 +1144,18 @@
 }
 
 @if (bskyControlsOpen()) {
-    @defer (on immediate) {
-      <app-bluesky-post-controls-dialog
-    [initial]="bskyPostControls()"
-    (closed)="bskyControlsOpen.set(false)"
-    (saved)="bskyPostControls.set($event); bskyControlsOpen.set(false)"
-  />
-    } @loading {
-      <p role="status">{{ 'common.loading' | transloco }}</p>
-    } @error {
-      <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
-      <button mbButton type="button" variant="link" (click)="bskyControlsOpen.set(false)">
-        {{ 'common.close' | transloco }}
-      </button>
-    }
+  @defer (on immediate) {
+    <app-bluesky-post-controls-dialog
+      [initial]="bskyPostControls()"
+      (closed)="bskyControlsOpen.set(false)"
+      (saved)="bskyPostControls.set($event); bskyControlsOpen.set(false)"
+    />
+  } @loading {
+    <p role="status">{{ 'common.loading' | transloco }}</p>
+  } @error {
+    <p role="alert">{{ 'statusCard.dialogLoadFailed' | transloco }}</p>
+    <button mbButton type="button" variant="link" (click)="bskyControlsOpen.set(false)">
+      {{ 'common.close' | transloco }}
+    </button>
+  }
 }

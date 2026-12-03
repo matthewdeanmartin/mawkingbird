@@ -45,6 +45,7 @@
     "clear": "Ryd",
     "confirmPrivate": "Sende denne private besked? Kun de personer, der @-nævnte, får den. Fediverse beskeder er ikke krypteret, så serveradministratorer kan læse dem.",
     "contentWarning": "Tilføj indholdsadvarsel",
+    "coverArt": "Omslagsbillede",
     "deleteDraftCopy": "Slet den private kladdekopi?",
     "describeWithAi": "Beskriv billedet med AI (OpenRouter)",
     "describingWithAi": "Beskriver…",

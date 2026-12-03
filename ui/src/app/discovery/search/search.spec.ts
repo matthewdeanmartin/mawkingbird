@@ -25,7 +25,7 @@ import { STARTER_KITS } from '../starter-collection';
 interface SearchInternals {
   advancedOpen: WritableSignal<boolean>;
   query: WritableSignal<string>;
-  type: WritableSignal<'accounts' | 'statuses' | 'hashtags'>;
+  type: WritableSignal<'accounts' | 'statuses' | 'hashtags' | 'collections'>;
   blueskyMode: WritableSignal<boolean>;
   results: WritableSignal<SearchResults | null>;
   searching: WritableSignal<boolean>;
@@ -54,7 +54,7 @@ interface SearchInternals {
   onNetworkSelect(value: string): void;
   networkSelection(): string;
   searchDisabled(): boolean;
-  typeUnavailable(type: 'accounts' | 'statuses' | 'hashtags'): boolean;
+  typeUnavailable(type: 'accounts' | 'statuses' | 'hashtags' | 'collections'): boolean;
   blueskyTarget(): 'accounts' | 'statuses';
   queryPlaceholder(): string;
   webDropped: WritableSignal<WebDroppedItem[]>;
@@ -212,13 +212,27 @@ describe('Search', () => {
   function search(
     fixture: ComponentFixture<Search>,
     query: string,
-    type: 'accounts' | 'statuses' | 'hashtags' = 'statuses',
+    type: 'accounts' | 'statuses' | 'hashtags' | 'collections' = 'statuses',
   ): void {
     internals(fixture).type.set(type);
     internals(fixture).query.set(query);
     internals(fixture).run();
     fixture.detectChanges();
   }
+
+  it('resolves a collection URL and opens its members on the signed-in server', () => {
+    TestBed.inject(Auth).setToken('collection-search');
+    const fixture = setUp();
+    search(fixture, 'https://social.example/collections/91', 'collections');
+    const req = httpMock.expectOne((r) => r.url === '/api/v2/search');
+    expect(req.request.params.get('type')).toBe('collections');
+    expect(req.request.params.get('resolve')).toBe('true');
+    req.flush({ ...makeResults(), collections: [{ id: '172', name: 'Radio people' }] });
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('a[href="/collections/172"]')?.textContent,
+    ).toContain('Radio people');
+  });
 
   describe('searches that cannot or did not run', () => {
     it('explains a filters-only post search instead of sending one the server refuses', () => {
@@ -1601,7 +1615,7 @@ describe('Search', () => {
       const tabs = [...el.querySelectorAll('.type-toolbar button')].map((b) =>
         b.textContent?.trim(),
       );
-      expect(tabs).toEqual(['Posts', 'People', 'Hashtags']);
+      expect(tabs).toEqual(['Posts', 'People', 'Hashtags', 'Collections']);
       expect(el.querySelector('.web-engines')).toBeNull();
 
       internals(fixture).advancedOpen.set(true);

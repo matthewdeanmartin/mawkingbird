@@ -82,6 +82,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "worker.min.js",
+                "input": "node_modules/tesseract.js/dist",
+                "output": "ocr"
+              },
+              {
+                "glob": "tesseract-core-lstm.wasm.js",
+                "input": "node_modules/tesseract.js-core",
+                "output": "ocr"
               }
             ],
             "styles": ["src/styles.css"],

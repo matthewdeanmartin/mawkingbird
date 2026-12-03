@@ -29,7 +29,7 @@ const STATE_VERSION = 1;
 export const RECENT_SEARCH_LIMIT = 10;
 
 /** Which tab the query was run against, so re-running lands where it did. */
-export type RecentSearchType = 'accounts' | 'statuses' | 'hashtags';
+export type RecentSearchType = 'accounts' | 'statuses' | 'hashtags' | 'collections';
 
 export interface RecentSearch {
   /** Exactly what was typed, trimmed. */
@@ -64,7 +64,10 @@ function load(): RecentState {
           !!entry &&
           typeof entry.query === 'string' &&
           entry.query.trim().length > 0 &&
-          (entry.type === 'accounts' || entry.type === 'statuses' || entry.type === 'hashtags') &&
+          (entry.type === 'accounts' ||
+            entry.type === 'statuses' ||
+            entry.type === 'hashtags' ||
+            entry.type === 'collections') &&
           typeof entry.ranAt === 'string',
       )
       .slice(0, RECENT_SEARCH_LIMIT);

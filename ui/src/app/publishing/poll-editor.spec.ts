@@ -2,6 +2,23 @@ import { describe, expect, it } from 'vitest';
 import { PollEditor } from './poll-editor';
 
 describe('PollEditor draft handoff', () => {
+  it('uses server limits for nonstandard choices, lengths and durations', () => {
+    const editor = new PollEditor();
+    editor.maxOptions.set(6);
+    editor.maxCharacters.set(3);
+    editor.minSeconds.set(600);
+    editor.maxSeconds.set(1200);
+    editor.options.set(['one', 'two', 'yes', 'no', 'ok']);
+    expect(editor.canAdd()).toBe(true);
+    editor.addOption();
+    editor.setOption(5, 'long');
+    expect(editor.valid()).toBe(false);
+    editor.setOption(5, 'six');
+    expect(editor.valid()).toBe(true);
+    expect(editor.canAdd()).toBe(false);
+    expect(editor.durations().map((option) => option.seconds)).toEqual([600, 1200]);
+  });
+
   it('preserves unfinished choices, multiple selection and expiry across editor instances', () => {
     const composer = new PollEditor();
     composer.restore({ options: [' yes ', '', 'no'], multiple: true, expiresIn: 300 });

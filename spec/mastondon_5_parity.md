@@ -4,7 +4,11 @@
 
 This is a source comparison of the **v5.0.0 release** (`0406ba23be3d`) against the maintained Mawkingbird UI working tree (HEAD `10f549f570`). It covers user workflows visible in the upstream JavaScript client. The previous audit also covered Rails account settings and administration. Its November estimates predate implementation of many of those items. The priorities below reflect product judgment. Neither client was exercised with a live account for this comparison. [Release manifest](../../old_mastodon/sources.json) · [Earlier audit and completion notes](mastodon_parity.md)
 
-## Competitive gaps
+## Implementation follow-up
+
+The [three-sprint plan](sprint/mastodon-5.md) covers the approved gaps below. The release-tag server source clarifies the search row: `SearchService` searches accounts, posts and tags by keyword. Signed-in clients can also resolve a collection URL, and the serializer includes a collections array. A stock v5 server can therefore return an empty array for a collection name it knows. Test server results with an exact URL and test bundled collection names separately.
+
+## Competitive gaps at audit time
 
 | Priority | What a Mastodon 5 user can do | What happens in Mawkingbird | Acceptance check |
 | --- | --- | --- | --- |

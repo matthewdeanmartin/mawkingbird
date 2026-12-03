@@ -38,6 +38,7 @@
     "clear": "Počisti",
     "confirmPrivate": "Pošljem zasebno sporočilo? Prejeli ga bodo le omenjeni z @. Sporočila v fediverzumu niso šifrirana, zato jih lahko berejo skrbniki strežnikov.",
     "contentWarning": "Dodaj opozorilo o vsebini",
+    "coverArt": "Slika naslovnice",
     "deleteDraftCopy": "Izbrišem zasebno kopijo osnutka?",
     "describeWithAi": "Ustvari opis slike z UI (OpenRouter)",
     "describingWithAi": "Ustvarjanje opisa…",

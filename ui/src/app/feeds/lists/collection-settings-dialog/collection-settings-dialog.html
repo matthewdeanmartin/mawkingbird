@@ -24,6 +24,21 @@
       (ngModelChange)="description.set($event)"
     />
   </mb-field>
+  <mb-field [label]="'collectionSettings.topic' | transloco">
+    <input
+      mbControl
+      type="text"
+      maxlength="40"
+      list="collection-topic-options"
+      [ngModel]="topic()"
+      (ngModelChange)="changeTopic($event)"
+    />
+    <datalist id="collection-topic-options">
+      @for (tag of suggestions(); track tag) {
+        <option [value]="tag"></option>
+      }
+    </datalist>
+  </mb-field>
   <mb-language-picker
     [label]="'collectionSettings.language' | transloco"
     [hint]="'collectionSettings.languageHint' | transloco"

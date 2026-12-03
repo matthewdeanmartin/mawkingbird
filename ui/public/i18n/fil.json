@@ -45,6 +45,7 @@
     "clear": "I-clear",
     "confirmPrivate": "Ipadala ang pribadong mensaheng ito? Ang mga taong binanggit gamit ang @ lang ang makakatanggap nito. Hindi naka-encrypt ang mga mensahe sa Fediverse, kaya mababasa ito ng mga admin ng server.",
     "contentWarning": "Magdagdag ng babala sa content",
+    "coverArt": "Larawan ng pabalat",
     "deleteDraftCopy": "Burahin ang pribadong kopya ng draft?",
     "describeWithAi": "Ilarawan ang larawang ito gamit ang AI (OpenRouter)",
     "describingWithAi": "Gumagawa ng paglalarawan…",

@@ -1,5 +1,6 @@
+import { bindPollLimits } from '../instance-poll-limits';
 import { translatedComputed } from '../../i18n/translated';
-import { POLL_EXPIRY, PollEditor } from '../poll-editor';
+import { PollEditor } from '../poll-editor';
 import { PostPermissions, PostPermissionsValue } from '../post-permissions/post-permissions';
 import { CustomEmojiPipe } from '../custom-emoji.pipe';
 import { MbPostAction } from '../../design-system/post-actions/post-actions';
@@ -496,7 +497,7 @@ export class WritePage implements OnInit, OnDestroy {
   protected readonly pollOptions = this.poll.options;
   protected readonly pollMultiple = this.poll.multiple;
   protected readonly pollExpiresIn = this.poll.expiresIn;
-  protected readonly pollExpiry = POLL_EXPIRY;
+
   protected emojiOpen = signal(false);
   private editorSelection: { start: number; end: number } | null = null;
   protected tagHelperOpen = signal(false);
@@ -812,6 +813,7 @@ export class WritePage implements OnInit, OnDestroy {
   }
 
   constructor() {
+    bindPollLimits(this.poll, this.poll.open);
     effect(() => {
       if (/:[a-z0-9_]+:/i.test(this.body())) this.customEmojis.ensureLoaded();
     });

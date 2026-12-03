@@ -174,7 +174,7 @@ import { LocalModeration } from '../../moderation/local-moderation';
 import { AuthorModeration } from '../../moderation/author-moderation';
 import { TranslatedText, translatedComputed } from '../../i18n/translated';
 
-type SearchType = 'accounts' | 'statuses' | 'hashtags';
+type SearchType = 'accounts' | 'statuses' | 'hashtags' | 'collections';
 
 // The Bluesky wire value lives in search-wire.ts so the tool pages can link here
 // without loading this page; re-exported for existing importers.
@@ -695,7 +695,7 @@ export class Search implements OnInit, OnDestroy {
    * queries the user cannot run would be worse than offering nothing.
    */
   protected canUseSearchHelper = computed(() => {
-    if (!this.ai.enabled() || !this.openrouter.ready()) {
+    if (this.type() === 'collections' || !this.ai.enabled() || !this.openrouter.ready()) {
       return false;
     }
     // The anonymous exclusion is Mastodon's, not a general rule: it exists
@@ -730,7 +730,8 @@ export class Search implements OnInit, OnDestroy {
    * the request and would read to the model as constraints that were chosen.
    */
   protected searchHelperContext = computed<SearchContext>(() => {
-    const target = this.type();
+    const selected = this.type();
+    const target = selected === 'collections' ? 'accounts' : selected;
     const filters: string[] = [];
     // Bluesky's criteria live in the panel, and its Advanced form is the only
     // one that applies — the Mastodon fields below are not on screen.
@@ -787,6 +788,7 @@ export class Search implements OnInit, OnDestroy {
     { value: 'statuses', label: 'pages.search.type.posts' },
     { value: 'accounts', label: 'pages.search.type.accounts' },
     { value: 'hashtags', label: 'pages.search.type.hashtags' },
+    { value: 'collections', label: 'pages.profile.navigation.collections' },
   ];
 
   /**
@@ -812,7 +814,10 @@ export class Search implements OnInit, OnDestroy {
     // search is almost always off, so People stays their default.
     const postsWork = this.auth.isAuthenticated && !this.capabilities.active;
     for (const t of [remembered, postsWork ? 'statuses' : null] as const) {
-      if ((t === 'statuses' || t === 'accounts' || t === 'hashtags') && !this.typeUnavailable(t)) {
+      if (
+        (t === 'statuses' || t === 'accounts' || t === 'hashtags' || t === 'collections') &&
+        !this.typeUnavailable(t)
+      ) {
         return t;
       }
     }
@@ -1033,6 +1038,8 @@ export class Search implements OnInit, OnDestroy {
     switch (this.type()) {
       case 'accounts':
         return this.transloco.translate('pages.search.placeholder.accounts', { network });
+      case 'collections':
+        return this.transloco.translate('pages.profile.navigation.collections');
       case 'hashtags':
         return this.transloco.translate('pages.search.placeholder.hashtags', { network });
       default:
@@ -1073,7 +1080,11 @@ export class Search implements OnInit, OnDestroy {
     if (!this.blueskyMode()) {
       return false;
     }
-    return type === 'hashtags' || (type === 'statuses' && !this.session.linked());
+    return (
+      type === 'collections' ||
+      type === 'hashtags' ||
+      (type === 'statuses' && !this.session.linked())
+    );
   }
 
   /**
@@ -1455,6 +1466,7 @@ export class Search implements OnInit, OnDestroy {
       version: 1,
       target,
       account: target === 'accounts' ? this.accountCriteria() : undefined,
+      collection: target === 'collections' ? { text: this.query().trim() } : undefined,
       hashtag: target === 'hashtags' ? { text: this.query().trim() } : undefined,
       post: target === 'posts' ? this.postCriteria() : undefined,
       apiCallBudget: this.apiBudget(),
@@ -1820,6 +1832,7 @@ export class Search implements OnInit, OnDestroy {
     if (!this.results()) {
       return null;
     }
+    if (this.type() === 'collections') return null;
     if (this.type() === 'hashtags') {
       const count = this.results()!.hashtags.length;
       return this.transloco.translate(
@@ -1936,9 +1949,16 @@ export class Search implements OnInit, OnDestroy {
   );
   protected adultDroppedAccounts = this.adult.droppedPeople;
   protected kitMatches = computed(() =>
-    this.type() === 'accounts'
-      ? kitMatchesFor(this.ranQuery(), 3, this.kitLanguages.codes(), this.kitLocale.active())
-      : [],
+    this.type() === 'collections'
+      ? kitMatchesFor(
+          this.ranQuery(),
+          Infinity,
+          this.kitLanguages.codes(),
+          this.kitLocale.active(),
+        ).filter((item) => item.kind === 'collection')
+      : this.type() === 'accounts'
+        ? kitMatchesFor(this.ranQuery(), 3, this.kitLanguages.codes(), this.kitLocale.active())
+        : [],
   );
 
   /**
@@ -2439,7 +2459,7 @@ export class Search implements OnInit, OnDestroy {
       this.query.set(p.words ?? '');
       this.applyAdvanced();
     } else {
-      this.query.set((acc?.text ?? search.hashtag?.text ?? '').trim());
+      this.query.set((acc?.text ?? search.collection?.text ?? search.hashtag?.text ?? '').trim());
       this.run();
     }
   }
@@ -2911,7 +2931,11 @@ export class Search implements OnInit, OnDestroy {
         : this.api.search(
             this.postSeeds ? this.nextPostSeed() : media.query,
             type,
-            type === 'statuses' ? { limit: PAGE_SIZE } : undefined,
+            type === 'statuses'
+              ? { limit: PAGE_SIZE }
+              : type === 'collections'
+                ? { resolve: /^https?:\/\//i.test(q) }
+                : undefined,
           );
     this.startSearchClock(() => this.activeSearch?.unsubscribe());
     this.activeSearch = request.subscribe({
@@ -2946,7 +2970,7 @@ export class Search implements OnInit, OnDestroy {
         });
         // Eagerly page up to the budget so client-side faceting has a corpus.
         this.maybeAutoFill(r.statuses.length > 0 || seedsRemain);
-        if (!r.statuses.length && !r.hashtags.length) {
+        if (type !== 'collections' && !r.statuses.length && !r.hashtags.length) {
           void this.explainEmptyResult();
         }
       },

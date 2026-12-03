@@ -3326,6 +3326,7 @@
     "clear": "Tozalash",
     "confirmPrivate": "Bu shaxsiy xabar yuborilsinmi? Uni faqat @ bilan tilga olinganlar oladi. Fediverse xabarlari shifrlanmaydi, shuning uchun server maʼmurlari ularni oʻqiy oladi.",
     "contentWarning": "Kontent ogohlantirishini qoʻshish",
+    "coverArt": "Muqova rasmi",
     "deleteDraftCopy": "Qoralamaning shaxsiy nusxasi oʻchirilsinmi?",
     "describeWithAi": "Rasmni sunʼiy intellekt bilan tasvirlash (OpenRouter)",
     "describingWithAi": "Tavsif yozilmoqda…",

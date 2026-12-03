@@ -3926,3 +3926,7 @@ Close button as the report dialog.
 ### Bluesky-first Lite on a phone · 2026-11-29
 
 The Lite account chooser identifies a Bluesky session by its handle. Profiles use the existing follow and moderation Buttons. Bluesky Chat uses a labelled recipient field, a private message textarea and shared Buttons. On a conversation deep link, the recipient list loads before the editor opens. Post tools and composer dialogs load when opened and retain a Close action on failure.
+
+### Mastodon 5 media and discovery
+
+Collection search uses the existing type toolbar. Collection topics and cover art use labelled inputs. Polls reuse the existing option and duration controls.

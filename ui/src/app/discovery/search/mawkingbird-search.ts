@@ -8,7 +8,7 @@
  * and the query string is a derived artifact (see the serializer, sprint 2).
  */
 
-export type SearchTarget = 'accounts' | 'hashtags' | 'posts';
+export type SearchTarget = 'accounts' | 'hashtags' | 'posts' | 'collections';
 
 /**
  * How many large result pages a search fetches eagerly (see sprint 3). A page is
@@ -104,6 +104,7 @@ export interface MawkingbirdSearch {
   target: SearchTarget;
 
   account?: AccountSearchCriteria;
+  collection?: { text: string };
   hashtag?: HashtagSearchCriteria;
   post?: PostSearchCriteria;
 
@@ -133,6 +134,8 @@ export function primaryText(search: MawkingbirdSearch): string {
   switch (search.target) {
     case 'accounts':
       return search.account?.text ?? '';
+    case 'collections':
+      return search.collection?.text ?? '';
     case 'hashtags':
       return search.hashtag?.text ?? '';
     case 'posts':
@@ -145,6 +148,8 @@ export function withPrimaryText(search: MawkingbirdSearch, text: string): Mawkin
   switch (search.target) {
     case 'accounts':
       return { ...search, account: { ...(search.account ?? { text: '' }), text } };
+    case 'collections':
+      return { ...search, collection: { text } };
     case 'hashtags':
       return { ...search, hashtag: { text } };
     case 'posts':

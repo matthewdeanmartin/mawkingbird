@@ -33137,5 +33137,9 @@
   "lite.request.denied": {
     "source": "05f22a66e1163c3d0aeff66b5907cde4596a6b19242e6d287573ea00b1a100a2",
     "translation": "699d2c4bd904715db56f6bcc45e051a5fccac683b35c99f7bf1451f48ee06b34"
+  },
+  "compose.coverArt": {
+    "source": "02edf8a9c1a9714252729be15eefa8305cb13a31595e075064c6da388933cc15",
+    "translation": "c312d74bec4cf43b5cc65b77e703bd6873e3a2eeebeb35256830b52bff159baa"
   }
 }

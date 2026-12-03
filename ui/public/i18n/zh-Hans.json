@@ -5262,6 +5262,7 @@
     "clear": "清除",
     "confirmPrivate": "要发送这则私人消息吗？只有用 @ 提及的人会收到。联邦宇宙的消息未加密，服务器管理员可以读取。",
     "contentWarning": "添加内容警告",
+    "coverArt": "封面图片",
     "deleteDraftCopy": "要删除私人草稿副本吗？",
     "describeWithAi": "用 AI 描述这张图片（OpenRouter）",
     "describingWithAi": "正在生成描述…",

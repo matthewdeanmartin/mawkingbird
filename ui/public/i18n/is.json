@@ -38,6 +38,7 @@
     "clear": "Hreinsa",
     "confirmPrivate": "Senda þessi einkaskilaboð? Aðeins þeir sem þú nefnir með @ fá þau. Skilaboð í Fediverse eru ódulkóðuð og stjórnendur netþjónanna geta því lesið þau.",
     "contentWarning": "Bæta við efnisviðvörun",
+    "coverArt": "Forsíðumynd",
     "deleteDraftCopy": "Eyða einkaafriti draganna?",
     "describeWithAi": "Lýsa myndinni með gervigreind (OpenRouter)",
     "describingWithAi": "Sem lýsingu…",

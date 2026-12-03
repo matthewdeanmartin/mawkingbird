@@ -339,7 +339,7 @@ export class AnonymousPublicApi {
   search(
     server: string,
     query: string,
-    type: 'accounts' | 'statuses' | 'hashtags',
+    type: 'accounts' | 'statuses' | 'hashtags' | 'collections',
     opts: { offset?: number; limit?: number } = {},
   ): Observable<SearchResults> {
     // Real mastodon.social paginates account search by offset/limit; thread them
@@ -360,6 +360,7 @@ export class AnonymousPublicApi {
           accounts: results.accounts.map((account) => adaptAnonymousAccount(account, server)),
           statuses: results.statuses.map((status) => adaptAnonymousStatus(status, server)),
           hashtags: results.hashtags,
+          ...(results.collections ? { collections: results.collections } : {}),
         })),
       );
   }

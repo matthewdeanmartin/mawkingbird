@@ -81,6 +81,8 @@ describe('StatusEditDialog', () => {
     const f = TestBed.createComponent(StatusEditDialog);
     f.componentRef.setInput('status', post);
     f.detectChanges();
+    if (post.poll)
+      http.expectOne('/api/v2/instance').flush({ configuration: { polls: { max_options: 6 } } });
     http.expectOne('/api/v1/statuses/9/source').flush({ id: '9', text: 'hi', spoiler_text: '' });
     f.detectChanges();
     return { f, ui: f.componentInstance as unknown as Internals };
@@ -152,6 +154,12 @@ describe('StatusEditDialog', () => {
     expect(body.poll.expires_in).toBeGreaterThan(7000);
   });
 
+  it('adds the fifth and sixth choices on an instance that permits six', () => {
+    const { ui } = open(status({ poll: poll() }));
+    for (let i = 0; i < 5; ++i) ui.addOption();
+    expect(ui.poll()?.options.length).toBe(6);
+  });
+
   it('says that keeping a closed poll reopens it', () => {
     const { ui } = open(
       status({ poll: poll({ expired: true, expires_at: '2020-01-01T00:00:00Z' }) }),
@@ -165,6 +173,8 @@ describe('StatusEditDialog', () => {
     const { ui } = open(status());
     expect(ui.canAddMedia()).toBe(true);
     ui.addPoll();
+    TestBed.tick();
+    http.expectOne('/api/v2/instance').flush({});
     expect(ui.canAddMedia()).toBe(false);
     expect(ui.poll()?.options).toEqual(['', '']);
   });

@@ -11,7 +11,17 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { Observable } from 'rxjs';
+import {
+  catchError,
+  debounceTime,
+  distinctUntilChanged,
+  map,
+  Observable,
+  of,
+  Subject,
+  switchMap,
+} from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { Api, CollectionSettings } from '../../../platform/api/api';
 import { MbButton } from '../../../design-system/button/button';
 import { MbCheckbox } from '../../../design-system/checkbox/checkbox';
@@ -25,6 +35,7 @@ import { KnownLanguages } from '../../../language/trend-language-filter';
 
 // i18n collectionSettings.editTitle: Edit collection
 // i18n collectionSettings.createTitle: New collection
+// i18n collectionSettings.topic: Topic hashtag (optional)
 // i18n collectionSettings.name: Name
 // i18n collectionSettings.description: Description (optional)
 // i18n collectionSettings.language: Language
@@ -86,6 +97,30 @@ export class CollectionSettingsDialog implements OnInit {
   protected readonly nameMax = NAME_MAX;
   protected readonly descriptionMax = DESCRIPTION_MAX;
   protected readonly name = signal('');
+  protected readonly topic = signal('');
+  private readonly topicInput = new Subject<string>();
+  protected readonly suggestions = toSignal(
+    this.topicInput.pipe(
+      map((value) => value.trim().replace(/^#/, '')),
+      debounceTime(250),
+      distinctUntilChanged(),
+      switchMap((value) =>
+        value
+          ? this.api.search(value, 'hashtags', { limit: 5, homeServer: true }).pipe(
+              map((results) => results.hashtags.map((tag) => tag.name)),
+              catchError(() => of([])),
+            )
+          : of([]),
+      ),
+    ),
+    { initialValue: [] },
+  );
+
+  protected changeTopic(value: string): void {
+    this.topic.set(value);
+    this.topicInput.next(value);
+  }
+
   protected readonly description = signal('');
   protected readonly language = signal('');
   protected readonly sensitive = signal(false);
@@ -104,6 +139,7 @@ export class CollectionSettingsDialog implements OnInit {
   ngOnInit(): void {
     const c = this.collection();
     this.name.set(c?.name ?? this.initialName());
+    this.topic.set(c?.tag?.name ?? '');
     this.description.set(c?.description ?? '');
     this.language.set(c?.language ?? '');
     this.sensitive.set(c?.sensitive ?? false);
@@ -117,8 +153,10 @@ export class CollectionSettingsDialog implements OnInit {
       this.error.set(this.transloco.translate('collectionSettings.nameRequired'));
       return;
     }
+    const topic = this.topic().trim().replace(/^#/, '');
     const settings: CollectionSettings = {
       name,
+      ...(topic !== (this.collection()?.tag?.name ?? '') ? { tag_name: topic || null } : {}),
       description: this.description().trim(),
       sensitive: this.sensitive(),
       discoverable: this.discoverable(),

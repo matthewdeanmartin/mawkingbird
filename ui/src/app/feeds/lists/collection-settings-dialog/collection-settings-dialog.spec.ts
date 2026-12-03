@@ -109,6 +109,18 @@ describe('CollectionSettingsDialog', () => {
     patch.flush({ collection: { id: 'c9', name: 'Old', sensitive: false } });
   });
 
+  it('clears the structured topic without changing the title', async () => {
+    const f = await setUp({ id: 'c9', name: 'Birders', tag: { name: 'Birding' } });
+    const topic = f.nativeElement.querySelector('input[maxlength="40"][list]') as HTMLInputElement;
+    expect(topic.value).toBe('Birding');
+    topic.value = '';
+    topic.dispatchEvent(new Event('input'));
+    f.componentInstance.save();
+    const req = http.expectOne('/api/v1/collections/c9');
+    expect(req.request.body).toMatchObject({ name: 'Birders', tag_name: null });
+    req.flush({ collection: { id: 'c9', name: 'Birders', tag: null } });
+  });
+
   it('refuses a blank name and reports server errors', async () => {
     const f = await setUp(null);
     f.componentInstance.save();

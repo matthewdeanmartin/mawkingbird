@@ -515,6 +515,7 @@ export interface TrendingTag {
 }
 
 export interface SearchResults {
+  collections?: Collection[];
   accounts: Account[];
   statuses: Status[];
   hashtags: Hashtag[];
@@ -543,6 +544,7 @@ export interface CollectionItem {
 
 /** A curated collection of accounts a user recommends (Mastodon 4.6+). */
 export interface Collection {
+  tag?: { name: string } | null;
   id: string;
   account_id: string;
   name: string;
@@ -633,7 +635,15 @@ export interface InstanceInfo {
   thumbnail: { url: string | null };
   contact: { email: string; account: Account | null };
   rules: InstanceRule[];
-  configuration?: { statuses?: { max_characters?: number }; polls?: { max_expiration?: number } };
+  configuration?: {
+    statuses?: { max_characters?: number };
+    polls?: {
+      max_options?: number;
+      max_characters_per_option?: number;
+      min_expiration?: number;
+      max_expiration?: number;
+    };
+  };
 }
 
 /** A trending preview card (`GET /api/v1/trends/links`). */

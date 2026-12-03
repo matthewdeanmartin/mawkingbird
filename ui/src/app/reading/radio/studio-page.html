@@ -31,6 +31,18 @@
           />
         </mb-field>
         @if (session.file(); as file) {
+          @if (session.webMedia && !session.locked()) {
+            <mb-field [label]="'compose.coverArt' | transloco">
+              <input
+                #cover
+                mbControl
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                [disabled]="session.busy()"
+                (change)="session.cover.set(cover.files?.item(0) ?? null)"
+              />
+            </mb-field>
+          }
           <p class="filename">{{ file.name }}</p>
           @if (details(); as info) {
             <dl class="details">

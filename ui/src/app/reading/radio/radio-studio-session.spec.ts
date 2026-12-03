@@ -20,6 +20,7 @@ describe('RadioStudioSession', () => {
     verifyCredentials: ReturnType<typeof vi.fn>;
     getAccountStatuses: ReturnType<typeof vi.fn>;
     getStatus: ReturnType<typeof vi.fn>;
+    updateCoverArt: ReturnType<typeof vi.fn>;
     uploadMedia: ReturnType<typeof vi.fn>;
     postStatus: ReturnType<typeof vi.fn>;
   };
@@ -41,6 +42,7 @@ describe('RadioStudioSession', () => {
       verifyCredentials: vi.fn(() => of({ id: 'me' })),
       getAccountStatuses: vi.fn(() => of([])),
       getStatus: vi.fn(() => of(post)),
+      updateCoverArt: vi.fn(),
       uploadMedia: vi.fn(() => of({ id: 'media', url: 'https://example.com/audio' })),
       postStatus: vi.fn(() => of(post)),
     };
@@ -120,6 +122,21 @@ describe('RadioStudioSession', () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview');
     expect(session.published()).toEqual(post);
     expect(session.catalogue().data().posts[0].id).toBe('9');
+  });
+
+  it('retries cover art on the same upload and hands the cover preview to the composer', async () => {
+    stage();
+    const cover = new File(['cover'], 'art.png', { type: 'image/png' });
+    session.cover.set(cover);
+    api.updateCoverArt.mockImplementationOnce(() => {
+      throw new Error('Upload interrupted');
+    });
+    expect(await session.attach()).toBeNull();
+    expect(session.cover()).toBe(cover);
+    api.updateCoverArt.mockReturnValue(of({ id: 'media', url: '/audio', preview_url: '/cover' }));
+    expect((await session.attach())?.preview_url).toBe('/cover');
+    expect(api.updateCoverArt).toHaveBeenCalledWith('media', cover);
+    expect(api.uploadMedia).toHaveBeenCalledTimes(1);
   });
 
   it('lets a detached recording be replaced and uploads the replacement afresh', async () => {

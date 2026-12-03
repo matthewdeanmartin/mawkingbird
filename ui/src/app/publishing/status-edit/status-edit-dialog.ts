@@ -1,3 +1,6 @@
+import { PollEditor } from '../poll-editor';
+import { bindPollLimits } from '../instance-poll-limits';
+import { RUNTIME_POLICY } from '../../platform/build/runtime-policy';
 import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import {
   Component,
@@ -24,14 +27,7 @@ import { describeHttpError } from '../../platform/diagnostics/page-diagnostics';
 import { KnownLanguages } from '../../language/trend-language-filter';
 import { FocalPoint, focalPointOf, objectPosition } from '../focal-point/focal-point';
 import { FocalPointDialog } from '../focal-point/focal-point-dialog';
-import {
-  buildEditBody,
-  EditMedia,
-  EditPoll,
-  editPollFrom,
-  MAX_POLL_OPTIONS,
-  pollVotesReset,
-} from './status-edit';
+import { buildEditBody, EditMedia, EditPoll, editPollFrom, pollVotesReset } from './status-edit';
 
 // i18n statusEdit.title: Edit post
 // i18n statusEdit.cancel: Cancel
@@ -104,6 +100,26 @@ export class StatusEditDialog implements OnInit {
 
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
+  protected readonly webMedia = inject(RUNTIME_POLICY).hostedServices;
+  protected async setCover(id: string, input: HTMLInputElement): Promise<void> {
+    const file = input.files?.item(0);
+    if (!file || this.saving()) return;
+    this.uploading.update((n) => n + 1);
+    try {
+      const updated = await firstValueFrom(this.api.updateCoverArt(id, file));
+      this.media.update((items) =>
+        items.map((m) =>
+          m.id === id ? { ...m, previewUrl: updated.preview_url ?? m.previewUrl } : m,
+        ),
+      );
+    } catch (error) {
+      this.error.set(error instanceof Error ? error.message : String(error));
+    } finally {
+      input.value = '';
+      this.uploading.update((n) => n - 1);
+    }
+  }
+
   protected readonly uploading = signal(0);
   protected readonly error = signal('');
   protected readonly text = signal('');
@@ -112,7 +128,11 @@ export class StatusEditDialog implements OnInit {
   protected readonly language = signal('');
   protected readonly media = signal<EditMedia[]>([]);
   protected readonly poll = signal<EditPoll | null>(null);
-  protected readonly maxPollOptions = MAX_POLL_OPTIONS;
+  protected readonly limits = new PollEditor();
+  private readonly hasPoll = computed(() => !!this.poll());
+  constructor() {
+    bindPollLimits(this.limits, this.hasPoll);
+  }
 
   protected readonly languageOptions = computed(() =>
     [...new Set([...this.knownLanguages.codes(), this.language()].filter(Boolean))]
@@ -131,7 +151,14 @@ export class StatusEditDialog implements OnInit {
   protected readonly canSave = computed(() => {
     if (this.loading() || this.saving() || this.uploading() > 0) return false;
     const poll = this.poll();
-    if (poll && poll.options.some((option) => !option.trim())) return false;
+    if (
+      poll &&
+      (poll.options.length > this.limits.maxOptions() ||
+        poll.options.some(
+          (option) => !option.trim() || [...option.trim()].length > this.limits.maxCharacters(),
+        ))
+    )
+      return false;
     return !!this.text().trim() || this.media().length > 0 || !!poll;
   });
 
@@ -184,7 +211,7 @@ export class StatusEditDialog implements OnInit {
       this.uploading.update((n) => n + 1);
       try {
         const uploaded = await this.processed(await firstValueFrom(this.api.uploadMedia(file)));
-        this.media.update((list) => [...list, toEditMedia(uploaded)]);
+        this.media.update((list) => [...list, { ...toEditMedia(uploaded), unattached: true }]);
       } catch (error: unknown) {
         this.error.set(
           error instanceof ProcessingTimeout
@@ -224,7 +251,7 @@ export class StatusEditDialog implements OnInit {
 
   protected addOption(): void {
     this.updatePoll((p) =>
-      p.options.length < MAX_POLL_OPTIONS ? { ...p, options: [...p.options, ''] } : p,
+      p.options.length < this.limits.maxOptions() ? { ...p, options: [...p.options, ''] } : p,
     );
   }
 
@@ -257,7 +284,15 @@ export class StatusEditDialog implements OnInit {
       sensitive: this.sensitive(),
       language: this.language(),
       media: this.media(),
-      poll: this.poll(),
+      poll: this.poll()
+        ? {
+            ...this.poll()!,
+            expiresIn: Math.min(
+              this.limits.maxSeconds(),
+              Math.max(this.limits.minSeconds(), this.poll()!.expiresIn),
+            ),
+          }
+        : null,
     });
     this.saving.set(true);
     this.error.set('');

@@ -64,6 +64,18 @@
               ></textarea>
             </mb-field>
             <div class="edit-media-actions">
+              @if (webMedia && m.unattached && (m.type === 'video' || m.type === 'audio')) {
+                <mb-field [label]="'compose.coverArt' | transloco">
+                  <input
+                    #cover
+                    mbControl
+                    type="file"
+                    accept="image/jpeg,image/png,image/gif,image/webp"
+                    [disabled]="uploading() > 0 || saving()"
+                    (change)="setCover(m.id, cover)"
+                  />
+                </mb-field>
+              }
               @if (m.type === 'image') {
                 <button
                   mbButton
@@ -117,6 +129,7 @@
               <input
                 mbControl
                 type="text"
+                [attr.maxlength]="limits.maxCharacters()"
                 [ngModel]="option"
                 (ngModelChange)="setOption(i, $event)"
               />
@@ -134,7 +147,7 @@
             }
           </div>
         }
-        @if (p.options.length < maxPollOptions) {
+        @if (p.options.length < limits.maxOptions()) {
           <button mbButton variant="link" type="button" (click)="addOption()">
             {{ 'statusEdit.pollAddOption' | transloco }}
           </button>

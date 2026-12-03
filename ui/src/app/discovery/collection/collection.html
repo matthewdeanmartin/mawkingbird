@@ -30,6 +30,9 @@
   }
 
   <div class="coll-head">
+    @if (d.collection.tag; as topic) {
+      <a [routerLink]="['/tags', topic.name]">#{{ topic.name }}</a>
+    }
     @if (d.collection.description) {
       <p class="description">{{ d.collection.description }}</p>
     }

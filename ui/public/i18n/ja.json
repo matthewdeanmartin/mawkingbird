@@ -324,6 +324,7 @@
     "clear": "クリア",
     "confirmPrivate": "この非公開メッセージを送信しますか？ @でメンションした人にだけ届きます。Fediverse のメッセージは暗号化されていないため、サーバー管理者が読むことができます。",
     "contentWarning": "内容の警告を追加",
+    "coverArt": "カバー画像",
     "deleteDraftCopy": "非公開の下書きコピーを削除しますか？",
     "describeWithAi": "AIで画像を説明する（OpenRouter）",
     "describingWithAi": "説明を作成しています…",

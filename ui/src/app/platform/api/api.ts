@@ -118,6 +118,7 @@ export interface AccountStatusesOptions {
 
 /** Editable Mastodon collection fields (4.6+). */
 export interface CollectionSettings {
+  tag_name?: string | null;
   name?: string;
   description?: string;
   discoverable?: boolean;
@@ -755,6 +756,16 @@ export class Api {
     );
   }
 
+  updateCoverArt(id: string, image: File): Observable<MediaAttachment> {
+    return this.privateMedia.prepare(image).pipe(
+      switchMap((prepared) => {
+        const form = new FormData();
+        form.append('thumbnail', prepared, prepared instanceof File ? prepared.name : 'cover');
+        return this.http.put<MediaAttachment>(`/api/v1/media/${id}`, form);
+      }),
+    );
+  }
+
   /** One attachment; `url` stays null while the server is still processing it. */
   getMedia(id: string): Observable<MediaAttachment> {
     return this.http.get<MediaAttachment>(`/api/v1/media/${id}`);
@@ -1007,7 +1018,7 @@ export class Api {
   // --- search ---
   search(
     q: string,
-    type?: 'accounts' | 'statuses' | 'hashtags',
+    type?: 'accounts' | 'statuses' | 'hashtags' | 'collections',
     opts?: { resolve?: boolean; limit?: number; offset?: number; homeServer?: boolean },
   ): Observable<SearchResults> {
     let params = new HttpParams().set('q', q);
@@ -1173,7 +1184,7 @@ export class Api {
   createCollection(
     name: string,
     description?: string,
-    options: Pick<CollectionSettings, 'sensitive' | 'discoverable' | 'language'> = {},
+    options: Pick<CollectionSettings, 'sensitive' | 'discoverable' | 'language' | 'tag_name'> = {},
   ): Observable<{ collection: Collection }> {
     // mastodon.social rejects the create (422) unless `sensitive` and
     // `discoverable` are present, so send explicit defaults (verified live).
@@ -1185,6 +1196,7 @@ export class Api {
     if (description?.trim()) {
       body['description'] = description.trim();
     }
+    if (options.tag_name) body['tag_name'] = options.tag_name;
     if (options.language) {
       body['language'] = options.language;
     }

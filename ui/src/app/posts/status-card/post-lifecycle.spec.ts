@@ -192,6 +192,8 @@ describe('Post lifecycle through composer and status card', () => {
       draft.pollOptions.set(expected.poll.options.map((option) => option.title));
       draft.pollMultiple.set(expected.poll.multiple);
       draft.pollExpiresIn.set(86400);
+      TestBed.tick();
+      http.expectOne('/api/v2/instance').flush({});
     }
     await draft.submit();
     for (const media of expected.media_attachments) {
@@ -225,6 +227,7 @@ describe('Post lifecycle through composer and status card', () => {
   function openEdit(source: string): void {
     card.componentInstance.startEdit(event());
     card.detectChanges();
+    if (current.poll) http.expectOne('/api/v2/instance').flush({});
     const request = http.expectOne(`/api/v1/statuses/${current.id}/source`);
     expect(request.request.method).toBe('GET');
     request.flush({ id: current.id, text: source, spoiler_text: current.spoiler_text });

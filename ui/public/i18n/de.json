@@ -159,6 +159,7 @@
     "clear": "Leeren",
     "confirmPrivate": "Diese private Nachricht senden? Sie geht nur an die per @ erwähnten Personen. Nachrichten im Fediverse sind unverschlüsselt, sodass die Server-Admins sie lesen können.",
     "contentWarning": "Inhaltswarnung hinzufügen",
+    "coverArt": "Coverbild",
     "deleteDraftCopy": "Private Entwurfskopie löschen?",
     "describeWithAi": "Dieses Bild mit KI beschreiben (OpenRouter)",
     "describingWithAi": "Beschreibung wird erstellt…",

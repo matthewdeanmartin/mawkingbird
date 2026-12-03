@@ -213,3 +213,5 @@ The shared client and refreshed public host support additional anonymous Mastodo
 The private host adds reviewed PDS drafts, starter packs, thread/quote gates, image blobs, contacts, and method-specific routing for chat, moderation and feed feedback. Older native accounts need a new grant for chat and reports. Bluesky video service uploads remain open. SDK and UI fixtures cover individual operations; production OAuth and installed post read-back remain outstanding.
 
 Radio catalogue search and recording details now use a scoped public JSON reader in the private host for LoC, Archive, Openverse, Audius and Commons. Desktop opens non-YouTube provider widgets in the system browser; web retains inline playback. The previous Windows development build passed a live PeerTube MP4 playback and seek check. The new catalogue-to-play/OS-open workflows, captions, protected media, HLS and live streams remain on the candidate checklist.
+
+- Audio and video cover art in Radio Studio, Compose and post editing requires multipart thumbnail updates. The picker is web-only until Native supports that body.

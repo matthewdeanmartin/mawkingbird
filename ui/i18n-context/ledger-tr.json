@@ -31662,5 +31662,9 @@
   "lite.request.denied": {
     "source": "05f22a66e1163c3d0aeff66b5907cde4596a6b19242e6d287573ea00b1a100a2",
     "translation": "f728023d7e3d19193d735b0e563e215338c18da0b6b9b5ad3fc2356d7a5f6253"
+  },
+  "compose.coverArt": {
+    "source": "02edf8a9c1a9714252729be15eefa8305cb13a31595e075064c6da388933cc15",
+    "translation": "2d508dab799be3761f8111640cdb047ac87cbb54c7c33e02964f995e7a0aab1c"
   }
 }

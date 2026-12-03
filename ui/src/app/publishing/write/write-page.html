@@ -442,6 +442,7 @@
                 <div class="write-poll-option">
                   <input
                     type="text"
+                    [attr.maxlength]="poll.maxCharacters()"
                     [ngModel]="option"
                     (ngModelChange)="setPollOption(i, $event)"
                     [placeholder]="'Choice ' + (i + 1)"
@@ -480,7 +481,7 @@
                   [ngModel]="pollExpiresIn()"
                   (ngModelChange)="setPollExpiry(+$event)"
                 >
-                  @for (expiry of pollExpiry; track expiry.seconds) {
+                  @for (expiry of poll.durations(); track expiry.seconds) {
                     <option [value]="expiry.seconds">{{ expiry.label }}</option>
                   }
                 </select>

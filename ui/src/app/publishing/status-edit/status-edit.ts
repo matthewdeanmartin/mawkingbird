@@ -3,11 +3,10 @@ import { Poll } from '../../platform/api/models';
 
 /** Mastodon's shortest poll duration, in seconds. */
 export const MIN_POLL_SECONDS = 300;
-/** The composer's poll option cap, kept the same here. */
-export const MAX_POLL_OPTIONS = 4;
 
 /** One attachment as the editor holds it. */
 export interface EditMedia {
+  unattached?: boolean;
   id: string;
   type: string;
   previewUrl: string;

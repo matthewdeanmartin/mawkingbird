@@ -248,8 +248,7 @@
       {{ 'pages.search.blueskyNeedsLink' | transloco }}
       <a routerLink="/settings/connections/bluesky">{{
         'pages.search.linkOneInSettings' | transloco
-      }}</a
-      >.
+      }}</a>.
       {{ 'pages.search.accountSearchWorksWithoutLink' | transloco }}
     </p>
   } @else if (blueskyMode()) {
@@ -1519,6 +1518,21 @@
           }
         }
         @if (shownResults(); as r) {
+          @if (type() === 'collections') {
+            @for (collection of r.collections ?? []; track collection.id) {
+              <p>
+                @if (!capabilities.active && !searchServer.active()) {
+                  <a [routerLink]="['/collections', collection.id]">{{ collection.name }}</a>
+                } @else {
+                  <a [href]="collection.url || collection.uri">{{ collection.name }}</a>
+                }
+              </p>
+            } @empty {
+              @if (!kitMatches().length) {
+                <p>{{ 'pages.search.results.noResults' | transloco }}</p>
+              }
+            }
+          }
           @if (r.hashtags.length && !similarTags().length) {
             <div class="page-head tag-results-head">
               {{ 'pages.search.results.hashtags' | transloco }}
@@ -1685,7 +1699,12 @@
             </div>
           }
 
-          @if (type() !== 'accounts' && !r.hashtags.length && !r.statuses.length) {
+          @if (
+            type() !== 'collections' &&
+            type() !== 'accounts' &&
+            !r.hashtags.length &&
+            !r.statuses.length
+          ) {
             <p class="muted center">{{ 'pages.search.results.noResults' | transloco }}</p>
 
             <!-- A tag with no posts is still a tag worth following: you follow

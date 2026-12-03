@@ -2132,6 +2132,7 @@ describe('StatusCard', () => {
     };
     const f = setUp(makeStatus({ poll }));
     const editor = openEditor(f, 'Which?');
+    httpMock.expectOne('/api/v2/instance').flush({});
 
     editor.text.set('Which one?');
     editor.save();

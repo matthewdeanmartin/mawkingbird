@@ -26,7 +26,7 @@ import {
   Tristate,
 } from './mawkingbird-search';
 
-const TARGETS: readonly SearchTarget[] = ['accounts', 'hashtags', 'posts'];
+const TARGETS: readonly SearchTarget[] = ['accounts', 'hashtags', 'posts', 'collections'];
 const CONTENT_TYPES: readonly PostContentType[] = [
   'any',
   'media',
@@ -89,6 +89,8 @@ export function encodeSearchToParams(search: MawkingbirdSearch): Record<string, 
 
   if (search.target === 'accounts' && search.account?.text) {
     params['q'] = search.account.text;
+  } else if (search.target === 'collections' && search.collection?.text) {
+    params['q'] = search.collection.text;
   } else if (search.target === 'hashtags' && search.hashtag?.text) {
     params['q'] = search.hashtag.text;
   } else if (search.target === 'posts' && search.post) {
@@ -150,6 +152,8 @@ function decodeWithoutAdult(get: (key: string) => string | null): MawkingbirdSea
   const q = get('q') ?? '';
   if (target === 'accounts') {
     search.account = { text: q };
+  } else if (target === 'collections') {
+    search.collection = { text: q };
   } else if (target === 'hashtags') {
     search.hashtag = { text: q };
   } else {
@@ -197,6 +201,8 @@ function decodeBlob(blob: string): MawkingbirdSearch {
         following: cleanRange(a.following),
         statuses: cleanRange(a.statuses),
       };
+    } else if (target === 'collections' && raw.collection) {
+      out.collection = { text: String(raw.collection.text ?? '') };
     } else if (target === 'hashtags' && raw.hashtag) {
       out.hashtag = { text: String(raw.hashtag.text ?? '') };
     } else if (target === 'posts' && raw.post) {

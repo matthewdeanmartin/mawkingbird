@@ -1,7 +1,8 @@
+import { bindPollLimits } from '../instance-poll-limits';
 import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import { AccountSwitchDrafts } from './account-switch-drafts';
 import type { RedraftSeed } from '../redraft';
-import { POLL_EXPIRY, PollEditor } from '../poll-editor';
+import { PollEditor } from '../poll-editor';
 import { ConnectionMeter } from '../../platform/network/connection-meter';
 import { Outbox } from '../outbox/outbox';
 import { PostPermissions, PostPermissionsValue } from '../post-permissions/post-permissions';
@@ -45,6 +46,7 @@ import { VisibilityState, VISIBILITIES } from './visibility-state';
 import { altTextMessage, mediaTypeOf, undescribedIndexes } from './alt-text';
 import { extractImageDescription } from './image-description';
 import { ImageDescriber } from '../image-describer/image-describer';
+import { RUNTIME_POLICY } from '../../platform/build/runtime-policy';
 import { PLATFORM_OCR } from '../../platform/http/platform-http';
 import { LinkShortening } from './link-shortening';
 import { TagHelperDialog } from './tag-helper-dialog/tag-helper-dialog';
@@ -843,7 +845,6 @@ export class Compose implements OnDestroy {
   });
 
   protected readonly visibilities = VISIBILITIES;
-  protected readonly pollExpiry = POLL_EXPIRY;
 
   protected text = signal('');
 
@@ -1008,6 +1009,7 @@ export class Compose implements OnDestroy {
   );
 
   constructor() {
+    bindPollLimits(this.poll, this.poll.open);
     inject(AccountSwitchDrafts).register(inject(DestroyRef), () => {
       if (this.submitting() || this.uploading() || this.countdown() !== null)
         return 'accountSwitch.finish';
@@ -1242,9 +1244,12 @@ export class Compose implements OnDestroy {
   protected ocrDescribed = signal<ReadonlySet<string>>(new Set());
   /** Attachments with a text-recognition request in flight. */
   protected readingText = signal<ReadonlySet<string>>(new Set());
+  protected readonly webMedia = inject(RUNTIME_POLICY).hostedServices;
   private readonly ocr = inject(PLATFORM_OCR);
   /** True once the OS reported a text recognizer (native, Windows today). */
-  protected readonly ocrAvailable = signal(false);
+  protected readonly ocrAvailable = signal(
+    !this.ocr && this.webMedia && typeof Worker !== 'undefined',
+  );
   protected readonly imageDescriber = inject(ImageDescriber);
   /**
    * Why an attachment was refused or trimmed, when one was.
@@ -1600,6 +1605,8 @@ export class Compose implements OnDestroy {
 
   protected canSubmit = computed(() => {
     if (this.checkingMentions()) return false;
+    if (this.pollOpen() && this.poll.filledOptions().length >= 2 && !this.poll.valid())
+      return false;
     if (this.pasteDisabledTarget()) {
       return false;
     }
@@ -2230,6 +2237,33 @@ export class Compose implements OnDestroy {
   protected focusing = signal<number | null>(null);
 
   /** Mastodon images only: Bluesky and local attachments have no focus point. */
+  // i18n compose.coverArt: Cover art
+  protected canSetCover(item: PendingMedia): boolean {
+    return (
+      this.webMedia &&
+      this.targetIncludesFedi() &&
+      !isLocalMedia(item.media) &&
+      (item.media.type === 'audio' || item.media.type === 'video')
+    );
+  }
+
+  protected async setCover(id: string, input: HTMLInputElement): Promise<void> {
+    const cover = input.files?.item(0);
+    if (!cover || this.uploading() || this.submitting()) return;
+    this.uploading.set(true);
+    try {
+      const media = await firstValueFrom(this.api.updateCoverArt(id, cover));
+      this.media.update((items) =>
+        items.map((item) => (item.media.id === id ? { ...item, media } : item)),
+      );
+    } catch (error) {
+      this.mediaNotice.set(error instanceof Error ? error.message : String(error));
+    } finally {
+      input.value = '';
+      this.uploading.set(false);
+    }
+  }
+
   protected canSetFocus(item: PendingMedia): boolean {
     return item.media.type === 'image' && !isLocalMedia(item.media) && this.targetIncludesFedi();
   }
@@ -2324,12 +2358,14 @@ export class Compose implements OnDestroy {
    */
   protected async readTextFromImage(index: number): Promise<void> {
     const item = this.media()[index];
-    if (!this.ocr || !item?.file || this.readingText().has(item.media.id)) return;
+    if (!item?.file || this.readingText().has(item.media.id)) return;
     const id = item.media.id;
     this.readingText.set(new Set(this.readingText()).add(id));
     this.mediaNotice.set('');
     try {
-      const { text } = await this.ocr.read(await fileToBase64(item.file));
+      const text = this.ocr
+        ? (await this.ocr.read(await fileToBase64(item.file))).text
+        : await (await import('./browser-ocr')).readImageText(item.file);
       const found = text.trim().slice(0, 1500);
       if (!found) {
         this.mediaNotice.set(this.transloco.translate('compose.ocrNoText'));

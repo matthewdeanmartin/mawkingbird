@@ -512,6 +512,7 @@
     "clear": "Effacer",
     "confirmPrivate": "Envoyer ce message privé ? Seules les personnes @-mentionnées le reçoivent. Les messages Fediverse ne sont pas cryptés, donc les administrateurs du serveur peuvent les lire.",
     "contentWarning": "Ajouter un avertissement de contenu",
+    "coverArt": "Image de couverture",
     "deleteDraftCopy": "Supprimer la copie du brouillon privé ?",
     "describeWithAi": "Décrire cette image avec l’IA (OpenRouter)",
     "describingWithAi": "Création de la description…",
