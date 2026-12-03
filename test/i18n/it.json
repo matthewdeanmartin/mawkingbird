@@ -474,6 +474,7 @@
     "clear": "Cancella",
     "confirmPrivate": "Inviare questo messaggio privato? Solo le persone @-menzionate lo ricevono. I messaggi Fediverse non sono crittografati, quindi gli amministratori del server possono leggerli.",
     "contentWarning": "Aggiungi un avviso sul contenuto",
+    "coverArt": "Immagine di copertina",
     "deleteDraftCopy": "Eliminare la copia privata della bozza?",
     "describeWithAi": "Descrivi questa immagine con l’IA (OpenRouter)",
     "describingWithAi": "Descrizione in corso…",

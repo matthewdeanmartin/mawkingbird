@@ -45,6 +45,7 @@
     "clear": "Törlés",
     "confirmPrivate": "Elküldi ezt a privát üzenetet? Csak az @-említett emberek kapják meg. A fediverse üzenetek nincsenek titkosítva, így a szerver adminisztrátorai elolvashatják őket.",
     "contentWarning": "Tartalmi figyelmeztetés hozzáadása",
+    "coverArt": "Borítókép",
     "deleteDraftCopy": "Törlöd a piszkozat privát másolatát?",
     "describeWithAi": "Kép leírása MI-vel (OpenRouter)",
     "describingWithAi": "Leírás készítése…",

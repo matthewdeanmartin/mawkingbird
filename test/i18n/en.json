@@ -1080,7 +1080,8 @@
     "save": "Save",
     "saving": "Saving…",
     "sensitive": "Mark as sensitive",
-    "sensitiveHint": "Its name and description are hidden behind a warning until someone chooses to see them."
+    "sensitiveHint": "Its name and description are hidden behind a warning until someone chooses to see them.",
+    "topic": "Topic hashtag (optional)"
   },
   "commandBar": {
     "doctor": "Doctor",
@@ -1138,6 +1139,7 @@
     "clear": "Clear",
     "confirmPrivate": "Send this private message? Only the people @-mentioned get it. Fediverse messages aren't encrypted, so server admins can read them.",
     "contentWarning": "Add a content warning",
+    "coverArt": "Cover art",
     "deleteDraftCopy": "Delete the private draft copy?",
     "describeWithAi": "Describe this image with AI (OpenRouter)",
     "describingWithAi": "Describing…",

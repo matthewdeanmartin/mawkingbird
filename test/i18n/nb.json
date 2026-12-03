@@ -45,6 +45,7 @@
     "clear": "Tøm",
     "confirmPrivate": "Vil du sende denne private meldingen? Bare de du nevner med @, får den. Meldinger i Fediverse er ikke kryptert, så administratorene på serveren kan lese dem.",
     "contentWarning": "Legg til innholdsvarsel",
+    "coverArt": "Omslagsbilde",
     "deleteDraftCopy": "Vil du slette den private utkastkopien?",
     "describeWithAi": "Beskriv bildet med KI (OpenRouter)",
     "describingWithAi": "Beskriver …",

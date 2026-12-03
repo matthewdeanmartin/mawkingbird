@@ -45,6 +45,7 @@
     "clear": "Tühjenda",
     "confirmPrivate": "Saatke see privaatne sõnum? Ainult need, kes seda mainisid, said. Kanalsõnumid ei ole krüptitud, nii et serveri administraatorid saavad neid lugeda.",
     "contentWarning": "Lisa sisuhoiatus",
+    "coverArt": "Kaanepilt",
     "deleteDraftCopy": "Kas kustutada mustandi privaatne koopia?",
     "describeWithAi": "Kirjelda pilti tehisaruga (OpenRouter)",
     "describingWithAi": "Kirjeldamine…",

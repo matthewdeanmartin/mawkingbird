@@ -471,6 +471,7 @@
     "clear": "Xóa",
     "confirmPrivate": "Gửi tin nhắn riêng này? Chỉ những người bạn nhắc đến bằng @ mới nhận được. Tin nhắn trên Fediverse không được mã hóa, nên quản trị viên máy chủ có thể đọc.",
     "contentWarning": "Thêm cảnh báo nội dung",
+    "coverArt": "Ảnh bìa",
     "deleteDraftCopy": "Xóa bản sao nháp riêng tư?",
     "describeWithAi": "Mô tả ảnh này bằng AI (OpenRouter)",
     "describingWithAi": "Đang mô tả…",

@@ -45,6 +45,7 @@
     "clear": "Golește",
     "confirmPrivate": "Să trimit acest mesaj privat? Doar oamenii menţionaţi au înţeles. Mesajele Fediverse nu sunt criptate, aşa că adminii serverelor le pot citi.",
     "contentWarning": "Adaugă un avertisment de conținut",
+    "coverArt": "Imagine de copertă",
     "deleteDraftCopy": "Ștergi copia privată a ciornei?",
     "describeWithAi": "Descrie această imagine cu IA (OpenRouter)",
     "describingWithAi": "Se descrie…",

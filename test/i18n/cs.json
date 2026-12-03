@@ -45,6 +45,7 @@
     "clear": "Vymazat",
     "confirmPrivate": "Poslat tuto soukromou zprávu? Dostanou ji pouze lidé @-zmínění. Zprávy Fediverse nejsou šifrovány, takže si je mohou přečíst správci serveru.",
     "contentWarning": "Přidat upozornění na obsah",
+    "coverArt": "Obrázek obálky",
     "deleteDraftCopy": "Smazat soukromou kopii konceptu?",
     "describeWithAi": "Popsat obrázek pomocí AI (OpenRouter)",
     "describingWithAi": "Vytváření popisu…",

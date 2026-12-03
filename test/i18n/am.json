@@ -38,6 +38,7 @@
     "clear": "ያጽዱ",
     "confirmPrivate": "ይህ የግል መልእክት ይላክ? በ@ የተጠቀሱ ብቻ ይቀበሉታል። የFediverse መልእክቶች አልተመሰጠሩም፣ ስለዚህ የሰርቨር አስተዳዳሪዎች ሊያነቧቸው ይችላሉ።",
     "contentWarning": "የይዘት ማስጠንቀቂያ ይጨምሩ",
+    "coverArt": "የሽፋን ምስል",
     "deleteDraftCopy": "የግል ረቂቅ ቅጂው ይጥፋ?",
     "describeWithAi": "ይህን ምስል በAI (OpenRouter) ይግለጹ",
     "describingWithAi": "መግለጫ በመጻፍ ላይ…",

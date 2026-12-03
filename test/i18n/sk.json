@@ -33,6 +33,7 @@
     "clear": "Vymazať",
     "confirmPrivate": "Odoslať súkromnú správu? Dostanú ju iba ľudia označení znakom @. Správy vo fediverze nie sú šifrované, takže ich správcovia serverov môžu čítať.",
     "contentWarning": "Pridať upozornenie na obsah",
+    "coverArt": "Obrázok obalu",
     "deleteDraftCopy": "Odstrániť súkromnú kópiu konceptu?",
     "describeWithAi": "Opísať obrázok pomocou AI (OpenRouter)",
     "describingWithAi": "Vytvára sa opis…",

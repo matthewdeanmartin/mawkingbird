@@ -33,6 +33,7 @@
     "clear": "Esborra",
     "confirmPrivate": "Vols enviar aquest missatge privat? Només el rebran les persones que hi esmentis amb @. Els missatges del fedivers no es xifren i els administradors dels servidors els poden llegir.",
     "contentWarning": "Afegeix un avís de contingut",
+    "coverArt": "Imatge de portada",
     "deleteDraftCopy": "Vols suprimir la còpia privada de l’esborrany?",
     "describeWithAi": "Descriu la imatge amb IA (OpenRouter)",
     "describingWithAi": "S’està generant la descripció…",
