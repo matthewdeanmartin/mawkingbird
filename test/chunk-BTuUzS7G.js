@@ -1,0 +1,1 @@
+import{t as O}from"./chunk-DRKWqFwr.js";import"./chunk-Bo-bh40Z.js";import"./chunk-B-520tH8.js";import"./chunk-DGc4rHgG.js";import"./chunk-I_Cw60_R.js";import"./chunk-DVp-Y01F.js";import"./main-344CKB62.js";export{O as CollectionAdoptionRunner};
