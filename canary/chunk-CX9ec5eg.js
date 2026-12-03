@@ -1,1 +1,0 @@
-import{Cs as D,Fn as L,H as l,R as d,ts as Q}from"./main-MZDSTEGL.js";function A(){let o=D(Q).snapshot?.data?.toolLanding,n=o?.lang??`en`,e=o?.templateCopy;return{lang:n,direction:e?L(n):null,next:o?`/`+o.path:void 0,localized:!!e,text:t=>e?.[t]??t,link:t=>{let i=d.find(p=>`/`+p.path===t),a=i&&n!==`en`?l[n][i.id]:void 0;return a?`/`+a:t}}}export{A as t};

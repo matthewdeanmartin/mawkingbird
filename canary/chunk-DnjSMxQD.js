@@ -1,1 +1,0 @@
-import{Tr as j,Za as k,gr as Q,mr as C,pr as $,vr as V}from"./main-MZDSTEGL.js";export{V as ACCOUNT_ORIGIN,Q as AUTH_ORIGIN,C as MawkingbirdSession,$ as accountOrigin,j as authOrigin,k as corsProxyOrigin};
