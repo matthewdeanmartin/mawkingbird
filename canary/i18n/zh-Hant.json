@@ -6395,7 +6395,6 @@
     "share.via": "來自 {{source}}",
     "share.viaPost": "由 @{{acct}} 分享",
     "showPlayer": "顯示 {{provider}} 播放器",
-    "signIn": "請登入 Mastodon 帳號以使用電台。",
     "skipped": "已略過 {{count}} 首無法播放的曲目",
     "stageHint": "選擇音訊檔案，在這裡試聽及準備。附加以前，檔案只保留在這個分頁。重新載入或關閉分頁就會捨棄檔案。",
     "stop": "停止電台",

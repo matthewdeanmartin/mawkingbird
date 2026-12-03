@@ -5771,7 +5771,6 @@
     "share.via": "via {{source}}",
     "share.viaPost": "delt af @{{acct}}",
     "showPlayer": "Vis afspiller fra {{provider}}",
-    "signIn": "Log ind med en Mastodon-konto for at bruge Radio.",
     "skipped": "Utilgængelige numre sprunget over: {{count}}",
     "stageHint": "Vælg en lydfil til forhåndsvisning og klargøring. Filen bliver i fanen, indtil du vedhæfter den. Den kasseres, hvis du genindlæser eller lukker fanen.",
     "stop": "Stop Radio",

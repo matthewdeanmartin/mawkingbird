@@ -5768,7 +5768,6 @@
     "share.via": "prin {{source}}",
     "share.viaPost": "distribuit de @{{acct}}",
     "showPlayer": "Afișează playerul {{provider}}",
-    "signIn": "Conectează-te cu un cont Mastodon ca să folosești Radio.",
     "skipped": "Piese indisponibile omise: {{count}}",
     "stageHint": "Alege un fișier audio pentru previzualizare și pregătire. Fișierul rămâne în filă până îl atașezi. Reîncărcarea sau închiderea filei îl elimină.",
     "stop": "Oprește Radio",

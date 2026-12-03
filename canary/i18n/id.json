@@ -7180,7 +7180,6 @@
     "share.via": "melalui {{source}}",
     "share.viaPost": "dibagikan oleh @{{acct}}",
     "showPlayer": "Tampilkan pemutar {{provider}}",
-    "signIn": "Masuk dengan akun Mastodon untuk memakai Radio.",
     "skipped": "Trek yang tidak tersedia dilewati: {{count}}",
     "stageHint": "Pilih berkas audio untuk dipratinjau dan disiapkan di sini. Berkas tetap di tab ini sampai dilampirkan. Memuat ulang atau menutup tab akan membuangnya.",
     "stop": "Hentikan Radio",

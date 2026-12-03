@@ -5623,7 +5623,6 @@
     "share.via": "šaltinis – {{source}}",
     "share.viaPost": "pasidalijo @{{acct}}",
     "showPlayer": "Rodyti „{{provider}}“ leistuvą",
-    "signIn": "Prisijunkite prie Mastodon paskyros, jei norite naudoti Radiją.",
     "skipped": "Praleisti nepasiekiami kūriniai: {{count}}",
     "stageHint": "Pasirinkite garso failą, kurį čia norite perklausyti ir paruošti. Kol jo nepridėjote, jis lieka šiame skirtuke. Atnaujinę arba užvėrę skirtuką jo neteksite.",
     "stop": "Sustabdyti Radiją",
