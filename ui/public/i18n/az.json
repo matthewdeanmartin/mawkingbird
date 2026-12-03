@@ -4468,6 +4468,10 @@
     "addTitle": "«{{playlist}}» siyahısına əlavə etmək",
     "addToPlaylist": "Səsləndirmə siyahısına əlavə etmək",
     "anonymousFeeds": "Ana lentdə, siyahılarda və saxlanmış axtarışlarda baxmaq üçün daxil olun.",
+    "bluesky.chooseFeed": "Lent və ya siyahı seçin",
+    "bluesky.feed": "Lent və ya siyahı",
+    "bluesky.lookIn": "Harada axtarmalı",
+    "bluesky.noFeeds": "Bu Bluesky hesabında saxlanmış lent və ya siyahı yoxdur.",
     "chooseSaved": "Saxlanmış axtarışı seçmək",
     "empty": "Harada baxacağınızı seçib axtarın.",
     "links": "Bir və ya bir neçə keçid",
@@ -4483,6 +4487,8 @@
     "saveResults": "Bütün nəticələri saxlamaq",
     "scope.account": "Hesab",
     "scope.accountHint": "Bir şəxsin bütün paylaşımları.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Bluesky ana səhifəniz, hesab, heşteq, yaxud lent və ya siyahılarınızdan biri.",
     "scope.catalogue": "Kataloqlar",
     "scope.catalogueHint": "Konqres Kitabxanası, Internet Archive, Openverse, Audius və Wikimedia Commons.",
     "scope.home": "Ana səhifə",
@@ -5578,6 +5584,7 @@
     "source": "Mənbə kodu"
   },
   "studio": {
+    "mastodonOnly": "Studiya Mastodon-da paylaşım edir. Studiyadan istifadə etmək üçün Mastodon hesabı ilə daxil olun.",
     "placeholder": "Bu səs yazısı haqqında fikrinizi yazın…",
     "recording": "Səs yazısı",
     "tab.catalogue": "Audiolarım",

@@ -7748,6 +7748,10 @@
     "addTitle": "Toevoegen aan {{playlist}}",
     "addToPlaylist": "Toevoegen aan afspeellijst",
     "anonymousFeeds": "Log in om je startfeed, lijsten en opgeslagen zoekopdrachten te doorzoeken.",
+    "bluesky.chooseFeed": "Kies een feed of lijst",
+    "bluesky.feed": "Feed of lijst",
+    "bluesky.lookIn": "Zoeken in",
+    "bluesky.noFeeds": "Dit Bluesky-account heeft geen opgeslagen feeds of lijsten.",
     "chooseSaved": "Kies een opgeslagen zoekopdracht",
     "empty": "Kies waar je wilt zoeken en start de zoekopdracht.",
     "links": "Een of meer links",
@@ -7763,6 +7767,8 @@
     "saveResults": "Alle resultaten opslaan",
     "scope.account": "Account",
     "scope.accountHint": "Alles wat één persoon heeft gepubliceerd.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Je startpagina op Bluesky, een account, een hashtag of een van je feeds of lijsten.",
     "scope.catalogue": "Catalogi",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius en Wikimedia Commons.",
     "scope.home": "Start",
@@ -7953,6 +7959,7 @@
     "title": "Opgeslagen singles"
   },
   "studio": {
+    "mastodonOnly": "Studio plaatst berichten op Mastodon. Log in met een Mastodon-account om Studio te gebruiken.",
     "placeholder": "Schrijf iets over deze opname…",
     "recording": "Opname",
     "tab.catalogue": "Mijn audio",

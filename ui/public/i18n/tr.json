@@ -7748,6 +7748,10 @@
     "addTitle": "{{playlist}} listesine ekle",
     "addToPlaylist": "Çalma listesine ekle",
     "anonymousFeeds": "Ana sayfa akışında, listelerinde ve kayıtlı aramalarında aramak için giriş yap.",
+    "bluesky.chooseFeed": "Bir akış veya liste seç",
+    "bluesky.feed": "Akış veya liste",
+    "bluesky.lookIn": "Arama yeri",
+    "bluesky.noFeeds": "Bu Bluesky hesabında kayıtlı akış veya liste yok.",
     "chooseSaved": "Kayıtlı arama seç",
     "empty": "Nerede aramak istediğini seç ve aramayı başlat.",
     "links": "Bir veya daha fazla bağlantı",
@@ -7763,6 +7767,8 @@
     "saveResults": "Tüm sonuçları kaydet",
     "scope.account": "Hesap",
     "scope.accountHint": "Bir kişinin yayımladığı her şey.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Bluesky ana sayfan, bir hesap, bir etiket ya da akışlarından veya listelerinden biri.",
     "scope.catalogue": "Kataloglar",
     "scope.catalogueHint": "Kongre Kütüphanesi, Internet Archive, Openverse, Audius ve Wikimedia Commons.",
     "scope.home": "Ana sayfa",
@@ -7938,6 +7944,7 @@
     "warning": "İçerik uyarısı: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "Stüdyo, Mastodon’da gönderi yayımlar. Stüdyoyu kullanmak için bir Mastodon hesabıyla giriş yap.",
     "placeholder": "Bu kayıt hakkında bir şeyler yaz…",
     "recording": "Kayıt",
     "tab.catalogue": "Ses kayıtlarım",

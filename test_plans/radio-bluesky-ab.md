@@ -3,7 +3,7 @@
 Build: /test/ preview or /canary/ with this change. Accounts: a Bluesky test account
 (Bluesky sign-in), and a Mastodon test account with the Bluesky connector on.
 
-Automated tests already cover: Bluesky link parsing, the Play in Radio and Save
+Automated tests already cover the Bluesky feed calls (mocked), the HLS hand-off (mocked hls.js), and: Bluesky link parsing, the Play in Radio and Save
 single buttons on a Bluesky post card, fetching a Bluesky post when Radio opens
 cold, and Bluesky hashtags counting for the music check. This plan checks the real
 network and the real YouTube player.
@@ -29,6 +29,25 @@ network and the real YouTube player.
 - [ ] 8. A Mastodon post with a non-music YouTube link: expect **Play in Radio** now
   shows and plays as audio.
 - [ ] 9. Native (if a build is ready): repeat steps 2 and 3.
+
+### Find singles on Bluesky
+- [ ] 10. Signed in with Bluesky, open Singles > Find. Expect the **Bluesky** tab
+  selected first, with "Look in" set to Home. Press **Find audio**. Expect posts with
+  music links from your Bluesky home, and progress counting API calls.
+- [ ] 11. Look in **Account**, enter a Bluesky handle that posts music. Expect only
+  that account's posts, no replies.
+- [ ] 12. Look in **Hashtag**, enter `nowplaying`. Expect matching Bluesky posts.
+- [ ] 13. Look in **Feed or list**. Expect your saved feeds and lists by name; scan one.
+- [ ] 14. Signed in with Mastodon and the Bluesky connector on: expect the Bluesky tab
+  after the Mastodon tabs; Home on it scans Bluesky, not Mastodon.
+- [ ] 15. Signed in with Mastodon and no Bluesky connection: expect no Bluesky tab.
+
+### Bluesky music videos as audio (web only)
+- [ ] 16. Find a Bluesky post tagged #music (or #nowplaying) with its own video. Expect
+  **Play in Radio** under it. Press it. Expect the sound in the miniplayer, no picture.
+  Check Chrome or Edge, Firefox, and Safari.
+- [ ] 17. A Bluesky video post with no music tag: expect no Play in Radio.
+- [ ] 18. Native: expect no Play in Radio on the post from step 16.
 
 ## Findings
 (Owner fills this in.)

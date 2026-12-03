@@ -15411,11 +15411,11 @@
       "findings": [
         {
           "pattern": "nativeButtons",
-          "line": 409
+          "line": 410
         },
         {
           "pattern": "disclosure",
-          "line": 1849
+          "line": 1858
         }
       ]
     },
@@ -21073,27 +21073,59 @@
         },
         {
           "pattern": "shared",
-          "line": 104
+          "line": 102
         },
         {
           "pattern": "shared",
-          "line": 132
+          "line": 111
         },
         {
           "pattern": "shared",
-          "line": 136
+          "line": 113
         },
         {
           "pattern": "shared",
-          "line": 152
+          "line": 125
         },
         {
           "pattern": "shared",
-          "line": 156
+          "line": 127
         },
         {
           "pattern": "shared",
-          "line": 183
+          "line": 145
+        },
+        {
+          "pattern": "shared",
+          "line": 147
+        },
+        {
+          "pattern": "shared",
+          "line": 160
+        },
+        {
+          "pattern": "shared",
+          "line": 166
+        },
+        {
+          "pattern": "shared",
+          "line": 195
+        },
+        {
+          "pattern": "shared",
+          "line": 199
+        },
+        {
+          "pattern": "shared",
+          "line": 215
+        },
+        {
+          "pattern": "shared",
+          "line": 219
+        },
+        {
+          "pattern": "shared",
+          "line": 246
         },
         {
           "pattern": "nativeButtons",
@@ -21101,23 +21133,23 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 100
+          "line": 160
         },
         {
           "pattern": "nativeButtons",
-          "line": 132
+          "line": 195
         },
         {
           "pattern": "nativeButtons",
-          "line": 136
+          "line": 199
         },
         {
           "pattern": "nativeButtons",
-          "line": 152
+          "line": 215
         },
         {
           "pattern": "nativeButtons",
-          "line": 155
+          "line": 218
         },
         {
           "pattern": "selects",
@@ -21126,6 +21158,14 @@
         {
           "pattern": "selects",
           "line": 86
+        },
+        {
+          "pattern": "selects",
+          "line": 126
+        },
+        {
+          "pattern": "selects",
+          "line": 146
         }
       ]
     },

@@ -31666,5 +31666,33 @@
   "compose.coverArt": {
     "source": "02edf8a9c1a9714252729be15eefa8305cb13a31595e075064c6da388933cc15",
     "translation": "81df43d9f844e97338b3f0a3a31a6c593c1cb2f11de6511385dc6fe58f6b4648"
+  },
+  "studio.mastodonOnly": {
+    "source": "049c39c43f228c31bbcb9ecd0d54c9fe985ec9d14add842329637ceaa8838f61",
+    "translation": "ebc07277994d2cf689a2ec38a031f3ca59bb179e9c0dc41e5fd49663b7cdf1c9"
+  },
+  "findSingles.scope.blueskyHint": {
+    "source": "500351a75c8848158dea237d81917e97c0bddf6978bdc6a46e401f177009a779",
+    "translation": "7f20af6ee1e0c8ea4290e4c9afe1cd94adaf542d252e436d9ae5be62130184b5"
+  },
+  "findSingles.bluesky.lookIn": {
+    "source": "3ff1c2bc4603591d0f0ce470c0b6049a7a6a7edf37b8bffffa1acf3256dc0498",
+    "translation": "60a769a7dc8f9a5a0311fc75222a477e915662c52bb9de8d72db6aef578155ab"
+  },
+  "findSingles.bluesky.feed": {
+    "source": "bab029e3604a838c7ab3bef5fadf0c820a7af2c1359607e369c2587d23cab7ad",
+    "translation": "7f554a8a14fc1b59c517b18dceb02a9c30c316e401aa12ae11e7ad86a0a0a0f1"
+  },
+  "findSingles.bluesky.chooseFeed": {
+    "source": "f55dddbb9e45791b948bd6cc715bf4be5d2ea8788dfe2a192672daa360067f73",
+    "translation": "06d2de0ad97e05a21e023b61717cae1cf8f832c76ddae5182b607158d7fbd752"
+  },
+  "findSingles.bluesky.noFeeds": {
+    "source": "ce912031b04f9eea6598972445355bc55b0d700c68e2c95b368e26dcc7b685f0",
+    "translation": "34ccf58d9b564f72607f0fdc6d59f7b931d2aa8b1d77454ac9ab77df07ec66ff"
+  },
+  "findSingles.scope.bluesky": {
+    "source": "746f32c54f0c0daf6ba7da868745b4780f88016ab59fcab995801020090f89f8",
+    "translation": "fbc322408696142fb77ac6371c3c06596d8ab66df1b92234e6fdbad272a6e30a"
   }
 }

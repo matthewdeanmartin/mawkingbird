@@ -5277,6 +5277,10 @@
     "addTitle": "«{{playlist}}» میں شامل کریں",
     "addToPlaylist": "پلے لسٹ میں شامل کریں",
     "anonymousFeeds": "اپنی ہوم فیڈ، فہرستوں اور محفوظ تلاشوں میں دیکھنے کے لیے سائن اِن کریں۔",
+    "bluesky.chooseFeed": "فیڈ یا فہرست منتخب کریں",
+    "bluesky.feed": "فیڈ یا فہرست",
+    "bluesky.lookIn": "کہاں تلاش کریں",
+    "bluesky.noFeeds": "اس Bluesky اکاؤنٹ میں کوئی فیڈ یا فہرست محفوظ نہیں ہے۔",
     "chooseSaved": "کوئی محفوظ تلاش منتخب کریں",
     "empty": "پہلے تلاش کی جگہ منتخب کریں، پھر تلاش کریں۔",
     "links": "ایک یا کئی لنکس",
@@ -5292,6 +5296,8 @@
     "saveResults": "تمام نتائج محفوظ کریں",
     "scope.account": "اکاؤنٹ",
     "scope.accountHint": "ایک شخص کی شائع کردہ تمام پوسٹس۔",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "آپ کا Bluesky ہوم، کوئی اکاؤنٹ، کوئی ہیش ٹیگ یا آپ کی کوئی فیڈ یا فہرست۔",
     "scope.catalogue": "کیٹلاگز",
     "scope.catalogueHint": "Library of Congress، Internet Archive، Openverse، Audius اور Wikimedia Commons۔",
     "scope.home": "ہوم",
@@ -6531,6 +6537,7 @@
     "unavailable": "پوڈکاسٹ کٹس ابھی دستیاب نہیں ہیں۔"
   },
   "studio": {
+    "mastodonOnly": "اسٹوڈیو Mastodon پر پوسٹس شائع کرتا ہے۔ اسٹوڈیو استعمال کرنے کے لیے Mastodon اکاؤنٹ سے سائن ان کریں۔",
     "placeholder": "اس ریکارڈنگ کے بارے میں کچھ لکھیں…",
     "recording": "ریکارڈنگ",
     "tab.catalogue": "میری آڈیو",

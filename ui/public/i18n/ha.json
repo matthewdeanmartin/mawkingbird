@@ -4658,6 +4658,10 @@
     "addTitle": "Ƙara zuwa {{playlist}}",
     "addToPlaylist": "Ƙara zuwa jerin waƙoƙi",
     "anonymousFeeds": "Ku shiga don duba jerin wallafe-wallafen gida, jeri da binciken da kuka adana.",
+    "bluesky.chooseFeed": "Zaɓi jerin wallafe-wallafe ko jeri",
+    "bluesky.feed": "Jerin wallafe-wallafe ko jeri",
+    "bluesky.lookIn": "Nema a",
+    "bluesky.noFeeds": "Babu jerin wallafe-wallafe ko wasu jerin da aka adana a wannan asusun Bluesky.",
     "chooseSaved": "Zaɓi binciken da aka adana",
     "empty": "Zaɓi inda za a duba, sannan a bincika.",
     "links": "Mahaɗi ɗaya ko fiye",
@@ -4673,6 +4677,8 @@
     "saveResults": "Adana dukan sakamako",
     "scope.account": "Asusu",
     "scope.accountHint": "Duk abin da mutum ɗaya ya wallafa.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Shafin gidanku na Bluesky, wani asusu, alamar hashtag, ko ɗaya daga jerin wallafe-wallafenku ko sauran jerinku.",
     "scope.catalogue": "Kundin rikodi",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius da Wikimedia Commons.",
     "scope.home": "Gida",
@@ -5690,6 +5696,7 @@
     "source": "Tushe"
   },
   "studio": {
+    "mastodonOnly": "Ɗakin rikodi yana wallafa a Mastodon. Ku shiga da asusun Mastodon don amfani da shi.",
     "placeholder": "Faɗi wani abu game da wannan rikodin…",
     "recording": "Rikodi",
     "tab.catalogue": "Sautina",

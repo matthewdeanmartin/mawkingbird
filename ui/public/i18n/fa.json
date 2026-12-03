@@ -4826,6 +4826,10 @@
     "addTitle": "افزودن به «{{playlist}}»",
     "addToPlaylist": "افزودن به فهرست پخش",
     "anonymousFeeds": "وارد شوید تا در فید خانه، فهرست‌ها و جست‌وجوهای ذخیره‌شده بگردید.",
+    "bluesky.chooseFeed": "یک فید یا فهرست انتخاب کنید",
+    "bluesky.feed": "فید یا فهرست",
+    "bluesky.lookIn": "جست‌وجو در",
+    "bluesky.noFeeds": "در این حساب Bluesky هیچ فید یا فهرستی ذخیره نشده است.",
     "chooseSaved": "یک جست‌وجوی ذخیره‌شده انتخاب کنید",
     "empty": "محل جست‌وجو را انتخاب کنید و سپس جست‌وجو را آغاز کنید.",
     "links": "یک یا چند پیوند",
@@ -4841,6 +4845,8 @@
     "saveResults": "ذخیرهٔ همهٔ نتایج",
     "scope.account": "حساب",
     "scope.accountHint": "همهٔ نوشته‌های یک نفر.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "خانهٔ شما در Bluesky، یک حساب، یک هشتگ یا یکی از فیدها یا فهرست‌هایتان.",
     "scope.catalogue": "فهرست‌های آثار",
     "scope.catalogueHint": "کتابخانهٔ کنگره، آرشیو اینترنت، Openverse، Audius و ویکی‌انبار.",
     "scope.home": "خانه",
@@ -6629,6 +6635,7 @@
     "label": "زبان رابط کاربری"
   },
   "studio": {
+    "mastodonOnly": "استودیو در Mastodon نوشته منتشر می‌کند. برای استفاده از استودیو، با حساب Mastodon وارد شوید.",
     "placeholder": "دربارهٔ این ضبط چیزی بنویسید…",
     "recording": "ضبط",
     "tab.catalogue": "صداهای من",

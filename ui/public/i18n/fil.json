@@ -5505,6 +5505,10 @@
     "addTitle": "Idagdag sa {{playlist}}",
     "addToPlaylist": "Idagdag sa playlist",
     "anonymousFeeds": "Mag-sign in para maghanap sa Home feed, mga listahan, at naka-save na paghahanap mo.",
+    "bluesky.chooseFeed": "Pumili ng feed o listahan",
+    "bluesky.feed": "Feed o listahan",
+    "bluesky.lookIn": "Maghanap sa",
+    "bluesky.noFeeds": "Walang naka-save na feed o listahan ang Bluesky account na ito.",
     "chooseSaved": "Pumili ng naka-save na paghahanap",
     "empty": "Piliin kung saan titingin, saka maghanap.",
     "links": "Isa o higit pang link",
@@ -5520,6 +5524,8 @@
     "saveResults": "I-save ang lahat ng resulta",
     "scope.account": "Account ng tao",
     "scope.accountHint": "Lahat ng post ng isang tao.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Ang Home mo sa Bluesky, isang account, isang hashtag, o isa sa mga feed o listahan mo.",
     "scope.catalogue": "Mga katalogo",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius, at Wikimedia Commons.",
     "scope.home": "Home",
@@ -5940,6 +5946,7 @@
     "warning": "Babala sa content: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "Nagpo-post ang Studio sa Mastodon. Mag-sign in gamit ang Mastodon account para magamit ang Studio.",
     "placeholder": "Magsulat tungkol sa recording na ito…",
     "recording": "Recording",
     "tab.catalogue": "Audio ko",

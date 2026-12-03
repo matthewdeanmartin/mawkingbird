@@ -4468,6 +4468,10 @@
     "addTitle": "{{playlist}} тізіміне қосу",
     "addToPlaylist": "Ойнату тізіміне қосу",
     "anonymousFeeds": "Басты таспадан, тізімдер мен сақталған іздеулерден қарау үшін кіріңіз.",
+    "bluesky.chooseFeed": "Таспаны немесе тізімді таңдаңыз",
+    "bluesky.feed": "Таспа немесе тізім",
+    "bluesky.lookIn": "Қайдан іздеу",
+    "bluesky.noFeeds": "Бұл Bluesky аккаунтында сақталған таспалар не тізімдер жоқ.",
     "chooseSaved": "Сақталған іздеуді таңдау",
     "empty": "Іздеу орнын таңдап, іздеңіз.",
     "links": "Бір не бірнеше сілтеме",
@@ -4483,6 +4487,8 @@
     "saveResults": "Барлық нәтижені сақтау",
     "scope.account": "Аккаунт",
     "scope.accountHint": "Бір адамның барлық жазбасы.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Bluesky-дегі басты бетіңіз, аккаунт, хэштег, таспаларыңыздың немесе тізімдеріңіздің бірі.",
     "scope.catalogue": "Каталогтар",
     "scope.catalogueHint": "Конгресс кітапханасы, Internet Archive, Openverse, Audius және Wikimedia Commons.",
     "scope.home": "Басты бет",
@@ -5578,6 +5584,7 @@
     "source": "Бастапқы код"
   },
   "studio": {
+    "mastodonOnly": "Студия жазбаларды Mastodon-да жариялайды. Студияны пайдалану үшін Mastodon аккаунтымен кіріңіз.",
     "placeholder": "Осы аудио туралы ойыңызды жазыңыз…",
     "recording": "Аудио",
     "tab.catalogue": "Менің аудиом",

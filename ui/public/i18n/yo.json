@@ -4658,6 +4658,10 @@
     "addTitle": "Fi kún {{playlist}}",
     "addToPlaylist": "Fi kún àtòjọ orin",
     "anonymousFeeds": "Wọlé láti wá nínú ìṣàn àtẹ̀jáde ilé rẹ, àwọn àtòjọ àti ìṣàwárí tí o fi pamọ́.",
+    "bluesky.chooseFeed": "Yan ìṣàn àtẹ̀jáde tàbí àtòjọ",
+    "bluesky.feed": "Ìṣàn àtẹ̀jáde tàbí àtòjọ",
+    "bluesky.lookIn": "Wá nínú",
+    "bluesky.noFeeds": "Àkọọ́lẹ̀ Bluesky yìí kò ní ìṣàn àtẹ̀jáde tàbí àtòjọ tí a fi pamọ́.",
     "chooseSaved": "Yan ìṣàwárí tí a fi pamọ́",
     "empty": "Yan ibi tí o fẹ́ wá, kí o sì bẹ̀rẹ̀ ìṣàwárí.",
     "links": "Ìjápọ̀ kan tàbí jù bẹ́ẹ̀ lọ",
@@ -4673,6 +4677,8 @@
     "saveResults": "Fi gbogbo àbájáde pamọ́",
     "scope.account": "Àkọọ́lẹ̀",
     "scope.accountHint": "Gbogbo ohun tí ẹnì kan tẹ̀ jáde.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Ojú-ewé ilé rẹ lórí Bluesky, àkọọ́lẹ̀ kan, àmì hashtag kan, tàbí ọ̀kan lára àwọn ìṣàn àtẹ̀jáde tàbí àtòjọ rẹ.",
     "scope.catalogue": "Àwọn àkọsílẹ̀ àkójọpọ̀",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius àti Wikimedia Commons.",
     "scope.home": "Ilé",
@@ -5690,6 +5696,7 @@
     "source": "Orísun"
   },
   "studio": {
+    "mastodonOnly": "Sítúdíò ń tẹ àtẹ̀jáde jáde lórí Mastodon. Wọlé pẹ̀lú àkọọ́lẹ̀ Mastodon láti lo sítúdíò.",
     "placeholder": "Sọ nǹkan kan nípa ohun tí a gbà sílẹ̀ yìí…",
     "recording": "Ohun tí a gbà sílẹ̀",
     "tab.catalogue": "Ohùn mi",

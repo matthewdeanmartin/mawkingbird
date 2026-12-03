@@ -4658,6 +4658,10 @@
     "addTitle": "הוספה אל {{playlist}}",
     "addToPlaylist": "הוספה לרשימת השמעה",
     "anonymousFeeds": "יש להיכנס כדי לחפש בפיד הבית, ברשימות ובחיפושים השמורים שלך.",
+    "bluesky.chooseFeed": "בחירת פיד או רשימה",
+    "bluesky.feed": "פיד או רשימה",
+    "bluesky.lookIn": "חיפוש ב",
+    "bluesky.noFeeds": "אין פידים או רשימות שמורים בחשבון Bluesky הזה.",
     "chooseSaved": "בחירת חיפוש שמור",
     "empty": "יש לבחור איפה לחפש ואז להפעיל את החיפוש.",
     "links": "קישור אחד או יותר",
@@ -4673,6 +4677,8 @@
     "saveResults": "שמירת כל התוצאות",
     "scope.account": "חשבון",
     "scope.accountHint": "כל מה שפורסם מחשבון אחד.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "הבית שלך ב־Bluesky, חשבון, האשטאג או אחד מהפידים או מהרשימות שלך.",
     "scope.catalogue": "קטלוגים",
     "scope.catalogueHint": "ספריית הקונגרס, Internet Archive, ‏Openverse, ‏Audius ו־Wikimedia Commons.",
     "scope.home": "בית",
@@ -5999,6 +6005,7 @@
     "unavailable": "ערכות הפודקאסטים אינן זמינות כרגע."
   },
   "studio": {
+    "mastodonOnly": "האולפן מפרסם פוסטים ב־Mastodon. כדי להשתמש בו, יש להיכנס עם חשבון Mastodon.",
     "placeholder": "מה רצית לומר על ההקלטה הזו?",
     "recording": "הקלטה",
     "tab.catalogue": "השמע שלי",

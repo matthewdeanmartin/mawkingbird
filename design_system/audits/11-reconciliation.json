@@ -1644,7 +1644,7 @@
     {
       "file": "ui/src/app/reading/radio/find-singles-page.html",
       "disposition": "adopted scope",
-      "nextStep": "Find singles uses Radio Header, Radio Group for where to look, Field/Control for handle, hashtag, list, saved search and pasted links, Checkbox for native-only, Button for scan control, Content State for loading/empty/error, the catalogue panel and StatusCard results. Preserve no implicit queueing, explicit Play all, and the playlist target accepting only continuous recordings."
+      "nextStep": "Find singles uses Radio Header, Radio Group for where to look, Field/Control for handle, hashtag, list, saved search and pasted links, Field/Control selects for the Bluesky tab's place, handle, hashtag and feed or list, Checkbox for native-only (not on the Bluesky tab), Button for scan control, Content State for loading/empty/error, the catalogue panel and StatusCard results. Preserve no implicit queueing, explicit Play all, and the playlist target accepting only continuous recordings."
     },
     {
       "file": "ui/src/app/reading/radio/playlists-page.html",

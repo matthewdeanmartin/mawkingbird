@@ -4468,6 +4468,10 @@
     "addTitle": "«{{playlist}}» жагсаалтад нэмэх",
     "addToPlaylist": "Тоглуулах жагсаалтад нэмэх",
     "anonymousFeeds": "Нүүр урсгал, жагсаалт, хадгалсан хайлтаасаа хайхын тулд нэвтэрнэ үү.",
+    "bluesky.chooseFeed": "Урсгал эсвэл жагсаалт сонгоно уу",
+    "bluesky.feed": "Урсгал эсвэл жагсаалт",
+    "bluesky.lookIn": "Хайх газар",
+    "bluesky.noFeeds": "Энэ Bluesky бүртгэлд хадгалсан урсгал, жагсаалт байхгүй.",
     "chooseSaved": "Хадгалсан хайлт сонгох",
     "empty": "Хаанаас хайхаа сонгоод хайна уу.",
     "links": "Нэг буюу хэд хэдэн холбоос",
@@ -4483,6 +4487,8 @@
     "saveResults": "Бүх үр дүнг хадгалах",
     "scope.account": "Бүртгэл",
     "scope.accountHint": "Нэг хүний нийтэлсэн бүх зүйл.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Таны Bluesky-н нүүр хуудас, бүртгэл, хаштаг эсвэл таны урсгал, жагсаалтын аль нэг.",
     "scope.catalogue": "Каталогууд",
     "scope.catalogueHint": "Конгрессын номын сан, Internet Archive, Openverse, Audius болон Wikimedia Commons.",
     "scope.home": "Нүүр",
@@ -5578,6 +5584,7 @@
     "source": "Эх код"
   },
   "studio": {
+    "mastodonOnly": "Студи нь Mastodon дээр нийтлэл оруулдаг. Студи ашиглахын тулд Mastodon бүртгэлээр нэвтэрнэ үү.",
     "placeholder": "Энэ бичлэгийн талаар бичээрэй…",
     "recording": "Бичлэг",
     "tab.catalogue": "Миний аудио",
