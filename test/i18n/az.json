@@ -4699,7 +4699,6 @@
     "share.via": "Mənbə: {{source}}",
     "share.viaPost": "Paylaşan: @{{acct}}",
     "showPlayer": "{{provider}} pleyerini göstərmək",
-    "signIn": "Radiodan istifadə etmək üçün Mastodon hesabına daxil olun.",
     "skipped": "Əlçatan olmayan treklər ötürüldü: {{count}}",
     "stageHint": "Burada dinləmək və hazırlamaq üçün audio fayl seçin. Fayl qoşulanadək bu vərəqdə qalır. Vərəqi yeniləmək və ya bağlamaq faylı buradan çıxarır.",
     "stop": "Radionu dayandırmaq",

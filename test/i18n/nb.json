@@ -5845,7 +5845,6 @@
     "share.via": "via {{source}}",
     "share.viaPost": "delt av @{{acct}}",
     "showPlayer": "Vis spilleren fra {{provider}}",
-    "signIn": "Logg inn med en Mastodon-konto for å bruke Radio.",
     "skipped": "Utilgjengelige spor hoppet over: {{count}}",
     "stageHint": "Velg en lydfil for forhåndslytting og klargjøring. Filen blir i fanen til du legger den ved. Hvis du laster fanen på nytt eller lukker den, forkastes filen.",
     "stop": "Stopp Radio",

@@ -7180,7 +7180,6 @@
     "share.via": "via {{source}}",
     "share.viaPost": "delat av @{{acct}}",
     "showPlayer": "Visa spelaren från {{provider}}",
-    "signIn": "Logga in med ett Mastodon-konto för att använda Radio.",
     "skipped": "Överhoppade otillgängliga spår: {{count}}",
     "stageHint": "Välj en ljudfil för att provlyssna och förbereda den här. Filen stannar i fliken tills du bifogar den. Om du laddar om eller stänger fliken försvinner filen.",
     "stop": "Stoppa Radio",

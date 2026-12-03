@@ -5830,7 +5830,6 @@
     "share.via": "lähde {{source}}",
     "share.viaPost": "jakanut @{{acct}}",
     "showPlayer": "Näytä palvelun {{provider}} soitin",
-    "signIn": "Kirjaudu Mastodon-tilillä käyttääksesi radiota.",
     "skipped": "Ohitettuja, toistokelvottomia raitoja: {{count}}",
     "stageHint": "Valitse äänitiedosto kuuntelua ja valmistelua varten. Tiedosto pysyy tässä välilehdessä, kunnes liität sen. Välilehden lataaminen uudelleen tai sulkeminen hylkää tiedoston.",
     "stop": "Pysäytä radio",

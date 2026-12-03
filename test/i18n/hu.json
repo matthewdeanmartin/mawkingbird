@@ -5724,7 +5724,6 @@
     "share.via": "forrás: {{source}}",
     "share.viaPost": "megosztotta: @{{acct}}",
     "showPlayer": "A(z) {{provider}} lejátszójának megjelenítése",
-    "signIn": "A Rádió használatához jelentkezz be egy Mastodon-fiókkal.",
     "skipped": "Átugrott nem elérhető számok: {{count}}",
     "stageHint": "Válassz hangfájlt az előnézethez és előkészítéshez. A fájl a lapon marad, amíg nem csatolod. Újratöltéskor vagy bezáráskor elvész.",
     "stop": "Rádió leállítása",

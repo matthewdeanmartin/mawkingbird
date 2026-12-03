@@ -4167,7 +4167,6 @@
     "share.via": "melalui {{source}}",
     "share.viaPost": "dikongsi oleh @{{acct}}",
     "showPlayer": "Paparkan pemain {{provider}}",
-    "signIn": "Log masuk dengan akaun Mastodon untuk menggunakan Radio.",
     "skipped": "Trek yang tidak tersedia dilangkau: {{count}}",
     "stageHint": "Pilih fail audio untuk dipratonton dan disediakan di sini. Fail kekal dalam tab ini sehingga dilampirkan. Memuat semula atau menutup tab akan membuangnya.",
     "stop": "Hentikan Radio",

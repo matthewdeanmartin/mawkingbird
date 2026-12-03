@@ -5844,7 +5844,6 @@
     "share.via": "allikas {{source}}",
     "share.viaPost": "jagas @{{acct}}",
     "showPlayer": "Kuva teenuse {{provider}} mängija",
-    "signIn": "Raadio kasutamiseks logi sisse Mastodoni kontoga.",
     "skipped": "Vahele jäetud kättesaamatuid lugusid: {{count}}",
     "stageHint": "Vali kuulamiseks ja ettevalmistamiseks helifail. Fail püsib sellel vahekaardil lisamiseni. Vahekaardi uuesti laadimisel või sulgemisel fail hüljatakse.",
     "stop": "Seiska raadio",

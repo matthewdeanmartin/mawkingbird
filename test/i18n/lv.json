@@ -5302,7 +5302,6 @@
     "share.via": "no {{source}}",
     "share.viaPost": "kopīgoja @{{acct}}",
     "showPlayer": "Rādīt {{provider}} atskaņotāju",
-    "signIn": "Piesakies ar Mastodon kontu, lai lietotu Radio.",
     "skipped": "Izlaisti nepieejami ieraksti: {{count}}",
     "stageHint": "Izvēlies audio failu, lai to te noklausītos un sagatavotu. Fails paliek cilnē, līdz to pievienosi. Pārlādējot vai aizverot cilni, fails tiks atmests.",
     "stop": "Apturēt Radio",

@@ -7180,7 +7180,6 @@
     "share.via": "Kaynak: {{source}}",
     "share.viaPost": "@{{acct}} paylaştı",
     "showPlayer": "{{provider}} oynatıcısını göster",
-    "signIn": "Radyoyu kullanmak için Mastodon hesabınla giriş yap.",
     "skipped": "Çalınamayan parçalar atlandı: {{count}}",
     "stageHint": "Önizlemek ve hazırlamak için bir ses dosyası seç. Dosya gönderiye eklenene kadar bu sekmede kalır. Sekmeyi yeniler veya kapatırsan dosya silinir.",
     "stop": "Radyoyu durdur",
