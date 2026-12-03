@@ -83,7 +83,8 @@ import { SearchExcerptView } from './search-excerpt-view';
 import { CodeMenuItems } from '../code-blocks/code-menu-items';
 import { MbButton } from '../../design-system/button/button';
 import { listenParams, playablePostUrl } from '../../reading/radio-links';
-import { youtubeAudio } from '../../reading/audio-embeds/youtube-music';
+import { blueskyMusicVideos, youtubeAudio } from '../../reading/audio-embeds/youtube-music';
+import { RUNTIME_POLICY } from '../../platform/build/runtime-policy';
 import { MbToolbar, MbToolbarButton } from '../../design-system/toolbar/toolbar';
 import { externalMedia, postExternalMedia } from '../../reading/audio-embeds/providers';
 import { linkedAudio, locItems } from '../../reading/audio-embeds/linked-audio';
@@ -619,7 +620,8 @@ export class StatusCard {
       this.externalPlayers().some(
         (media) => media.type === 'audio' && (!!media.embed || media.externalOnly),
       ) ||
-      youtubeAudio(post).length > 0;
+      youtubeAudio(post).length > 0 ||
+      this.musicVideos();
     return audio ? listenParams(post, this.server.baseUrl()) : null;
   });
   private readonly radioHandoff = inject(RadioHandoff);
@@ -642,8 +644,15 @@ export class StatusCard {
         (media) => media.type === 'audio' && media.controllable && !!media.embed,
       ) ||
       // Any YouTube link plays in Radio as audio when the reader picks the post.
-      youtubeAudio(this.display).length > 0,
+      youtubeAudio(this.display).length > 0 ||
+      this.musicVideos(),
   );
+  /** Native does not forward Bluesky's video stream yet (spec/native-transport-gaps.md). */
+  private readonly streams = inject(RUNTIME_POLICY).hostedServices;
+  /** A Bluesky music post's own video, which Radio plays as audio. */
+  private musicVideos(): boolean {
+    return this.streams && blueskyMusicVideos(this.display).length > 0;
+  }
 
   private readonly services = inject(ProviderPreferences);
   /** Players the listener's service preferences leave, best first. */

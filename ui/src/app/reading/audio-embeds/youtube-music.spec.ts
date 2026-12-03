@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Status } from '../../platform/api/models';
-import { musicPost, youtubeAudio, youtubeMusic } from './youtube-music';
+import { blueskyMusicVideos, musicPost, youtubeAudio, youtubeMusic } from './youtube-music';
 
 function post(extra: Partial<Status>): Status {
   return {
@@ -59,5 +59,23 @@ describe('YouTube music', () => {
 
   it('does not read music words in plain text as a title', () => {
     expect(musicPost(post({ content: '<p>Live at the venue tonight</p>' }))).toBe(false);
+  });
+
+  it('offers a Bluesky music post’s own video stream, and no one else’s', () => {
+    const stream = {
+      id: 'v',
+      type: 'video',
+      url: 'https://video.bsky.app/watch/did%3Aplc%3Aa/bafk/playlist.m3u8',
+    };
+    const bsky = (tags: string[], provider = 'bluesky') =>
+      post({
+        provider,
+        content: '<p>new one</p>',
+        tags: tags.map((name) => ({ name, url: '' })),
+        media_attachments: [stream],
+      } as Partial<Status>);
+    expect(blueskyMusicVideos(bsky(['music']))).toEqual([stream]);
+    expect(blueskyMusicVideos(bsky([]))).toEqual([]);
+    expect(blueskyMusicVideos(bsky(['music'], 'mastodon'))).toEqual([]);
   });
 });

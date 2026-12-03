@@ -6944,7 +6944,6 @@
     "share.via": "über {{source}}",
     "share.viaPost": "geteilt von @{{acct}}",
     "showPlayer": "Player von {{provider}} anzeigen",
-    "signIn": "Melde dich mit einem Mastodon-Konto an, um das Radio zu nutzen.",
     "skipped": "Nicht verfügbare Titel übersprungen: {{count}}",
     "stageHint": "Wähle eine Audiodatei für Vorschau und Vorbereitung. Sie bleibt in diesem Tab, bis du sie anhängst. Beim Neuladen oder Schließen des Tabs geht sie verloren.",
     "stop": "Radio stoppen",

@@ -1,7 +1,7 @@
 <section class="studio-page">
   <mb-page-header embedded [title]="'studio.title' | transloco" />
   @if (!signedIn) {
-    <mb-content-state [title]="'radio.signIn' | transloco" />
+    <mb-content-state [title]="'studio.mastodonOnly' | transloco" />
   } @else {
     <nav mbNavigation presentation="tabs" [label]="'studio.title' | transloco">
       <a mbNavLink routerLink="/radio/studio" [current]="view() === 'compose'">{{

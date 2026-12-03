@@ -81,6 +81,66 @@
                       }
                     </select>
                   </mb-field>
+                } @else if (scope.value === 'bluesky') {
+                  <mb-field [label]="'findSingles.bluesky.lookIn' | transloco">
+                    <select
+                      mbControl
+                      name="blueskyScope"
+                      [ngModel]="blueskyScope()"
+                      (ngModelChange)="chooseBlueskyScope($event)"
+                    >
+                      <option value="home">{{ 'findSingles.scope.home' | transloco }}</option>
+                      <option value="account">{{ 'findSingles.scope.account' | transloco }}</option>
+                      <option value="tag">{{ 'radio.hashtag' | transloco }}</option>
+                      <option value="feed">{{ 'findSingles.bluesky.feed' | transloco }}</option>
+                    </select>
+                  </mb-field>
+                  @switch (blueskyScope()) {
+                    @case ('account') {
+                      <mb-field [label]="'radio.handle' | transloco">
+                        <input
+                          mbControl
+                          name="blueskyHandle"
+                          required
+                          [ngModel]="blueskyHandle()"
+                          (ngModelChange)="blueskyHandle.set($event)"
+                        />
+                      </mb-field>
+                    }
+                    @case ('tag') {
+                      <mb-field [label]="'radio.hashtag' | transloco">
+                        <input
+                          mbControl
+                          name="blueskyTag"
+                          required
+                          [ngModel]="blueskyTag()"
+                          (ngModelChange)="blueskyTag.set($event)"
+                        />
+                      </mb-field>
+                    }
+                    @case ('feed') {
+                      @if (feeds()?.length === 0) {
+                        <p class="lead">{{ 'findSingles.bluesky.noFeeds' | transloco }}</p>
+                      } @else {
+                        <mb-field [label]="'findSingles.bluesky.feed' | transloco">
+                          <select
+                            mbControl
+                            name="blueskyFeed"
+                            required
+                            [ngModel]="blueskyFeed()"
+                            (ngModelChange)="blueskyFeed.set($event)"
+                          >
+                            <option value="">
+                              {{ 'findSingles.bluesky.chooseFeed' | transloco }}
+                            </option>
+                            @for (feed of feeds() ?? []; track feed.uri) {
+                              <option [value]="feed.uri">{{ feed.displayName }}</option>
+                            }
+                          </select>
+                        </mb-field>
+                      }
+                    }
+                  }
                 } @else if (scope.value === 'saved') {
                   <mb-field [label]="'findSingles.savedSearch' | transloco">
                     <select
@@ -101,11 +161,14 @@
                   {{ 'radio.discover' | transloco }}
                 </button>
               </form>
-              <mb-checkbox
-                [label]="'findSingles.nativeOnly' | transloco"
-                [checked]="player.nativeOnly()"
-                (checkedChange)="changeNativeOnly($event)"
-              />
+              <!-- Bluesky has no attached audio, so the filter would always find nothing there. -->
+              @if (scope.value !== 'bluesky') {
+                <mb-checkbox
+                  [label]="'findSingles.nativeOnly' | transloco"
+                  [checked]="player.nativeOnly()"
+                  (checkedChange)="changeNativeOnly($event)"
+                />
+              }
             }
           }
         </div>

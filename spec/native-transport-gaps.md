@@ -44,6 +44,7 @@ the UI agree.
 | PeerTube | HLS-only/live streams open externally. Public metadata and direct MP4 playback are supported. | Narrow `/api/v1/videos/:uuid-or-short-id` read and native-media |
 | Radio catalogues | Library of Congress, Internet Archive, Openverse, Audius, Wikimedia Commons | CSP; no command |
 | Embedded players | SoundCloud, Mixcloud, Spotify, Bandcamp | CSP `frame-src` lists YouTube only |
+| Radio: Bluesky music videos (2026-12) | Playing a Bluesky music post's own video as audio. Hidden in Native: Play in Radio is not offered for it, and scans skip it. | HLS playlists and segments come from Bluesky's video CDN; CSP `connect-src`, no host command |
 | Already on hold | Dropbox, Blogger, Twitter, Hugo POSSE | Owner hold; not planned here |
 
 Sprint 1 replaces this hand-made table with a generated one. Treat it as a floor.

@@ -5660,7 +5660,6 @@
     "share.via": "přes {{source}}",
     "share.viaPost": "sdílí @{{acct}}",
     "showPlayer": "Zobrazit přehrávač {{provider}}",
-    "signIn": "Pro poslech rádia se přihlas účtem Mastodon.",
     "skipped": "Počet vynechaných nedostupných skladeb: {{count}}",
     "stageHint": "Vyber zvukový soubor pro náhled a přípravu. Soubor zůstane na této kartě, dokud ho nepřiložíš. Obnovením nebo zavřením karty se zahodí.",
     "stop": "Zastavit rádio",

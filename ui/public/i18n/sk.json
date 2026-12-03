@@ -4210,7 +4210,6 @@
     "share.via": "cez {{source}}",
     "share.viaPost": "zdieľal(a) @{{acct}}",
     "showPlayer": "Zobraziť prehrávač {{provider}}",
-    "signIn": "Prihláste sa účtom Mastodon, aby ste mohli používať Rádio.",
     "skipped": "Vynechané nedostupné skladby: {{count}}",
     "stageHint": "Vyberte zvukový súbor na ukážku a prípravu. Zostane na tejto karte, kým ho nepriložíte. Obnovením alebo zatvorením karty sa zahodí.",
     "stop": "Zastaviť Rádio",

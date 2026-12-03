@@ -3731,7 +3731,6 @@
     "share.via": "出典: {{source}}",
     "share.viaPost": "@{{acct}}が共有",
     "showPlayer": "{{provider}}のプレーヤーを表示",
-    "signIn": "Radioを利用するにはMastodonアカウントでログインしてください。",
     "skipped": "利用できない曲{{count}}件をスキップしました",
     "stageHint": "音声ファイルを選ぶと、ここで試聴して準備できます。ファイルは添付するまでこのタブに残ります。再読み込みやタブを閉じると破棄されます。",
     "stop": "Radioを停止",

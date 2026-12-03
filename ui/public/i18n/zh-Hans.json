@@ -6567,7 +6567,6 @@
     "share.via": "来自 {{source}}",
     "share.viaPost": "由 @{{acct}} 分享",
     "showPlayer": "显示 {{provider}} 播放器",
-    "signIn": "登录 Mastodon 账号以使用电台。",
     "skipped": "已跳过 {{count}} 首不可用的曲目",
     "stageHint": "选择一个音频文件，在此预听和准备。附到帖子前，文件只保留在此标签页。重新加载或关闭标签页会丢弃它。",
     "stop": "停止电台",

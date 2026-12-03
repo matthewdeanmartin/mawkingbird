@@ -7180,7 +7180,6 @@
     "share.via": "via {{source}}",
     "share.viaPost": "gedeeld door @{{acct}}",
     "showPlayer": "Speler van {{provider}} tonen",
-    "signIn": "Log in met een Mastodon-account om Radio te gebruiken.",
     "skipped": "Onbeschikbare nummers overgeslagen: {{count}}",
     "stageHint": "Kies een audiobestand om het hier te beluisteren en voor te bereiden. Het bestand blijft op dit tabblad tot je het toevoegt. Bij vernieuwen of sluiten gaat het verloren.",
     "stop": "Radio stoppen",

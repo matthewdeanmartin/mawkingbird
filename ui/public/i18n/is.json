@@ -4908,7 +4908,6 @@
     "share.via": "frá {{source}}",
     "share.viaPost": "deilt af @{{acct}}",
     "showPlayer": "Sýna spilara frá {{provider}}",
-    "signIn": "Skráðu þig inn með Mastodon-reikningi til að nota Radio.",
     "skipped": "Ótiltækum lögum sleppt: {{count}}",
     "stageHint": "Veldu hljóðskrá til að forskoða og undirbúa hér. Skráin helst á þessum flipa þar til þú hengir hana við. Ef þú endurhleður eða lokar flipanum hverfur hún.",
     "stop": "Stöðva Radio",

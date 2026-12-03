@@ -7180,7 +7180,6 @@
     "share.via": "qua {{source}}",
     "share.viaPost": "do @{{acct}} chia sẻ",
     "showPlayer": "Hiện trình phát {{provider}}",
-    "signIn": "Đăng nhập bằng tài khoản Mastodon để dùng Radio.",
     "skipped": "Đã bỏ qua {{count}} bản không phát được",
     "stageHint": "Chọn tệp âm thanh để nghe thử và chuẩn bị tại đây. Tệp nằm trong thẻ này đến khi được đính kèm. Tải lại hoặc đóng thẻ sẽ loại bỏ tệp.",
     "stop": "Dừng Radio",

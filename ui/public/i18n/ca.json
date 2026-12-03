@@ -4210,7 +4210,6 @@
     "share.via": "via {{source}}",
     "share.viaPost": "compartit per @{{acct}}",
     "showPlayer": "Mostra el reproductor de {{provider}}",
-    "signIn": "Inicia la sessió amb un compte de Mastodon per fer servir Ràdio.",
     "skipped": "Pistes no disponibles que s’han omès: {{count}}",
     "stageHint": "Tria un fitxer d’àudio per previsualitzar-lo i preparar-lo. Es queda en aquesta pestanya fins que l’adjuntis. Si la tanques o la recarregues, es descarta.",
     "stop": "Atura Ràdio",

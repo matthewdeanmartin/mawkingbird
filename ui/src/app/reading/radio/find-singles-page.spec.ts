@@ -21,6 +21,10 @@ import { serializeMastodonQuery } from '../../discovery/search/mastodon-query-se
 import { Playback } from '../video-player/playback';
 import { TrustedAccounts } from '../../accounts/trusted-accounts';
 import { FollowTrust } from '../../accounts/follow-trust';
+import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
+import { BlueskyFeeds } from '../../connections/bluesky/bluesky-feeds';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
+import { BskyPostView } from '../../connections/bluesky/bluesky-types';
 
 describe('FindSinglesPage', () => {
   const audio = {
@@ -444,5 +448,136 @@ describe('FindSinglesPage', () => {
     );
     expect(page.results().map((post) => post.id)).toEqual(['audio']);
     expect(fixture.nativeElement.textContent).toContain('skipped: 1');
+  });
+
+  describe('on Bluesky', () => {
+    const bskyPost = (rkey: string, text: string, link: string): BskyPostView =>
+      ({
+        uri: `at://did:plc:singer/app.bsky.feed.post/${rkey}`,
+        cid: `cid-${rkey}`,
+        author: { did: 'did:plc:singer', handle: 'singer.bsky.social' },
+        record: {
+          $type: 'app.bsky.feed.post',
+          text,
+          createdAt: '2026-12-01T10:00:00.000Z',
+          facets: [
+            {
+              index: { byteStart: 0, byteEnd: new TextEncoder().encode(text).length },
+              features: [{ $type: 'app.bsky.richtext.facet#link', uri: link }],
+            },
+          ],
+        },
+        indexedAt: '2026-12-01T10:00:00.000Z',
+      }) as BskyPostView;
+    const song = bskyPost('song', 'listen', 'https://soundcloud.com/singer/song');
+    const plain = bskyPost('plain', 'hello', 'https://example.com/');
+    let bluesky: Record<string, ReturnType<typeof vi.fn>>;
+
+    beforeEach(() => {
+      bluesky = {
+        getTimeline: vi.fn((cursor: string | null) =>
+          of(cursor ? { feed: [] } : { feed: [{ post: song }, { post: plain }], cursor: 'c2' }),
+        ),
+        getAuthorFeed: vi.fn(() => of({ feed: [{ post: song }] })),
+        searchPosts: vi.fn(() => of({ posts: [song] })),
+        getFeed: vi.fn(() => of({ feed: [{ post: song }] })),
+        getListFeed: vi.fn(() => of({ feed: [{ post: song }] })),
+      };
+      TestBed.overrideProvider(BlueskyApi, { useValue: bluesky });
+      TestBed.overrideProvider(BlueskySession, {
+        useValue: { session: signal({ did: 'did:plc:me' }) },
+      });
+      TestBed.overrideProvider(BlueskyFeeds, {
+        useValue: {
+          load: () =>
+            of([
+              {
+                uri: 'at://did:plc:x/app.bsky.feed.generator/jazz',
+                kind: 'feed',
+                displayName: 'Jazz',
+              },
+              {
+                uri: 'at://did:plc:me/app.bsky.graph.list/band',
+                kind: 'list',
+                displayName: 'Band',
+              },
+            ]),
+        },
+      });
+    });
+
+    it('opens on Bluesky for a Bluesky sign-in and scans its home for music', async () => {
+      auth.isBlueskyPrimary = true;
+      Object.assign(auth, { isForeignPrimary: true });
+      const fixture = TestBed.createComponent(FindSinglesPage);
+      const page = fixture.componentInstance;
+      fixture.detectChanges();
+      expect(page.source()).toBe('bluesky');
+      expect(page.scopes()[0].value).toBe('bluesky');
+      expect(page.scopes().map((scope) => scope.value)).not.toContain('home');
+      // Left on from a Mastodon search, the native-audio filter would hide every Bluesky post.
+      page.player.nativeOnly.set(true);
+      page.discover();
+      await page.scan.whenIdle();
+      expect(bluesky['getTimeline']).toHaveBeenCalledWith(null);
+      expect(page.scan.posts().map((post) => post.id)).toEqual([
+        'bsky:at://did:plc:singer/app.bsky.feed.post/song',
+      ]);
+      expect(api.homeTimelinePage).not.toHaveBeenCalled();
+    });
+
+    it('adds Bluesky beside the Mastodon sources and searches a hashtag there', async () => {
+      const fixture = TestBed.createComponent(FindSinglesPage);
+      const page = fixture.componentInstance;
+      fixture.detectChanges();
+      const values = page.scopes().map((scope) => scope.value);
+      expect(values.indexOf('bluesky')).toBeGreaterThan(values.indexOf('home'));
+      page.chooseSource('bluesky');
+      page.chooseBlueskyScope('tag');
+      page.blueskyTag.set('#nowplaying');
+      expect(page.searchReady()).toBe(true);
+      page.discover();
+      await page.scan.whenIdle();
+      expect(bluesky['searchPosts']).toHaveBeenCalledWith({ text: '#nowplaying' }, null);
+      expect(page.scan.posts()).toHaveLength(1);
+      page.blueskyTag.set('not a tag!');
+      expect(page.searchReady()).toBe(false);
+    });
+
+    it('scans one account without replies, and a saved list through its own call', async () => {
+      const fixture = TestBed.createComponent(FindSinglesPage);
+      const page = fixture.componentInstance;
+      fixture.detectChanges();
+      page.chooseSource('bluesky');
+      page.chooseBlueskyScope('account');
+      expect(page.searchReady()).toBe(false);
+      page.blueskyHandle.set('@singer.bsky.social');
+      page.discover();
+      await page.scan.whenIdle();
+      expect(bluesky['getAuthorFeed']).toHaveBeenCalledWith(
+        'singer.bsky.social',
+        null,
+        'posts_no_replies',
+      );
+      page.chooseBlueskyScope('feed');
+      expect(page.feeds()?.map((feed) => feed.displayName)).toEqual(['Jazz', 'Band']);
+      page.blueskyFeed.set('at://did:plc:me/app.bsky.graph.list/band');
+      page.discover();
+      await page.scan.whenIdle();
+      expect(bluesky['getListFeed']).toHaveBeenCalledWith(
+        'at://did:plc:me/app.bsky.graph.list/band',
+        null,
+      );
+      expect(bluesky['getFeed']).not.toHaveBeenCalled();
+    });
+
+    it('offers no Bluesky source without a Bluesky account', () => {
+      TestBed.overrideProvider(BlueskySession, { useValue: { session: signal(null) } });
+      const fixture = TestBed.createComponent(FindSinglesPage);
+      fixture.detectChanges();
+      expect(fixture.componentInstance.scopes().map((scope) => scope.value)).not.toContain(
+        'bluesky',
+      );
+    });
   });
 });

@@ -1,4 +1,4 @@
-import { Status } from '../../platform/api/models';
+import { MediaAttachment, Status } from '../../platform/api/models';
 import { youtubeSource } from '../video-player/media-source';
 import { ExternalMedia, postExternalMedia } from './providers';
 
@@ -122,4 +122,19 @@ export function youtubeAudio(status: Status): ExternalMedia[] {
  */
 export function youtubeMusic(status: Status): ExternalMedia[] {
   return musicPost(status) ? youtubeAudio(status) : [];
+}
+
+/**
+ * A Bluesky music post's own videos (HLS playlists), which Radio plays as audio.
+ * Other posts' videos stay videos, as YouTube links do in scans.
+ */
+export function blueskyMusicVideos(status: Status): MediaAttachment[] {
+  const post = status.reblog ?? status;
+  if (post.provider !== 'bluesky' || !musicPost(post)) return [];
+  return status.media_attachments.filter(
+    (media) =>
+      media.type === 'video' &&
+      /^https:\/\//i.test(media.url) &&
+      /\.m3u8(?:[?#]|$)/i.test(new URL(media.url).pathname),
+  );
 }

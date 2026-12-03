@@ -131,7 +131,6 @@ export class RadioPage {
 // i18n radio.rateLimited: The server asked us to wait until {{time}} before trying again.
 // i18n radio.exhausted: Reached the end of the available feed.
 // i18n radio.paused: Scan paused. Continue to look for older audio posts.
-// i18n radio.signIn: Sign in with a Mastodon account to use Radio.
 // i18n radio.nativeOnly: Native Mastodon audio only
 // i18n radio.nativeOnlyHint: Otherwise, also find links to supported external audio players.
 // i18n radio.tab.settings: Settings

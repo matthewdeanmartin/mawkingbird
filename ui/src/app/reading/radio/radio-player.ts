@@ -19,7 +19,8 @@ import { FollowTrust } from '../../accounts/follow-trust';
 import { Playback, PlaybackHandle } from '../video-player/playback';
 import { RadioOutlet } from '../../shell/radio-outlet';
 import { ExternalMedia, postExternalMedia } from '../audio-embeds/providers';
-import { youtubeAudio, youtubeMusic } from '../audio-embeds/youtube-music';
+import { blueskyMusicVideos, youtubeAudio, youtubeMusic } from '../audio-embeds/youtube-music';
+import { RUNTIME_POLICY } from '../../platform/build/runtime-policy';
 import type { WidgetController, WidgetState } from '../audio-embeds/widget-api';
 import { accountScopeSuffix } from '../../platform/session/account-scope';
 import { ProviderConsent } from '../audio-embeds/provider-consent';
@@ -45,8 +46,11 @@ export const RADIO_AUDIO = new InjectionToken<() => HTMLAudioElement>('Radio aud
     return () => document.createElement('audio');
   },
 });
-/** Feeds and hashtags scan posts; `saved` runs a main-Search saved search; `catalogue` searches public catalogues; `links` opens pasted links. */
-export type RadioSource = 'account' | 'home' | 'list' | 'tag' | 'saved' | 'catalogue' | 'links';
+/** Feeds and hashtags scan posts; `saved` runs a main-Search saved search; `catalogue` searches public catalogues; `links` opens pasted links; `bluesky` scans the connected Bluesky account's feeds. */
+export type RadioSource =
+  'account' | 'home' | 'list' | 'tag' | 'saved' | 'catalogue' | 'links' | 'bluesky';
+/** Where a Bluesky scan looks: Home, one account, a hashtag search, or a saved feed or list. */
+export type BlueskyScope = 'home' | 'account' | 'tag' | 'feed';
 /** `#robotmusic`, `robotmusic` or a pasted tag URL → `robotmusic`; null if not a tag. */
 export function radioTag(raw: string): string | null {
   const value = raw
@@ -95,6 +99,11 @@ export class RadioPlayer {
   readonly following = signal(false);
   private readonly linked = inject(LinkedAudioResolver);
   private readonly services = inject(ProviderPreferences);
+  /**
+   * Bluesky's own videos stream as HLS from its video host, which Native does not
+   * forward yet (spec/native-transport-gaps.md), so only the web plays them here.
+   */
+  private readonly streams = inject(RUNTIME_POLICY).hostedServices;
   readonly scan = new MediaFeedScan(
     ['audio'],
     (post) =>
@@ -105,12 +114,18 @@ export class RadioPlayer {
             .arrange(postExternalMedia(post))
             .some((source) => (!!source.embed || source.externalOnly) && source.type !== 'video') ||
           // Most music on Mastodon is a YouTube link on a post about music.
-          youtubeMusic(post).length > 0)),
+          youtubeMusic(post).length > 0 ||
+          (this.streams && blueskyMusicVideos(post).length > 0))),
   );
   readonly source = signal<RadioSource>('account');
   readonly tag = signal('');
   readonly handle = signal('');
   readonly listId = signal('');
+  readonly blueskyScope = signal<BlueskyScope>('home');
+  readonly blueskyHandle = signal('');
+  readonly blueskyTag = signal('');
+  /** A saved feed or list's at-uri. */
+  readonly blueskyFeed = signal('');
   readonly started = signal(false);
   readonly scanReady = signal(false);
   readonly active = signal(false);
@@ -179,6 +194,8 @@ export class RadioPlayer {
   private readonly auth = inject(Auth);
   private readonly server = inject(Server);
   private audio?: HTMLAudioElement;
+  /** The hls.js player feeding `audio` a Bluesky video's sound; loaded only when one plays. */
+  private hls?: { destroy(): void };
   private dock?: Type<unknown>;
   private generation = 0;
   private prefetchTail = '';
@@ -217,6 +234,10 @@ export class RadioPlayer {
         this.handle.set('');
         this.listId.set('');
         this.tag.set('');
+        this.blueskyScope.set('home');
+        this.blueskyHandle.set('');
+        this.blueskyTag.set('');
+        this.blueskyFeed.set('');
       }
     });
     effect(() => {
@@ -275,8 +296,14 @@ export class RadioPlayer {
       (media) => media.type === 'audio' && /^https?:\/\//i.test(media.url),
     );
     const ids = new Set(own.map((media) => media.id));
+    // Excluded when the native-audio filter is on: it promises Mastodon audio files.
+    const streams =
+      this.streams && !this.nativeOnly()
+        ? blueskyMusicVideos(post).filter((m) => !ids.has(m.id))
+        : [];
     return [
       ...own.map((media, index) => ({ key: `${post.id}:${media.id || index}`, post, media })),
+      ...streams.map((media) => ({ key: `${post.id}:${media.id}`, post, media })),
       ...this.linked
         .attachments(post)
         .filter((media) => !ids.has(media.id) && !!ids.add(media.id))
@@ -532,7 +559,7 @@ export class RadioPlayer {
         this.unavailable(audio);
       });
       this.document.body.append(audio);
-      audio.src = track.media.url;
+      this.sourceReady = this.attachSource(audio, track.media.url);
     }
     const audio = this.audio;
     this.failedAudio.delete(audio);
@@ -543,7 +570,13 @@ export class RadioPlayer {
     this.document.querySelectorAll<HTMLMediaElement>('audio, video').forEach((other) => {
       if (other !== audio && !other.paused) other.pause();
     });
-    void audio.play().catch((error: unknown) => {
+    // An HLS stream attaches asynchronously; playing before then would be aborted.
+    const started = this.sourceReady
+      ? this.sourceReady.then(() =>
+          generation === this.generation && this.audio === audio ? audio.play() : undefined,
+        )
+      : audio.play();
+    void started.catch((error: unknown) => {
       if (generation !== this.generation || this.audio !== audio) return;
       // Autoplay rejection needs a fresh user gesture, not a skipped valid track.
       if ((error as { name?: string }).name === 'NotSupportedError') {
@@ -554,6 +587,31 @@ export class RadioPlayer {
         this.waiting.set(false);
         this.blocked.set(true);
       }
+    });
+  }
+  private sourceReady: Promise<void> | null = null;
+  /**
+   * Give the element its recording. A Bluesky video is an HLS playlist: Safari
+   * plays it directly, other browsers through hls.js (the Watch player's loader),
+   * which handles the video's sound in an audio element as it would in a video.
+   */
+  private attachSource(audio: HTMLAudioElement, url: string): Promise<void> | null {
+    if (!/\.m3u8(?:[?#]|$)/i.test(url) || audio.canPlayType?.('application/vnd.apple.mpegurl')) {
+      audio.src = url;
+      return null;
+    }
+    return import('hls.js').then(({ default: Hls }) => {
+      if (this.audio !== audio) return;
+      if (!Hls.isSupported()) {
+        throw Object.assign(new Error('HLS is not supported'), { name: 'NotSupportedError' });
+      }
+      const hls = new Hls();
+      this.hls = hls;
+      hls.on(Hls.Events.ERROR, (_event, data) => {
+        if (data.fatal) this.unavailable(audio);
+      });
+      hls.loadSource(url);
+      hls.attachMedia(audio);
     });
   }
   private unavailable(audio: HTMLAudioElement): void {
@@ -679,6 +737,9 @@ export class RadioPlayer {
   private releaseAudio(): void {
     const audio = this.audio;
     this.audio = undefined;
+    this.sourceReady = null;
+    this.hls?.destroy();
+    this.hls = undefined;
     this.pause();
     this.widget = undefined;
     this.externalReady.set(false);

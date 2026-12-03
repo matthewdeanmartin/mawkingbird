@@ -25,6 +25,7 @@ import { RadioStudio } from './radio-studio';
 import { RadioStudioSession } from './radio-studio-session';
 
 // i18n studio.title: Studio
+// i18n studio.mastodonOnly: Studio posts to Mastodon. Sign in with a Mastodon account to use it.
 // i18n studio.tab.compose: New audio post
 // i18n studio.tab.catalogue: My audio
 // i18n studio.recording: Recording

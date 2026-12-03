@@ -15,9 +15,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { map, Subscription, tap, timeout } from 'rxjs';
+import { map, Observable, Subscription, tap, timeout } from 'rxjs';
 import { qualifiedHandle } from '../../accounts/account-handle';
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
+import { adaptFeedItem, adaptPost } from '../../connections/bluesky/bluesky-adapter';
+import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
+import { BlueskyFeedEntry, BlueskyFeeds } from '../../connections/bluesky/bluesky-feeds';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
+import { BskyTimeline } from '../../connections/bluesky/bluesky-types';
 import { MbAddBox } from '../../design-system/add-box/add-box';
 import { MbButton } from '../../design-system/button/button';
 import { MbCheckbox } from '../../design-system/checkbox/checkbox';
@@ -37,6 +42,7 @@ import { CataloguePanel } from './catalogue-panel';
 import { RadioDock } from './radio-dock';
 import { RadioHeader } from './radio-header';
 import {
+  BlueskyScope,
   isContinuous,
   RadioPlayer,
   RadioSource,
@@ -86,8 +92,14 @@ import { countKey } from './count-key';
 // i18n findSingles.addResults: Add all results
 // i18n findSingles.empty: Choose where to look, then search.
 // i18n findSingles.anonymousFeeds: Sign in to look through your home feed, lists and saved searches.
+// i18n findSingles.scope.bluesky: Bluesky
+// i18n findSingles.scope.blueskyHint: Your Bluesky home, an account, a hashtag, or one of your feeds or lists.
+// i18n findSingles.bluesky.lookIn: Look in
+// i18n findSingles.bluesky.feed: Feed or list
+// i18n findSingles.bluesky.chooseFeed: Choose a feed or list
+// i18n findSingles.bluesky.noFeeds: This Bluesky account has no saved feeds or lists.
 
-const SCAN_SOURCES = ['account', 'tag', 'home', 'list', 'saved'] as const;
+const SCAN_SOURCES = ['account', 'tag', 'home', 'list', 'saved', 'bluesky'] as const;
 
 @Component({
   selector: 'app-find-singles-page',
@@ -128,6 +140,17 @@ export class FindSinglesPage {
   readonly playlists = inject(RadioPlaylists);
   readonly singles = inject(SavedSingles);
   private readonly actions = inject(TrackActions);
+  private readonly bluesky = inject(BlueskyApi);
+  private readonly blueskyFeeds = inject(BlueskyFeeds);
+  private readonly blueskySession = inject(BlueskySession);
+  /** A Bluesky account to scan: the Bluesky sign-in, or a Mastodon sign-in's Bluesky connector. */
+  readonly blueskyReady = computed(() => !!this.blueskySession.session());
+  readonly blueskyScope = this.player.blueskyScope;
+  readonly blueskyHandle = this.player.blueskyHandle;
+  readonly blueskyTag = this.player.blueskyTag;
+  readonly blueskyFeed = this.player.blueskyFeed;
+  /** Saved feeds and lists, loaded when the Feed scope is chosen; null until then. */
+  readonly feeds = signal<BlueskyFeedEntry[] | null>(null);
   readonly scan = this.player.scan;
   readonly source = this.player.source;
   readonly tag = this.player.tag;
@@ -178,7 +201,18 @@ export class FindSinglesPage {
   );
   readonly scopes = translatedComputed<RadioOption[]>(() => {
     const t = (key: string) => this.transloco.translate(key);
+    const bluesky: RadioOption[] = this.blueskyReady()
+      ? [
+          {
+            value: 'bluesky',
+            label: t('findSingles.scope.bluesky'),
+            hint: t('findSingles.scope.blueskyHint'),
+          },
+        ]
+      : [];
     return [
+      // A Bluesky sign-in looks on Bluesky first; Mastodon's public sources follow.
+      ...(this.auth.isBlueskyPrimary ? bluesky : []),
       {
         value: 'account',
         label: t('findSingles.scope.account'),
@@ -208,6 +242,7 @@ export class FindSinglesPage {
             },
           ]
         : []),
+      ...(this.auth.isBlueskyPrimary ? [] : bluesky),
       {
         value: 'catalogue',
         label: t('findSingles.scope.catalogue'),
@@ -227,6 +262,14 @@ export class FindSinglesPage {
     if (source === 'account') return !!this.handle().trim();
     if (source === 'list') return !!this.listId();
     if (source === 'saved') return !!this.savedId();
+    if (source === 'bluesky') {
+      if (!this.blueskyReady()) return false;
+      const scope = this.blueskyScope();
+      if (scope === 'account') return !!this.blueskyHandle().trim().replace(/^@/, '');
+      if (scope === 'tag') return !!radioTag(this.blueskyTag());
+      if (scope === 'feed') return !!this.blueskyFeed();
+      return true;
+    }
     return source === 'home';
   });
   readonly scanSource = computed(() => (SCAN_SOURCES as readonly string[]).includes(this.source()));
@@ -255,8 +298,17 @@ export class FindSinglesPage {
       else this.discoverPublicAccount(account);
     });
     if (this.source() === 'list') this.chooseSource('list');
-    if (!this.signedIn && !['account', 'tag', 'catalogue', 'links'].includes(this.source()))
-      this.source.set('account');
+    const open = [
+      'account',
+      'tag',
+      'catalogue',
+      'links',
+      ...(this.blueskyReady() ? ['bluesky'] : []),
+    ];
+    if (this.auth.isBlueskyPrimary && this.blueskyReady() && !this.started())
+      this.source.set('bluesky');
+    else if (!this.signedIn && !open.includes(this.source())) this.source.set('account');
+    if (this.source() === 'bluesky' && this.blueskyScope() === 'feed') this.loadFeeds();
     this.destroy.onDestroy(() => {
       this.importGeneration++;
       this.lookup?.unsubscribe();
@@ -283,6 +335,7 @@ export class FindSinglesPage {
     // Results belong to the search that found them; a new place starts empty.
     if (source !== this.source()) this.reset();
     this.source.set(source);
+    if (source === 'bluesky' && this.blueskyScope() === 'feed') this.loadFeeds();
     if (source === 'list' && !this.lists().length && this.signedIn) {
       this.listRequest?.unsubscribe();
       this.failed.set(false);
@@ -297,6 +350,28 @@ export class FindSinglesPage {
           },
         });
     }
+  }
+
+  /** Where a Bluesky scan looks; a new place starts empty, like a new source. */
+  chooseBlueskyScope(choice: string): void {
+    const scope = choice as BlueskyScope;
+    if (scope !== this.blueskyScope()) this.reset();
+    this.blueskyScope.set(scope);
+    if (scope === 'feed') this.loadFeeds();
+  }
+
+  private loadFeeds(): void {
+    if (this.feeds() || !this.blueskyReady()) return;
+    this.blueskyFeeds
+      .load()
+      .pipe(timeout(30_000), takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next: (feeds) => this.feeds.set(feeds),
+        error: (error) => {
+          this.diagnostics.error('Radio', 'bluesky-feeds:failed', error);
+          this.failed.set(true);
+        },
+      });
   }
 
   /** A saved hashtag search runs as the hashtag source; a post search runs as itself. */
@@ -359,6 +434,10 @@ export class FindSinglesPage {
     }
     if (source === 'tag') {
       this.discoverTag();
+      return;
+    }
+    if (source === 'bluesky') {
+      this.discoverBluesky();
       return;
     }
     if (!this.scanSource()) return;
@@ -456,6 +535,54 @@ export class FindSinglesPage {
     );
   }
 
+  /**
+   * A Bluesky scan, one live call per page through the signed-in Bluesky
+   * account. A hashtag is a post search: Bluesky has no hashtag timeline.
+   */
+  private discoverBluesky(): void {
+    if (!this.searchReady() || Date.now() < this.scan.retryAt()) return;
+    // Bluesky has no attached audio: the Mastodon-only filter would hide everything.
+    this.player.nativeOnly.set(false);
+    this.begin();
+    this.scanReady.set(true);
+    const failed = <T>() => tap<T>({ error: (error: unknown) => this.scanError(error, 'bluesky') });
+    const feedPage = (page: Observable<BskyTimeline>) =>
+      page.pipe(
+        failed(),
+        map(({ feed, cursor }) => ({ statuses: feed.map(adaptFeedItem), next: cursor ?? null })),
+      );
+    const scope = this.blueskyScope();
+    if (scope === 'tag') {
+      const tag = radioTag(this.blueskyTag())!;
+      void this.scan.start((cursor) =>
+        this.bluesky.searchPosts({ text: `#${tag}` }, cursor ?? null).pipe(
+          failed(),
+          map(({ posts, cursor: next }) => ({
+            statuses: posts.map(adaptPost),
+            next: next ?? null,
+          })),
+        ),
+      );
+    } else if (scope === 'account') {
+      const actor = this.blueskyHandle().trim().replace(/^@/, '');
+      void this.scan.start((cursor) =>
+        feedPage(this.bluesky.getAuthorFeed(actor, cursor ?? null, 'posts_no_replies')),
+      );
+    } else if (scope === 'feed') {
+      const uri = this.blueskyFeed();
+      const list = this.feeds()?.find((entry) => entry.uri === uri)?.kind === 'list';
+      void this.scan.start((cursor) =>
+        feedPage(
+          list
+            ? this.bluesky.getListFeed(uri, cursor ?? null)
+            : this.bluesky.getFeed(uri, cursor ?? null),
+        ),
+      );
+    } else {
+      void this.scan.start((cursor) => feedPage(this.bluesky.getTimeline(cursor ?? null)));
+    }
+  }
+
   /** A saved post search runs through the server's search, paging by offset. */
   private discoverSaved(): void {
     const saved = this.savedSearches().find((item) => item.id === this.savedId());
@@ -542,6 +669,7 @@ export class FindSinglesPage {
       transport,
       source: this.source(),
       handle: this.source() === 'account' ? this.handle() : undefined,
+      ...(this.source() === 'bluesky' ? { scope: this.blueskyScope() } : {}),
     });
   }
 

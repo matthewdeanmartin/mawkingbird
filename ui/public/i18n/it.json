@@ -4435,7 +4435,6 @@
     "share.via": "tramite {{source}}",
     "share.viaPost": "condiviso da @{{acct}}",
     "showPlayer": "Mostra lettore di {{provider}}",
-    "signIn": "Accedi con un account Mastodon per usare la Radio.",
     "skipped": "Brani non disponibili saltati: {{count}}",
     "stageHint": "Scegli un file audio da ascoltare in anteprima e preparare qui. Il file resta nella scheda fino a quando lo alleghi. Se ricarichi o chiudi la scheda, viene scartato.",
     "stop": "Ferma la Radio",

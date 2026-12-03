@@ -6902,7 +6902,6 @@
     "share.via": "via {{source}}",
     "share.viaPost": "partagé par @{{acct}}",
     "showPlayer": "Afficher le lecteur {{provider}}",
-    "signIn": "Connecte-toi avec un compte Mastodon pour utiliser la radio.",
     "skipped": "Pistes indisponibles ignorées : {{count}}",
     "stageHint": "Choisis un fichier audio à préécouter et préparer ici. Il reste dans cet onglet jusqu’à ce que tu le joignes. Actualiser ou fermer l’onglet le retire.",
     "stop": "Arrêter la radio",

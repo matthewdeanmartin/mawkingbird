@@ -4777,7 +4777,6 @@
     "share.via": "prek {{source}}",
     "share.viaPost": "deli @{{acct}}",
     "showPlayer": "Pokaži predvajalnik {{provider}}",
-    "signIn": "Za uporabo Radia se prijavite z računom Mastodon.",
     "skipped": "Preskočene nedosegljive skladbe: {{count}}",
     "stageHint": "Izberite zvočno datoteko za predogled in pripravo. Ostane v zavihku, dokler je ne pripnete. Ponovno nalaganje ali zaprtje jo zavrže.",
     "stop": "Ustavi Radio",

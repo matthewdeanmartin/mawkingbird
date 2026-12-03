@@ -3179,7 +3179,6 @@
     "share.via": "{{source}} orqali",
     "share.viaPost": "@{{acct}} ulashgan",
     "showPlayer": "{{provider}} pleyerini koʻrsatish",
-    "signIn": "Radioʼdan foydalanish uchun Mastodon hisobiga kiring.",
     "skipped": "Mavjud boʻlmagan treklar oʻtkazildi: {{count}}",
     "stageHint": "Audio faylni shu yerda tinglab, tayyorlash uchun tanlang. Fayl biriktirilguncha bu varaqda qoladi. Varaqni qayta yuklasangiz yoki yopsangiz, fayl olib tashlanadi.",
     "stop": "Radioʼni toʻxtatish",
