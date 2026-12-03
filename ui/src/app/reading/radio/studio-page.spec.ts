@@ -91,7 +91,10 @@ describe('StudioPage', () => {
       providers: [
         provideRouter([]),
         { provide: RadioStudioSession, useValue: session },
-        { provide: Auth, useValue: { isAnonymous: false, isBlueskyPrimary: false } },
+        {
+          provide: Auth,
+          useValue: { isAnonymous: false, isBlueskyPrimary: false, token: signal('t') },
+        },
         { provide: ActivatedRoute, useValue: { queryParamMap: of(convertToParamMap({})) } },
       ],
     });
@@ -145,5 +148,20 @@ describe('StudioPage', () => {
     expect(session.posted).toHaveBeenCalledWith(post);
     fixture.componentInstance.discard();
     expect(session.discard).toHaveBeenCalled();
+  });
+
+  it('asks a Bluesky sign-in to connect Mastodon, which hosts the audio', () => {
+    TestBed.overrideProvider(Auth, {
+      useValue: { isAnonymous: false, isBlueskyPrimary: true, token: signal(null) },
+    });
+    const fixture = TestBed.createComponent(StudioPage);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.textContent).toContain(
+      'Studio posts audio to Mastodon. Connect a Mastodon account to use it.',
+    );
+    expect(
+      root.querySelector('a[href="/settings/connections/mastodon"]')?.textContent?.trim(),
+    ).toBe('Connect Mastodon');
   });
 });

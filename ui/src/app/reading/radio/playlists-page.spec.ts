@@ -12,6 +12,8 @@ import { Auth } from '../../platform/session/auth';
 import { Playback } from '../video-player/playback';
 import { PlaylistsPage } from './playlists-page';
 import { RadioPlaylists } from './radio-playlists';
+import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
+import { BskyPostView } from '../../connections/bluesky/bluesky-types';
 
 function post(id: string, extra: Partial<Status> = {}): Status {
   return {
@@ -125,5 +127,67 @@ describe('PlaylistsPage', () => {
     expect(page.found()?.map((thread) => thread.root.id)).toEqual(['1']);
     expect(root.textContent).toContain('2 recordings');
     expect(root.textContent).not.toContain('My playlist threads');
+  });
+
+  it('opens a Bluesky playlist link and finds playlists on a Bluesky account', async () => {
+    const song = (rkey: string, parent: string | null): BskyPostView =>
+      ({
+        uri: `at://did:plc:singer/app.bsky.feed.post/${rkey}`,
+        cid: `cid-${rkey}`,
+        author: { did: 'did:plc:singer', handle: 'singer.bsky.social' },
+        record: {
+          $type: 'app.bsky.feed.post',
+          text: 'Song',
+          createdAt: `2026-12-01T10:00:0${rkey}.000Z`,
+          facets: [
+            {
+              index: { byteStart: 0, byteEnd: 4 },
+              features: [
+                {
+                  $type: 'app.bsky.richtext.facet#link',
+                  uri: `https://soundcloud.com/singer/${rkey}`,
+                },
+              ],
+            },
+          ],
+          ...(parent
+            ? {
+                reply: {
+                  root: { uri: 'at://did:plc:singer/app.bsky.feed.post/1', cid: 'cid-1' },
+                  parent: {
+                    uri: `at://did:plc:singer/app.bsky.feed.post/${parent}`,
+                    cid: `cid-${parent}`,
+                  },
+                },
+              }
+            : {}),
+        },
+        indexedAt: '2026-12-01T10:00:00.000Z',
+      }) as BskyPostView;
+    const bluesky = {
+      resolveHandle: vi.fn(() => of({ did: 'did:plc:singer' })),
+      getAuthorFeed: vi.fn(() =>
+        of({ feed: [{ post: song('1', null) }, { post: song('2', '1') }] }),
+      ),
+    };
+    TestBed.overrideProvider(BlueskyApi, { useValue: bluesky });
+    data.next({ view: 'find' });
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+    const { page } = render();
+    page.link.set('https://bsky.app/profile/singer.bsky.social/post/1');
+    page.openLink();
+    expect(page.linkError()).toBe(false);
+    expect(navigate).toHaveBeenCalledWith(['/playlists', 'shared'], {
+      queryParams: { post: 'https://bsky.app/profile/singer.bsky.social/post/1' },
+    });
+    page.handle.set('@singer.bsky.social');
+    await page.look();
+    expect(bluesky.getAuthorFeed).toHaveBeenCalledWith(
+      'did:plc:singer',
+      null,
+      'posts_and_author_threads',
+    );
+    expect(publicApi['lookupAccount']).not.toHaveBeenCalled();
+    expect(page.found()?.map((thread) => thread.posts.length)).toEqual([2]);
   });
 });

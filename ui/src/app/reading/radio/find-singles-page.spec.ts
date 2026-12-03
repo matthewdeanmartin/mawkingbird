@@ -571,7 +571,31 @@ describe('FindSinglesPage', () => {
       expect(bluesky['getFeed']).not.toHaveBeenCalled();
     });
 
-    it('offers no Bluesky source without a Bluesky account', () => {
+    it('lets a signed-out reader scan one Bluesky account through the public AppView', async () => {
+      auth.isAnonymous = true;
+      TestBed.overrideProvider(BlueskySession, { useValue: { session: signal(null) } });
+      TestBed.overrideProvider(AnonymousPublicApi, { useValue: {} });
+      const fixture = TestBed.createComponent(FindSinglesPage);
+      const page = fixture.componentInstance;
+      fixture.detectChanges();
+      const scope = page.scopes().find((item) => item.value === 'bluesky');
+      expect(scope?.hint).toBe('Everything one Bluesky account has posted.');
+      page.chooseSource('bluesky');
+      page.blueskyScope.set('home');
+      expect(page.searchReady()).toBe(false);
+      page.blueskyHandle.set('singer.bsky.social');
+      expect(page.searchReady()).toBe(true);
+      page.discover();
+      await page.scan.whenIdle();
+      expect(bluesky['getAuthorFeed']).toHaveBeenCalledWith(
+        'singer.bsky.social',
+        null,
+        'posts_no_replies',
+      );
+      expect(bluesky['getTimeline']).not.toHaveBeenCalled();
+    });
+
+    it('offers no Bluesky source to a Mastodon account that never connected Bluesky', () => {
       TestBed.overrideProvider(BlueskySession, { useValue: { session: signal(null) } });
       const fixture = TestBed.createComponent(FindSinglesPage);
       fixture.detectChanges();

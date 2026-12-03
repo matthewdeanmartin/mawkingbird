@@ -1629,7 +1629,7 @@
     {
       "file": "ui/src/app/reading/radio/studio-page.html",
       "disposition": "adopted scope",
-      "nextStep": "Studio uses Navigation/NavLink tabs, Field/Control for file selection, Button for attaching and discarding, Content State for failures, and the shared Compose component for the post itself. Preserve local-only staging, explicit upload on Attach, waiting for audio processing, one attached recording kept in step with the composer, and session-only draft bytes."
+      "nextStep": "Studio uses Navigation/NavLink tabs, Field/Control for file selection, Button for attaching and discarding, Content State for failures (with a Connect Mastodon link Button for a Bluesky sign-in), and the shared Compose component for the post itself. Preserve local-only staging, explicit upload on Attach, waiting for audio processing, one attached recording kept in step with the composer, and session-only draft bytes."
     },
     {
       "file": "ui/src/app/reading/radio/radio-settings.ts",
@@ -1659,7 +1659,7 @@
     {
       "file": "ui/src/app/reading/radio/share-page.html",
       "disposition": "adopted scope",
-      "nextStep": "Share uses Radio Header, Content State, Radio Group for the playlist format, Checkbox for links, credit and hashtags, Field/Control for thread visibility, Button for writing and publishing, link Buttons for other sites, and the shared Compose component for the post. Preserve building the post from choices before the composer opens, starting over only on request, and the thread publish plan with its delete budget."
+      "nextStep": "Share uses Radio Header, Content State, Radio Group for the playlist format, Checkbox for links, credit and hashtags, Field/Control selects for the thread's network (when both are connected) and Mastodon visibility, Button for writing and publishing, link Buttons for other sites, and the shared Compose component for the post. Preserve building the post from choices before the composer opens, starting over only on request, and the thread publish plan with its delete budget."
     },
     {
       "file": "ui/src/app/reading/radio/section-tabs.ts",

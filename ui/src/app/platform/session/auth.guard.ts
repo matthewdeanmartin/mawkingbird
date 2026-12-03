@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { defaultServer } from '../http/home-server';
 import { CanActivateFn, CanMatchFn, Router } from '@angular/router';
 import { Auth } from './auth';
-import { radioAccount, radioPostRef } from '../../reading/radio-links';
+import { playablePostUrl, radioAccount, radioPostRef } from '../../reading/radio-links';
 import { Server } from '../http/server';
 import { LiteMode, publicTwinOf } from '../../lite/lite-mode';
 import { readPreviewState } from '../../accounts/first-run/preview-state';
@@ -75,7 +75,7 @@ export const authGuard: CanActivateFn = (_route, state) => {
       !!(
         radioAccount(link.searchParams.get('acct')) || radioPostRef(link.searchParams.get('post'))
       )) ||
-    (link.pathname === '/playlists/shared' && !!radioPostRef(link.searchParams.get('post'))) ||
+    (link.pathname === '/playlists/shared' && !!playablePostUrl(link.searchParams.get('post'))) ||
     (link.pathname === '/singles/find' && !!radioAccount(link.searchParams.get('acct')));
   // The project's pages and in-app legal hub must open for a fresh visitor.
   // Sending them to `/` would make the dispatcher land on /home instead.

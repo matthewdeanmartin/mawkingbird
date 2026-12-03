@@ -361,6 +361,22 @@ describe('RadioPlayer', () => {
     expect(player.current()?.post.id).toBe('2');
   });
 
+  it('says a Single could not be played instead of offering Next', () => {
+    player.playSingle(player.tracks(post('1'))[0]);
+    audios[0].dispatchEvent(new Event('error'));
+    expect(player.unplayable()).toBe(true);
+    expect(player.blocked()).toBe(true);
+    expect(player.playing()).toBe(false);
+    // Retrying clears the notice until the next failure.
+    player.play();
+    expect(player.unplayable()).toBe(false);
+    // In a playlist, a failure with a track after it still moves on.
+    player.playTracks([...player.tracks(post('2')), ...player.tracks(post('3'))]);
+    audios.at(-1)!.dispatchEvent(new Event('error'));
+    expect(player.current()?.post.id).toBe('3');
+    expect(player.unplayable()).toBe(false);
+  });
+
   it('prefetches once near the end and does not resume after Pause during a fetch', async () => {
     const nextPage = new Subject<MediaFeedPage>();
     const fetch = vi.fn((cursor?: string) =>

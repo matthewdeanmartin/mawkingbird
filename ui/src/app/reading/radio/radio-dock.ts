@@ -115,7 +115,9 @@ import { ExternalPlayer } from '../audio-embeds/external-player';
             </mb-toolbar>
           </div>
         }
-        @if (player.blocked()) {
+        @if (player.unplayable()) {
+          <p class="note" role="alert">{{ 'radio.unplayable' | transloco }}</p>
+        } @else if (player.blocked()) {
           <p class="note" role="alert">{{ 'radio.blocked' | transloco }}</p>
         }
         @if (!player.hidden() && track.external; as source) {

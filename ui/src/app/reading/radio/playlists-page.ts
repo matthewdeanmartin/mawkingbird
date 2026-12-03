@@ -12,6 +12,9 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom, timeout } from 'rxjs';
+import { adaptFeedItem } from '../../connections/bluesky/bluesky-adapter';
+import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
+import { BskyTimeline } from '../../connections/bluesky/bluesky-types';
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
 import { MbAddBox } from '../../design-system/add-box/add-box';
 import { MbButton } from '../../design-system/button/button';
@@ -23,7 +26,8 @@ import { Status } from '../../platform/api/models';
 import { PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
 import { Auth } from '../../platform/session/auth';
 import { AppDialogs } from '../../shell/app-dialogs';
-import { radioAccount, radioPostRef } from '../radio-links';
+import { playablePostUrl, radioAccount } from '../radio-links';
+import { RadioAccounts } from './radio-accounts';
 import { PlaylistThread, playlistThreads } from './playlist-thread';
 import { RadioDock } from './radio-dock';
 import { RadioHeader } from './radio-header';
@@ -52,14 +56,14 @@ import { countKey } from './count-key';
 // i18n playlists.delete: Delete {{name}}
 // i18n playlists.published: Published
 // i18n playlists.storageFailed: This browser could not save your playlists.
-// i18n playlists.findLead: Playlists on Mastodon are a post with several recordings, or a thread of them.
+// i18n playlists.findLeadAny: A playlist is a post with several recordings, or a thread of them, on Mastodon or Bluesky.
 // i18n playlists.link: Playlist link
 // i18n playlists.linkHint: A post link. Replies by the same person are included.
 // i18n playlists.openLink: Open
 // i18n playlists.badLink: That isn’t a link to a public post.
 // i18n playlists.fromAccount: From an account
 // i18n playlists.account: Account handle
-// i18n playlists.accountHint: Such as name@server.example. Looks through their recent posts.
+// i18n playlists.accountHintAny: Such as name@server.example or name.bsky.social. Looks through their recent posts.
 // i18n playlists.search: Look
 // i18n playlists.searching: Looking through recent posts…
 // i18n playlists.none: No playlists found in their recent posts.
@@ -106,6 +110,8 @@ export class PlaylistsPage {
   private readonly auth = inject(Auth);
   private readonly api = inject(Api);
   private readonly publicApi = inject(AnonymousPublicApi);
+  private readonly bluesky = inject(BlueskyApi);
+  private readonly accounts = inject(RadioAccounts);
   private readonly router = inject(Router);
   private readonly dialogs = inject(AppDialogs);
   private readonly transloco = inject(TranslocoService);
@@ -135,8 +141,15 @@ export class PlaylistsPage {
     destroy.onDestroy(() => this.generation++);
   }
 
+  /** A Mastodon account to look accounts up through. */
   get signedIn(): boolean {
-    return !this.auth.isAnonymous && !this.auth.isForeignPrimary;
+    return this.accounts.mastodon;
+  }
+
+  /** An account that can have posted playlist threads: Mastodon, Bluesky or both. */
+  get canFindOwn(): boolean {
+    this.auth.kind();
+    return this.accounts.networks.length > 0;
   }
 
   create(): void {
@@ -151,19 +164,16 @@ export class PlaylistsPage {
   async delete(row: SavedRadioPlaylist): Promise<void> {
     if (
       await this.dialogs.confirm(
-        this.transloco.translate('playlist.deleteConfirm', { name: row.name }),
+        this.transloco.translate('playlist.deleteConfirmAny', { name: row.name }),
       )
     )
       this.playlists.remove(row.id);
   }
 
   openLink(): void {
-    const ref = radioPostRef(this.link().trim());
-    this.linkError.set(!ref);
-    if (ref?.originalUrl)
-      void this.router.navigate(['/playlists', 'shared'], {
-        queryParams: { post: ref.originalUrl },
-      });
+    const url = playablePostUrl(this.link().trim());
+    this.linkError.set(!url);
+    if (url) void this.router.navigate(['/playlists', 'shared'], { queryParams: { post: url } });
   }
 
   /** Read an account's recent posts and keep its playlist-shaped posts and threads. */
@@ -176,7 +186,24 @@ export class PlaylistsPage {
       const handle = this.handle().trim().replace(/^@/, '');
       const posts: Status[] = [];
       let accountId: string;
-      if (this.signedIn) {
+      if (blueskyHandle(handle)) {
+        // Bluesky's public AppView serves anyone's posts, signed in or not.
+        const did = handle.startsWith('did:')
+          ? handle
+          : (await firstValueFrom(this.bluesky.resolveHandle(handle).pipe(timeout(30_000)))).did;
+        accountId = `bsky:${did}`;
+        let cursor: string | null = null;
+        for (let page = 0; page < SCAN_PAGES * 2; page++) {
+          const batch: BskyTimeline = await firstValueFrom(
+            this.bluesky
+              .getAuthorFeed(did, cursor, 'posts_and_author_threads')
+              .pipe(timeout(30_000)),
+          );
+          posts.push(...batch.feed.map(adaptFeedItem));
+          cursor = batch.cursor ?? null;
+          if (!cursor) break;
+        }
+      } else if (this.signedIn) {
         const account = await firstValueFrom(this.api.lookupAccount(handle).pipe(timeout(30_000)));
         accountId = account.id;
         let maxId: string | undefined;
@@ -230,7 +257,12 @@ export class PlaylistsPage {
 
   /** Open a found playlist as a shared preview; its link carries the whole thread. */
   view(thread: PlaylistThread): void {
-    const url = radioPostRef(thread.root.url ?? '')?.originalUrl;
+    const url = playablePostUrl(thread.root.url ?? '');
     if (url) void this.router.navigate(['/playlists', 'shared'], { queryParams: { post: url } });
   }
+}
+
+/** `name.bsky.social` or a DID: a Bluesky account. Mastodon handles carry an `@server`. */
+function blueskyHandle(handle: string): boolean {
+  return handle.startsWith('did:') || (!handle.includes('@') && /\.[a-z]{2,}$/i.test(handle));
 }

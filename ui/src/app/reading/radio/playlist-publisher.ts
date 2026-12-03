@@ -1,12 +1,19 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom, Observable, timeout } from 'rxjs';
+import { adaptFeedItem } from '../../connections/bluesky/bluesky-adapter';
+import { BlueskyApi, tidFromSeed } from '../../connections/bluesky/bluesky-api';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
+import { BskyRef, BskyTimeline } from '../../connections/bluesky/bluesky-types';
 import { Api } from '../../platform/api/api';
 import { Status } from '../../platform/api/models';
 import { postTitle } from './track-title';
 import { LinkedAudioResolver } from './linked-audio-resolver';
 import {
+  blueskyEntryText,
+  blueskyRootText,
   entryText,
+  linkFacet,
   PlaylistThread,
   playlistThreads,
   postRecordings,
@@ -14,6 +21,7 @@ import {
   rootText,
 } from './playlist-thread';
 import { postHasPage } from './single-page';
+import { RadioAccounts, RadioNetwork } from './radio-accounts';
 import { RadioPlayer, RadioTrack } from './radio-player';
 import {
   PublishedEntry,
@@ -25,13 +33,18 @@ import {
 
 // i18n radio.thread.root: {{count}} tracks, one per reply, each quoting the post it came from. Play them in order:
 // i18n radio.thread.untitled: Playlist
+// i18n radio.thread.rootBluesky: One track per reply. Play them in order:
 
 /** Mastodon allows 30 deletions per 30 minutes per account. */
 export const DELETE_BUDGET = 30;
 const SCAN_PAGES = 5;
+/** Bluesky author feeds come 20 posts a page; this reads about as far back as Mastodon's scan. */
+const BLUESKY_SCAN_PAGES = 10;
 
 /** What publishing or updating a thread will do, shown before anything is sent. */
 export interface PublishPlan {
+  /** Where the thread is, or will be. Bluesky threads cannot be edited. */
+  network: RadioNetwork;
   /** Create the root post: the playlist is not published yet. */
   createRoot: boolean;
   editRoot: boolean;
@@ -63,15 +76,24 @@ export class PlaylistPublisher {
   private readonly player = inject(RadioPlayer);
   private readonly playlists = inject(RadioPlaylists);
   private readonly linked = inject(LinkedAudioResolver);
+  private readonly bluesky = inject(BlueskyApi);
+  private readonly blueskySession = inject(BlueskySession);
+  private readonly accounts = inject(RadioAccounts);
   readonly busy = signal(false);
   readonly progress = signal<{ done: number; total: number } | null>(null);
   readonly failed = signal(false);
   readonly found = signal<PlaylistThread[] | null>(null);
   readonly finding = signal(false);
 
-  plan(row: SavedRadioPlaylist): PublishPlan {
+  /** `network` is where a new thread would go; a published one stays where it is. */
+  plan(row: SavedRadioPlaylist, network: RadioNetwork = 'mastodon'): PublishPlan {
     const tracks = row.tracks;
     const published = row.published;
+    const where: RadioNetwork = published
+      ? published.network === 'bluesky'
+        ? 'bluesky'
+        : 'mastodon'
+      : network;
     const titled = tracks.map((track) => ({ track, title: this.player.title(track) }));
     const blocked: PublishPlan['blocked'] = !tracks.length
       ? 'empty'
@@ -80,6 +102,7 @@ export class PlaylistPublisher {
         : '';
     if (!published)
       return {
+        network: where,
         createRoot: true,
         editRoot: false,
         edit: [],
@@ -96,7 +119,19 @@ export class PlaylistPublisher {
     )
       prefix++;
     const remove = entries.slice(prefix);
+    // Bluesky posts cannot be edited: the root and titles stay as first posted.
+    if (where === 'bluesky')
+      return {
+        network: where,
+        createRoot: false,
+        editRoot: false,
+        edit: [],
+        remove,
+        post: titled.slice(prefix).map((item, offset) => ({ ...item, index: prefix + offset })),
+        blocked,
+      };
     return {
+      network: where,
       createRoot: false,
       editRoot:
         published.name !== row.name ||
@@ -117,8 +152,9 @@ export class PlaylistPublisher {
   /** Requests the plan sends: shown so the cost of a reorder is visible. */
   cost(plan: PublishPlan): number {
     return (
-      // A new root is posted, then edited once its address can go in its player link.
-      Number(plan.createRoot) * 2 +
+      // A new Mastodon root is posted, then edited once its address can go in its
+      // player link; a Bluesky root's address is chosen before posting.
+      Number(plan.createRoot) * (plan.network === 'bluesky' ? 1 : 2) +
       Number(plan.editRoot) +
       plan.edit.length +
       plan.remove.length +
@@ -126,10 +162,14 @@ export class PlaylistPublisher {
     );
   }
 
-  async publish(rowId: string, visibility: string): Promise<boolean> {
+  async publish(
+    rowId: string,
+    visibility: string,
+    network: RadioNetwork = 'mastodon',
+  ): Promise<boolean> {
     const row = this.playlists.saved().find((item) => item.id === rowId);
     if (!row || this.busy()) return false;
-    const plan = this.plan(row);
+    const plan = this.plan(row, network);
     if (plan.blocked) return false;
     this.busy.set(true);
     this.failed.set(false);
@@ -137,6 +177,7 @@ export class PlaylistPublisher {
     const total = this.cost(plan);
     this.progress.set({ done, total });
     const step = () => this.progress.set({ done: ++done, total });
+    if (plan.network === 'bluesky') return this.publishBluesky(row, plan, step);
     const label = this.transloco.translate('radio.thread.root');
     try {
       let published: PublishedPlaylist | undefined = row.published;
@@ -263,32 +304,173 @@ export class PlaylistPublisher {
     }
   }
 
-  /** Scan the account's recent posts for self-reply threads holding two or more recordings. */
+  /**
+   * Publish to Bluesky. The root's record key is chosen first, so its address
+   * (and the link that plays it here) is in the post from the start; every key
+   * is derived from the playlist, so a retry finds the record it already wrote.
+   */
+  private async publishBluesky(
+    row: SavedRadioPlaylist,
+    plan: PublishPlan,
+    step: () => void,
+  ): Promise<boolean> {
+    try {
+      const session = this.blueskySession.session();
+      if (!session) throw new Error('No Bluesky account');
+      let published: PublishedPlaylist | undefined = row.published;
+      if (!published) {
+        const rkey = tidFromSeed(`mb-playlist-${row.id}-root`);
+        const url = `https://bsky.app/profile/${session.handle}/post/${rkey}`;
+        const player = playerLink(url);
+        const root = blueskyRootText(
+          row.name,
+          row.description ?? '',
+          this.transloco.translate('radio.thread.rootBluesky'),
+          player,
+        );
+        const created = await this.send(
+          this.bluesky.post(
+            { text: root.text, facets: linkFacet(root.text, root.shown, player) },
+            { rkey, createdAt: new Date().toISOString() },
+          ),
+        );
+        published = {
+          network: 'bluesky',
+          rootId: created.uri,
+          rootCid: created.cid,
+          url,
+          visibility: 'public',
+          name: row.name,
+          description: row.description ?? '',
+          entries: [],
+          editable: true,
+        };
+        this.record(row.id, published);
+        step();
+      }
+      for (const entry of plan.remove) {
+        await this.send(this.bluesky.deleteRecord(entry.postId));
+        published = { ...published, entries: published.entries.filter((e) => e !== entry) };
+        this.record(row.id, published);
+        step();
+      }
+      const rootRef = { uri: published.rootId, cid: published.rootCid ?? '' };
+      for (const item of plan.post) {
+        const last: PublishedEntry | undefined = published.entries.at(-1);
+        const parent: { uri: string; cid: string } = last
+          ? { uri: last.postId, cid: last.cid ?? '' }
+          : rootRef;
+        const quote = this.blueskyQuote(item.track);
+        const origin = this.origin(item.track);
+        const link = quote ? '' : origin ? origin.url! : trackUrl(item.track)!;
+        const entry = blueskyEntryText(
+          item.index,
+          item.title,
+          quote || origin ? (origin?.account.acct ?? '') : '',
+          link,
+        );
+        const reply: { uri: string; cid: string } = await this.send(
+          this.bluesky.post(
+            {
+              text: entry.text,
+              facets: linkFacet(entry.text, entry.shown, link),
+              reply: { root: rootRef, parent },
+              ...(quote
+                ? { embed: { $type: 'app.bsky.embed.record' as const, record: quote } }
+                : {}),
+            },
+            {
+              rkey: tidFromSeed(`mb-playlist-${row.id}-${parent.uri}-${item.track.key}`),
+              createdAt: new Date().toISOString(),
+            },
+          ),
+        );
+        published = {
+          ...published,
+          entries: [
+            ...published.entries,
+            {
+              key: item.track.key,
+              postId: reply.uri,
+              cid: reply.cid,
+              title: item.title,
+              ...(quote ? { quoted: true } : {}),
+            },
+          ],
+        };
+        this.record(row.id, published);
+        step();
+      }
+      return true;
+    } catch {
+      this.failed.set(true);
+      return false;
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** A Bluesky post to quote for this track: its own post, when quoting is allowed. */
+  private blueskyQuote(track: RadioTrack): { uri: string; cid: string } | null {
+    const post = this.origin(track);
+    const ref = post?.provider === 'bluesky' ? (post.providerRef as BskyRef | null) : null;
+    return ref?.uri && ref.cid && !ref.quoteDisabled ? { uri: ref.uri, cid: ref.cid } : null;
+  }
+
+  /**
+   * Scan the account's recent posts for self-reply threads holding two or more
+   * recordings: on Mastodon, on Bluesky, or both when both are signed in.
+   */
   async find(): Promise<void> {
     if (this.finding()) return;
     this.finding.set(true);
     this.failed.set(false);
     try {
-      const me = await this.send(this.api.verifyCredentials());
-      const posts: Status[] = [];
-      let maxId: string | undefined;
-      for (let page = 0; page < SCAN_PAGES; page++) {
-        const batch = await this.send(
-          this.api.getAccountStatuses(me.id, { maxId, limit: 40, excludeReblogs: true }),
-        );
-        posts.push(...batch);
-        if (batch.length < 40) break;
-        maxId = batch.at(-1)!.id;
-      }
+      const networks = this.accounts.networks;
+      const threads = [
+        ...(networks.includes('mastodon') ? await this.findMastodon() : []),
+        ...(networks.includes('bluesky') ? await this.findBluesky() : []),
+      ];
       const known = new Set(
         this.playlists.saved().flatMap((row) => (row.published ? [row.published.rootId] : [])),
       );
-      this.found.set(playlistThreads(posts, me.id).filter((thread) => !known.has(thread.root.id)));
+      this.found.set(threads.filter((thread) => !known.has(threadRootId(thread.root))));
     } catch {
       this.failed.set(true);
     } finally {
       this.finding.set(false);
     }
+  }
+
+  private async findMastodon(): Promise<PlaylistThread[]> {
+    const me = await this.send(this.api.verifyCredentials());
+    const posts: Status[] = [];
+    let maxId: string | undefined;
+    for (let page = 0; page < SCAN_PAGES; page++) {
+      const batch = await this.send(
+        this.api.getAccountStatuses(me.id, { maxId, limit: 40, excludeReblogs: true }),
+      );
+      posts.push(...batch);
+      if (batch.length < 40) break;
+      maxId = batch.at(-1)!.id;
+    }
+    return playlistThreads(posts, me.id);
+  }
+
+  private async findBluesky(): Promise<PlaylistThread[]> {
+    const did = this.blueskySession.session()?.did;
+    if (!did) return [];
+    const posts: Status[] = [];
+    let cursor: string | null = null;
+    for (let page = 0; page < BLUESKY_SCAN_PAGES; page++) {
+      const batch: BskyTimeline = await this.send(
+        this.bluesky.getAuthorFeed(did, cursor, 'posts_and_author_threads'),
+      );
+      posts.push(...batch.feed.map(adaptFeedItem));
+      cursor = batch.cursor ?? null;
+      if (!cursor) break;
+    }
+    return playlistThreads(posts, `bsky:${did}`);
   }
 
   /**
@@ -300,21 +482,31 @@ export class PlaylistPublisher {
     const entries: PublishedEntry[] = [];
     const tracks: RadioTrack[] = [];
     let editable = postRecordings(thread.root).length === 0;
+    const bluesky = thread.root.provider === 'bluesky';
     for (const post of thread.posts) {
       const recordings = postRecordings(post).length;
       const chosen = this.recordingTracks(post).slice(0, Math.max(1, recordings));
       if (post !== thread.root && recordings !== 1) editable = false;
+      const ref = bluesky ? (post.providerRef as BskyRef | null) : null;
       for (const track of chosen) {
         tracks.push(track);
-        entries.push({ key: track.key, postId: post.id, title: this.player.title(track) });
+        entries.push({
+          key: track.key,
+          postId: ref?.uri ?? post.id,
+          ...(ref?.cid ? { cid: ref.cid } : {}),
+          title: this.player.title(track),
+        });
       }
     }
     if (!tracks.length) return null;
     const name = postTitle(thread.root) || this.transloco.translate('radio.thread.untitled');
     const id = this.playlists.create(name, tracks);
     if (!id) return null;
+    const rootRef = bluesky ? (thread.root.providerRef as BskyRef | null) : null;
     this.record(id, {
-      rootId: thread.root.id,
+      ...(bluesky ? { network: 'bluesky' as const } : {}),
+      rootId: threadRootId(thread.root),
+      ...(rootRef?.cid ? { rootCid: rootRef.cid } : {}),
       url: thread.root.url ?? '',
       visibility: thread.root.visibility,
       name,
@@ -383,4 +575,10 @@ export class PlaylistPublisher {
   private send<T>(source: Observable<T>): Promise<T> {
     return firstValueFrom(source.pipe(timeout(60_000)));
   }
+}
+
+/** How a published playlist stores its root: a Bluesky at-uri, or the Mastodon status id. */
+function threadRootId(root: Status): string {
+  const ref = root.provider === 'bluesky' ? (root.providerRef as BskyRef | null) : null;
+  return ref?.uri ?? root.id;
 }

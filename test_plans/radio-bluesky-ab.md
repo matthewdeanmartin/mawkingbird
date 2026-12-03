@@ -49,5 +49,30 @@ network and the real YouTube player.
 - [ ] 17. A Bluesky video post with no music tag: expect no Play in Radio.
 - [ ] 18. Native: expect no Play in Radio on the post from step 16.
 
+### Loose ends (Sprint E)
+- [ ] 19. Find singles > Links: paste a `bsky.app` post link with a music link. Expect it listed.
+- [ ] 20. Save a Bluesky single into a playlist, publish the playlist as a Mastodon thread,
+  then open the thread's player link in a private window. Expect the Bluesky track present.
+- [ ] 21. Play a single whose file is gone (or a Bluesky music video in a browser that
+  can't play it). Expect "This recording could not be played." in the miniplayer.
+- [ ] 22. Signed out, Singles > Find: expect a Bluesky tab asking for one account; scan one.
+
+### Threads, Share and Studio on Bluesky (Sprint F) — use a test account, this posts
+- [ ] 23. Bluesky sign-in: open a playlist with 3 tracks (one from a Bluesky post, one
+  from a Mastodon post) > Share > A thread, one reply per track. Expect no visibility
+  choice and the note that Bluesky posts can't be edited. Publish.
+- [ ] 24. On bsky.app, expect the root with the name and a short Mawkingbird link, then
+  replies: the Bluesky track's reply quotes its post; the Mastodon track's reply links it.
+- [ ] 25. Open the root's Mawkingbird link signed out. Expect the playlist to load and play.
+- [ ] 26. Remove the middle track, Share > Update thread. Expect two deletions and one new
+  reply on bsky.app; rename the playlist and expect the thread unchanged.
+- [ ] 27. Playlists > Find > Find my playlist threads: expect the thread (or another
+  Bluesky self-reply thread with music) offered; adopt one.
+- [ ] 28. Playlists > Find, account `name.bsky.social`: expect their Bluesky playlists.
+- [ ] 29. Mastodon sign-in with the Bluesky connector: Share > thread shows "Post the
+  thread on" with Mastodon and Bluesky.
+- [ ] 30. Bluesky sign-in without a Mastodon connector: Studio shows Connect Mastodon.
+  Connect one, return: Studio works and posts audio to that Mastodon account.
+
 ## Findings
 (Owner fills this in.)

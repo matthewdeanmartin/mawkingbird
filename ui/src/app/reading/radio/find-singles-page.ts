@@ -94,6 +94,7 @@ import { countKey } from './count-key';
 // i18n findSingles.anonymousFeeds: Sign in to look through your home feed, lists and saved searches.
 // i18n findSingles.scope.bluesky: Bluesky
 // i18n findSingles.scope.blueskyHint: Your Bluesky home, an account, a hashtag, or one of your feeds or lists.
+// i18n findSingles.scope.blueskyPublicHint: Everything one Bluesky account has posted.
 // i18n findSingles.bluesky.lookIn: Look in
 // i18n findSingles.bluesky.feed: Feed or list
 // i18n findSingles.bluesky.chooseFeed: Choose a feed or list
@@ -143,8 +144,14 @@ export class FindSinglesPage {
   private readonly bluesky = inject(BlueskyApi);
   private readonly blueskyFeeds = inject(BlueskyFeeds);
   private readonly blueskySession = inject(BlueskySession);
-  /** A Bluesky account to scan: the Bluesky sign-in, or a Mastodon sign-in's Bluesky connector. */
-  readonly blueskyReady = computed(() => !!this.blueskySession.session());
+  /** A Bluesky account to scan with: the Bluesky sign-in, or a Mastodon sign-in's Bluesky connector. */
+  readonly blueskySignedIn = computed(() => !!this.blueskySession.session());
+  /**
+   * The Bluesky tab: with a Bluesky account, or signed out, where Bluesky's public
+   * AppView still serves one account's posts. Not for a Mastodon account that never
+   * connected Bluesky: a network nobody opted into stays out of the way.
+   */
+  readonly blueskyReady = computed(() => this.blueskySignedIn() || this.auth.isAnonymous);
   readonly blueskyScope = this.player.blueskyScope;
   readonly blueskyHandle = this.player.blueskyHandle;
   readonly blueskyTag = this.player.blueskyTag;
@@ -206,7 +213,11 @@ export class FindSinglesPage {
           {
             value: 'bluesky',
             label: t('findSingles.scope.bluesky'),
-            hint: t('findSingles.scope.blueskyHint'),
+            hint: t(
+              this.blueskySignedIn()
+                ? 'findSingles.scope.blueskyHint'
+                : 'findSingles.scope.blueskyPublicHint',
+            ),
           },
         ]
       : [];
@@ -264,7 +275,7 @@ export class FindSinglesPage {
     if (source === 'saved') return !!this.savedId();
     if (source === 'bluesky') {
       if (!this.blueskyReady()) return false;
-      const scope = this.blueskyScope();
+      const scope = this.blueskySignedIn() ? this.blueskyScope() : 'account';
       if (scope === 'account') return !!this.blueskyHandle().trim().replace(/^@/, '');
       if (scope === 'tag') return !!radioTag(this.blueskyTag());
       if (scope === 'feed') return !!this.blueskyFeed();
@@ -361,7 +372,7 @@ export class FindSinglesPage {
   }
 
   private loadFeeds(): void {
-    if (this.feeds() || !this.blueskyReady()) return;
+    if (this.feeds() || !this.blueskySignedIn()) return;
     this.blueskyFeeds
       .load()
       .pipe(timeout(30_000), takeUntilDestroyed(this.destroy))
@@ -551,7 +562,7 @@ export class FindSinglesPage {
         failed(),
         map(({ feed, cursor }) => ({ statuses: feed.map(adaptFeedItem), next: cursor ?? null })),
       );
-    const scope = this.blueskyScope();
+    const scope = this.blueskySignedIn() ? this.blueskyScope() : 'account';
     if (scope === 'tag') {
       const tag = radioTag(this.blueskyTag())!;
       void this.scan.start((cursor) =>

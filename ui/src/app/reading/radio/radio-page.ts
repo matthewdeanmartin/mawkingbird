@@ -139,8 +139,9 @@ export class RadioPage {
 // i18n radio.closeMenu: Close menu
 // i18n radio.renameTrack: Rename
 // i18n radio.renamePrompt: Title for this playlist entry. Leave it empty to use the automatic title.
-// i18n radio.publishThread: Publish as a Mastodon thread
+// i18n radio.publishThreadAny: Publish as a thread
 // i18n radio.publishHint: The playlist becomes a post with its name, followed by one reply per track. Replies under a public post are unlisted so they do not fill your followers’ timelines.
+// i18n radio.publishHintBluesky: The playlist becomes a post with its name, followed by one reply per track.
 // i18n radio.threadVisibility: Visibility
 // i18n radio.public: Public
 // i18n radio.unlisted: Unlisted

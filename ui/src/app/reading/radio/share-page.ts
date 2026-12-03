@@ -27,6 +27,7 @@ import { Compose } from '../../publishing/compose/compose';
 import { Drafts } from '../../publishing/drafts';
 import { TargetAvailabilitySource } from '../../publishing/compose/target-availability';
 import { DELETE_BUDGET, PlaylistPublisher } from './playlist-publisher';
+import { RadioAccounts, RadioNetwork } from './radio-accounts';
 import { RadioDock } from './radio-dock';
 import { RadioHeader } from './radio-header';
 import { RadioPlayer, RadioTrack } from './radio-player';
@@ -53,12 +54,13 @@ import { countKey } from './count-key';
 // i18n share.links: Where to listen
 // i18n share.linksHint: Include every service, so each follower can open the one they use.
 // i18n share.postLink: The Mastodon post
+// i18n share.postLinkBluesky: The Bluesky post
 // i18n share.credit: Credit: {{credit}}
 // i18n share.tags: Hashtags
 // i18n share.format: How to post the playlist
 // i18n share.format.post: One post with every track
 // i18n share.format.postHint: Works everywhere, from any account.
-// i18n share.format.thread: A Mastodon thread, one reply per track
+// i18n share.format.threadAny: A thread, one reply per track
 // i18n share.format.threadHint: Each track gets its own reply, and the thread can be updated when the playlist changes.
 // i18n share.preview: Preview
 // i18n share.length: {{count}} characters
@@ -70,7 +72,9 @@ import { countKey } from './count-key';
 // i18n share.elsewhereHint: Opens that site with the post filled in.
 // i18n share.trackCount.one: {{count}} track
 // i18n share.trackCount.other: {{count}} tracks
-// i18n share.signInThread: Sign in to a Mastodon account to post a thread.
+// i18n share.signInThreadAny: Sign in to a Mastodon or Bluesky account to post a thread.
+// i18n share.threadNetwork: Post the thread on
+// i18n share.blueskyNoEdits: Bluesky posts can't be edited, so renaming the playlist or a track won't change the thread.
 
 /**
  * Share: telling followers about music someone else made, a recording or a
@@ -107,6 +111,7 @@ export class SharePage {
   private readonly request = inject(ShareRequest);
   private readonly drafts = inject(Drafts);
   private readonly auth = inject(Auth);
+  private readonly accounts = inject(RadioAccounts);
   private readonly transloco = inject(TranslocoService);
   private readonly availability = inject(TargetAvailabilitySource);
   readonly deleteBudget = DELETE_BUDGET;
@@ -133,7 +138,12 @@ export class SharePage {
   readonly links = translatedComputed<ShareLink[]>(() => {
     const track = this.track();
     return track && !this.playlist()
-      ? shareLinks(track, this.transloco.translate('share.postLink'))
+      ? shareLinks(
+          track,
+          this.transloco.translate(
+            track.post.provider === 'bluesky' ? 'share.postLinkBluesky' : 'share.postLink',
+          ),
+        )
       : [];
   });
   readonly tagOptions = computed(() => {
@@ -161,6 +171,18 @@ export class SharePage {
   readonly chosenTags = linkedSignal(() => (this.playlist() ? ['fedimusic'] : ['nowplaying']));
   readonly format = signal<'post' | 'thread'>('post');
   readonly visibility = signal('public');
+  /** Networks this account can post a thread to, its own first. */
+  readonly networks = computed<RadioNetwork[]>(() => {
+    this.auth.kind();
+    this.auth.token();
+    return this.accounts.networks;
+  });
+  /** Where the thread goes: where it already is, else the account's own network. */
+  readonly threadNetwork = linkedSignal<RadioNetwork>(() => {
+    const published = this.playlist()?.published;
+    if (published) return published.network === 'bluesky' ? 'bluesky' : 'mastodon';
+    return this.networks()[0] ?? 'mastodon';
+  });
   readonly formats = translatedComputed<RadioOption[]>(() => [
     {
       value: 'post',
@@ -169,9 +191,9 @@ export class SharePage {
     },
     {
       value: 'thread',
-      label: this.transloco.translate('share.format.thread'),
+      label: this.transloco.translate('share.format.threadAny'),
       hint: this.transloco.translate('share.format.threadHint'),
-      disabled: !this.signedIn,
+      disabled: !this.networks().length,
     },
   ]);
 
@@ -216,7 +238,7 @@ export class SharePage {
   });
   readonly plan = computed(() => {
     const row = this.playlist();
-    return row ? this.publisher.plan(row) : null;
+    return row ? this.publisher.plan(row, this.threadNetwork()) : null;
   });
 
   /** The composer is opened with the text as it stood; a new key reopens it with new choices. */
@@ -240,10 +262,6 @@ export class SharePage {
         this.writing.set(false);
         this.posted.set(false);
       });
-  }
-
-  get signedIn(): boolean {
-    return !this.auth.isAnonymous && !this.auth.isForeignPrimary;
   }
 
   toggleLink(url: string, on: boolean): void {
@@ -282,6 +300,11 @@ export class SharePage {
 
   async publishThread(): Promise<void> {
     const row = this.playlist();
-    if (row) await this.publisher.publish(row.id, row.published?.visibility ?? this.visibility());
+    if (row)
+      await this.publisher.publish(
+        row.id,
+        row.published?.visibility ?? this.visibility(),
+        this.threadNetwork(),
+      );
   }
 }

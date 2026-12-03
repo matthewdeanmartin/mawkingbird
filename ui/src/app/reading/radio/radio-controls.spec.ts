@@ -25,6 +25,7 @@ describe('RadioControls', () => {
       duration: signal(60),
       volume: signal(1),
       blocked: signal(false),
+      unplayable: signal(false),
       skipped: signal(0),
       toggle: vi.fn(),
       previous: vi.fn(),

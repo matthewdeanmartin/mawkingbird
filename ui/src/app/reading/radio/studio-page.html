@@ -1,7 +1,15 @@
 <section class="studio-page">
   <mb-page-header embedded [title]="'studio.title' | transloco" />
   @if (!signedIn) {
-    <mb-content-state [title]="'studio.mastodonOnly' | transloco" />
+    @if (auth.isBlueskyPrimary) {
+      <mb-content-state [title]="'studio.needsMastodon' | transloco">
+        <a mbButton routerLink="/settings/connections/mastodon">{{
+          'studio.connect' | transloco
+        }}</a>
+      </mb-content-state>
+    } @else {
+      <mb-content-state [title]="'studio.mastodonOnly' | transloco" />
+    }
   } @else {
     <nav mbNavigation presentation="tabs" [label]="'studio.title' | transloco">
       <a mbNavLink routerLink="/radio/studio" [current]="view() === 'compose'">{{

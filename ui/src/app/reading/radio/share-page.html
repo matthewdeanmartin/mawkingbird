@@ -35,8 +35,8 @@
           [value]="format()"
           (valueChange)="format.set($any($event))"
         />
-        @if (!signedIn) {
-          <p class="lead">{{ 'share.signInThread' | transloco }}</p>
+        @if (!networks().length) {
+          <p class="lead">{{ 'share.signInThreadAny' | transloco }}</p>
         }
       } @else {
         <fieldset>
@@ -73,8 +73,8 @@
 
     @if (format() === 'thread' && row) {
       @let changes = plan();
-      <section class="publish" [attr.aria-label]="'radio.publishThread' | transloco">
-        <h2>{{ 'radio.publishThread' | transloco }}</h2>
+      <section class="publish" [attr.aria-label]="'radio.publishThreadAny' | transloco">
+        <h2>{{ 'radio.publishThreadAny' | transloco }}</h2>
         @if (row.published; as published) {
           <p>
             <a [href]="published.url" target="_blank" rel="noopener noreferrer">{{
@@ -82,19 +82,46 @@
             }}</a>
           </p>
         } @else {
-          <p class="lead">{{ 'radio.publishHint' | transloco }}</p>
-          <mb-field [label]="'radio.threadVisibility' | transloco">
-            <select
-              mbControl
-              name="threadVisibility"
-              [ngModel]="visibility()"
-              (ngModelChange)="visibility.set($event)"
-            >
-              <option value="public">{{ 'radio.public' | transloco }}</option>
-              <option value="unlisted">{{ 'radio.unlisted' | transloco }}</option>
-              <option value="private">{{ 'radio.followers' | transloco }}</option>
-            </select>
-          </mb-field>
+          <p class="lead">
+            {{
+              (threadNetwork() === 'bluesky' ? 'radio.publishHintBluesky' : 'radio.publishHint')
+                | transloco
+            }}
+          </p>
+          @if (networks().length > 1) {
+            <mb-field [label]="'share.threadNetwork' | transloco">
+              <select
+                mbControl
+                name="threadNetwork"
+                [ngModel]="threadNetwork()"
+                (ngModelChange)="threadNetwork.set($event)"
+              >
+                @for (network of networks(); track network) {
+                  <option [value]="network">
+                    {{ 'accountPicker.kind.' + network | transloco }}
+                  </option>
+                }
+              </select>
+            </mb-field>
+          }
+          <!-- Bluesky posts are all public: there is nothing to choose. -->
+          @if (threadNetwork() === 'mastodon') {
+            <mb-field [label]="'radio.threadVisibility' | transloco">
+              <select
+                mbControl
+                name="threadVisibility"
+                [ngModel]="visibility()"
+                (ngModelChange)="visibility.set($event)"
+              >
+                <option value="public">{{ 'radio.public' | transloco }}</option>
+                <option value="unlisted">{{ 'radio.unlisted' | transloco }}</option>
+                <option value="private">{{ 'radio.followers' | transloco }}</option>
+              </select>
+            </mb-field>
+          }
+        }
+        @if (threadNetwork() === 'bluesky') {
+          <p class="lead">{{ 'share.blueskyNoEdits' | transloco }}</p>
         }
         @if (changes) {
           @if (changes.blocked === 'private') {
@@ -115,7 +142,7 @@
                       }
               }}
             </p>
-            @if (changes.remove.length > deleteBudget) {
+            @if (changes.network === 'mastodon' && changes.remove.length > deleteBudget) {
               <p role="alert">
                 {{ 'radio.threadDeleteLimit' | transloco: { limit: deleteBudget } }}
               </p>

@@ -69,7 +69,7 @@
   } @else {
     <app-radio-header [heading]="'playlists.title' | transloco" />
     <app-playlists-tabs current="find" />
-    <p class="lead">{{ 'playlists.findLead' | transloco }}</p>
+    <p class="lead">{{ 'playlists.findLeadAny' | transloco }}</p>
 
     <form mbAddBox (ngSubmit)="openLink()">
       <mb-field
@@ -94,7 +94,7 @@
     <form mbAddBox (ngSubmit)="look()">
       <mb-field
         [label]="'playlists.account' | transloco"
-        [hint]="'playlists.accountHint' | transloco"
+        [hint]="'playlists.accountHintAny' | transloco"
       >
         <input mbControl name="account" [ngModel]="handle()" (ngModelChange)="handle.set($event)" />
       </mb-field>
@@ -128,7 +128,7 @@
       </ul>
     }
 
-    @if (signedIn) {
+    @if (canFindOwn) {
       <h2>{{ 'playlists.mine' | transloco }}</h2>
       <p class="lead">{{ 'playlists.mineHint' | transloco }}</p>
       <div class="actions">

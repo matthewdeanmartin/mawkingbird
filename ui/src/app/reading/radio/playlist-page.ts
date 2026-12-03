@@ -21,7 +21,7 @@ import { MbToolbar, MbToolbarButton } from '../../design-system/toolbar/toolbar'
 import { PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
 import { Auth } from '../../platform/session/auth';
 import { AppDialogs } from '../../shell/app-dialogs';
-import { radioPostRef } from '../radio-links';
+import { playablePostUrl } from '../radio-links';
 import { PlaylistDraft } from './playlist-draft';
 import { RadioDock } from './radio-dock';
 import { RadioHeader } from './radio-header';
@@ -67,7 +67,7 @@ import { TrackActions } from './track-actions';
 // i18n playlist.linkHint: The link opens the thread you posted; it plays here in order, and anywhere else as an ordinary thread.
 // i18n playlist.notPosted: Share the playlist to post it as a thread; the thread is its link.
 // i18n playlist.delete: Delete playlist
-// i18n playlist.deleteConfirm: Delete “{{name}}” from this browser? A published thread stays on Mastodon.
+// i18n playlist.deleteConfirmAny: Delete “{{name}}” from this browser? A published thread stays where it was posted.
 // i18n playlist.back: Playlists
 // i18n playlist.share: Share
 // i18n playlist.ownPage: Plays on its own page
@@ -157,15 +157,10 @@ export class PlaylistPage {
       this.message.set('');
     });
     this.route.queryParamMap.pipe(takeUntilDestroyed(destroy)).subscribe((params) => {
-      const post = radioPostRef(params.get('post'));
-      if (this.shared() && post?.originalUrl)
-        void this.load(post.originalUrl, [post.originalUrl], true);
+      const post = playablePostUrl(params.get('post'));
+      if (this.shared() && post) void this.load(post, [post], true);
     });
     destroy.onDestroy(() => this.generation++);
-  }
-
-  get signedIn(): boolean {
-    return !this.auth.isAnonymous && !this.auth.isForeignPrimary;
   }
 
   /** A shared playlist: a post (with its self-reply thread) or a list of links. */
@@ -274,7 +269,7 @@ export class PlaylistPage {
     if (!row) return;
     if (
       !(await this.dialogs.confirm(
-        this.transloco.translate('playlist.deleteConfirm', { name: row.name }),
+        this.transloco.translate('playlist.deleteConfirmAny', { name: row.name }),
       ))
     )
       return;

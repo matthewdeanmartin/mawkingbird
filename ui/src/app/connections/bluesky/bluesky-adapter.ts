@@ -453,6 +453,10 @@ export function adaptPost(post: BskyPostView): Status {
     reblog: null,
     quote: adaptQuote(post.embed),
     in_reply_to_id: post.record.reply ? `bsky:${post.record.reply.parent.uri}` : null,
+    // The parent's author is the DID its at-uri names: self-reply threads are read by it.
+    in_reply_to_account_id: post.record.reply
+      ? `bsky:${post.record.reply.parent.uri.replace(/^at:\/\/([^/]+)\/.*$/, '$1')}`
+      : null,
     replies_count: post.replyCount ?? 0,
     reblogs_count: post.repostCount ?? 0,
     favourites_count: post.likeCount ?? 0,

@@ -557,3 +557,15 @@ describe('postTags', () => {
     ]);
   });
 });
+
+describe('adaptPost replies', () => {
+  it('names the replied-to account from the parent’s at-uri, as Mastodon does', () => {
+    const post = makePost();
+    post.record.reply = {
+      root: { uri: 'at://did:plc:alice/app.bsky.feed.post/1', cid: 'c1' },
+      parent: { uri: 'at://did:plc:bob/app.bsky.feed.post/2', cid: 'c2' },
+    };
+    expect(adaptPost(post).in_reply_to_account_id).toBe('bsky:did:plc:bob');
+    expect(adaptPost(makePost()).in_reply_to_account_id).toBeNull();
+  });
+});

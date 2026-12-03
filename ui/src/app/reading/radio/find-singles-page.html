@@ -82,20 +82,25 @@
                     </select>
                   </mb-field>
                 } @else if (scope.value === 'bluesky') {
-                  <mb-field [label]="'findSingles.bluesky.lookIn' | transloco">
-                    <select
-                      mbControl
-                      name="blueskyScope"
-                      [ngModel]="blueskyScope()"
-                      (ngModelChange)="chooseBlueskyScope($event)"
-                    >
-                      <option value="home">{{ 'findSingles.scope.home' | transloco }}</option>
-                      <option value="account">{{ 'findSingles.scope.account' | transloco }}</option>
-                      <option value="tag">{{ 'radio.hashtag' | transloco }}</option>
-                      <option value="feed">{{ 'findSingles.bluesky.feed' | transloco }}</option>
-                    </select>
-                  </mb-field>
-                  @switch (blueskyScope()) {
+                  <!-- Signed out, Bluesky's public AppView serves one account's posts, nothing more. -->
+                  @if (blueskySignedIn()) {
+                    <mb-field [label]="'findSingles.bluesky.lookIn' | transloco">
+                      <select
+                        mbControl
+                        name="blueskyScope"
+                        [ngModel]="blueskyScope()"
+                        (ngModelChange)="chooseBlueskyScope($event)"
+                      >
+                        <option value="home">{{ 'findSingles.scope.home' | transloco }}</option>
+                        <option value="account">
+                          {{ 'findSingles.scope.account' | transloco }}
+                        </option>
+                        <option value="tag">{{ 'radio.hashtag' | transloco }}</option>
+                        <option value="feed">{{ 'findSingles.bluesky.feed' | transloco }}</option>
+                      </select>
+                    </mb-field>
+                  }
+                  @switch (blueskySignedIn() ? blueskyScope() : 'account') {
                     @case ('account') {
                       <mb-field [label]="'radio.handle' | transloco">
                         <input

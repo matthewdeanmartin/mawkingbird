@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { Status } from '../../platform/api/models';
-import { entryText, playlistThreads, postRecordings, rootText } from './playlist-thread';
+import {
+  BLUESKY_POST_LIMIT,
+  blueskyEntryText,
+  blueskyRootText,
+  entryText,
+  linkFacet,
+  playlistThreads,
+  postRecordings,
+  rootText,
+  shortLink,
+} from './playlist-thread';
 
 let next = 0;
 function post(content: string, extra: Partial<Status> = {}): Status {
@@ -78,5 +88,46 @@ describe('playlist threads', () => {
     expect(entryText(1, '  Blow  the man ', 'https://a.example/b.mp3')).toBe(
       '2. Blow the man\nhttps://a.example/b.mp3',
     );
+  });
+});
+
+describe('Bluesky playlist text', () => {
+  const count = (text: string) =>
+    [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].length;
+
+  it('shows a long link short, with the whole address behind it', () => {
+    const url = 'https://mawkingbird.com/playlists/shared?post=https%3A%2F%2Fbsky.app%2Fprofile';
+    const shown = shortLink(url);
+    expect(shown).toBe('mawkingbird.com/playlists/share…');
+    const text = `Mix\n\n${shown}`;
+    expect(linkFacet(text, shown, url)).toEqual([
+      {
+        index: { byteStart: 5, byteEnd: 5 + new TextEncoder().encode(shown).length },
+        features: [{ $type: 'app.bsky.richtext.facet#link', uri: url }],
+      },
+    ]);
+    expect(linkFacet('no link here', shown, url)).toEqual([]);
+  });
+
+  it('fits the root in one post, cutting the description first', () => {
+    const root = blueskyRootText(
+      'Sea songs',
+      'Shanties and more. '.repeat(40),
+      'One track per reply. Play them in order:',
+      'https://mawkingbird.com/playlists/shared?post=x',
+    );
+    expect(count(root.text)).toBeLessThanOrEqual(BLUESKY_POST_LIMIT);
+    expect(root.text.startsWith('Sea songs\n\nShanties')).toBe(true);
+    expect(root.text.endsWith(root.shown)).toBe(true);
+  });
+
+  it('numbers a reply and cuts a long title to fit', () => {
+    expect(blueskyEntryText(0, 'Song', 'singer.bsky.social', '').text).toBe(
+      '1. Song · @singer.bsky.social',
+    );
+    const long = blueskyEntryText(4, 'x'.repeat(400), 'a@b.example', 'https://b.example/@a/1');
+    expect(count(long.text)).toBeLessThanOrEqual(BLUESKY_POST_LIMIT);
+    expect(long.text.endsWith('\nb.example/@a/1')).toBe(true);
+    expect(long.text.startsWith('5. xxx')).toBe(true);
   });
 });

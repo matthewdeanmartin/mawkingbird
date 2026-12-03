@@ -28,6 +28,8 @@ import { ProviderPreferences } from '../audio-embeds/provider-preferences';
 import { trackTitle } from './track-title';
 import { LinkedAudioResolver } from './linked-audio-resolver';
 
+// i18n radio.unplayable: This recording could not be played.
+
 const SETTINGS_KEY = 'mockingbird_radio_settings';
 const POSITIONS_KEY = 'mockingbird_radio_positions';
 /** Recordings at least this long (seconds) remember where listening stopped. */
@@ -132,6 +134,8 @@ export class RadioPlayer {
   readonly playing = signal(false);
   readonly waiting = signal(false);
   readonly blocked = signal(false);
+  /** The current track failed and nothing follows it: say so rather than offer Next. */
+  readonly unplayable = signal(false);
   readonly skipped = signal(0);
   readonly time = signal(0);
   readonly duration = signal(0);
@@ -483,6 +487,7 @@ export class RadioPlayer {
     this.selected.set(index);
     this.active.set(true);
     this.blocked.set(false);
+    this.unplayable.set(false);
     this.time.set(0);
     this.duration.set(0);
     this.outlet.component.set(this.dock ?? null);
@@ -500,6 +505,7 @@ export class RadioPlayer {
     const track = this.current();
     if (!track || this.hidden()) return;
     this.blocked.set(false);
+    this.unplayable.set(false);
     this.waiting.set(false);
     if (track.external) {
       if (!this.widget) return;
@@ -618,9 +624,11 @@ export class RadioPlayer {
     if (this.audio !== audio || this.failedAudio.has(audio)) return;
     this.failedAudio.add(audio);
     this.skipped.update((count) => count + 1);
-    if (!this.wantsPlay || ++this.failures >= 3) {
+    const last = !this.following() && !this.queue()[this.selected() + 1];
+    if (!this.wantsPlay || ++this.failures >= 3 || last) {
       this.pause();
       this.blocked.set(true);
+      this.unplayable.set(last);
     } else void this.advance();
   }
   pause(): void {
@@ -729,6 +737,7 @@ export class RadioPlayer {
     this.active.set(false);
     this.selected.set(-1);
     this.blocked.set(false);
+    this.unplayable.set(false);
     this.skipped.set(0);
     this.revealed.set(new Set());
     this.prefetchTail = '';

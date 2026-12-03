@@ -1,5 +1,4 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
 import { accountScopeSuffix } from '../../platform/session/account-scope';
 import { externalMedia } from '../audio-embeds/providers';
 import {
@@ -11,8 +10,8 @@ import {
 import { LinkedAudioResolver } from './linked-audio-resolver';
 import { fileTitle } from './track-title';
 import { CATALOGUE_POST } from './catalogue-search';
-import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
-import { radioPostRef } from '../radio-links';
+import { playablePostUrl } from '../radio-links';
+import { RadioPostLoader } from './radio-post-loader';
 import { Status } from '../../platform/api/models';
 import { RadioPlayer, RadioTrack, recordingId } from './radio-player';
 
@@ -23,10 +22,19 @@ export interface PublishedEntry {
   title: string;
   /** The reply quotes the original post, so its text carries no link. */
   quoted?: boolean;
+  /** Bluesky: the reply's content id, which the next reply's parent reference needs. */
+  cid?: string;
 }
-/** The Mastodon thread a saved playlist is published as. */
+/**
+ * The thread a saved playlist is published as. On Bluesky, ids are at-uris and
+ * nothing can be edited: replies are only added and deleted.
+ */
 export interface PublishedPlaylist {
+  /** Absent for Mastodon, which every thread published before Bluesky was. */
+  network?: 'bluesky';
   rootId: string;
+  /** Bluesky: the root's content id, for reply references. */
+  rootCid?: string;
   url: string;
   visibility: string;
   name: string;
@@ -53,7 +61,9 @@ function publishedRecord(value: unknown): PublishedPlaylist | undefined {
   )
     return undefined;
   return {
+    ...(data.network === 'bluesky' ? { network: 'bluesky' as const } : {}),
     rootId: data.rootId,
+    ...(typeof data.rootCid === 'string' ? { rootCid: data.rootCid } : {}),
     url: data.url,
     visibility: typeof data.visibility === 'string' ? data.visibility : 'public',
     name: typeof data.name === 'string' ? data.name : '',
@@ -71,6 +81,7 @@ function publishedRecord(value: unknown): PublishedPlaylist | undefined {
         postId: entry.postId,
         title: entry.title,
         ...(entry.quoted === true ? { quoted: true } : {}),
+        ...(typeof entry.cid === 'string' ? { cid: entry.cid } : {}),
       })),
   };
 }
@@ -100,7 +111,7 @@ export function trackUrl(track: RadioTrack): string | null {
 @Injectable({ providedIn: 'root' })
 export class RadioPlaylists {
   private readonly player = inject(RadioPlayer);
-  private readonly api = inject(AnonymousPublicApi);
+  private readonly posts = inject(RadioPostLoader);
   private readonly linked = inject(LinkedAudioResolver);
   readonly saved = signal<SavedRadioPlaylist[]>([]);
   readonly error = signal(false);
@@ -218,15 +229,18 @@ export class RadioPlaylists {
       this.error.set(true);
     }
   }
-  /** Only self-replies connected to the supplied post belong to its playlist thread. */
+  /**
+   * Only self-replies connected to the supplied post belong to its playlist
+   * thread. The post may be on Mastodon or Bluesky.
+   */
   async importPost(url: string, thread: boolean): Promise<RadioTrack[]> {
-    const ref = radioPostRef(url);
-    if (!ref) return [];
-    const root = await firstValueFrom(this.api.getStatus(ref));
+    if (!playablePostUrl(url)) return [];
+    const read = thread ? await this.posts.thread(url) : null;
+    const root = read?.root ?? (await this.posts.fetch(url));
+    if (!root) return [];
     const posts = [root];
-    if (thread) {
-      const context = await firstValueFrom(this.api.getContext(ref));
-      const candidates = context.descendants.slice(0, PLAYLIST_LIMIT);
+    if (read) {
+      const candidates = read.replies.slice(0, PLAYLIST_LIMIT);
       const ids = new Set([root.id]);
       for (const parent of posts) {
         for (const post of candidates) {
@@ -265,10 +279,14 @@ export class RadioPlaylists {
         const href = anchor.getAttribute('href')!;
         if (visited.has(href) || visited.size >= PLAYLIST_LIMIT) continue;
         visited.add(href);
-        const linked = radioPostRef(href);
-        if (linked) {
+        // A linked Mastodon or Bluesky post: a playlist entry, or a reply that links the original.
+        if (playablePostUrl(href)) {
           try {
-            tracks.push(...this.player.tracks(await firstValueFrom(this.api.getStatus(linked))));
+            const linked = await this.posts.fetch(href);
+            if (linked) {
+              await this.linked.ready([linked]);
+              tracks.push(...this.player.tracks(linked));
+            }
           } catch {
             /* A deleted linked post does not discard the rest of the thread. */
           }
@@ -293,7 +311,7 @@ export class RadioPlaylists {
     let skipped = Math.max(0, urls.length - PLAYLIST_LIMIT);
     for (const url of urls.slice(0, PLAYLIST_LIMIT)) {
       try {
-        const items = radioPostRef(url)
+        const items = playablePostUrl(url)
           ? await this.importPost(url, thread)
           : await this.fromLink(url);
         if (!items.length) skipped++;

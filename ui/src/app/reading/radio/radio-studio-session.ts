@@ -8,6 +8,7 @@ import { Server } from '../../platform/http/server';
 import { scopeSuffixForMastodonAccount } from '../../platform/session/account-scope';
 import { MediaAttachment, Status } from '../../platform/api/models';
 import { AudioCatalogue } from './audio-catalogue';
+import { RadioAccounts } from './radio-accounts';
 import { matchesMedia } from '../media-query';
 
 const CATALOGUE_KEY = 'mockingbird_radio_catalogue';
@@ -28,6 +29,7 @@ export class RadioStudioSession {
   private readonly http = inject(HttpClient);
   private readonly auth = inject(Auth);
   private readonly server = inject(Server);
+  private readonly accounts = inject(RadioAccounts);
   private readonly aborted = new Subject<void>();
   private identity = '';
   private key = '';
@@ -68,7 +70,8 @@ export class RadioStudioSession {
       this.opening.set(false);
       this.storageFailed.set(false);
       this.catalogue.set(this.newCatalogue());
-      if (!this.auth.isAnonymous && !this.auth.isForeignPrimary) void this.initialize();
+      // A Bluesky sign-in can still post audio through its Mastodon connector.
+      if (this.accounts.mastodon) void this.initialize();
     });
   }
 

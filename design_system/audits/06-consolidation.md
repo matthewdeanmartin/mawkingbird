@@ -3938,3 +3938,7 @@ Reviewed inventory refresh. A new non-UI source file (`reading/radio/radio-post-
 ### Radio: Find singles on Bluesky (2026-12-02)
 
 Reviewed inventory refresh. Find singles gains a Bluesky tab: Field/Control selects for where to look and for a saved feed or list, plus Field/Control inputs for a handle and a hashtag (find-singles-page.html, 30 to 40 candidates, all design components). The native-only Checkbox is not shown on that tab. Other changes are line shifts.
+
+### Radio: playlist threads and Studio on Bluesky (2026-12-03)
+
+Reviewed inventory refresh. Share gains a Field/Control select for the network a playlist thread goes to; the visibility select shows only for Mastodon (share-page.html, 17 to 20 candidates). Studio shows a Connect Mastodon link Button inside its Content State for a Bluesky sign-in (studio-page.html, 16 to 18). A new non-UI file (`reading/radio/radio-accounts.ts`) takes filesScanned from 2268 to 2269.

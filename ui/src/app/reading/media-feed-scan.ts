@@ -113,10 +113,16 @@ export class MediaFeedScan {
       const response = error as { status?: number; headers?: { get(name: string): string | null } };
       if (response.status === 429) {
         const retry = response.headers?.get('Retry-After');
+        // Bluesky sends no Retry-After: `ratelimit-reset` is when the window reopens, in epoch seconds.
+        const reset = Number(response.headers?.get('ratelimit-reset') ?? NaN);
         const seconds = retry ? Number(retry) : NaN;
         const until = Number.isFinite(seconds)
           ? Date.now() + seconds * 1000
-          : Date.parse(retry ?? '');
+          : retry
+            ? Date.parse(retry)
+            : Number.isFinite(reset) && reset > 0
+              ? reset * 1000
+              : NaN;
         this.retryAt.set(
           Math.max(Date.now() + 1000, Number.isFinite(until) ? until : Date.now() + 60_000),
         );

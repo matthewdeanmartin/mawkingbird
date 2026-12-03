@@ -131,3 +131,78 @@ export function entryText(index: number, title: string, url: string): string {
   const name = title.replace(/\s+/g, ' ').trim().slice(0, 200);
   return `${index + 1}. ${name || url}\n${url}`;
 }
+
+/** Bluesky's post limit, in graphemes. */
+export const BLUESKY_POST_LIMIT = 300;
+
+function graphemes(text: string): string[] {
+  return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(
+    (part) => part.segment,
+  );
+}
+
+/** A long link as Bluesky shows one: no scheme, cut short, with the whole address behind it. */
+export function shortLink(url: string, length = 32): string {
+  const bare = url.replace(/^https?:\/\//i, '');
+  const parts = graphemes(bare);
+  return parts.length > length ? `${parts.slice(0, length - 1).join('')}…` : bare;
+}
+
+/** A Bluesky link facet over `text`'s first occurrence of `shown`, pointing at `url`. */
+export function linkFacet(
+  text: string,
+  shown: string,
+  url: string,
+): { index: { byteStart: number; byteEnd: number }; features: { $type: string; uri: string }[] }[] {
+  const at = text.indexOf(shown);
+  if (at < 0 || !shown) return [];
+  const encoder = new TextEncoder();
+  const byteStart = encoder.encode(text.slice(0, at)).length;
+  return [
+    {
+      index: { byteStart, byteEnd: byteStart + encoder.encode(shown).length },
+      features: [{ $type: 'app.bsky.richtext.facet#link', uri: url }],
+    },
+  ];
+}
+
+/** `text` cut to `limit` graphemes with an ellipsis; unchanged when it fits. */
+export function clip(text: string, limit: number): string {
+  const parts = graphemes(text);
+  return parts.length > limit ? `${parts.slice(0, Math.max(0, limit - 1)).join('')}…` : text;
+}
+
+/**
+ * A Bluesky playlist root: name, description, the label and a short link that
+ * plays it here. Bluesky posts cannot be edited, so the label carries no track
+ * count, and the description gives way first when the post would be too long.
+ */
+export function blueskyRootText(
+  name: string,
+  description: string,
+  label: string,
+  player: string,
+): { text: string; shown: string } {
+  const shown = player ? shortLink(player) : '';
+  const fixed = [label, shown].filter(Boolean).join('\n\n');
+  const title = clip(name.trim(), 120);
+  const room = BLUESKY_POST_LIMIT - graphemes(`${title}\n\n\n\n${fixed}`).length;
+  const about = description.trim() && room > 10 ? clip(description.trim(), room) : '';
+  return { text: [title, about, fixed].filter(Boolean).join('\n\n'), shown };
+}
+
+/** A Bluesky playlist reply, with its link (if any) shortened to fit. */
+export function blueskyEntryText(
+  index: number,
+  title: string,
+  acct: string,
+  url: string,
+): { text: string; shown: string } {
+  const shown = url ? shortLink(url) : '';
+  const head = `${index + 1}. `;
+  const byline = acct ? ` · @${acct}` : '';
+  const room =
+    BLUESKY_POST_LIMIT - graphemes(`${head}${byline}${shown ? `\n${shown}` : ''}`).length;
+  const name = clip(title.replace(/\s+/g, ' ').trim() || shown, Math.max(1, room));
+  return { text: [`${head}${name}${byline}`, shown].filter(Boolean).join('\n'), shown };
+}

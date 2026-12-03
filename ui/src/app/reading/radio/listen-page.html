@@ -113,7 +113,9 @@
                 [disabled]="!player.duration()"
               />
             </mb-field>
-            @if (player.blocked()) {
+            @if (player.unplayable()) {
+              <p role="alert">{{ 'radio.unplayable' | transloco }}</p>
+            } @else if (player.blocked()) {
               <p role="alert">{{ 'radio.blocked' | transloco }}</p>
             }
           } @else {

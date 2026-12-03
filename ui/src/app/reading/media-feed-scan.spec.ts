@@ -113,4 +113,23 @@ describe('MediaFeedScan', () => {
       now.mockRestore();
     }
   });
+
+  it('waits until Bluesky’s rate limit window reopens', async () => {
+    const scan = new MediaFeedScan();
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1_000_000);
+    try {
+      await scan.start(() =>
+        throwError(
+          () =>
+            new HttpErrorResponse({
+              status: 429,
+              headers: new HttpHeaders({ 'ratelimit-reset': '1300' }),
+            }),
+        ),
+      );
+      expect(scan.retryAt()).toBe(1_300_000);
+    } finally {
+      now.mockRestore();
+    }
+  });
 });
