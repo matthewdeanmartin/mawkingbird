@@ -4658,6 +4658,10 @@
     "addTitle": "{{playlist}} sanawyna goş",
     "addToPlaylist": "Çalgy sanawyna goş",
     "anonymousFeeds": "Baş sahypadaky ýazgy akymyňyzy, sanawlaryňyzy we saklanan gözlegleriňizi görmek üçin hasabyňyza giriň.",
+    "bluesky.chooseFeed": "Ýazgy akymyny ýa-da sanawy saýlaň",
+    "bluesky.feed": "Ýazgy akymy ýa-da sanaw",
+    "bluesky.lookIn": "Gözleg ýeri",
+    "bluesky.noFeeds": "Bu Bluesky hasabynda ýatda saklanan ýazgy akymy ýa-da sanaw ýok.",
     "chooseSaved": "Saklanan gözlegi saýla",
     "empty": "Ilki nireden gözlemelidigini saýlaň, soň gözläň.",
     "links": "Bir ýa-da birnäçe baglanyşyk",
@@ -4673,6 +4677,8 @@
     "saveResults": "Ähli netijeleri sakla",
     "scope.account": "Hasap",
     "scope.accountHint": "Bir adamyň ähli ýazgylary.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Bluesky-daky baş sahypaňyz, hasap, heşteg ýa-da ýazgy akymlaryňyzyň ýa sanawlaryňyzyň biri.",
     "scope.catalogue": "Kataloglar",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius we Wikimedia Commons.",
     "scope.home": "Baş sahypa",
@@ -5701,6 +5707,7 @@
     "source": "Çeşme"
   },
   "studio": {
+    "mastodonOnly": "Studiýa Mastodon-da ýazgy çap edýär. Studiýany ulanmak üçin Mastodon hasaby bilen giriň.",
     "placeholder": "Bu ses ýazgysy barada bir zat ýazyň…",
     "recording": "Ses ýazgysy",
     "tab.catalogue": "Ses ýazgylarym",

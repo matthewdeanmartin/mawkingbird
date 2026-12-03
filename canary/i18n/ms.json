@@ -738,6 +738,10 @@
     "addTitle": "Tambah pada {{playlist}}",
     "addToPlaylist": "Tambah pada senarai main",
     "anonymousFeeds": "Log masuk untuk mencari dalam suapan laman utama, senarai dan carian tersimpan anda.",
+    "bluesky.chooseFeed": "Pilih suapan atau senarai",
+    "bluesky.feed": "Suapan atau senarai",
+    "bluesky.lookIn": "Cari dalam",
+    "bluesky.noFeeds": "Akaun Bluesky ini tiada suapan atau senarai yang disimpan.",
     "chooseSaved": "Pilih carian tersimpan",
     "empty": "Pilih tempat untuk mencari, kemudian mulakan carian.",
     "links": "Satu atau lebih pautan",
@@ -753,6 +757,8 @@
     "saveResults": "Simpan semua hasil",
     "scope.account": "Akaun",
     "scope.accountHint": "Semua yang disiarkan oleh seseorang.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Halaman utama Bluesky anda, satu akaun, satu hashtag atau salah satu suapan atau senarai anda.",
     "scope.catalogue": "Katalog",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius dan Wikimedia Commons.",
     "scope.home": "Utama",
@@ -6264,6 +6270,7 @@
     "unavailable": "Kit podcast tidak tersedia buat masa ini."
   },
   "studio": {
+    "mastodonOnly": "Studio menyiarkan hantaran di Mastodon. Log masuk dengan akaun Mastodon untuk menggunakan Studio.",
     "placeholder": "Tulis sesuatu tentang rakaman ini…",
     "recording": "Rakaman",
     "tab.catalogue": "Audio saya",

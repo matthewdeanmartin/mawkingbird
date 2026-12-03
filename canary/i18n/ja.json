@@ -7890,6 +7890,10 @@
     "addTitle": "{{playlist}}に追加",
     "addToPlaylist": "プレイリストに追加",
     "anonymousFeeds": "ホームフィード、リスト、保存済みの検索を調べるにはログインしてください。",
+    "bluesky.chooseFeed": "フィードまたはリストを選択",
+    "bluesky.feed": "フィードまたはリスト",
+    "bluesky.lookIn": "検索範囲",
+    "bluesky.noFeeds": "この Bluesky アカウントに保存されたフィードやリストはありません。",
     "chooseSaved": "保存済みの検索を選択",
     "empty": "対象を選んで検索してください。",
     "links": "リンク（1件以上）",
@@ -7905,6 +7909,8 @@
     "saveResults": "すべての結果を保存",
     "scope.account": "アカウント",
     "scope.accountHint": "特定のユーザーのすべての投稿です。",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Bluesky のホーム、アカウント、ハッシュタグ、または自分のフィードやリストから探せます。",
     "scope.catalogue": "カタログ",
     "scope.catalogueHint": "Library of Congress、Internet Archive、Openverse、Audius、Wikimedia Commons。",
     "scope.home": "ホーム",
@@ -8095,6 +8101,7 @@
     "title": "保存済みのシングル"
   },
   "studio": {
+    "mastodonOnly": "スタジオからは Mastodon に投稿できます。利用するには Mastodon アカウントでログインしてください。",
     "placeholder": "この録音について書く…",
     "recording": "録音",
     "tab.catalogue": "自分の音声",

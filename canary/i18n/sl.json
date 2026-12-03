@@ -4548,6 +4548,10 @@
     "addTitle": "Dodaj na seznam {{playlist}}",
     "addToPlaylist": "Dodaj na seznam predvajanja",
     "anonymousFeeds": "Prijavite se za iskanje po domačem viru, seznamih in shranjenih iskanjih.",
+    "bluesky.chooseFeed": "Izberite vir ali seznam",
+    "bluesky.feed": "Vir ali seznam",
+    "bluesky.lookIn": "Iskanje po",
+    "bluesky.noFeeds": "Ta račun Bluesky nima shranjenih virov ali seznamov.",
     "chooseSaved": "Izberi shranjeno iskanje",
     "empty": "Izberite, kje želite iskati, in zaženite iskanje.",
     "links": "Ena ali več povezav",
@@ -4563,6 +4567,8 @@
     "saveResults": "Shrani vse rezultate",
     "scope.account": "Račun",
     "scope.accountHint": "Vse objave ene osebe.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Vaša domača stran v omrežju Bluesky, račun, ključnik ali eden od vaših virov ali seznamov.",
     "scope.catalogue": "Katalogi",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius in Wikimedia Commons.",
     "scope.home": "Domov",
@@ -5636,6 +5642,7 @@
     "source": "Izvorna koda"
   },
   "studio": {
+    "mastodonOnly": "Studio objavlja v omrežju Mastodon. Za uporabo se prijavite z računom Mastodon.",
     "placeholder": "Napišite nekaj o tem posnetku…",
     "recording": "Posnetek",
     "tab.catalogue": "Moj zvok",

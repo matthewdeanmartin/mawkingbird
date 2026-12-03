@@ -4724,6 +4724,10 @@
     "addTitle": "ወደ {{playlist}} ያክሉ",
     "addToPlaylist": "ወደ የማጫወቻ ዝርዝር ያክሉ",
     "anonymousFeeds": "የመነሻ ፍሰትዎን፣ ዝርዝሮችን እና የተቀመጡ ፍለጋዎችን ለማየት ይግቡ።",
+    "bluesky.chooseFeed": "የልጥፎች ፍሰት ወይም ዝርዝር ይምረጡ",
+    "bluesky.feed": "የልጥፎች ፍሰት ወይም ዝርዝር",
+    "bluesky.lookIn": "የፍለጋ ቦታ",
+    "bluesky.noFeeds": "ይህ የBluesky መለያ የተቀመጡ የልጥፎች ፍሰቶች ወይም ዝርዝሮች የሉትም።",
     "chooseSaved": "የተቀመጠ ፍለጋ ይምረጡ",
     "empty": "የሚፈልጉበትን ይምረጡ፣ ከዚያ ይፈልጉ።",
     "links": "አንድ ወይም ከዚያ በላይ አገናኞች",
@@ -4739,6 +4743,8 @@
     "saveResults": "ሁሉንም ውጤቶች ያስቀምጡ",
     "scope.account": "መለያ",
     "scope.accountHint": "አንድ ሰው የለጠፈው ሁሉ።",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "የBluesky መነሻ ገጽዎ፣ አንድ መለያ፣ ሃሽታግ ወይም ከልጥፍ ፍሰቶችዎ ወይም ከዝርዝሮችዎ አንዱ።",
     "scope.catalogue": "የቅጂ ማውጫዎች",
     "scope.catalogueHint": "Library of Congress፣ Internet Archive፣ Openverse፣ Audius እና Wikimedia Commons።",
     "scope.home": "መነሻ",
@@ -5756,6 +5762,7 @@
     "source": "ምንጭ"
   },
   "studio": {
+    "mastodonOnly": "ስቱዲዮ ወደ Mastodon ይለጥፋል። ስቱዲዮውን ለመጠቀም በMastodon መለያ ይግቡ።",
     "placeholder": "ስለዚህ ቅጂ አንድ ነገር ይጻፉ…",
     "recording": "ቅጂ",
     "tab.catalogue": "ድምፄ",

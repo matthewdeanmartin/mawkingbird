@@ -5532,6 +5532,10 @@
     "addTitle": "إضافة إلى {{playlist}}",
     "addToPlaylist": "إضافة إلى قائمة تشغيل",
     "anonymousFeeds": "سجّل الدخول للبحث في خلاصتك الرئيسية وقوائمك وعمليات البحث المحفوظة.",
+    "bluesky.chooseFeed": "اختر خلاصة أو قائمة",
+    "bluesky.feed": "خلاصة أو قائمة",
+    "bluesky.lookIn": "البحث في",
+    "bluesky.noFeeds": "لا توجد خلاصات أو قوائم محفوظة في حساب Bluesky هذا.",
     "chooseSaved": "اختر عملية بحث محفوظة",
     "empty": "اختر مكان البحث ثم ابدأ.",
     "links": "رابط واحد أو أكثر",
@@ -5547,6 +5551,8 @@
     "saveResults": "حفظ جميع النتائج",
     "scope.account": "الحساب",
     "scope.accountHint": "كل ما نشره حساب واحد.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "صفحتك الرئيسية على Bluesky، أو حساب، أو وسم، أو إحدى خلاصاتك أو قوائمك.",
     "scope.catalogue": "فهارس",
     "scope.catalogueHint": "مكتبة الكونغرس وInternet Archive وOpenverse وAudius وWikimedia Commons.",
     "scope.home": "الرئيسية",
@@ -6242,6 +6248,7 @@
     "warning": "تحذير بشأن المحتوى: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "ينشر الاستوديو على Mastodon. سجّل الدخول بحساب Mastodon لاستخدامه.",
     "placeholder": "اكتب شيئًا عن هذا التسجيل…",
     "recording": "تسجيل",
     "tab.catalogue": "ملفاتي الصوتية",

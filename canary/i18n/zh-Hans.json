@@ -8019,6 +8019,10 @@
     "addTitle": "添加到「{{playlist}}」",
     "addToPlaylist": "添加到播放列表",
     "anonymousFeeds": "登录后可在首页动态、列表和已保存的搜索中查找。",
+    "bluesky.chooseFeed": "选择动态源或列表",
+    "bluesky.feed": "动态源或列表",
+    "bluesky.lookIn": "搜索范围",
+    "bluesky.noFeeds": "此 Bluesky 账号没有保存任何动态源或列表。",
     "chooseSaved": "选择已保存的搜索",
     "empty": "先选择搜索范围，再开始搜索。",
     "links": "一个或多个链接",
@@ -8034,6 +8038,8 @@
     "saveResults": "保存所有结果",
     "scope.account": "账号",
     "scope.accountHint": "某个人发布的全部内容。",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "你的 Bluesky 首页、某个账号、某个话题标签，或你自己的某个动态源或列表。",
     "scope.catalogue": "资源目录",
     "scope.catalogueHint": "美国国会图书馆、Internet Archive、Openverse、Audius 和维基共享资源。",
     "scope.home": "首页",
@@ -8224,6 +8230,7 @@
     "title": "已保存的单曲"
   },
   "studio": {
+    "mastodonOnly": "工作室会在 Mastodon 上发布帖子。请使用 Mastodon 账号登录后使用工作室。",
     "placeholder": "介绍一下这段录音…",
     "recording": "录音",
     "tab.catalogue": "我的音频",

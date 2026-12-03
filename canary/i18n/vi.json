@@ -7748,6 +7748,10 @@
     "addTitle": "Thêm vào {{playlist}}",
     "addToPlaylist": "Thêm vào danh sách phát",
     "anonymousFeeds": "Đăng nhập để tìm trong bảng tin trang chủ, danh sách và các tìm kiếm đã lưu của bạn.",
+    "bluesky.chooseFeed": "Chọn bảng tin hoặc danh sách",
+    "bluesky.feed": "Bảng tin hoặc danh sách",
+    "bluesky.lookIn": "Tìm trong",
+    "bluesky.noFeeds": "Tài khoản Bluesky này chưa lưu bảng tin hay danh sách nào.",
     "chooseSaved": "Chọn tìm kiếm đã lưu",
     "empty": "Chọn nơi cần tìm rồi bắt đầu tìm kiếm.",
     "links": "Một hoặc nhiều liên kết",
@@ -7763,6 +7767,8 @@
     "saveResults": "Lưu tất cả kết quả",
     "scope.account": "Tài khoản",
     "scope.accountHint": "Mọi bài đăng của một người.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Trang chủ Bluesky của bạn, một tài khoản, một hashtag hoặc một trong các bảng tin hay danh sách của bạn.",
     "scope.catalogue": "Danh mục",
     "scope.catalogueHint": "Thư viện Quốc hội Hoa Kỳ, Internet Archive, Openverse, Audius và Wikimedia Commons.",
     "scope.home": "Trang chủ",
@@ -7938,6 +7944,7 @@
     "warning": "Cảnh báo nội dung: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "Phòng thu đăng bài lên Mastodon. Đăng nhập bằng tài khoản Mastodon để dùng phòng thu.",
     "placeholder": "Viết đôi điều về bản ghi này…",
     "recording": "Bản ghi",
     "tab.catalogue": "Âm thanh của tôi",

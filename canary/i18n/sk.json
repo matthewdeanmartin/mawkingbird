@@ -4554,6 +4554,10 @@
     "addTitle": "Pridať do {{playlist}}",
     "addToPlaylist": "Pridať do zoznamu skladieb",
     "anonymousFeeds": "Prihláste sa a prehľadajte svoj domovský kanál, zoznamy a uložené vyhľadávania.",
+    "bluesky.chooseFeed": "Vyberte kanál alebo zoznam",
+    "bluesky.feed": "Kanál alebo zoznam",
+    "bluesky.lookIn": "Hľadať v",
+    "bluesky.noFeeds": "Tento účet Bluesky nemá uložené žiadne kanály ani zoznamy.",
     "chooseSaved": "Vybrať uložené vyhľadávanie",
     "empty": "Vyberte, kde hľadať, a spustite vyhľadávanie.",
     "links": "Jeden alebo viac odkazov",
@@ -4569,6 +4573,8 @@
     "saveResults": "Uložiť všetky výsledky",
     "scope.account": "Účet",
     "scope.accountHint": "Všetky príspevky jednej osoby.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Vaša domovská stránka v Bluesky, účet, hashtag alebo jeden z vašich kanálov či zoznamov.",
     "scope.catalogue": "Katalógy",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius a Wikimedia Commons.",
     "scope.home": "Domov",
@@ -4711,6 +4717,7 @@
     "label": "Jazyk rozhrania"
   },
   "studio": {
+    "mastodonOnly": "Štúdio publikuje príspevky na Mastodone. Ak ho chcete používať, prihláste sa účtom Mastodon.",
     "placeholder": "Napíšte niečo o tejto nahrávke…",
     "recording": "Nahrávka",
     "tab.catalogue": "Moje zvukové príspevky",

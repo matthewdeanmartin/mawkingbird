@@ -5374,6 +5374,10 @@
     "addTitle": "Legg til i {{playlist}}",
     "addToPlaylist": "Legg til i spilleliste",
     "anonymousFeeds": "Logg inn for å søke i startstrømmen, listene og de lagrede søkene dine.",
+    "bluesky.chooseFeed": "Velg en strøm eller liste",
+    "bluesky.feed": "Strøm eller liste",
+    "bluesky.lookIn": "Søk i",
+    "bluesky.noFeeds": "Denne Bluesky-kontoen har ingen lagrede strømmer eller lister.",
     "chooseSaved": "Velg et lagret søk",
     "empty": "Velg hvor du vil lete, og søk så.",
     "links": "Én eller flere lenker",
@@ -5389,6 +5393,8 @@
     "saveResults": "Lagre alle treff",
     "scope.account": "Konto",
     "scope.accountHint": "Alt én person har lagt ut.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Hjemmesiden din på Bluesky, en konto, en emneknagg eller en av strømmene eller listene dine.",
     "scope.catalogue": "Kataloger",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius og Wikimedia Commons.",
     "scope.home": "Hjem",
@@ -6065,6 +6071,7 @@
     "subscribe": "Abonner"
   },
   "studio": {
+    "mastodonOnly": "Studio publiserer innlegg på Mastodon. Logg inn med en Mastodon-konto for å bruke Studio.",
     "placeholder": "Skriv noe om dette opptaket…",
     "recording": "Opptak",
     "tab.catalogue": "Min lyd",

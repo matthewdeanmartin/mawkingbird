@@ -4753,6 +4753,10 @@
     "addTitle": "Aldoni al {{playlist}}",
     "addToPlaylist": "Aldoni al ludlisto",
     "anonymousFeeds": "Ensalutu por serĉi en via hejma fluo, listoj kaj konservitaj serĉoj.",
+    "bluesky.chooseFeed": "Elektu fluon aŭ liston",
+    "bluesky.feed": "Fluo aŭ listo",
+    "bluesky.lookIn": "Serĉi en",
+    "bluesky.noFeeds": "Ĉi tiu Bluesky-konto havas neniujn konservitajn fluojn aŭ listojn.",
     "chooseSaved": "Elekti konservitan serĉon",
     "empty": "Elektu kie serĉi, poste komencu la serĉon.",
     "links": "Unu aŭ pluraj ligiloj",
@@ -4768,6 +4772,8 @@
     "saveResults": "Konservi ĉiujn rezultojn",
     "scope.account": "Konto",
     "scope.accountHint": "Ĉio afiŝita de unu persono.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Via hejma fluo en Bluesky, konto, kradvorto aŭ unu el viaj fluoj aŭ listoj.",
     "scope.catalogue": "Katalogoj",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius kaj Wikimedia Commons.",
     "scope.home": "Hejmo",
@@ -5971,6 +5977,7 @@
     "unavailable": "La podkastaj ilaroj nun ne estas disponeblaj."
   },
   "studio": {
+    "mastodonOnly": "Studio afiŝas en Mastodon. Ensalutu per Mastodon-konto por uzi Studio.",
     "placeholder": "Skribu ion pri ĉi tiu registraĵo…",
     "recording": "Registraĵo",
     "tab.catalogue": "Miaj sonaĵoj",

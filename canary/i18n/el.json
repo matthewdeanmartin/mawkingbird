@@ -5362,6 +5362,10 @@
     "addTitle": "Προσθήκη στη λίστα {{playlist}}",
     "addToPlaylist": "Προσθήκη στη λίστα αναπαραγωγής",
     "anonymousFeeds": "Συνδέσου για να ψάξεις στην αρχική ροή, στις λίστες και στις αποθηκευμένες αναζητήσεις σου.",
+    "bluesky.chooseFeed": "Επίλεξε ροή ή λίστα",
+    "bluesky.feed": "Ροή ή λίστα",
+    "bluesky.lookIn": "Αναζήτηση σε",
+    "bluesky.noFeeds": "Αυτός ο λογαριασμός Bluesky δεν έχει αποθηκευμένες ροές ή λίστες.",
     "chooseSaved": "Επίλεξε αποθηκευμένη αναζήτηση",
     "empty": "Επίλεξε πού θέλεις να ψάξεις και ξεκίνα την αναζήτηση.",
     "links": "Ένας ή περισσότεροι σύνδεσμοι",
@@ -5377,6 +5381,8 @@
     "saveResults": "Αποθήκευση όλων των αποτελεσμάτων",
     "scope.account": "Λογαριασμός",
     "scope.accountHint": "Όλα όσα έχει δημοσιεύσει ένα άτομο.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Η αρχική σου σελίδα στο Bluesky, ένας λογαριασμός, ένα hashtag ή μία από τις ροές ή τις λίστες σου.",
     "scope.catalogue": "Κατάλογοι",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius και Wikimedia Commons.",
     "scope.home": "Αρχική",
@@ -5923,6 +5929,7 @@
     "unavailable": "Τα πακέτα podcast δεν είναι διαθέσιμα αυτή τη στιγμή."
   },
   "studio": {
+    "mastodonOnly": "Το στούντιο δημοσιεύει στο Mastodon. Συνδέσου με λογαριασμό Mastodon για να το χρησιμοποιήσεις.",
     "placeholder": "Γράψε κάτι για αυτή την εγγραφή…",
     "recording": "Εγγραφή ήχου",
     "tab.catalogue": "Ο ήχος μου",

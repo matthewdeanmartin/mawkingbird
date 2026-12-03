@@ -7748,6 +7748,10 @@
     "addTitle": "Додати до «{{playlist}}»",
     "addToPlaylist": "Додати до списку відтворення",
     "anonymousFeeds": "Увійдіть, щоб шукати в домашній стрічці, списках і збережених запитах.",
+    "bluesky.chooseFeed": "Виберіть стрічку або список",
+    "bluesky.feed": "Стрічка або список",
+    "bluesky.lookIn": "Де шукати",
+    "bluesky.noFeeds": "У цьому обліковому записі Bluesky немає збережених стрічок чи списків.",
     "chooseSaved": "Вибрати збережений запит",
     "empty": "Виберіть, де шукати, і запустіть пошук.",
     "links": "Одне або кілька посилань",
@@ -7763,6 +7767,8 @@
     "saveResults": "Зберегти всі результати",
     "scope.account": "Обліковий запис",
     "scope.accountHint": "Усі публікації однієї людини.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Ваша головна стрічка Bluesky, обліковий запис, позначка, одна з ваших стрічок або один із ваших списків.",
     "scope.catalogue": "Каталоги",
     "scope.catalogueHint": "Бібліотека Конгресу, Internet Archive, Openverse, Audius і Wikimedia Commons.",
     "scope.home": "Головна",
@@ -7938,6 +7944,7 @@
     "warning": "Попередження про вміст: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "Студія публікує дописи в Mastodon. Щоб скористатися студією, увійдіть через обліковий запис Mastodon.",
     "placeholder": "Напишіть щось про цей запис…",
     "recording": "Запис",
     "tab.catalogue": "Мої аудіозаписи",

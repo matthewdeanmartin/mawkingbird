@@ -5361,6 +5361,10 @@
     "addTitle": "Adaugă la {{playlist}}",
     "addToPlaylist": "Adaugă în lista de redare",
     "anonymousFeeds": "Conectează-te ca să cauți în fluxul Acasă, în liste și în căutările salvate.",
+    "bluesky.chooseFeed": "Alege un flux sau o listă",
+    "bluesky.feed": "Flux sau listă",
+    "bluesky.lookIn": "Caută în",
+    "bluesky.noFeeds": "Acest cont Bluesky nu are fluxuri sau liste salvate.",
     "chooseSaved": "Alege o căutare salvată",
     "empty": "Alege unde să cauți, apoi pornește căutarea.",
     "links": "Unul sau mai multe linkuri",
@@ -5376,6 +5380,8 @@
     "saveResults": "Salvează toate rezultatele",
     "scope.account": "Cont",
     "scope.accountHint": "Toate postările unei persoane.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Pagina ta de pornire din Bluesky, un cont, un hashtag sau unul dintre fluxurile tale ori una dintre listele tale.",
     "scope.catalogue": "Cataloage",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius și Wikimedia Commons.",
     "scope.home": "Acasă",
@@ -5967,6 +5973,7 @@
     "unavailable": "Pachetele de podcasturi sunt momentan indisponibile."
   },
   "studio": {
+    "mastodonOnly": "Studio publică postări pe Mastodon. Autentifică-te cu un cont Mastodon pentru a folosi Studio.",
     "placeholder": "Scrie ceva despre această înregistrare…",
     "recording": "Înregistrare",
     "tab.catalogue": "Fișierele mele audio",

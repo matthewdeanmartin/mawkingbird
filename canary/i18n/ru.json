@@ -7748,6 +7748,10 @@
     "addTitle": "Добавить в «{{playlist}}»",
     "addToPlaylist": "Добавить в плейлист",
     "anonymousFeeds": "Войди, чтобы искать в своей домашней ленте, списках и сохранённых поисках.",
+    "bluesky.chooseFeed": "Выбери ленту или список",
+    "bluesky.feed": "Лента или список",
+    "bluesky.lookIn": "Где искать",
+    "bluesky.noFeeds": "В этом аккаунте Bluesky нет сохранённых лент или списков.",
     "chooseSaved": "Выбрать сохранённый поиск",
     "empty": "Выбери, где искать, и запусти поиск.",
     "links": "Одна или несколько ссылок",
@@ -7763,6 +7767,8 @@
     "saveResults": "Сохранить все результаты",
     "scope.account": "Аккаунт",
     "scope.accountHint": "Все публикации одного человека.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Твоя главная лента Bluesky, аккаунт, тег, одна из твоих лент или один из твоих списков.",
     "scope.catalogue": "Каталоги",
     "scope.catalogueHint": "Библиотека Конгресса, Internet Archive, Openverse, Audius и Wikimedia Commons.",
     "scope.home": "Главная",
@@ -7938,6 +7944,7 @@
     "warning": "Предупреждение о содержании: {{text}}"
   },
   "studio": {
+    "mastodonOnly": "Студия публикует посты в Mastodon. Чтобы ею воспользоваться, войди в аккаунт Mastodon.",
     "placeholder": "Напиши что-нибудь об этой записи…",
     "recording": "Запись",
     "tab.catalogue": "Мои аудиозаписи",

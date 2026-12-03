@@ -5333,6 +5333,10 @@
     "addTitle": "Pridėti į „{{playlist}}“",
     "addToPlaylist": "Pridėti į grojaraštį",
     "anonymousFeeds": "Prisijunkite, kad galėtumėte ieškoti pradžios sraute, sąrašuose ir išsaugotose paieškose.",
+    "bluesky.chooseFeed": "Pasirink srautą arba sąrašą",
+    "bluesky.feed": "Srautas arba sąrašas",
+    "bluesky.lookIn": "Ieškoti čia",
+    "bluesky.noFeeds": "Šioje „Bluesky“ paskyroje nėra išsaugotų srautų ar sąrašų.",
     "chooseSaved": "Pasirinkite išsaugotą paiešką",
     "empty": "Pasirinkite, kur ieškoti, ir pradėkite paiešką.",
     "links": "Viena ar kelios nuorodos",
@@ -5348,6 +5352,8 @@
     "saveResults": "Išsaugoti visus rezultatus",
     "scope.account": "Paskyra",
     "scope.accountHint": "Visi vieno žmogaus paskelbti įrašai.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Tavo „Bluesky“ pradžios puslapis, paskyra, grotažymė arba vienas iš tavo srautų ar sąrašų.",
     "scope.catalogue": "Katalogai",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius ir Wikimedia Commons.",
     "scope.home": "Pradžia",
@@ -5707,6 +5713,7 @@
     "title": "Išsaugoti kūriniai"
   },
   "studio": {
+    "mastodonOnly": "Studija skelbia įrašus „Mastodon“ tinkle. Jei nori ja naudotis, prisijunk su „Mastodon“ paskyra.",
     "placeholder": "Parašykite ką nors apie šį garso įrašą…",
     "recording": "Garso įrašas",
     "tab.catalogue": "Mano garso įrašai",

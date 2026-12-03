@@ -7748,6 +7748,10 @@
     "addTitle": "Adicionar a {{playlist}}",
     "addToPlaylist": "Adicionar à playlist",
     "anonymousFeeds": "Entre para buscar no seu feed inicial, nas listas e nas buscas salvas.",
+    "bluesky.chooseFeed": "Escolha um feed ou uma lista",
+    "bluesky.feed": "Feed ou lista",
+    "bluesky.lookIn": "Buscar em",
+    "bluesky.noFeeds": "Esta conta do Bluesky não tem feeds nem listas salvos.",
     "chooseSaved": "Escolher uma busca salva",
     "empty": "Escolha onde procurar e inicie a busca.",
     "links": "Um ou mais links",
@@ -7763,6 +7767,8 @@
     "saveResults": "Salvar todos os resultados",
     "scope.account": "Conta",
     "scope.accountHint": "Tudo o que uma pessoa publicou.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Seu início do Bluesky, uma conta, uma hashtag ou um dos seus feeds ou listas.",
     "scope.catalogue": "Catálogos",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius e Wikimedia Commons.",
     "scope.home": "Início",
@@ -7953,6 +7959,7 @@
     "title": "Singles salvos"
   },
   "studio": {
+    "mastodonOnly": "O estúdio publica no Mastodon. Entre com uma conta do Mastodon para usá-lo.",
     "placeholder": "Escreva algo sobre esta gravação…",
     "recording": "Gravação",
     "tab.catalogue": "Meus áudios",

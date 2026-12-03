@@ -1,1 +1,0 @@
-import{f,zc as ee}from"./main-LL3E525B.js";var s=class r{post=null;offer(o){this.post=o}take(o){let t=this.post;return this.post=null,t&&f(t.url??null)===o?t:null}static ɵfac=function(t){return new(t||r)};static ɵprov=ee({token:r,factory:r.ɵfac,providedIn:`root`})};export{s as t};

@@ -4679,6 +4679,10 @@
     "addTitle": "Bæta við {{playlist}}",
     "addToPlaylist": "Bæta við spilunarlista",
     "anonymousFeeds": "Skráðu þig inn til að leita á heimastraumnum þínum, í listum og vistuðum leitum.",
+    "bluesky.chooseFeed": "Veldu efnisstraum eða lista",
+    "bluesky.feed": "Efnisstraumur eða listi",
+    "bluesky.lookIn": "Leita í",
+    "bluesky.noFeeds": "Þessi Bluesky-reikningur er ekki með vistaða efnisstrauma eða lista.",
     "chooseSaved": "Veldu vistaða leit",
     "empty": "Veldu hvar á að leita og byrjaðu svo leitina.",
     "links": "Einn eða fleiri tenglar",
@@ -4694,6 +4698,8 @@
     "saveResults": "Vista allar niðurstöður",
     "scope.account": "Reikningur",
     "scope.accountHint": "Allt sem einn notandi hefur birt.",
+    "scope.bluesky": "Bluesky",
+    "scope.blueskyHint": "Heimasíðan þín á Bluesky, reikningur, myllumerki eða einn af efnisstraumunum þínum eða listunum þínum.",
     "scope.catalogue": "Skrár",
     "scope.catalogueHint": "Library of Congress, Internet Archive, Openverse, Audius og Wikimedia Commons.",
     "scope.home": "Heim",
@@ -5711,6 +5717,7 @@
     "source": "Uppruni"
   },
   "studio": {
+    "mastodonOnly": "Hljóðverið birtir færslur á Mastodon. Skráðu þig inn með Mastodon-reikningi til að nota það.",
     "placeholder": "Skrifaðu eitthvað um upptökuna…",
     "recording": "Upptaka",
     "tab.catalogue": "Hljóðið mitt",
