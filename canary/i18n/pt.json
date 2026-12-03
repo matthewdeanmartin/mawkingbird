@@ -474,6 +474,7 @@
     "clear": "Limpar",
     "confirmPrivate": "Envie esta mensagem privada? Apenas as pessoas @-mencionadas a recebem. As mensagens Fediverse não são criptografadas, então os administradores do servidor podem lê-las.",
     "contentWarning": "Adicionar aviso de conteúdo",
+    "coverArt": "Imagem de capa",
     "deleteDraftCopy": "Excluir a cópia privada do rascunho?",
     "describeWithAi": "Descrever esta imagem com IA (OpenRouter)",
     "describingWithAi": "Descrevendo…",

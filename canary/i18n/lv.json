@@ -45,6 +45,7 @@
     "clear": "Notīrīt",
     "confirmPrivate": "Vai nosūtīt šo privāto ziņu? To saņems tikai tie, kurus pieminējāt ar @. Fediverse ziņas netiek šifrētas, tāpēc servera administratori var tās izlasīt.",
     "contentWarning": "Pievienot satura brīdinājumu",
+    "coverArt": "Vāka attēls",
     "deleteDraftCopy": "Dzēst privāto melnraksta kopiju?",
     "describeWithAi": "Aprakstīt šo attēlu ar MI (OpenRouter)",
     "describingWithAi": "Apraksta…",

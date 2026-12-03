@@ -474,6 +474,7 @@
     "clear": "지우기",
     "confirmPrivate": "이 비공개 메시지를 보낼까요? @ 멘션한 사람만 받습니다. 연합우주의 메시지는 암호화되지 않아 서버 관리자가 읽을 수 있습니다.",
     "contentWarning": "콘텐츠 경고 추가",
+    "coverArt": "표지 이미지",
     "deleteDraftCopy": "비공개 초안 사본을 삭제할까요?",
     "describeWithAi": "AI로 이미지 설명 작성(OpenRouter)",
     "describingWithAi": "설명 작성 중…",

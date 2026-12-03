@@ -474,6 +474,7 @@
     "clear": "Wyczyść",
     "confirmPrivate": "Wysłać tę wiadomość prywatną? Otrzymają ją tylko osoby wymienione przez @. Wiadomości w Fediwersum nie są szyfrowane, więc administratorzy serwerów mogą je czytać.",
     "contentWarning": "Dodaj ostrzeżenie o treści",
+    "coverArt": "Grafika okładki",
     "deleteDraftCopy": "Usunąć prywatną kopię wersji roboczej?",
     "describeWithAi": "Opisz obraz za pomocą AI (OpenRouter)",
     "describingWithAi": "Tworzenie opisu…",

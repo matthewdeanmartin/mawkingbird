@@ -474,6 +474,7 @@
     "clear": "Borrar",
     "confirmPrivate": "¿Enviar este mensaje privado? Solo lo recibirán las personas mencionadas con @. Los mensajes del fediverso no están cifrados, así que el personal de administración del servidor puede leerlos.",
     "contentWarning": "Añadir una advertencia de contenido",
+    "coverArt": "Imagen de portada",
     "deleteDraftCopy": "¿Eliminar la copia privada del borrador?",
     "describeWithAi": "Describir esta imagen con IA (OpenRouter)",
     "describingWithAi": "Generando la descripción…",

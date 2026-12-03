@@ -5080,6 +5080,7 @@
     "clear": "Bersihkan",
     "confirmPrivate": "Kirim pesan pribadi ini? Hanya orang yang kamu sebut dengan @ yang menerimanya. Pesan Fediverse tidak dienkripsi, sehingga admin server bisa membacanya.",
     "contentWarning": "Tambahkan peringatan konten",
+    "coverArt": "Gambar sampul",
     "deleteDraftCopy": "Hapus salinan draf pribadi?",
     "describeWithAi": "Deskripsikan gambar dengan AI (OpenRouter)",
     "describingWithAi": "Membuat deskripsi…",

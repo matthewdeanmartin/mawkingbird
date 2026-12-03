@@ -45,6 +45,7 @@
     "clear": "Išvalyti",
     "confirmPrivate": "Siųsti šią asmeninę žinutę? Ją gaus tik žmonės, kuriuos paminėjote naudodami @. „Fediverse“ žinutės nešifruojamos, todėl serverių administratoriai gali jas perskaityti.",
     "contentWarning": "Pridėti turinio įspėjimą",
+    "coverArt": "Viršelio vaizdas",
     "deleteDraftCopy": "Ištrinti privačią juodraščio kopiją?",
     "describeWithAi": "Aprašyti vaizdą pasitelkiant DI (OpenRouter)",
     "describingWithAi": "Aprašoma…",

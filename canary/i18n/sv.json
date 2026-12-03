@@ -3137,6 +3137,7 @@
     "clear": "Rensa",
     "confirmPrivate": "Skicka det här privata meddelandet? Endast de som @-nämns får det. Fediverse meddelanden krypteras inte, så serveradministratörer kan läsa dem.",
     "contentWarning": "Lägg till innehållsvarning",
+    "coverArt": "Omslagsbild",
     "deleteDraftCopy": "Radera den privata utkastskopian?",
     "describeWithAi": "Beskriv bilden med AI (OpenRouter)",
     "describingWithAi": "Beskriver…",

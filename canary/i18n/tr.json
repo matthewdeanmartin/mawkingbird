@@ -471,6 +471,7 @@
     "clear": "Temizle",
     "confirmPrivate": "Bu özel mesajı gönderin mi? Sadece @ söz verilen insanlar bunu alır. Fediverse mesajları şifrelenmez, bu yüzden sunucu yöneticileri onları okuyabilirsiniz.",
     "contentWarning": "İçerik uyarısı ekle",
+    "coverArt": "Kapak görseli",
     "deleteDraftCopy": "Özel taslak kopyası silinsin mi?",
     "describeWithAi": "Bu görseli yapay zekâyla tanımla (OpenRouter)",
     "describingWithAi": "Açıklama yazılıyor…",

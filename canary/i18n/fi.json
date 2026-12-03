@@ -45,6 +45,7 @@
     "clear": "Tyhjennä",
     "confirmPrivate": "Lähetänkö tämän yksityisviestin? Vain ne ihmiset, jotka mainitsivat, saavat sen. Fediverse-viestejä ei ole salattu, joten palvelinten ylläpitäjät voivat lukea ne.",
     "contentWarning": "Lisää sisältövaroitus",
+    "coverArt": "Kansikuva",
     "deleteDraftCopy": "Poistetaanko yksityinen luonnoskopio?",
     "describeWithAi": "Kuvaile kuva tekoälyllä (OpenRouter)",
     "describingWithAi": "Kuvaillaan…",

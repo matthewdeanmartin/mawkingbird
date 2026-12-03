@@ -38,6 +38,7 @@
     "clear": "Təmizləmək",
     "confirmPrivate": "Şəxsi mesaj göndərilsin? Onu yalnız @ ilə adı çəkilən şəxslər alacaq. Fedivers mesajları şifrələnmir, server inzibatçıları onları oxuya bilər.",
     "contentWarning": "Məzmun xəbərdarlığı əlavə etmək",
+    "coverArt": "Üz qabığı şəkli",
     "deleteDraftCopy": "Qaralamanın şəxsi surəti silinsin?",
     "describeWithAi": "Şəkli süni intellektlə təsvir etmək (OpenRouter)",
     "describingWithAi": "Təsvir hazırlanır…",

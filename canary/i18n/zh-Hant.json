@@ -5100,6 +5100,7 @@
     "clear": "清除",
     "confirmPrivate": "要傳送這則私人訊息嗎？只有用 @ 提及的人會收到。聯邦宇宙的訊息未加密，伺服器管理員可以讀取。",
     "contentWarning": "加入內容警告",
+    "coverArt": "封面圖片",
     "deleteDraftCopy": "要刪除私人草稿副本嗎？",
     "describeWithAi": "用 AI 說明這張圖片（OpenRouter）",
     "describingWithAi": "正在產生說明…",
