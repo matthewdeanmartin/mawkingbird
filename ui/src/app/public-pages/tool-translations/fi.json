@@ -48,7 +48,7 @@
         ],
         [
           "Miten löydän Twitterissä seuraamani tilit?",
-          "Voit etsiä tilejä Mastodonista saman arkiston avulla. Kirjautumisen jälkeen haut lähetetään Mastodon-palvelimellesi."
+          "Voit etsiä tilejä Mastodonista saman arkiston avulla."
         ]
       ],
       "importLink": "Löydä Twitter-tuttusi Mastodonista"
@@ -295,7 +295,7 @@
   },
   "twitter-import": {
     "title": "Tuo Twitterissä seuraamasi tilit Mastodoniin",
-    "description": "Löydä Twitterissä seuraamasi henkilöt Mastodonista. Arkisto luetaan selaimessa. Kirjautumisen jälkeen käyttäjätunnusten haut lähetetään Mastodon-palvelimellesi.",
+    "description": "Löydä Twitterissä seuraamasi henkilöt Mastodonista.",
     "prerenderCheck": {
       "heading": "Tuo Twitterissä seuraamasi tilit Mastodoniin",
       "copy": "Lataa Twitter-arkistosi"
@@ -304,7 +304,7 @@
       "Open the app": "Avaa sovellus",
       "Twitter to Mastodon": "Twitteristä Mastodoniin",
       "Import your Twitter follows to Mastodon": "Tuo Twitterissä seuraamasi tilit Mastodoniin",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Löydä Twitterissä seuraamasi henkilöt Mastodonista. Arkisto luetaan selaimessa. Kirjautumisen jälkeen käyttäjätunnusten haut lähetetään Mastodon-palvelimellesi.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Löydä Twitterissä seuraamasi henkilöt Mastodonista.",
       "Loading the importer…": "Ladataan tuontityökalua…",
       "Download your Twitter archive": "Lataa Twitter-arkistosi",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Avaa Twitterissä Settings → Your account → Download an archive of your data. Arkistoa voi joutua odottamaan päivän tai kauemmin. Säilytä tiedosto .zip-muodossa.",
@@ -314,7 +314,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Jos sinulla ei vielä ole tiliä, katso, mitä palvelimia tuttusi käyttävät. Rekisteröitymisen jälkeen palaat tänne. Painat seurantapainiketta itse.",
       "Questions": "Kysymyksiä",
       "Is my archive uploaded anywhere?": "Lähetetäänkö arkistoni jonnekin?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Arkistotiedostot jäävät selaimeen. Kirjautumisen jälkeen löydettyjen käyttäjätunnusten haut lähetetään Mastodon-palvelimellesi.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arkisto pysyy selaimessasi. Kun avaat sen, Mawkingbird etsii Twitter-käyttäjätunnuksia mastodon.social-palvelimelta, jos et ole kirjautunut sisään, tai Mastodon-hakupalvelimeltasi, jos olet kirjautunut.",
       "Does it follow anyone automatically?": "Seurataanko tilejä automaattisesti?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Sama käyttäjänimi voi viitata samaan henkilöön. Painat seurantapainiketta itse. Voit ladata luettelon myös CSV-tiedostona."
     }

@@ -1,14 +1,14 @@
 {
   "twitter-archive-tools": {
     "title": "Kayan aikin kundin Twitter don bincike, ƙididdiga da fitar da bayanai",
-    "description": "Buɗe kundinku na Twitter (.zip) a burauza don bincikawa da adanawa. Kundin yana kan na’urarku. Bayan kun shiga, ana aika binciken sunayen asusu zuwa sabar Mastodon taku.",
+    "description": "Buɗe kundinku na Twitter (.zip) a burauza don bincikawa da adanawa. Kundin yana kan na’urarku.",
     "prerenderCheck": {
       "heading": "Kayan aikin kundin Twitter",
       "copy": "Nemi wallafe-wallafenku na Twitter"
     },
     "pageCopy": {
       "openApp": "Buɗe manhajar",
-      "intro": "Buɗe fayil ɗin .zip na Twitter a nan ba tare da warware shi ba. Nemo wallafe-wallafenku da abubuwan da kuka so, duba ƙididdigar shekarunku a Twitter, ko ku ajiye kundin a matsayin shafin yanar gizo. Ba a loda kundin. Idan kun yi amfani da Nemo mutanenku bayan kun shiga, ana aika sunayen asusun da ake nema zuwa sabar Mastodon taku.",
+      "intro": "Buɗe fayil ɗin .zip na Twitter a nan ba tare da warware shi ba. Nemo wallafe-wallafenku da abubuwan da kuka so, duba ƙididdigar shekarunku a Twitter, ko ku ajiye kundin a matsayin shafin yanar gizo. Ba a loda kundin.",
       "loading": "Ana loda kayan aikin kundi…",
       "steps": [
         [
@@ -298,7 +298,7 @@
   },
   "twitter-import": {
     "title": "Ku nemo mutanen da kuke bi a Twitter a Mastodon",
-    "description": "Ku sake samun mutanen da kuke bi a Twitter a Mastodon. Ana karanta kundin a burauzarku. Ana binciken sunayen masu amfani a sabarku.",
+    "description": "Ku sake samun mutanen da kuke bi a Twitter a Mastodon.",
     "prerenderCheck": {
       "heading": "Ku nemo mutanen da kuke bi a Twitter a Mastodon",
       "copy": "Ku sauke kundin Twitter ɗinku"
@@ -307,7 +307,7 @@
       "Open the app": "Buɗe manhaja",
       "Twitter to Mastodon": "Daga Twitter zuwa Mastodon",
       "Import your Twitter follows to Mastodon": "Ku nemo mutanen da kuke bi a Twitter a Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Ku sake samun mutanen da kuke bi a Twitter a Mastodon. Ana karanta kundin a burauzarku. Ana binciken sunayen masu amfani a sabarku.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Ku sake samun mutanen da kuke bi a Twitter a Mastodon.",
       "Loading the importer…": "Ana loda kayan shigo da bayanai…",
       "Download your Twitter archive": "Ku sauke kundin Twitter ɗinku",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "A Twitter, buɗe Settings → Your account → Download an archive of your data. Shirya kundin na iya ɗaukar yini ko fiye. Ku yi amfani da fayil ɗin yadda yake.",
@@ -317,7 +317,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Idan ba ku da asusu, ku duba sabobin da mutanenku suka zaɓa. Za ku dawo nan bayan yin rajista. Ku zaɓi wanda kuke son bi.",
       "Questions": "Tambayoyi",
       "Is my archive uploaded anywhere?": "Ana ɗora kundina a wani wuri?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Fayilolin suna zama a burauzarku. Bayan kun shiga, ana binciken sunayen da aka samu a sabar Mastodon ɗinku.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Kundin yana nan a burauzarku. Da zarar kun buɗe shi, Mawkingbird zai nemo sunayen masu amfani da Twitter a mastodon.social idan ba ku shiga asusunku ba, ko a sabar binciken Mastodon taku idan kun shiga.",
       "Does it follow anyone automatically?": "Ana bin mutane kai tsaye?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Dacewar sunan mai amfani alama ce kawai. Ku yi amfani da maɓallin don zaɓar wanda za ku bi. Za ku iya sauke jerin a matsayin CSV."
     }

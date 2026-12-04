@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "არქივის გახსნა",
-      "intro": "Twitter-იდან ჩამოტვირთული .zip ფაილი აქ გახსენით, ამოარქივების გარეშე. მოძებნეთ ტვიტები და მოწონებები, გაეცანით სტატისტიკას და შეინახეთ ტვიტები ვებსაიტად. სრული არქივი სერვერზე არ იტვირთება. თუ ნაცნობებს ეძებთ, ანგარიშში შესვლის შემდეგ მომხმარებლის სახელების საძიებო მოთხოვნები თქვენს Mastodon სერვერს გაეგზავნება.",
+      "intro": "Twitter-იდან ჩამოტვირთული .zip ფაილი აქ გახსენით, ამოარქივების გარეშე. მოძებნეთ ტვიტები და მოწონებები, გაეცანით სტატისტიკას და შეინახეთ ტვიტები ვებსაიტად. სრული არქივი სერვერზე არ იტვირთება.",
       "loading": "არქივის ხელსაწყოები იტვირთება…",
       "steps": [
         [
@@ -395,7 +395,7 @@
   },
   "twitter-import": {
     "title": "გადაიტანეთ Twitter-ის გამოწერები Mastodon-ზე",
-    "description": "იპოვეთ Mastodon-ზე ადამიანები, რომლებსაც Twitter-ზე მისდევდით. არქივი ბრაუზერში იკითხება. შესვლის შემდეგ სახელების საძიებო მოთხოვნები თქვენს Mastodon სერვერს ეგზავნება.",
+    "description": "იპოვეთ Mastodon-ზე ადამიანები, რომლებსაც Twitter-ზე მისდევდით.",
     "prerenderCheck": {
       "heading": "გადაიტანეთ Twitter-ის გამოწერები Mastodon-ზე",
       "copy": "ჩამოტვირთეთ Twitter-ის არქივი"
@@ -404,7 +404,7 @@
       "Open the app": "აპის გახსნა",
       "Twitter to Mastodon": "Twitter-იდან Mastodon-ზე",
       "Import your Twitter follows to Mastodon": "გადაიტანეთ Twitter-ის გამოწერები Mastodon-ზე",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "იპოვეთ Mastodon-ზე ადამიანები, რომლებსაც Twitter-ზე მისდევდით. არქივი ბრაუზერში იკითხება. შესვლის შემდეგ სახელების საძიებო მოთხოვნები თქვენს Mastodon სერვერს ეგზავნება.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "იპოვეთ Mastodon-ზე ადამიანები, რომლებსაც Twitter-ზე მისდევდით.",
       "Loading the importer…": "იტვირთება იმპორტის ხელსაწყო…",
       "Download your Twitter archive": "ჩამოტვირთეთ Twitter-ის არქივი",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter-ზე გახსენით Settings → Your account → Download an archive of your data. არქივის მომზადებას ერთი დღე ან მეტი შეიძლება დასჭირდეს. შეინახეთ .zip ფაილი გაუხსნელად.",
@@ -414,7 +414,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "თუ ანგარიში ჯერ არ გაქვთ, ნახეთ, რომელი სერვერები აირჩიეს ნაცნობებმა. რეგისტრაციის შემდეგ აქ დაბრუნდებით. გამოწერის ღილაკს თავად აჭერთ.",
       "Questions": "კითხვები",
       "Is my archive uploaded anywhere?": "აიტვირთება ჩემი არქივი?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "არქივის ფაილები ბრაუზერში რჩება. შესვლის შემდეგ ნაპოვნი მომხმარებლის სახელების საძიებო მოთხოვნები თქვენს Mastodon სერვერს ეგზავნება.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "არქივი თქვენს ბრაუზერში რჩება. გახსნისას Mawkingbird Twitter-ის მომხმარებელთა სახელებს ეძებს mastodon.social-ზე, თუ ანგარიშში არ შესულხართ, ხოლო შესვლის შემდეგ — თქვენს Mastodon-ის საძიებო სერვერზე.",
       "Does it follow anyone automatically?": "გამოიწერს ვინმეს ავტომატურად?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "ერთი და იგივე სახელი შესაძლო დამთხვევაა. გამოწერის ღილაკს თავად აჭერთ. სიის CSV ფორმატით ჩამოტვირთვაც შეგიძლიათ."
     }

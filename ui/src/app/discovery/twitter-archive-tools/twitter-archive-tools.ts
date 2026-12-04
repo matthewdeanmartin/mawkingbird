@@ -13,7 +13,7 @@ import { UnbirdMore } from '../../unbird/unbird-more';
 const ENGLISH_COPY: ToolLandingCopy = {
   openApp: 'Open the app',
   intro:
-    'Got the .zip and not sure what to do with it? Open it here, no unzipping: search your tweets and likes, see your Twitter years in numbers, and keep it as a website. The full archive is not uploaded. If you use Find your people, handle searches go to your Mastodon server after sign-in.',
+    'Got the .zip and not sure what to do with it? Open it here, no unzipping: search your tweets and likes, see your Twitter years in numbers, and keep it as a website. Your archive stays in your browser.',
   loading: 'Loading the archive tools…',
   steps: [
     [

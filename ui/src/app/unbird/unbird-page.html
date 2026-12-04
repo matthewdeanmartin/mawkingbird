@@ -12,7 +12,7 @@
 
   @switch (tab) {
     @case ('start') {
-      <app-unbird-drop (loaded)="loaded()" />
+      <app-unbird-drop [matchesOnLoad]="true" (loaded)="loaded()" />
       <app-unbird-import-points />
       @if (matcher.archive()) {
         <nav mbNavigation class="next" [label]="'unbird.page.next' | transloco">
@@ -32,7 +32,7 @@
     }
     @default {
       @if (!matcher.archive()) {
-        <app-unbird-drop (loaded)="loaded()" />
+        <app-unbird-drop [matchesOnLoad]="true" (loaded)="loaded()" />
       } @else if (tab === 'posts') {
         <app-unbird-posts />
       } @else if (tab === 'profile') {

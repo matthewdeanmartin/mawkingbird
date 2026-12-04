@@ -1,14 +1,14 @@
 {
   "twitter-archive-tools": {
     "title": "ابزارهای بایگانی توییتر: جست‌وجو، آمار و برون‌بری",
-    "description": "فایل ZIP بایگانی توییتر را در مرورگر جست‌وجو و ذخیره کنید. کل بایگانی بارگذاری نمی‌شود. ابزار پیدا کردن افراد پس از ورود، جست‌وجوی شناسه‌ها را به سرور ماستودون شما می‌فرستد.",
+    "description": "فایل ZIP بایگانی توییتر را در مرورگر جست‌وجو و ذخیره کنید. کل بایگانی بارگذاری نمی‌شود.",
     "prerenderCheck": {
       "heading": "ابزارهای بایگانی توییتر",
       "copy": "جست‌وجو در توییت‌هایتان"
     },
     "pageCopy": {
       "openApp": "باز کردن برنامه",
-      "intro": "فایل ZIP را گرفته‌اید و نمی‌دانید با آن چه کنید؟ همین‌جا بدون استخراج بازش کنید. در توییت‌ها و پسندها جست‌وجو کنید، آمار سال‌های حضورتان در توییتر را ببینید و نوشته‌ها را به‌صورت یک وب‌سایت نگه دارید. کل بایگانی بارگذاری نمی‌شود. اگر از ابزار پیدا کردن افراد استفاده کنید، جست‌وجوی شناسه‌ها پس از ورود به سرور ماستودون شما فرستاده می‌شود.",
+      "intro": "فایل ZIP را گرفته‌اید و نمی‌دانید با آن چه کنید؟ همین‌جا بدون استخراج بازش کنید. در توییت‌ها و پسندها جست‌وجو کنید، آمار سال‌های حضورتان در توییتر را ببینید و نوشته‌ها را به‌صورت یک وب‌سایت نگه دارید. کل بایگانی بارگذاری نمی‌شود.",
       "loading": "در حال بارگیری ابزارهای بایگانی…",
       "steps": [
         [
@@ -301,16 +301,16 @@
   },
   "twitter-import": {
     "title": "حساب‌هایی را که در Twitter دنبال می‌کردید در Mastodon پیدا کنید",
-    "description": "کسانی را که در Twitter دنبال می‌کردید در Mastodon پیدا کنید. بایگانی در مرورگر می‌ماند و پس از ورود، جست‌وجوی شناسه‌ها به سرورتان می‌رود.",
+    "description": "کسانی را که در Twitter دنبال می‌کردید و اکنون در Mastodon هستند پیدا کنید و دوباره دنبال کنید.",
     "prerenderCheck": {
       "heading": "حساب‌هایی را که در Twitter دنبال می‌کردید در Mastodon پیدا کنید",
-      "copy": "کسانی را که در Twitter دنبال می‌کردید و اکنون در Mastodon هستند پیدا کنید و دوباره دنبال کنید. پرونده‌های بایگانی در همین مرورگر خوانده می‌شوند. پس از ورود، درخواست‌های جست‌وجوی شناسه‌های پیدا‌شده به سرور Mastodon شما می‌روند."
+      "copy": "کسانی را که در Twitter دنبال می‌کردید و اکنون در Mastodon هستند پیدا کنید و دوباره دنبال کنید."
     },
     "templateCopy": {
       "Open the app": "باز کردن برنامه",
       "Twitter to Mastodon": "از Twitter به Mastodon",
       "Import your Twitter follows to Mastodon": "حساب‌هایی را که در Twitter دنبال می‌کردید در Mastodon پیدا کنید",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "کسانی را که در Twitter دنبال می‌کردید و اکنون در Mastodon هستند پیدا کنید و دوباره دنبال کنید. پرونده‌های بایگانی در همین مرورگر خوانده می‌شوند. پس از ورود، درخواست‌های جست‌وجوی شناسه‌های پیدا‌شده به سرور Mastodon شما می‌روند.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "کسانی را که در Twitter دنبال می‌کردید و اکنون در Mastodon هستند پیدا کنید و دوباره دنبال کنید.",
       "Loading the importer…": "در حال بارگیری ابزار وارد کردن…",
       "Download your Twitter archive": "بایگانی Twitter خود را بگیرید",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "در Twitter به Settings → Your account → Download an archive of your data بروید. آماده شدن بایگانی ممکن است یک روز یا بیشتر طول بکشد. نیازی به باز کردن ZIP نیست.",
@@ -320,7 +320,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "هنوز حساب ندارید؟ ببینید آشنایانتان کدام سرورها را انتخاب کرده‌اند. پس از ثبت‌نام به این صفحه برمی‌گردید. برای دنبال کردن هر حساب، دکمهٔ آن را بزنید.",
       "Questions": "پرسش‌ها",
       "Is my archive uploaded anywhere?": "بایگانی من جایی بارگذاری می‌شود؟",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "پرونده‌های بایگانی در مرورگرتان می‌مانند. پس از ورود، این صفحه درخواست‌های جست‌وجوی شناسه‌های پیدا‌شده را به سرور Mastodon شما می‌فرستد.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "بایگانی در مرورگر شما می‌ماند. وقتی آن را باز می‌کنید، Mawkingbird نام‌های کاربری توییتر را جست‌وجو می‌کند. پیش از ورود، جست‌وجو در mastodon.social انجام می‌شود و پس از ورود در سرور جست‌وجوی ماستودون شما.",
       "Does it follow anyone automatically?": "کسی خودکار دنبال می‌شود؟",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "تشابه نام کاربری به‌تنهایی هویت افراد را ثابت نمی‌کند. بعد از بررسی هر مورد، دکمهٔ دنبال کردن را بزنید. می‌توانید فهرست را در قالب CSV هم بگیرید."
     }

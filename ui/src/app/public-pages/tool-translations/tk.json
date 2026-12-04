@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Arhiwi aç",
-      "intro": "Twitter-den ýüklän .zip faýlyňyzy brauzeriňizde açyň. Arhiw brauzeriňizde galýar. Adamlary gözläniňizde, hasabyňyza gireniňizden soň ulanyjy salgylary Mastodon serweriňize iberilýär.",
+      "intro": "Twitter-den ýüklän .zip faýlyňyzy brauzeriňizde açyň. Arhiw brauzeriňizde galýar.",
       "loading": "Arhiw gurallary ýüklenýär…",
       "steps": [
         [
@@ -384,7 +384,7 @@
   },
   "twitter-import": {
     "title": "Twitter-de yzarlaýanlaryňyzy Mastodon-a geçiriň",
-    "description": "Twitter-de yzarlaýan adamlaryňyzy Mastodon-da tapyň. Arhiw brauzerde okalýar. Gireniňizden soň, ulanyjy atlarynyň gözlegleri Mastodon serweriňize iberilýär.",
+    "description": "Twitter-de yzarlaýan adamlaryňyzy Mastodon-da tapyň.",
     "prerenderCheck": {
       "heading": "Twitter-de yzarlaýanlaryňyzy Mastodon-a geçiriň",
       "copy": "Twitter arhiwiňizi ýükläp alyň"
@@ -393,7 +393,7 @@
       "Open the app": "Programmany aç",
       "Twitter to Mastodon": "Twitter-den Mastodon-a",
       "Import your Twitter follows to Mastodon": "Twitter-de yzarlaýanlaryňyzy Mastodon-a geçiriň",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter-de yzarlaýan adamlaryňyzy Mastodon-da tapyň. Arhiw brauzerde okalýar. Gireniňizden soň, ulanyjy atlarynyň gözlegleri Mastodon serweriňize iberilýär.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter-de yzarlaýan adamlaryňyzy Mastodon-da tapyň.",
       "Loading the importer…": "Import guraly ýüklenýär…",
       "Download your Twitter archive": "Twitter arhiwiňizi ýükläp alyň",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter-de Settings → Your account → Download an archive of your data açyň. Arhiw bir gün ýa-da has köp wagt alyp biler. .zip faýlyny açman saklaň.",
@@ -403,7 +403,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Hasabyňyz ýok bolsa, tanyşlaryňyzyň saýlan serwerlerini görüň. Hasaba duranyňyzdan soň şu ýere gaýdyp gelersiňiz. Yzarlamak düwmesine özüňiz basyň.",
       "Questions": "Soraglar",
       "Is my archive uploaded anywhere?": "Arhiwim başga ýere iberilýärmi?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Arhiw faýllary brauzerde galýar. Gireniňizden soň, arhiwdäki ulanyjy atlarynyň gözlegleri Mastodon serweriňize iberilýär.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arhiw brauzeriňizde galýar. Ony açanyňyzda Mawkingbird Twitter ulanyjy atlaryny gözleýär. Hasabyňyza girmedik bolsaňyz, gözleg mastodon.social saýtynda, giren bolsaňyz, Mastodon gözleg serweriňizde geçirilýär.",
       "Does it follow anyone automatically?": "Birini awtomatik yzarlaýarmy?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Birmeňzeş ulanyjy ady mümkin bolan gabat gelmäni görkezýär. Yzarlamak düwmesine özüňiz basyň. Sanawy CSV görnüşinde hem ýükläp alyp bilersiňiz."
     }

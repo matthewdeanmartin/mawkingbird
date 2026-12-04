@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Архивті ашу",
-      "intro": "Twitter-ден жүктеп алған .zip файлын браузерде ашыңыз. Архив браузеріңізде қалады. Адам іздесеңіз, жүйеге кірген соң пайдаланушы аттары Mastodon серверіңізге жіберіледі.",
+      "intro": "Twitter-ден жүктеп алған .zip файлын браузерде ашыңыз. Архив браузеріңізде қалады.",
       "loading": "Құралдар жүктелуде…",
       "steps": [
         ["Твиттеріңізді іздеңіз", "Сөз, сөз тіркесі, жыл немесе жазба түрі бойынша іздеңіз."],
@@ -272,16 +272,16 @@
   },
   "twitter-import": {
     "title": "Twitter-де жазылған адамдарыңызды Mastodon-нан табыңыз",
-    "description": "Twitter-де жазылған адамдарыңызды Mastodon-нан табыңыз. Архив браузерде қалады. Кірген соң серверге тек іздеу сұраулары жіберіледі.",
+    "description": "Twitter-де жазылған адамдарыңыздың қайсысы қазір Mastodon-да барын тауып, қайта жазылыңыз.",
     "prerenderCheck": {
       "heading": "Twitter-де жазылған адамдарыңызды Mastodon-нан табыңыз",
-      "copy": "Twitter-де жазылған адамдарыңыздың қайсысы қазір Mastodon-да барын тауып, қайта жазылыңыз. Архив файлдары осы браузерде оқылады. Кіргеннен кейін табылған пайдаланушы аттарын іздеу сұраулары Mastodon серверіңізге жіберіледі."
+      "copy": "Twitter-де жазылған адамдарыңыздың қайсысы қазір Mastodon-да барын тауып, қайта жазылыңыз."
     },
     "templateCopy": {
       "Open the app": "Қолданбаны ашу",
       "Twitter to Mastodon": "Twitter-ден Mastodon-ға",
       "Import your Twitter follows to Mastodon": "Twitter-де жазылған адамдарыңызды Mastodon-нан табыңыз",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter-де жазылған адамдарыңыздың қайсысы қазір Mastodon-да барын тауып, қайта жазылыңыз. Архив файлдары осы браузерде оқылады. Кіргеннен кейін табылған пайдаланушы аттарын іздеу сұраулары Mastodon серверіңізге жіберіледі.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter-де жазылған адамдарыңыздың қайсысы қазір Mastodon-да барын тауып, қайта жазылыңыз.",
       "Loading the importer…": "Импорт құралы жүктелуде…",
       "Download your Twitter archive": "Twitter архивін жүктеп алыңыз",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter-де Settings → Your account → Download an archive of your data тармағын ашыңыз. Архив бір күнде немесе одан да кеш дайын болуы мүмкін. ZIP файлын ашудың қажеті жоқ.",
@@ -291,7 +291,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Әлі аккаунтыңыз жоқ па? Таныстарыңыз қандай серверді таңдағанын қараңыз. Тіркелген соң осы бетке ораласыз. Жазылғыңыз келген әр аккаунттың жанындағы түймені басыңыз.",
       "Questions": "Сұрақтар",
       "Is my archive uploaded anywhere?": "Архивім бір жерге жүктеле ме?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Архив файлдары браузерде қалады. Кіргеннен кейін бет табылған пайдаланушы аттарын іздеу сұрауларын Mastodon серверіңізге жібереді.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Архив браузеріңізде қалады. Оны ашқанда Mawkingbird Twitter пайдаланушы аттарын іздейді. Жүйеге кірмесеңіз, іздеу mastodon.social сайтында, ал кірсеңіз, Mastodon іздеу серверіңізде орындалады.",
       "Does it follow anyone automatically?": "Құрал адамдарға автоматты түрде жазыла ма?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Бірдей пайдаланушы аты ықтимал сәйкестікті көрсетеді. Әр аккаунтты тексеріп, қаласаңыз «Жазылу» түймесін басыңыз. Тізімді CSV файлы ретінде де жүктей аласыз."
     }

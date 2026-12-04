@@ -48,7 +48,7 @@
         ],
         [
           "Kaip rasti paskyras, kurias sekiau Twitter?",
-          "Naudok tą patį archyvą paskyroms Mastodon rasti. Prisijungus paieškos užklausos siunčiamos tavo Mastodon serveriui."
+          "Naudok tą patį archyvą paskyroms Mastodon rasti."
         ]
       ],
       "importLink": "Rask Twitter pažįstamus Mastodon"
@@ -295,7 +295,7 @@
   },
   "twitter-import": {
     "title": "Perkelk „Twitter“ sekamas paskyras į „Mastodon“",
-    "description": "Rask „Mastodon“ žmones, kuriuos sekei „Twitter“. Archyvas skaitomas naršyklėje. Prisijungus paskyrų paieškos siunčiamos tavo „Mastodon“ serveriui.",
+    "description": "Rask „Mastodon“ žmones, kuriuos sekei „Twitter“.",
     "prerenderCheck": {
       "heading": "Perkelk „Twitter“ sekamas paskyras į „Mastodon“",
       "copy": "Atsisiųsk „Twitter“ archyvą"
@@ -304,7 +304,7 @@
       "Open the app": "Atverti programėlę",
       "Twitter to Mastodon": "Iš „Twitter“ į „Mastodon“",
       "Import your Twitter follows to Mastodon": "Perkelk „Twitter“ sekamas paskyras į „Mastodon“",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Rask „Mastodon“ žmones, kuriuos sekei „Twitter“. Archyvas skaitomas naršyklėje. Prisijungus paskyrų paieškos siunčiamos tavo „Mastodon“ serveriui.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Rask „Mastodon“ žmones, kuriuos sekei „Twitter“.",
       "Loading the importer…": "Įkeliama importavimo priemonė…",
       "Download your Twitter archive": "Atsisiųsk „Twitter“ archyvą",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "„Twitter“ atverk Settings → Your account → Download an archive of your data. Archyvo gali tekti laukti dieną ar ilgiau. Palik failą .zip formatu.",
@@ -314,7 +314,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Jei dar neturi paskyros, pažiūrėk, kuriuos serverius pasirinko tavo pažįstami. Užsiregistravęs grįši čia. Sekimo mygtuką spaudi pats.",
       "Questions": "Klausimai",
       "Is my archive uploaded anywhere?": "Ar mano archyvas kur nors įkeliamas?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Archyvo failai lieka naršyklėje. Prisijungus juose rastų paskyrų paieška siunčiama tavo „Mastodon“ serveriui.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Archyvas lieka naršyklėje. Jį atvėrus „Mawkingbird“ ieško „Twitter“ naudotojų vardų. Neprisijungus paieška vyksta mastodon.social, o prisijungus – tavo „Mastodon“ paieškos serveryje.",
       "Does it follow anyone automatically?": "Ar priemonė automatiškai ką nors seks?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Sutampantis naudotojo vardas rodo galimą atitiktį. Sekimo mygtuką spaudi pats. Sąrašą gali atsisiųsti CSV formatu."
     }

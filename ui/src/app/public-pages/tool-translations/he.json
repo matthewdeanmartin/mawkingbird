@@ -1,14 +1,14 @@
 {
   "twitter-archive-tools": {
     "title": "כלים לארכיון Twitter: חיפוש, נתונים וייצוא",
-    "description": "אפשר לפתוח את קובץ ה־ZIP של ארכיון Twitter בדפדפן, לחפש בו ולשמור אותו. הארכיון המלא אינו מועלה. חיפוש אנשים שולח בקשות חיפוש לפי מזהה משתמש לשרת ה־Mastodon שלך לאחר הכניסה.",
+    "description": "אפשר לפתוח את קובץ ה־ZIP של ארכיון Twitter בדפדפן, לחפש בו ולשמור אותו. הארכיון המלא אינו מועלה.",
     "prerenderCheck": {
       "heading": "כלים לארכיון Twitter",
       "copy": "חיפוש בציוצים שלך"
     },
     "pageCopy": {
       "openApp": "פתיחת האפליקציה",
-      "intro": "יש לך קובץ ZIP של Twitter? אפשר לפתוח אותו כאן ישירות, לחפש בציוצים ובלייקים, לראות נתונים על השנים שלך ב־Twitter ולשמור את הפוסטים כאתר. הארכיון המלא אינו מועלה. אם בוחרים לחפש את האנשים שעקבת אחריהם, בקשות חיפוש לפי מזהי משתמש נשלחות לשרת ה־Mastodon שלך לאחר הכניסה.",
+      "intro": "יש לך קובץ ZIP של Twitter? אפשר לפתוח אותו כאן ישירות, לחפש בציוצים ובלייקים, לראות נתונים על השנים שלך ב־Twitter ולשמור את הפוסטים כאתר. הארכיון המלא אינו מועלה.",
       "loading": "כלי הארכיון נטענים…",
       "steps": [
         [
@@ -301,16 +301,16 @@
   },
   "twitter-import": {
     "title": "מצאו ב־Mastodon את החשבונות שעקבתם אחריהם ב־Twitter",
-    "description": "מצאו ב־Mastodon אנשים שעקבתם אחריהם ב־Twitter. הארכיון נשאר בדפדפן, ואחרי הכניסה החיפושים אחר מזהים עוברים לשרת שלכם.",
+    "description": "מצאו אנשים שעקבתם אחריהם ב־Twitter ועברו ל־Mastodon, ועקבו אחריהם שוב.",
     "prerenderCheck": {
       "heading": "מצאו ב־Mastodon את החשבונות שעקבתם אחריהם ב־Twitter",
-      "copy": "מצאו אנשים שעקבתם אחריהם ב־Twitter ועברו ל־Mastodon, ועקבו אחריהם שוב. קובצי הארכיון נקראים בדפדפן הזה. אחרי הכניסה, החיפושים אחר מזהים שנמצאו בארכיון נשלחים לשרת ה־Mastodon שלכם."
+      "copy": "מצאו אנשים שעקבתם אחריהם ב־Twitter ועברו ל־Mastodon, ועקבו אחריהם שוב."
     },
     "templateCopy": {
       "Open the app": "פתיחת האפליקציה",
       "Twitter to Mastodon": "מ־Twitter אל Mastodon",
       "Import your Twitter follows to Mastodon": "מצאו ב־Mastodon את החשבונות שעקבתם אחריהם ב־Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "מצאו אנשים שעקבתם אחריהם ב־Twitter ועברו ל־Mastodon, ועקבו אחריהם שוב. קובצי הארכיון נקראים בדפדפן הזה. אחרי הכניסה, החיפושים אחר מזהים שנמצאו בארכיון נשלחים לשרת ה־Mastodon שלכם.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "מצאו אנשים שעקבתם אחריהם ב־Twitter ועברו ל־Mastodon, ועקבו אחריהם שוב.",
       "Loading the importer…": "כלי הייבוא נטען…",
       "Download your Twitter archive": "הורדת ארכיון Twitter",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "ב־Twitter פתחו Settings → Your account → Download an archive of your data. הכנת הקובץ יכולה להימשך יום או יותר. אפשר להשתמש בו ישירות כקובץ ZIP.",
@@ -320,7 +320,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "עדיין אין לכם חשבון? ראו באילו שרתים בחרו האנשים שאתם מכירים. אחרי ההרשמה תחזרו לכאן. לחצו על כפתור המעקב ליד כל חשבון שבחרתם.",
       "Questions": "שאלות",
       "Is my archive uploaded anywhere?": "האם הארכיון שלי מועלה למקום כלשהו?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "קובצי הארכיון נשארים בדפדפן. אחרי הכניסה, הדף שולח חיפושים אחר מזהים שנמצאו בהם לשרת ה־Mastodon שלכם.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "הארכיון נשאר בדפדפן. בעת פתיחתו Mawkingbird מחפש שמות משתמש מטוויטר. ללא התחברות החיפוש מתבצע ב־mastodon.social, ולאחר התחברות הוא מתבצע בשרת החיפוש שלך במסטודון.",
       "Does it follow anyone automatically?": "האם מתבצע מעקב אוטומטי?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "שם משתמש דומה מעיד על התאמה אפשרית. בדקו כל חשבון ולחצו על כפתור המעקב אם תרצו. אפשר גם להוריד את הרשימה כקובץ CSV."
     }

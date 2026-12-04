@@ -48,7 +48,7 @@
         ],
         [
           "Hvordan finner jeg kontoene jeg fulgte på Twitter?",
-          "Bruk samme arkiv til å finne kontoer på Mastodon. Når du logger inn, sendes søkene til Mastodon-serveren din."
+          "Bruk samme arkiv til å finne kontoer på Mastodon."
         ]
       ],
       "importLink": "Finn Twitter-kontaktene dine på Mastodon"
@@ -295,7 +295,7 @@
   },
   "twitter-import": {
     "title": "Importer dem du fulgte på Twitter, til Mastodon",
-    "description": "Finn dem du fulgte på Twitter, på Mastodon. Arkivet leses i nettleseren. Etter innlogging sendes søk etter brukeradresser til Mastodon-serveren din.",
+    "description": "Finn dem du fulgte på Twitter, på Mastodon.",
     "prerenderCheck": {
       "heading": "Importer dem du fulgte på Twitter, til Mastodon",
       "copy": "Last ned Twitter-arkivet ditt"
@@ -304,7 +304,7 @@
       "Open the app": "Åpne appen",
       "Twitter to Mastodon": "Fra Twitter til Mastodon",
       "Import your Twitter follows to Mastodon": "Importer dem du fulgte på Twitter, til Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Finn dem du fulgte på Twitter, på Mastodon. Arkivet leses i nettleseren. Etter innlogging sendes søk etter brukeradresser til Mastodon-serveren din.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Finn dem du fulgte på Twitter, på Mastodon.",
       "Loading the importer…": "Laster importverktøyet…",
       "Download your Twitter archive": "Last ned Twitter-arkivet ditt",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "På Twitter åpner du Settings → Your account → Download an archive of your data. Det kan ta en dag eller mer før arkivet er klart. Behold filen som .zip.",
@@ -314,7 +314,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Har du ingen konto ennå, kan du se hvilke servere de du kjenner har valgt. Etter registrering kommer du tilbake hit. Du trykker selv på følg-knappen.",
       "Questions": "Spørsmål",
       "Is my archive uploaded anywhere?": "Blir arkivet mitt lastet opp noe sted?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Arkivfilene blir i nettleseren. Når du har logget inn, går søk etter brukeradresser fra arkivet til Mastodon-serveren din.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arkivet blir i nettleseren din. Når du åpner det, søker Mawkingbird etter Twitter-brukernavn på mastodon.social hvis du er logget ut, eller på Mastodon-søkeserveren din hvis du er logget inn.",
       "Does it follow anyone automatically?": "Følger verktøyet noen automatisk?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Samme brukernavn kan tyde på et treff. Du trykker selv på følg-knappen. Du kan også laste ned listen som CSV."
     }

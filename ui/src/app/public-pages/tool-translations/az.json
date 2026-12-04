@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Arxivi açmaq",
-      "intro": "Twitter-dən endirdiyiniz .zip faylını brauzerinizdə açın. Arxiv brauzerinizdə qalır. İnsanları axtarsanız, daxil olduqdan sonra istifadəçi adları Mastodon serverinizə göndərilir.",
+      "intro": "Twitter-dən endirdiyiniz .zip faylını brauzerinizdə açın. Arxiv brauzerinizdə qalır.",
       "loading": "Alətlər yüklənir…",
       "steps": [
         ["Tvitlərinizi axtarın", "Sözə, ifadəyə, ilə və ya paylaşım növünə görə axtarın."],
@@ -266,7 +266,7 @@
   },
   "twitter-import": {
     "title": "Twitter-də izlədiyiniz insanları Mastodon-da tapın",
-    "description": "Twitter-də izlədiyiniz insanları Mastodon-da tapın. Arxiv brauzerdə oxunur və istifadəçi adları serverinizdə axtarılır.",
+    "description": "Twitter-də izlədiyiniz insanları Mastodon-da tapın.",
     "prerenderCheck": {
       "heading": "Twitter-də izlədiyiniz insanları Mastodon-da tapın",
       "copy": "Twitter arxivinizi endirin"
@@ -275,7 +275,7 @@
       "Open the app": "Tətbiqi açmaq",
       "Twitter to Mastodon": "Twitter-dən Mastodon-a",
       "Import your Twitter follows to Mastodon": "Twitter-də izlədiyiniz insanları Mastodon-da tapın",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter-də izlədiyiniz insanları Mastodon-da tapın. Arxiv brauzerdə oxunur və istifadəçi adları serverinizdə axtarılır.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter-də izlədiyiniz insanları Mastodon-da tapın.",
       "Loading the importer…": "İdxal aləti yüklənir…",
       "Download your Twitter archive": "Twitter arxivinizi endirin",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter-də Ayarlar → Hesabınız → Məlumatlarınızın arxivini endirin bölməsinə keçin. Bu, bir gün və ya daha çox çəkə bilər. Sıxılmış faylı birbaşa istifadə edin.",
@@ -285,7 +285,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Hesabınız yoxdursa, onların hansı serverlərdə olduğuna baxın. Qeydiyyatdan sonra buraya qayıdacaqsınız. Kimi izləyəcəyinizi özünüz seçin.",
       "Questions": "Suallar",
       "Is my archive uploaded anywhere?": "Arxivim harasa yüklənir?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Fayllar brauzerinizdə qalır. Daxil olduqdan sonra tapılan istifadəçi adları sizin Mastodon serverinizdə axtarılır.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arxiv brauzerinizdə qalır. Arxivi açanda Mawkingbird Twitter istifadəçi adlarını hesabınıza daxil olmamısınızsa mastodon.social saytında, daxil olmusunuzsa Mastodon axtarış serverinizdə axtarır.",
       "Does it follow anyone automatically?": "Kimsə avtomatik izlənir?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Eyni istifadəçi adı uyğunluğa işarədir. İzləmək istədiyiniz hər hesabın düyməsini basın. Siyahını CSV kimi də endirə bilərsiniz."
     }

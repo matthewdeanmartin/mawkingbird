@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "បើកបណ្ណសារ",
-      "intro": "បើកឯកសារ .zip ដែលបានទាញយកពី Twitter ក្នុងកម្មវិធីរុករករបស់អ្នក។ បណ្ណសារទាំងមូលនៅតែក្នុងកម្មវិធីរុករក។ បើអ្នកស្វែងរកមនុស្ស ការស្វែងរកឈ្មោះអ្នកប្រើនឹងត្រូវផ្ញើទៅម៉ាស៊ីនមេ Mastodon របស់អ្នកក្រោយពេលចូលគណនី។",
+      "intro": "បើកឯកសារ .zip ដែលបានទាញយកពី Twitter ក្នុងកម្មវិធីរុករករបស់អ្នក។ បណ្ណសារទាំងមូលនៅតែក្នុងកម្មវិធីរុករក។",
       "loading": "កំពុងផ្ទុកឧបករណ៍…",
       "steps": [
         ["ស្វែងរកការបង្ហោះ Twitter របស់អ្នក", "ស្វែងរកតាមពាក្យ ឃ្លា ឆ្នាំ ឬប្រភេទការបង្ហោះ។"],
@@ -263,7 +263,7 @@
   },
   "twitter-import": {
     "title": "ស្វែងរកនៅលើ Mastodon នូវមនុស្សដែលអ្នកធ្លាប់តាមដាននៅ Twitter",
-    "description": "ស្វែងរកមនុស្សពី Twitter នៅលើ Mastodon។ បណ្ណសារត្រូវបានអានក្នុងកម្មវិធីរុករក ហើយឈ្មោះអ្នកប្រើត្រូវបានស្វែងរកនៅម៉ាស៊ីនមេរបស់អ្នក។",
+    "description": "ស្វែងរកមនុស្សពី Twitter នៅលើ Mastodon។",
     "prerenderCheck": {
       "heading": "ស្វែងរកនៅលើ Mastodon នូវមនុស្សដែលអ្នកធ្លាប់តាមដាននៅ Twitter",
       "copy": "ទាញយកបណ្ណសារ Twitter របស់អ្នក"
@@ -272,7 +272,7 @@
       "Open the app": "បើកកម្មវិធី",
       "Twitter to Mastodon": "ពី Twitter ទៅ Mastodon",
       "Import your Twitter follows to Mastodon": "ស្វែងរកនៅលើ Mastodon នូវមនុស្សដែលអ្នកធ្លាប់តាមដាននៅ Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "ស្វែងរកមនុស្សពី Twitter នៅលើ Mastodon។ បណ្ណសារត្រូវបានអានក្នុងកម្មវិធីរុករក ហើយឈ្មោះអ្នកប្រើត្រូវបានស្វែងរកនៅម៉ាស៊ីនមេរបស់អ្នក។",
+      "Find the people you followed on Twitter who are already on Mastodon.": "ស្វែងរកមនុស្សពី Twitter នៅលើ Mastodon។",
       "Loading the importer…": "កំពុងផ្ទុកឧបករណ៍នាំចូល…",
       "Download your Twitter archive": "ទាញយកបណ្ណសារ Twitter របស់អ្នក",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "នៅលើ Twitter បើក Settings → Your account → Download an archive of your data។ វាអាចចំណាយពេលមួយថ្ងៃ ឬយូរជាងនេះ។ អ្នកអាចប្រើឯកសារដែលបានបង្ហាប់ដោយផ្ទាល់។",
@@ -282,7 +282,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "បើអ្នកមិនទាន់មានគណនី សូមមើលម៉ាស៊ីនមេដែលពួកគេប្រើ។ អ្នកនឹងត្រលប់មកទីនេះក្រោយចុះឈ្មោះ។ ជ្រើសអ្នកដែលអ្នកចង់តាមដាន។",
       "Questions": "សំណួរ",
       "Is my archive uploaded anywhere?": "តើបណ្ណសាររបស់ខ្ញុំត្រូវបានបង្ហោះទៅកន្លែងណាទេ?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "ឯកសារនៅក្នុងកម្មវិធីរុករក។ ក្រោយចូល ឈ្មោះអ្នកប្រើដែលបានរកឃើញត្រូវបានស្វែងរកនៅលើម៉ាស៊ីនមេ Mastodon របស់អ្នក។",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "បណ្ណសារស្ថិតនៅក្នុងកម្មវិធីរុករករបស់អ្នក។ ពេលអ្នកបើកវា Mawkingbird ស្វែងរកឈ្មោះអ្នកប្រើ Twitter នៅលើ mastodon.social បើអ្នកមិនទាន់បានចូលគណនី ឬនៅលើម៉ាស៊ីនមេស្វែងរក Mastodon របស់អ្នក បើអ្នកបានចូលគណនី។",
       "Does it follow anyone automatically?": "តើឧបករណ៍តាមដានមនុស្សដោយស្វ័យប្រវត្តិទេ?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "ឈ្មោះអ្នកប្រើត្រូវគ្នាគឺជាតម្រុយ។ ចុចប៊ូតុងដើម្បីតាមដានមនុស្សដែលអ្នកជ្រើស។ អ្នកក៏អាចទាញយកបញ្ជីជា CSV។"
     }

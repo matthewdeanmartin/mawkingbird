@@ -31694,5 +31694,77 @@
   "findSingles.scope.bluesky": {
     "source": "746f32c54f0c0daf6ba7da868745b4780f88016ab59fcab995801020090f89f8",
     "translation": "fbc322408696142fb77ac6371c3c06596d8ab66df1b92234e6fdbad272a6e30a"
+  },
+  "unbird.drop.matchingNotice": {
+    "source": "f492c8b4d9c810b55a07a3bcc547e9f7cc4377cc769796d87caf4890e232dc8e",
+    "translation": "b6a3e714b5a11057a301afdb608b06274712d0116f30b3cdc987b6437a3bc1fb"
+  },
+  "findSingles.scope.blueskyPublicHint": {
+    "source": "aa7faee2c53ef6fdc7789ecffd5199a64c12a364ec3b4f23240c052394aaa781",
+    "translation": "aa31c7d4303c00764873cd008d1352c66409c9a57c72ad99b3b41b572f5bcd26"
+  },
+  "offlineBanner.namedServerSaved": {
+    "source": "5eb462a90abeb0d17ef40a5201aa631308583c490c34ad2fec938d931989e153",
+    "translation": "afa9a8d8e82a28bb31da21e9512801ef2d25d2e659d0dcdf8b832a8dce025fb0"
+  },
+  "offlineBanner.namedServerSavedDevice": {
+    "source": "ee136f56c470110adf4b22b8ab6afeb717ad2bfe953a3b143731982f65e6b2f6",
+    "translation": "f1c93bdf093762c0345026e2de7b2957de21f965d9b7618a6a75b465c50ce2d7"
+  },
+  "playlist.deleteConfirmAny": {
+    "source": "1c3144df113c9f59d5c40d7eaf65ee04ccfa9266e0a272804825467d3e1d76f6",
+    "translation": "4c48a5891b635b3dea9ff58b5a2487e3ed8337b0e42ae67fd88eb27c8662513d"
+  },
+  "playlists.accountHintAny": {
+    "source": "2538d85f8afe97cb7d2861cf9bdf5e4366c8f5a1785404c0ecbf028febab0f29",
+    "translation": "c5696f938a8a84854edd6968954f30f9efbd3457a8f64fb6b4b7c90eb567ca3a"
+  },
+  "playlists.findLeadAny": {
+    "source": "9e4986a78ef9fc4cd236a8396ed70b8f67c2dfb731cb578b6a770a809f4d8f08",
+    "translation": "06bb71e1aa8e981db7788d978ccaa488f1b1a9594c276df994b732fb71077f72"
+  },
+  "radio.publishHintBluesky": {
+    "source": "222b440282dd2ea54329ba5d918209a8b1e98be0aabf8bcb87988c2936aba59c",
+    "translation": "63554a262829fd02431a51898402a2144a0941dc28ed2fb1a3f130c48f9cc9e0"
+  },
+  "radio.publishThreadAny": {
+    "source": "5c3054799a24225eb87de2fc955e9a20afe31a1fe03cc67f4b76de25126a3489",
+    "translation": "e4bd24340d78cd2e5b835e19b03b613e5f62a7d91640b00baec08659058fdd92"
+  },
+  "radio.thread.rootBluesky": {
+    "source": "4fdac42809a70c5d5aea97571e11dc1dd572139f46ab869608ba71b76a1972b5",
+    "translation": "48616aac65aaedca8b14173ebc356242d21a58e0e12a6168e55cdd0b1d1e8acb"
+  },
+  "radio.unplayable": {
+    "source": "6615c45d0216a09e496de6f594097cbda54e0fb8cc5003375107e67c0a9e21aa",
+    "translation": "e12fc7e431df09612ac1b24ae62ffcafb2674666edebb10e11675ccf436ddc88"
+  },
+  "share.blueskyNoEdits": {
+    "source": "eda8eab998fb864d61bf0c9b603476adc7078380dc443d04ae9bc53fc36fb388",
+    "translation": "2485a42e1c741fb687015d168b712577625a4ad2ffec786bfc557169c31a0f69"
+  },
+  "share.format.threadAny": {
+    "source": "f0e2144943e751339cc9b406b51f5b801943ea93c5936ff194c7bb0c17f73e00",
+    "translation": "a06e3446f2ea2828650ae64248d8ebe2896ed259c3fbe54825c036f9ed0c2ed4"
+  },
+  "share.postLinkBluesky": {
+    "source": "207171ec435767aa0e8b63caf64a36aa9914cc343a14672156be3a370613ebaa",
+    "translation": "e209188d9aab42e24142250b72e951df7621e5a8f8778cc27585b9259901d827"
+  },
+  "share.signInThreadAny": {
+    "source": "9b8b78243bd82e722dbdfe650f7ae1d9ba3e6e73561fa45fd54587e0f20f0036",
+    "translation": "02f8ab6cadf55c0259cd9832ccc82d4336c222316e9a37165bacccdfd6764446"
+  },
+  "share.threadNetwork": {
+    "source": "497a4bbb108ea011b1b068945c4d12043e7bf5892ce3bf4b2ec704ce3d4424f1",
+    "translation": "38bdba229b63fb2b0f61608c1bbe05bf9806212bdcc8d4ce70c3914a428c92ae"
+  },
+  "studio.connect": {
+    "source": "0d112958c48ba0178631d1f48e925747c0d09045ebaf3e2483e755063bd027e1",
+    "translation": "ec44cb7c165824c7b53dd9dddedbf89798c7bf3e3e2d4786a556909d6116c80c"
+  },
+  "studio.needsMastodon": {
+    "source": "c253e16fe3ce6dbce163bcf5ac6e4caee3c39221e00c64c9cb4a1db61fdf78b6",
+    "translation": "d04c0aaa5a0a876cbb8b1f507d6b82eafee5394d6e657b994fe23e791adbbde0"
   }
 }

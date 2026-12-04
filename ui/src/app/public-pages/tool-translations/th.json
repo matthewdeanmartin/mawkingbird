@@ -298,7 +298,7 @@
   },
   "twitter-import": {
     "title": "หาคนที่เคยติดตามบน Twitter ใน Mastodon",
-    "description": "หาเพื่อนจาก Twitter บน Mastodon เบราว์เซอร์จะอ่านไฟล์เก็บข้อมูลและค้นหาชื่อผู้ใช้ผ่านเซิร์ฟเวอร์ Mastodon ของคุณ",
+    "description": "ค้นหาคนที่คุณเคยติดตามบน Twitter บน Mastodon",
     "prerenderCheck": {
       "heading": "หาคนที่เคยติดตามบน Twitter ใน Mastodon",
       "copy": "ดาวน์โหลดไฟล์เก็บข้อมูล Twitter"
@@ -307,7 +307,7 @@
       "Open the app": "เปิดแอป",
       "Twitter to Mastodon": "จาก Twitter ไป Mastodon",
       "Import your Twitter follows to Mastodon": "หาคนที่เคยติดตามบน Twitter ใน Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "หาเพื่อนจาก Twitter บน Mastodon เบราว์เซอร์จะอ่านไฟล์เก็บข้อมูลและค้นหาชื่อผู้ใช้ผ่านเซิร์ฟเวอร์ Mastodon ของคุณ",
+      "Find the people you followed on Twitter who are already on Mastodon.": "ค้นหาคนที่คุณเคยติดตามบน Twitter บน Mastodon",
       "Loading the importer…": "กำลังโหลดเครื่องมือนำเข้า…",
       "Download your Twitter archive": "ดาวน์โหลดไฟล์เก็บข้อมูล Twitter",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "ใน Twitter ให้เปิด Settings → Your account → Download an archive of your data อาจใช้เวลาหนึ่งวันหรือนานกว่านั้น ใช้ไฟล์บีบอัดได้เลย",
@@ -317,7 +317,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "ถ้ายังไม่มีบัญชี ให้ดูว่าเพื่อนของคุณใช้เซิร์ฟเวอร์ไหน หลังสมัครแล้วจะกลับมาที่หน้านี้ เลือกคนที่จะติดตามทีละคน",
       "Questions": "คำถาม",
       "Is my archive uploaded anywhere?": "ไฟล์เก็บข้อมูลของฉันถูกอัปโหลดไหม",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "ไฟล์จะอยู่ในเบราว์เซอร์ หลังเข้าสู่ระบบ ระบบจะค้นหาชื่อผู้ใช้ที่พบผ่านเซิร์ฟเวอร์ Mastodon ของคุณ",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "คลังข้อมูลจะอยู่ในเบราว์เซอร์ของคุณ เมื่อเปิดคลัง Mawkingbird จะค้นหาชื่อผู้ใช้ Twitter บน mastodon.social หากยังไม่ได้เข้าสู่ระบบ หรือบนเซิร์ฟเวอร์ค้นหา Mastodon ของคุณหากเข้าสู่ระบบแล้ว",
       "Does it follow anyone automatically?": "เครื่องมือติดตามคนให้โดยอัตโนมัติไหม",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "ชื่อผู้ใช้ที่ตรงกันเป็นเพียงเบาะแส กดปุ่มเมื่อเจอคนที่อยากติดตาม หรือดาวน์โหลดรายชื่อเป็น CSV"
     }

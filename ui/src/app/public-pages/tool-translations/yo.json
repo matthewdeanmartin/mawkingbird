@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Ṣí àkójọpọ̀",
-      "intro": "Yan fáìlì .zip tí o gbà láti Twitter láti ṣí i nínú aṣàwákiri rẹ. Gbogbo àkójọpọ̀ náà wà nínú aṣàwákiri rẹ. Tí o bá ń wá ènìyàn, a ó rán orúkọ olùlò sí olupin Mastodon rẹ lẹ́yìn tí o bá wọlé.",
+      "intro": "Yan fáìlì .zip tí o gbà láti Twitter láti ṣí i nínú aṣàwákiri rẹ. Gbogbo àkójọpọ̀ náà wà nínú aṣàwákiri rẹ.",
       "loading": "A ń kó irinṣẹ́ wọlé…",
       "steps": [
         ["Wá àwọn àtẹ̀jáde rẹ", "Fi ọ̀rọ̀, gbólóhùn, ọdún tàbí irú àtẹ̀jáde wá wọn."],
@@ -263,16 +263,16 @@
   },
   "twitter-import": {
     "title": "Wá àwọn tí o tẹ̀ lé lórí Twitter lórí Mastodon",
-    "description": "Wá àwọn tí o tẹ̀ lé lórí Twitter lórí Mastodon. Fáìlì àkójọpọ̀ rẹ wà nínú aṣàwákiri, ìwádìí orúkọ olùlò nìkan ló ń lọ sí olupin rẹ.",
+    "description": "Wá àwọn tí o tẹ̀ lé lórí Twitter tí wọ́n ti wà lórí Mastodon, kí o sì tún tẹ̀ lé wọn.",
     "prerenderCheck": {
       "heading": "Wá àwọn tí o tẹ̀ lé lórí Twitter lórí Mastodon",
-      "copy": "Wá àwọn tí o tẹ̀ lé lórí Twitter tí wọ́n ti wà lórí Mastodon, kí o sì tún tẹ̀ lé wọn. Nínú aṣàwákiri yìí ni a ti ka fáìlì àkójọpọ̀ náà. Lẹ́yìn ìwọlé, a fi ìwádìí orúkọ olùlò tí a rí ránṣẹ́ sí olupin Mastodon rẹ."
+      "copy": "Wá àwọn tí o tẹ̀ lé lórí Twitter tí wọ́n ti wà lórí Mastodon, kí o sì tún tẹ̀ lé wọn."
     },
     "templateCopy": {
       "Open the app": "Ṣí ohun èlò náà",
       "Twitter to Mastodon": "Láti Twitter sí Mastodon",
       "Import your Twitter follows to Mastodon": "Wá àwọn tí o tẹ̀ lé lórí Twitter lórí Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Wá àwọn tí o tẹ̀ lé lórí Twitter tí wọ́n ti wà lórí Mastodon, kí o sì tún tẹ̀ lé wọn. Nínú aṣàwákiri yìí ni a ti ka fáìlì àkójọpọ̀ náà. Lẹ́yìn ìwọlé, a fi ìwádìí orúkọ olùlò tí a rí ránṣẹ́ sí olupin Mastodon rẹ.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Wá àwọn tí o tẹ̀ lé lórí Twitter tí wọ́n ti wà lórí Mastodon, kí o sì tún tẹ̀ lé wọn.",
       "Loading the importer…": "Ń ṣí irinṣẹ́ ìgbéwọlé…",
       "Download your Twitter archive": "Gba àkójọpọ̀ Twitter rẹ sílẹ̀",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Lórí Twitter, ṣí Settings → Your account → Download an archive of your data. Ó lè gba ọjọ́ kan tàbí jù bẹ́ẹ̀ lọ. Lo fáìlì ZIP náà bí ó ṣe rí.",
@@ -282,7 +282,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "O kò tíì ní àkọọ́lẹ̀? Wo àwọn olupin tí àwọn ẹni tí o mọ̀ yàn. Lẹ́yìn ìforúkọsílẹ̀, wàá padà síbí. Tẹ bọ́tìnì lẹ́gbẹ̀ẹ́ àkọọ́lẹ̀ kọ̀ọ̀kan tí o fẹ́ tẹ̀ lé.",
       "Questions": "Àwọn ìbéèrè",
       "Is my archive uploaded anywhere?": "Ṣé a fi àkójọpọ̀ mi ránṣẹ́ sí ibìkan?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Fáìlì àkójọpọ̀ wà nínú aṣàwákiri rẹ. Lẹ́yìn ìwọlé, ojú ìwé yìí fi ìwádìí orúkọ olùlò tí a rí ránṣẹ́ sí olupin Mastodon rẹ.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Àkójọpọ̀ náà wà nínú aṣàwákiri rẹ. Nígbà tí o bá ṣí i, Mawkingbird máa ń wá orúkọ àwọn olùlò Twitter lórí mastodon.social tí o kò bá tíì wọlé, tàbí lórí olupin ìṣàwárí Mastodon rẹ tí o bá ti wọlé.",
       "Does it follow anyone automatically?": "Ṣé ó máa ń tẹ̀ lé ènìyàn fúnra rẹ̀?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Orúkọ olùlò tó bá ara rẹ̀ mu lè jẹ́ àmì pé ẹni kan náà ni. Ṣàyẹ̀wò àkọọ́lẹ̀ kọ̀ọ̀kan, kí o sì tẹ «Tẹ̀ lé» tí o bá fẹ́. O tún lè gba àtòjọ náà gẹ́gẹ́ bí fáìlì CSV."
     }

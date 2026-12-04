@@ -1,14 +1,14 @@
 {
   "twitter-archive-tools": {
     "title": "Twitter آرکائیو کے ٹولز: تلاش، اعداد و شمار اور برآمد",
-    "description": "اپنے براؤزر میں Twitter آرکائیو کی .zip فائل کھولیں، تلاش کریں اور اسے محفوظ کریں۔ پورا آرکائیو اپ لوڈ نہیں ہوتا۔ لوگوں کی تلاش میں سائن ان کے بعد ہینڈلز کی تلاش آپ کے Mastodon سرور کو بھیجی جاتی ہے۔",
+    "description": "اپنے براؤزر میں Twitter آرکائیو کی .zip فائل کھولیں، تلاش کریں اور اسے محفوظ کریں۔ پورا آرکائیو اپ لوڈ نہیں ہوتا۔",
     "prerenderCheck": {
       "heading": "Twitter آرکائیو کے ٹولز",
       "copy": "اپنی ٹویٹس میں تلاش کریں"
     },
     "pageCopy": {
       "openApp": "ایپ کھولیں",
-      "intro": "Twitter کی .zip فائل یہاں براہِ راست کھولیں۔ اپنی ٹویٹس اور پسندیدہ پوسٹس میں تلاش کریں، Twitter پر گزرے برسوں کے اعداد و شمار دیکھیں اور پوسٹس ویب سائٹ کی صورت میں محفوظ کریں۔ پورا آرکائیو اپ لوڈ نہیں ہوتا۔ اگر آپ اپنے لوگ تلاش کریں استعمال کرتے ہیں تو سائن ان کے بعد ہینڈلز کی تلاش آپ کے Mastodon سرور کو بھیجی جاتی ہے۔",
+      "intro": "Twitter کی .zip فائل یہاں براہِ راست کھولیں۔ اپنی ٹویٹس اور پسندیدہ پوسٹس میں تلاش کریں، Twitter پر گزرے برسوں کے اعداد و شمار دیکھیں اور پوسٹس ویب سائٹ کی صورت میں محفوظ کریں۔ پورا آرکائیو اپ لوڈ نہیں ہوتا۔",
       "loading": "آرکائیو کے ٹولز لوڈ ہو رہے ہیں…",
       "steps": [
         [
@@ -301,16 +301,16 @@
   },
   "twitter-import": {
     "title": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کریں",
-    "description": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کریں۔ آرکائیو براؤزر میں رہتا ہے۔ سائن ان کے بعد ہینڈلز کی تلاش آپ کے سرور پر جاتی ہے۔",
+    "description": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کرکے دوبارہ فالو کریں۔",
     "prerenderCheck": {
       "heading": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کریں",
-      "copy": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کرکے دوبارہ فالو کریں۔ آرکائیو کی فائلیں اسی براؤزر میں پڑھی جاتی ہیں۔ سائن ان کے بعد ان میں ملنے والے ہینڈلز کی تلاش آپ کے Mastodon سرور پر جاتی ہے۔"
+      "copy": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کرکے دوبارہ فالو کریں۔"
     },
     "templateCopy": {
       "Open the app": "ایپ کھولیں",
       "Twitter to Mastodon": "Twitter سے Mastodon",
       "Import your Twitter follows to Mastodon": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کریں",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کرکے دوبارہ فالو کریں۔ آرکائیو کی فائلیں اسی براؤزر میں پڑھی جاتی ہیں۔ سائن ان کے بعد ان میں ملنے والے ہینڈلز کی تلاش آپ کے Mastodon سرور پر جاتی ہے۔",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter پر جنہیں فالو کرتے تھے انہیں Mastodon پر تلاش کرکے دوبارہ فالو کریں۔",
       "Loading the importer…": "درآمد کا ٹول لوڈ ہو رہا ہے…",
       "Download your Twitter archive": "اپنا Twitter آرکائیو ڈاؤن لوڈ کریں",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter پر Settings → Your account → Download an archive of your data کھولیں۔ فائل آنے میں ایک دن یا زیادہ لگ سکتا ہے۔ زپ کھولنے کی ضرورت نہیں۔",
@@ -320,7 +320,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "ابھی اکاؤنٹ نہیں؟ دیکھیں کہ آپ کے جاننے والوں نے کون سے سرور چنے ہیں۔ سائن اپ کے بعد اسی صفحے پر لوٹیں گے۔ ہر اکاؤنٹ کو فالو کرنے کے لیے اس کا بٹن دبائیں۔",
       "Questions": "سوالات",
       "Is my archive uploaded anywhere?": "کیا میرا آرکائیو کہیں اپ لوڈ ہوتا ہے؟",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "آرکائیو کی فائلیں براؤزر میں رہتی ہیں۔ سائن ان کے بعد صفحہ ان میں ملنے والے ہینڈلز کی تلاش آپ کے Mastodon سرور کو بھیجتا ہے۔",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "آرکائیو آپ کے براؤزر میں رہتا ہے۔ جب آپ اسے کھولتے ہیں تو Mawkingbird ٹوئٹر کے صارف نام تلاش کرتا ہے۔ سائن ان کیے بغیر تلاش mastodon.social پر ہوتی ہے اور سائن ان کرنے کے بعد آپ کے Mastodon سرچ سرور پر۔",
       "Does it follow anyone automatically?": "کیا کسی کو خود بخود فالو کیا جاتا ہے؟",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "ملتا جلتا صارف نام ایک ممکنہ مماثلت ہے۔ ہر اکاؤنٹ دیکھ کر فالو کرنے کا بٹن دبائیں۔ فہرست CSV فائل میں بھی ڈاؤن لوڈ کر سکتے ہیں۔"
     }

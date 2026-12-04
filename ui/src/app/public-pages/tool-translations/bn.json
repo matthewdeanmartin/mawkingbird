@@ -1,14 +1,14 @@
 {
   "twitter-archive-tools": {
     "title": "Twitter আর্কাইভের টুল — খোঁজ, পরিসংখ্যান ও রপ্তানি",
-    "description": "খুঁজতে ও সেভ করতে ব্রাউজারেই Twitter আর্কাইভের .zip ফাইল খুলুন। পুরো আর্কাইভ আপলোড হয় না। মানুষ খোঁজার টুলটি ব্যবহার করলে, সাইন ইন করার পর হ্যান্ডেল খোঁজার অনুরোধ আপনার Mastodon সার্ভারে যায়।",
+    "description": "খুঁজতে ও সেভ করতে ব্রাউজারেই Twitter আর্কাইভের .zip ফাইল খুলুন। পুরো আর্কাইভ আপলোড হয় না।",
     "prerenderCheck": {
       "heading": "Twitter আর্কাইভের টুল",
       "copy": "আপনার টুইট খুঁজুন"
     },
     "pageCopy": {
       "openApp": "অ্যাপ খুলুন",
-      "intro": ".zip ফাইলটি পেয়েছেন, কিন্তু কী করবেন বুঝতে পারছেন না? আনজিপ না করেই এখানে খুলুন। আপনার টুইট ও পছন্দ খুঁজুন, Twitter-এ কাটানো বছরগুলোর পরিসংখ্যান দেখুন এবং পোস্টগুলো ওয়েবসাইট হিসেবে সেভ করুন। পুরো আর্কাইভ আপলোড হয় না। আপনার মতো মানুষ খুঁজুন টুলটি ব্যবহার করলে, সাইন ইন করার পর হ্যান্ডেল খোঁজার অনুরোধ আপনার Mastodon সার্ভারে যায়।",
+      "intro": ".zip ফাইলটি পেয়েছেন, কিন্তু কী করবেন বুঝতে পারছেন না? আনজিপ না করেই এখানে খুলুন। আপনার টুইট ও পছন্দ খুঁজুন, Twitter-এ কাটানো বছরগুলোর পরিসংখ্যান দেখুন এবং পোস্টগুলো ওয়েবসাইট হিসেবে সেভ করুন। পুরো আর্কাইভ আপলোড হয় না।",
       "loading": "আর্কাইভের টুল লোড হচ্ছে…",
       "steps": [
         [
@@ -301,16 +301,16 @@
   },
   "twitter-import": {
     "title": "Twitter-এ যাঁদের অনুসরণ করেন তাঁদের Mastodon-এ খুঁজুন",
-    "description": "Twitter-এ যাঁদের অনুসরণ করতেন তাঁদের Mastodon-এ খুঁজুন। আর্কাইভ ব্রাউজারেই পড়া হয়। সাইন ইন করার পর শুধু হ্যান্ডেল খোঁজার অনুরোধ সার্ভারে যায়।",
+    "description": "Twitter-এ যাঁদের অনুসরণ করতেন তাঁদের মধ্যে কারা এখন Mastodon-এ আছেন তা খুঁজে আবার অনুসরণ করুন।",
     "prerenderCheck": {
       "heading": "Twitter-এ যাঁদের অনুসরণ করেন তাঁদের Mastodon-এ খুঁজুন",
-      "copy": "Twitter-এ যাঁদের অনুসরণ করতেন তাঁদের মধ্যে কারা এখন Mastodon-এ আছেন তা খুঁজে আবার অনুসরণ করুন। আর্কাইভের ফাইল এই ব্রাউজারেই পড়া হয়। সাইন ইন করার পর আর্কাইভে পাওয়া হ্যান্ডেলগুলোর খোঁজের অনুরোধ Mastodon সার্ভারে যায়।"
+      "copy": "Twitter-এ যাঁদের অনুসরণ করতেন তাঁদের মধ্যে কারা এখন Mastodon-এ আছেন তা খুঁজে আবার অনুসরণ করুন।"
     },
     "templateCopy": {
       "Open the app": "অ্যাপ খুলুন",
       "Twitter to Mastodon": "Twitter থেকে Mastodon",
       "Import your Twitter follows to Mastodon": "Twitter-এ যাঁদের অনুসরণ করেন তাঁদের Mastodon-এ খুঁজুন",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter-এ যাঁদের অনুসরণ করতেন তাঁদের মধ্যে কারা এখন Mastodon-এ আছেন তা খুঁজে আবার অনুসরণ করুন। আর্কাইভের ফাইল এই ব্রাউজারেই পড়া হয়। সাইন ইন করার পর আর্কাইভে পাওয়া হ্যান্ডেলগুলোর খোঁজের অনুরোধ Mastodon সার্ভারে যায়।",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter-এ যাঁদের অনুসরণ করতেন তাঁদের মধ্যে কারা এখন Mastodon-এ আছেন তা খুঁজে আবার অনুসরণ করুন।",
       "Loading the importer…": "আমদানির টুল লোড হচ্ছে…",
       "Download your Twitter archive": "আপনার Twitter আর্কাইভ ডাউনলোড করুন",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter-এ Settings → Your account → Download an archive of your data খুলুন। ফাইল পেতে এক দিন বা তার বেশি লাগতে পারে। আনজিপ করতে হবে না।",
@@ -320,7 +320,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "অ্যাকাউন্ট নেই? পরিচিতরা কোন সার্ভার বেছে নিয়েছেন দেখুন। নতুন অ্যাকাউন্ট খুলে এই পৃষ্ঠায় ফিরে আসবেন। অনুসরণ করতে প্রতিটি অ্যাকাউন্টের বোতাম চাপুন।",
       "Questions": "প্রশ্ন",
       "Is my archive uploaded anywhere?": "আমার আর্কাইভ কি কোথাও আপলোড হয়?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "আর্কাইভের ফাইল ব্রাউজারেই থাকে। সাইন ইন করার পর পাওয়া হ্যান্ডেল খুঁজতে এই পৃষ্ঠা আপনার Mastodon সার্ভারে অনুরোধ পাঠায়।",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "আর্কাইভটি আপনার ব্রাউজারেই থাকে। এটি খুললে Mawkingbird টুইটারের ব্যবহারকারীর নাম খোঁজে। সাইন ইন না করলে অনুসন্ধান হয় mastodon.social-এ, আর সাইন ইন করলে আপনার Mastodon সার্চ সার্ভারে।",
       "Does it follow anyone automatically?": "এটি কি নিজে থেকে কাউকে অনুসরণ করে?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "একই ব্যবহারকারীর নাম হলেই একই ব্যক্তি হওয়া নিশ্চিত নয়। প্রতিটি মিল যাচাই করে অনুসরণ করার বোতাম চাপুন। চাইলে তালিকাটি CSV হিসেবে ডাউনলোড করুন।"
     }

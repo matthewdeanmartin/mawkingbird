@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Кушодани бойгонӣ",
-      "intro": "Файли .zip-ро, ки аз Twitter гирифтед, дар браузери худ кушоед. Тамоми бойгонӣ дар браузери шумо мемонад. Агар одамонро ҷустуҷӯ кунед, пас аз воридшавӣ дархостҳои номи корбар ба сервери Mastodon-и шумо мераванд.",
+      "intro": "Файли .zip-ро, ки аз Twitter гирифтед, дар браузери худ кушоед. Тамоми бойгонӣ дар браузери шумо мемонад.",
       "loading": "Абзорҳо бор мешаванд…",
       "steps": [
         [
@@ -384,7 +384,7 @@
   },
   "twitter-import": {
     "title": "Пайгириҳои Twitter-ро ба Mastodon ворид кунед",
-    "description": "Дар Mastodon одамони дар Twitter пайгиришударо ёбед. Бойгонӣ дар браузер хонда мешавад. Пас аз воридшавӣ сервери Mastodon дархостҳои ҷустуҷӯи номҳои корбарро мегирад.",
+    "description": "Дар Mastodon одамони дар Twitter пайгиришударо ёбед.",
     "prerenderCheck": {
       "heading": "Пайгириҳои Twitter-ро ба Mastodon ворид кунед",
       "copy": "Бойгонии Twitter-ро боргирӣ кунед"
@@ -393,7 +393,7 @@
       "Open the app": "Кушодани барнома",
       "Twitter to Mastodon": "Аз Twitter ба Mastodon",
       "Import your Twitter follows to Mastodon": "Пайгириҳои Twitter-ро ба Mastodon ворид кунед",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Дар Mastodon одамони дар Twitter пайгиришударо ёбед. Бойгонӣ дар браузер хонда мешавад. Пас аз воридшавӣ сервери Mastodon дархостҳои ҷустуҷӯи номҳои корбарро мегирад.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Дар Mastodon одамони дар Twitter пайгиришударо ёбед.",
       "Loading the importer…": "Абзори воридот бор шуда истодааст…",
       "Download your Twitter archive": "Бойгонии Twitter-ро боргирӣ кунед",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Дар Twitter Settings → Your account → Download an archive of your data-ро кушоед. Омода шудани бойгонӣ метавонад як рӯз ё бештар тӯл кашад. Файли .zip-ро накушоед.",
@@ -403,7 +403,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Агар ҳисоб надошта бошед, бубинед, ки шиносонатон кадом серверҳоро интихоб кардаанд. Пас аз сабти ном ба ин ҷо бармегардед. Тугмаи пайгириро худатон пахш мекунед.",
       "Questions": "Саволҳо",
       "Is my archive uploaded anywhere?": "Оё бойгонии ман боргузорӣ мешавад?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Файлҳои бойгонӣ дар браузер мемонанд. Пас аз воридшавӣ ҷустуҷӯи номҳои ёфташуда ба сервери Mastodon-и шумо фиристода мешавад.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Бойгонӣ дар браузери шумо мемонад. Вақте онро мекушоед, Mawkingbird номҳои корбарони Twitter-ро меҷӯяд. Агар ба ҳисоб ворид нашуда бошед, ҷустуҷӯ дар mastodon.social ва агар ворид шуда бошед, дар сервери ҷустуҷӯии Mastodon-и шумо анҷом мешавад.",
       "Does it follow anyone automatically?": "Оё касеро худкор пайгирӣ мекунад?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Номи яксон мувофиқати эҳтимолиро нишон медиҳад. Тугмаи пайгириро худатон пахш мекунед. Рӯйхатро дар шакли CSV ҳам боргирӣ карда метавонед."
     }

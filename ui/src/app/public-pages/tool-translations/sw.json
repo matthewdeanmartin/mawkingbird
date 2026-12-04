@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Fungua hifadhi",
-      "intro": "Fungua faili la .zip ulilopakua kutoka Twitter ndani ya kivinjari chako. Hifadhi nzima hubaki kwenye kivinjari chako. Ukitafuta watu, majina ya watumiaji hutumwa kwa seva yako ya Mastodon baada ya kuingia.",
+      "intro": "Fungua faili la .zip ulilopakua kutoka Twitter ndani ya kivinjari chako. Hifadhi nzima hubaki kwenye kivinjari chako.",
       "loading": "Inapakia zana…",
       "steps": [
         ["Tafuta twiti zako", "Tafuta kwa neno, kifungu, mwaka au aina ya chapisho."],
@@ -269,16 +269,16 @@
   },
   "twitter-import": {
     "title": "Tafuta kwenye Mastodon watu uliowafuata Twitter",
-    "description": "Tafuta watu uliowafuata Twitter kwenye Mastodon. Hifadhi inabaki kwenye kivinjari. Ukiingia, utafutaji wa majina pekee huenda kwenye seva yako.",
+    "description": "Tafuta watu uliowafuata Twitter ambao sasa wako kwenye Mastodon, kisha wafuate tena.",
     "prerenderCheck": {
       "heading": "Tafuta kwenye Mastodon watu uliowafuata Twitter",
-      "copy": "Tafuta watu uliowafuata Twitter ambao sasa wako kwenye Mastodon, kisha wafuate tena. Faili za hifadhi husomwa kwenye kivinjari hiki. Ukiingia, utafutaji wa majina ya watumiaji yaliyopatikana huenda kwenye seva yako ya Mastodon."
+      "copy": "Tafuta watu uliowafuata Twitter ambao sasa wako kwenye Mastodon, kisha wafuate tena."
     },
     "templateCopy": {
       "Open the app": "Fungua programu",
       "Twitter to Mastodon": "Kutoka Twitter kwenda Mastodon",
       "Import your Twitter follows to Mastodon": "Tafuta kwenye Mastodon watu uliowafuata Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Tafuta watu uliowafuata Twitter ambao sasa wako kwenye Mastodon, kisha wafuate tena. Faili za hifadhi husomwa kwenye kivinjari hiki. Ukiingia, utafutaji wa majina ya watumiaji yaliyopatikana huenda kwenye seva yako ya Mastodon.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Tafuta watu uliowafuata Twitter ambao sasa wako kwenye Mastodon, kisha wafuate tena.",
       "Loading the importer…": "Inapakia zana ya kuleta…",
       "Download your Twitter archive": "Pakua hifadhi yako ya Twitter",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Kwenye Twitter, fungua Settings → Your account → Download an archive of your data. Inaweza kuchukua siku moja au zaidi. Tumia faili ya ZIP ilivyo.",
@@ -288,7 +288,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Huna akaunti bado? Angalia seva ambazo watu unaowajua walichagua. Baada ya kujisajili utarudi hapa. Bonyeza kitufe karibu na kila akaunti unayotaka kufuata.",
       "Questions": "Maswali",
       "Is my archive uploaded anywhere?": "Je, hifadhi yangu inapakiwa mahali pengine?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Faili za hifadhi zinabaki kwenye kivinjari chako. Ukiingia, ukurasa huu hutuma utafutaji wa majina ya watumiaji yaliyopatikana kwa seva yako ya Mastodon.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Hifadhi hubaki kwenye kivinjari chako. Unapoifungua, Mawkingbird hutafuta majina ya watumiaji wa Twitter kwenye mastodon.social ikiwa hujaingia, au kwenye seva yako ya utafutaji ya Mastodon ikiwa umeingia.",
       "Does it follow anyone automatically?": "Je, inafuata watu kiotomatiki?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Jina la mtumiaji linalofanana linaonyesha akaunti inayowezekana. Hakiki kila akaunti kisha bonyeza «Fuata» ukitaka. Unaweza pia kupakua orodha kama faili ya CSV."
     }

@@ -48,7 +48,7 @@
         ],
         [
           "Kuidas leida Mastodonist Twitteris jälgitud inimesi?",
-          "Pärast sisselogimist otsitakse kasutajatunnuseid sinu Mastodoni serveris."
+          "Leia Twitteri tuttavad Mastodonist."
         ]
       ],
       "importLink": "Leia Twitteri tuttavad Mastodonist"
@@ -299,7 +299,7 @@
   },
   "twitter-import": {
     "title": "Too Twitteris jälgitavad Mastodoni",
-    "description": "Leia Mastodonist inimesed, keda Twitteris jälgisid. Arhiivi loetakse brauseris. Pärast sisselogimist saadetakse kasutajanimede otsingud sinu Mastodoni serverisse.",
+    "description": "Leia Mastodonist inimesed, keda Twitteris jälgisid.",
     "prerenderCheck": {
       "heading": "Too Twitteris jälgitavad Mastodoni",
       "copy": "Laadi oma Twitteri arhiiv alla"
@@ -308,7 +308,7 @@
       "Open the app": "Ava rakendus",
       "Twitter to Mastodon": "Twitterist Mastodoni",
       "Import your Twitter follows to Mastodon": "Too Twitteris jälgitavad Mastodoni",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Leia Mastodonist inimesed, keda Twitteris jälgisid. Arhiivi loetakse brauseris. Pärast sisselogimist saadetakse kasutajanimede otsingud sinu Mastodoni serverisse.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Leia Mastodonist inimesed, keda Twitteris jälgisid.",
       "Loading the importer…": "Importija laadimine…",
       "Download your Twitter archive": "Laadi oma Twitteri arhiiv alla",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Ava Twitteris Settings → Your account → Download an archive of your data. Arhiivi valmimine võib võtta päeva või kauem. Jäta fail .zip-vormingusse.",
@@ -318,7 +318,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Kui sul pole veel kontot, vaata, millised serverid su tuttavad valisid. Pärast registreerumist jõuad siia tagasi. Jälgimisnuppu vajutad ise.",
       "Questions": "Küsimused",
       "Is my archive uploaded anywhere?": "Kas mu arhiiv laaditakse kuhugi üles?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Arhiivifailid jäävad brauserisse. Pärast sisselogimist saadetakse leitud kasutajanimede otsingud sinu Mastodoni serverisse.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arhiiv jääb sinu brauserisse. Selle avamisel otsib Mawkingbird Twitteri kasutajanimesid mastodon.social-ist, kui sa pole sisse loginud, või sinu Mastodoni otsinguserverist, kui oled sisse loginud.",
       "Does it follow anyone automatically?": "Kas kedagi hakatakse automaatselt jälgima?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Sama kasutajanimi viitab võimalikule vastele. Jälgimisnuppu vajutad ise. Võid loendi ka CSV-failina alla laadida."
     }

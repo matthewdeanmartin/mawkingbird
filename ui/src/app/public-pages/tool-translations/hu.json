@@ -48,7 +48,7 @@
         ],
         [
           "Hogyan találom meg a Mastodonon azokat, akiket a Twitteren követtem?",
-          "A bejelentkezés után a Mastodon-szervered keres a felhasználóazonosítókra."
+          "Keresd meg a twitteres ismerőseidet a Mastodonon."
         ]
       ],
       "importLink": "Keresd meg a twitteres ismerőseidet a Mastodonon"
@@ -298,7 +298,7 @@
   },
   "twitter-import": {
     "title": "Keresd meg a Mastodonon, akiket a Twitteren követtél",
-    "description": "Találd meg Twitter-ismerőseidet a Mastodonon. Az archívum a böngészőben nyílik meg, a keresés a Mastodon-szervereden fut.",
+    "description": "Találd meg Twitter-ismerőseidet a Mastodonon.",
     "prerenderCheck": {
       "heading": "Keresd meg a Mastodonon, akiket a Twitteren követtél",
       "copy": "Töltsd le a Twitter-archívumodat"
@@ -307,7 +307,7 @@
       "Open the app": "Alkalmazás megnyitása",
       "Twitter to Mastodon": "Twitterről a Mastodonra",
       "Import your Twitter follows to Mastodon": "Keresd meg a Mastodonon, akiket a Twitteren követtél",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Találd meg Twitter-ismerőseidet a Mastodonon. Az archívum a böngészőben nyílik meg, a keresés a Mastodon-szervereden fut.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Találd meg Twitter-ismerőseidet a Mastodonon.",
       "Loading the importer…": "Az importáló betöltése…",
       "Download your Twitter archive": "Töltsd le a Twitter-archívumodat",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "A Twitteren nyisd meg a Beállítások → A fiókod → Adatarchívum letöltése menüpontot. Az archívum elkészítése egy napig vagy tovább is tarthat. Használd a tömörített fájlt.",
@@ -317,7 +317,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Ha még nincs fiókod, nézd meg, mely szervereket használják az ismerőseid. Regisztráció után visszatérsz ide. Válaszd ki, kit szeretnél követni.",
       "Questions": "Kérdések",
       "Is my archive uploaded anywhere?": "Feltöltődik valahová az archívumom?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "A fájlok a böngészőben maradnak. Bejelentkezés után a Mastodon-szervereden keressük meg a megtalált felhasználóneveket.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Az archívum a böngésződben marad. Amikor megnyitod, a Mawkingbird a twitteres felhasználóneveket kijelentkezve a mastodon.social szerveren, bejelentkezve pedig a Mastodon-keresőszervereden keresi.",
       "Does it follow anyone automatically?": "Automatikusan követ valakit az eszköz?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Az egyező név egy támpont. A követéshez nyomd meg a kiválasztott találat gombját. CSV-fájlként is letöltheted a listát."
     }

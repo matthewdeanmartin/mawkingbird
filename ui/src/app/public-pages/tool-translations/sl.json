@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Odpri arhiv",
-      "intro": "Datoteko .zip s Twitterja odprite tukaj, ne da bi jo razširili. Iščite po tvitih in všečkih, preglejte statistiko in shranite tvite kot spletno mesto. Celotnega arhiva ne pošljemo nikamor. Če iščete znance, se po prijavi iskanja uporabniških imen pošljejo vašemu strežniku Mastodon.",
+      "intro": "Datoteko .zip s Twitterja odprite tukaj, ne da bi jo razširili. Iščite po tvitih in všečkih, preglejte statistiko in shranite tvite kot spletno mesto. Celotnega arhiva ne pošljemo nikamor.",
       "loading": "Nalaganje orodij za arhiv…",
       "steps": [
         [
@@ -295,7 +295,7 @@
   },
   "twitter-import": {
     "title": "Na Mastodonu poiščite osebe, ki ste jim sledili na Twitterju",
-    "description": "Na Mastodonu poiščite osebe, ki ste jim sledili na Twitterju. Odprite arhiv v brskalniku in poiščite imena na svojem strežniku.",
+    "description": "Poiščite osebe, ki ste jim sledili na Twitterju in so že na Mastodonu.",
     "prerenderCheck": {
       "heading": "Na Mastodonu poiščite osebe, ki ste jim sledili na Twitterju",
       "copy": "Prenesite svoj arhiv s Twitterja"
@@ -304,7 +304,7 @@
       "Open the app": "Odpri aplikacijo",
       "Twitter to Mastodon": "S Twitterja na Mastodon",
       "Import your Twitter follows to Mastodon": "Na Mastodonu poiščite osebe, ki ste jim sledili na Twitterju",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Poiščite osebe, ki ste jim sledili na Twitterju in so že na Mastodonu. Arhiv se prebere v brskalniku. Po prijavi se najdena uporabniška imena poiščejo na vašem strežniku Mastodon.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Poiščite osebe, ki ste jim sledili na Twitterju in so že na Mastodonu.",
       "Loading the importer…": "Nalaganje orodja za uvoz…",
       "Download your Twitter archive": "Prenesite svoj arhiv s Twitterja",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Na Twitterju izberite Nastavitve → Vaš račun → Prenesite arhiv svojih podatkov. Priprava lahko traja dan ali več. Uporabite kar stisnjeno datoteko.",
@@ -314,7 +314,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Če še nimate računa, preverite, katere strežnike uporabljajo vaši stiki. Po registraciji se vrnete sem. Sami izberite, komu boste sledili.",
       "Questions": "Vprašanja",
       "Is my archive uploaded anywhere?": "Kam se naloži moj arhiv?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Datoteke ostanejo v brskalniku. Po prijavi orodje poišče najdena uporabniška imena na vašem strežniku Mastodon.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arhiv ostane v brskalniku. Ko ga odprete, Mawkingbird poišče uporabniška imena s Twitterja na mastodon.social, če niste prijavljeni, oziroma na vašem iskalnem strežniku Mastodon, če ste prijavljeni.",
       "Does it follow anyone automatically?": "Ali orodje samodejno sledi osebam?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Ujemanje uporabniškega imena je namig. Za sledenje pritisnite gumb pri izbrani osebi. Seznam lahko prenesete tudi kot CSV."
     }

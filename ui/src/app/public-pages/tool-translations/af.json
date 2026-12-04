@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Maak die argief oop",
-      "intro": "Maak jou Twitter-argief se .zip-lêer in jou blaaier oop en soek daarin. Volledige argiewe bly in jou blaaier. As jy mense soek, stuur ons ná aanmelding gebruikersname na jou Mastodon-bediener.",
+      "intro": "Maak jou Twitter-argief se .zip-lêer in jou blaaier oop en soek daarin. Volledige argiewe bly in jou blaaier.",
       "loading": "Laai argiefnutsmiddels…",
       "steps": [
         ["Deursoek jou twiets", "Soek op woord, frase, jaar of soort plasing."],
@@ -272,16 +272,16 @@
   },
   "twitter-import": {
     "title": "Kry die mense wat jy op Twitter gevolg het op Mastodon",
-    "description": "Kry mense wat jy op Twitter gevolg het op Mastodon. Jou argief bly in die blaaier. Net soektogte na gebruikersname gaan na jou bediener nadat jy aangemeld het.",
+    "description": "Kry mense wat jy op Twitter gevolg het en wat nou op Mastodon is, en volg hulle weer.",
     "prerenderCheck": {
       "heading": "Kry die mense wat jy op Twitter gevolg het op Mastodon",
-      "copy": "Kry mense wat jy op Twitter gevolg het en wat nou op Mastodon is, en volg hulle weer. Die argieflêers word in hierdie blaaier gelees. Nadat jy aangemeld het, gaan soektogte na hul gebruikersname na jou Mastodon-bediener."
+      "copy": "Kry mense wat jy op Twitter gevolg het en wat nou op Mastodon is, en volg hulle weer."
     },
     "templateCopy": {
       "Open the app": "Maak die toepassing oop",
       "Twitter to Mastodon": "Van Twitter na Mastodon",
       "Import your Twitter follows to Mastodon": "Kry die mense wat jy op Twitter gevolg het op Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Kry mense wat jy op Twitter gevolg het en wat nou op Mastodon is, en volg hulle weer. Die argieflêers word in hierdie blaaier gelees. Nadat jy aangemeld het, gaan soektogte na hul gebruikersname na jou Mastodon-bediener.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Kry mense wat jy op Twitter gevolg het en wat nou op Mastodon is, en volg hulle weer.",
       "Loading the importer…": "Laai die invoerhulpmiddel…",
       "Download your Twitter archive": "Laai jou Twitter-argief af",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Maak Settings → Your account → Download an archive of your data in Twitter oop. Dit kan ’n dag of langer neem. Jy kan die ZIP-lêer gebruik soos dit is.",
@@ -291,7 +291,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Nog nie ’n rekening nie? Kyk watter bedieners jou kennisse gekies het. Ná registrasie kom jy terug hierheen. Druk die knoppie langs elke rekening wat jy wil volg.",
       "Questions": "Vrae",
       "Is my archive uploaded anywhere?": "Word my argief êrens opgelaai?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Die argieflêers bly in hierdie blaaier. As jy aangemeld is, stuur hierdie bladsy soektogte vir gevonde gebruikersname na jou Mastodon-bediener.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Jou argief bly in jou blaaier. Wanneer jy dit oopmaak, soek Mawkingbird na Twitter-gebruikersname op mastodon.social as jy afgemeld is, of op jou Mastodon-soekbediener as jy aangemeld is.",
       "Does it follow anyone automatically?": "Volg dit enigiemand outomaties?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "’n Ooreenstemmende gebruikersnaam dui op ’n moontlike treffer. Gaan elke rekening na en druk Volg as jy wil. Jy kan die lys ook as ’n CSV-lêer aflaai."
     }

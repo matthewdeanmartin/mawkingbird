@@ -48,7 +48,7 @@
         ],
         [
           "Cum găsesc pe Mastodon conturile pe care le urmăream pe Twitter?",
-          "Folosește aceeași arhivă. După conectare, serverul tău Mastodon caută acei identificatori."
+          "Folosește aceeași arhivă."
         ]
       ],
       "importLink": "Găsește-ți contactele de pe Twitter pe Mastodon"
@@ -392,7 +392,7 @@
   },
   "twitter-import": {
     "title": "Importă pe Mastodon persoanele urmărite pe Twitter",
-    "description": "Găsește pe Mastodon persoanele urmărite pe Twitter. Arhiva se citește în browser. După conectare, serverul tău Mastodon primește căutările după identificatori.",
+    "description": "Găsește pe Mastodon persoanele urmărite pe Twitter.",
     "prerenderCheck": {
       "heading": "Importă pe Mastodon persoanele urmărite pe Twitter",
       "copy": "Descarcă arhiva Twitter"
@@ -401,7 +401,7 @@
       "Open the app": "Deschide aplicația",
       "Twitter to Mastodon": "De la Twitter la Mastodon",
       "Import your Twitter follows to Mastodon": "Importă pe Mastodon persoanele urmărite pe Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Găsește pe Mastodon persoanele urmărite pe Twitter. Arhiva se citește în browser. După conectare, serverul tău Mastodon primește căutările după identificatori.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Găsește pe Mastodon persoanele urmărite pe Twitter.",
       "Loading the importer…": "Se încarcă importul…",
       "Download your Twitter archive": "Descarcă arhiva Twitter",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "În Twitter, deschide Settings → Your account → Download an archive of your data. Arhiva poate sosi după o zi sau mai mult. Păstrează fișierul .zip.",
@@ -411,7 +411,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Dacă nu ai cont, vezi ce servere au ales cunoscuții tăi. După înscriere revii aici. Tu apeși fiecare buton de urmărire.",
       "Questions": "Întrebări",
       "Is my archive uploaded anywhere?": "Arhiva mea este încărcată undeva?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Fișierele rămân în browser. După conectare, căutările după identificatorii din arhivă sunt trimise serverului tău Mastodon.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arhiva rămâne în browser. Când o deschizi, Mawkingbird caută numele de utilizator de pe Twitter pe mastodon.social dacă nu te-ai conectat sau pe serverul tău de căutare Mastodon dacă te-ai conectat.",
       "Does it follow anyone automatically?": "Urmărește pe cineva automat?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Un nume identic sugerează o potrivire. Tu apeși butonul de urmărire. Poți descărca lista și ca fișier CSV."
     }

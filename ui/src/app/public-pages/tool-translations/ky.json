@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Архивди ачуу",
-      "intro": "Twitter'ден жүктөгөн .zip файлды ичиндегилерин чыгарбастан бул жерден ачыңыз. Твиттериңизди жана жактырган жазмаларыңызды издеп, Twitter'деги жылдарыңыздын статистикасын көрүп, твиттериңизди веб-сайт катары сактай аласыз. Архив толугу менен серверге жөнөтүлбөйт. Тааныштарыңызды издесеңиз, киргениңизден кийин колдонуучу аттары боюнча сурамдар Mastodon сервериңизге жөнөтүлөт.",
+      "intro": "Twitter'ден жүктөгөн .zip файлды ичиндегилерин чыгарбастан бул жерден ачыңыз. Твиттериңизди жана жактырган жазмаларыңызды издеп, Twitter'деги жылдарыңыздын статистикасын көрүп, твиттериңизди веб-сайт катары сактай аласыз. Архив толугу менен серверге жөнөтүлбөйт.",
       "loading": "Архив куралдары жүктөлүүдө…",
       "steps": [
         [
@@ -298,7 +298,7 @@
   },
   "twitter-import": {
     "title": "Twitter желесинде жазылган адамдарыңызды Mastodon желесинен табыңыз",
-    "description": "Twitter желесинде жазылган адамдарыңызды Mastodon желесинен табыңыз. Архив браузерде окулат. Колдонуучу аттары сервериңизден изделет.",
+    "description": "Twitter желесинде жазылган адамдарыңызды Mastodon желесинен табыңыз.",
     "prerenderCheck": {
       "heading": "Twitter желесинде жазылган адамдарыңызды Mastodon желесинен табыңыз",
       "copy": "Twitter архивиңизди жүктөп алыңыз"
@@ -307,7 +307,7 @@
       "Open the app": "Колдонмону ачуу",
       "Twitter to Mastodon": "Twitter желесинен Mastodon желесине",
       "Import your Twitter follows to Mastodon": "Twitter желесинде жазылган адамдарыңызды Mastodon желесинен табыңыз",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter желесинде жазылган адамдарыңызды Mastodon желесинен табыңыз. Архив браузерде окулат. Колдонуучу аттары сервериңизден изделет.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter желесинде жазылган адамдарыңызды Mastodon желесинен табыңыз.",
       "Loading the importer…": "Импорт куралы жүктөлүүдө…",
       "Download your Twitter archive": "Twitter архивиңизди жүктөп алыңыз",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter желесинде Settings → Your account → Download an archive of your data бөлүмүн ачыңыз. Архив бир күндө же андан кечирээк даяр болушу мүмкүн. Файлды архивден чыгарбай эле колдонуңуз.",
@@ -317,7 +317,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Аккаунтуңуз жок болсо, тааныштарыңыз колдонгон серверлерди көрүңүз. Катталгандан кийин ушул бетке кайтасыз. Кимге жазыларыңызды өзүңүз тандаңыз.",
       "Questions": "Суроолор",
       "Is my archive uploaded anywhere?": "Архивим бир жакка жүктөлөбү?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Файлдар браузерде калат. Киргенден кийин табылган колдонуучу аттары Mastodon сервериңизден изделет.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Архив браузериңизде калат. Аны ачканда Mawkingbird Twitter колдонуучуларынын аттарын издейт. Аккаунтка кирбесеңиз, издөө mastodon.social сайтында, ал эми кирсеңиз, Mastodon издөө сервериңизде жүргүзүлөт.",
       "Does it follow anyone automatically?": "Курал автоматтык түрдө жазылабы?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Колдонуучу атынын окшоштугу болжолдуу дал келүүнү билдирет. Жазылуу үчүн тиешелүү баскычты басыңыз. Тизмени CSV түрүндө да жүктөп алсаңыз болот."
     }

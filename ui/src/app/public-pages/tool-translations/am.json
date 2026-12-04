@@ -1,14 +1,14 @@
 {
   "twitter-archive-tools": {
     "title": "የTwitter ማኅደር መሣሪያዎች ለፍለጋ፣ ለስታቲስቲክስና ውሂብ ወደ ውጭ ለመላክ",
-    "description": "ለመፈለግና ለማስቀመጥ የTwitter ማኅደርዎን .zip ፋይል በአሳሽዎ ይክፈቱ። ማኅደሩ በመሣሪያዎ ላይ ይቆያል። ከገቡ በኋላ የመለያ ስም ፍለጋዎች ወደ Mastodon ሰርቨርዎ ይላካሉ።",
+    "description": "ለመፈለግና ለማስቀመጥ የTwitter ማኅደርዎን .zip ፋይል በአሳሽዎ ይክፈቱ። ማኅደሩ በመሣሪያዎ ላይ ይቆያል።",
     "prerenderCheck": {
       "heading": "የTwitter ማኅደር መሣሪያዎች",
       "copy": "የTwitter ልጥፎችዎን ይፈልጉ"
     },
     "pageCopy": {
       "openApp": "መተግበሪያውን ይክፈቱ",
-      "intro": "የTwitter .zip ፋይልዎን ሳይፈቱ እዚህ ይክፈቱት። ልጥፎችዎንና የወደዷቸውን ይፈልጉ፣ የTwitter ቆይታዎን በቁጥር ይመልከቱ፣ ማኅደሩንም እንደ ድረ ገጽ ያስቀምጡ። ሙሉ ማኅደሩ አይሰቀልም። ከገቡ በኋላ ሰዎችዎን ሲፈልጉ የመለያ ስም ፍለጋዎች ወደ Mastodon ሰርቨርዎ ይላካሉ።",
+      "intro": "የTwitter .zip ፋይልዎን ሳይፈቱ እዚህ ይክፈቱት። ልጥፎችዎንና የወደዷቸውን ይፈልጉ፣ የTwitter ቆይታዎን በቁጥር ይመልከቱ፣ ማኅደሩንም እንደ ድረ ገጽ ያስቀምጡ። ሙሉ ማኅደሩ አይሰቀልም።",
       "loading": "የማኅደር መሣሪያዎችን በመጫን ላይ…",
       "steps": [
         [
@@ -395,7 +395,7 @@
   },
   "twitter-import": {
     "title": "በTwitter የሚከተሏቸውን ወደ Mastodon ያስገቡ",
-    "description": "በTwitter የተከተሏቸውን ሰዎች በMastodon ያግኙ። ማኅደሩ በአሳሽዎ ይነበባል። ከገቡ በኋላ የተጠቃሚ ስም ፍለጋዎች ወደ Mastodon ሰርቨርዎ ይላካሉ።",
+    "description": "በTwitter የተከተሏቸውን ሰዎች በMastodon ያግኙ።",
     "prerenderCheck": {
       "heading": "በTwitter የሚከተሏቸውን ወደ Mastodon ያስገቡ",
       "copy": "የTwitter ማኅደርዎን ያውርዱ"
@@ -404,7 +404,7 @@
       "Open the app": "መተግበሪያውን ይክፈቱ",
       "Twitter to Mastodon": "ከTwitter ወደ Mastodon",
       "Import your Twitter follows to Mastodon": "በTwitter የሚከተሏቸውን ወደ Mastodon ያስገቡ",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "በTwitter የተከተሏቸውን ሰዎች በMastodon ያግኙ። ማኅደሩ በአሳሽዎ ይነበባል። ከገቡ በኋላ የተጠቃሚ ስም ፍለጋዎች ወደ Mastodon ሰርቨርዎ ይላካሉ።",
+      "Find the people you followed on Twitter who are already on Mastodon.": "በTwitter የተከተሏቸውን ሰዎች በMastodon ያግኙ።",
       "Loading the importer…": "የማስመጣት መሣሪያው በመጫን ላይ…",
       "Download your Twitter archive": "የTwitter ማኅደርዎን ያውርዱ",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "በTwitter Settings → Your account → Download an archive of your data ይክፈቱ። ማኅደሩ ለመድረስ አንድ ቀን ወይም ከዚያ በላይ ሊወስድ ይችላል። .zip ፋይሉን እንዳለ ያቆዩ።",
@@ -414,7 +414,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "መለያ ከሌለዎት፣ የሚያውቋቸው ሰዎች የመረጧቸውን ሰርቨሮች ይመልከቱ። ከተመዘገቡ ወደዚህ ይመለሳሉ። የመከተያ አዝራሩን ራስዎ ይጫኑ።",
       "Questions": "ጥያቄዎች",
       "Is my archive uploaded anywhere?": "ማኅደሬ ይሰቀላል?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "ፋይሎቹ በአሳሹ ውስጥ ይቆያሉ። ከገቡ በኋላ፣ በፋይሎቹ የተገኙ ስሞች ፍለጋዎች ወደ Mastodon ሰርቨርዎ ይላካሉ።",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "ማኅደሩ በአሳሽዎ ውስጥ ይቆያል። ሲከፍቱት Mawkingbird የTwitter ተጠቃሚ ስሞችን ይፈልጋል። ወደ መለያዎ ካልገቡ ፍለጋው በmastodon.social ላይ፣ ከገቡ ደግሞ በMastodon ፍለጋ ሰርቨርዎ ላይ ይካሄዳል።",
       "Does it follow anyone automatically?": "ሰዎችን በራሱ ይከተላል?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "ተመሳሳይ ስም ተመሳሳይ ሰው ሊያመለክት ይችላል። የመከተያ አዝራሩን ራስዎ ይጫኑ። ዝርዝሩን በCSV ማውረድም ይችላሉ።"
     }

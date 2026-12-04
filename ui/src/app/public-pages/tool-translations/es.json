@@ -200,7 +200,7 @@
         ],
         [
           "¿Cómo encuentro en Mastodon a las cuentas que seguía en Twitter?",
-          "Usa el mismo archivo. Después de iniciar sesión, tu servidor de Mastodon busca esos identificadores."
+          "Usa el mismo archivo."
         ]
       ],
       "importLink": "Encuentra a tus contactos de Twitter en Mastodon"

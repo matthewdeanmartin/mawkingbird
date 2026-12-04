@@ -1,4 +1,7 @@
 @if (showTarget()) {
+  @if (matchesOnLoad()) {
+    <p>{{ 'unbird.drop.matchingNotice' | transloco }}</p>
+  }
   <mb-file-drop
     accept=".zip,.js,application/zip"
     multiple

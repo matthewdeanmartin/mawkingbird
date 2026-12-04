@@ -2,6 +2,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   output,
   signal,
   ChangeDetectionStrategy,
@@ -24,6 +25,7 @@ import { UnbirdMatcher } from './unbird-matcher';
 
 // i18n unbird.drop.title: Drop your Twitter archive here
 // i18n unbird.drop.hint: The .zip file Twitter sent you. No need to unzip it.
+// i18n unbird.drop.matchingNotice: Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.
 // i18n unbird.drop.choose: Choose the .zip…
 // i18n unbird.drop.folder: Already unzipped? Choose the folder
 // i18n unbird.drop.privacy: Stays on your device
@@ -60,6 +62,7 @@ import { UnbirdMatcher } from './unbird-matcher';
   styleUrl: './unbird-drop.css',
 })
 export class UnbirdDrop {
+  readonly matchesOnLoad = input(false);
   private readonly language = routeLanguage();
   protected readonly matcher = inject(UnbirdMatcher);
   protected readonly readFiles = READ_FILES;

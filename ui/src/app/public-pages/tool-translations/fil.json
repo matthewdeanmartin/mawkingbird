@@ -270,7 +270,7 @@
   },
   "twitter-import": {
     "title": "Hanapin sa Mastodon ang mga sinundan mo sa Twitter",
-    "description": "Hanapin sa Mastodon ang mga sinundan mo sa Twitter. Basahin ang Twitter archive sa browser at suriin ang mga tugma bago mag-follow.",
+    "description": "Hanapin ang mga dati mong sinusundan sa Twitter na nasa Mastodon na.",
     "prerenderCheck": {
       "heading": "Hanapin sa Mastodon ang mga sinundan mo sa Twitter",
       "copy": "I-download ang Twitter archive mo"
@@ -279,7 +279,7 @@
       "Open the app": "Buksan ang app",
       "Twitter to Mastodon": "Mula Twitter papuntang Mastodon",
       "Import your Twitter follows to Mastodon": "Hanapin sa Mastodon ang mga sinundan mo sa Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Hanapin ang mga dati mong sinusundan sa Twitter na nasa Mastodon na. Binabasa ng browser ang archive sa device mo. Pagkatapos mong mag-sign in, hahanapin ng Mastodon server mo ang mga username na nakita sa archive.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Hanapin ang mga dati mong sinusundan sa Twitter na nasa Mastodon na.",
       "Loading the importer…": "Nilo-load ang pang-import…",
       "Download your Twitter archive": "I-download ang Twitter archive mo",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Sa Twitter, buksan ang Settings → Your account → Download an archive of your data. Maaaring umabot nang isang araw o higit pa bago dumating. Panatilihing naka-ZIP ang file.",
@@ -289,7 +289,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Wala ka pang account? Tingnan kung aling mga server ang pinili nila. Babalik ka rito pagkatapos mag-sign up. Pindutin ang Follow sa bawat account na gusto mong sundan.",
       "Questions": "Mga tanong",
       "Is my archive uploaded anywhere?": "Ina-upload ba ang archive ko?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Mananatili sa browser mo ang archive. Pagkatapos mong mag-sign in, ipapadala sa Mastodon server mo ang mga paghahanap gamit ang mga username mula sa archive.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Mananatili sa browser mo ang archive. Pagbukas mo nito, hahanapin ng Mawkingbird ang mga username sa Twitter sa mastodon.social kung naka-sign out ka, o sa Mastodon search server mo kung naka-sign in ka.",
       "Does it follow anyone automatically?": "May awtomatikong fina-follow ba?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Ikaw ang pipili ng bawat account. Posibleng magkatugma ang username ng magkaibang tao. Puwede mo ring i-download ang listahan bilang CSV."
     }

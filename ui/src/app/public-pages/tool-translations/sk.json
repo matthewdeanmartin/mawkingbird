@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Otvoriť archív",
-      "intro": "Otvorte v prehliadači súbor .zip stiahnutý z Twitteru. Celý archív zostane v prehliadači. Keď po prihlásení vyhľadáte ľudí, používateľské mená sa odošlú na váš server Mastodon.",
+      "intro": "Otvorte v prehliadači súbor .zip stiahnutý z Twitteru. Celý archív zostane v prehliadači.",
       "loading": "Načítavajú sa nástroje…",
       "steps": [
         ["Nájdite svoje tweety", "Hľadajte podľa slova, frázy, roku alebo typu príspevku."],
@@ -275,7 +275,7 @@
   },
   "twitter-import": {
     "title": "Nájdite na Mastodone ľudí, ktorých ste sledovali na Twitteri",
-    "description": "Nájdite na Mastodone ľudí, ktorých ste sledovali na Twitteri. Otvorte archív v prehliadači a vyhľadajte mená na svojom serveri.",
+    "description": "Nájdite ľudí, ktorých ste sledovali na Twitteri a ktorí už sú na Mastodone.",
     "prerenderCheck": {
       "heading": "Nájdite na Mastodone ľudí, ktorých ste sledovali na Twitteri",
       "copy": "Stiahnite si archív Twitteru"
@@ -284,7 +284,7 @@
       "Open the app": "Otvoriť aplikáciu",
       "Twitter to Mastodon": "Z Twitteru na Mastodon",
       "Import your Twitter follows to Mastodon": "Nájdite na Mastodone ľudí, ktorých ste sledovali na Twitteri",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Nájdite ľudí, ktorých ste sledovali na Twitteri a ktorí už sú na Mastodone. Archív sa číta v prehliadači. Po prihlásení sa nájdené používateľské mená vyhľadajú na vašom serveri Mastodonu.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Nájdite ľudí, ktorých ste sledovali na Twitteri a ktorí už sú na Mastodone.",
       "Loading the importer…": "Načítava sa import…",
       "Download your Twitter archive": "Stiahnite si archív Twitteru",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Na Twitteri prejdite na Nastavenia → Váš účet → Stiahnuť archív svojich údajov. Môže to trvať deň aj dlhšie. Použite komprimovaný súbor.",
@@ -294,7 +294,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Ak ešte nemáte účet, pozrite si servery, ktoré si vybrali vaši známi. Po registrácii sa sem vrátite. Sami vyberte, koho chcete sledovať.",
       "Questions": "Otázky",
       "Is my archive uploaded anywhere?": "Kam sa nahráva môj archív?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Súbory zostanú v prehliadači. Po prihlásení stránka vyhľadá nájdené používateľské mená na vašom serveri Mastodonu.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Archív zostane v prehliadači. Pri otvorení Mawkingbird vyhľadá používateľské mená z Twitteru bez prihlásenia na mastodon.social a po prihlásení na vašom vyhľadávacom serveri Mastodonu.",
       "Does it follow anyone automatically?": "Začne nástroj niekoho sledovať automaticky?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Zhoda mena je vodidlo. Sledovanie spustíte príslušným tlačidlom. Zoznam si môžete stiahnuť aj ako CSV."
     }

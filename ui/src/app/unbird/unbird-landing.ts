@@ -27,7 +27,7 @@ import { UnbirdServers } from './unbird-servers';
   selector: 'app-unbird-landing',
   imports: [MbDisclosure, TranslocoPipe, UnbirdDrop, UnbirdMore, UnbirdPeople, UnbirdServers],
   template: `
-    <app-unbird-drop (loaded)="started()" />
+    <app-unbird-drop [matchesOnLoad]="true" (loaded)="started()" />
     @if (matcher.archive()) {
       <app-unbird-people [via]="via()" />
       @if (via() === 'public') {

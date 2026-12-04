@@ -93,6 +93,15 @@ function setup(extra: unknown[] = []): UnbirdMatcher {
 }
 
 describe('Unbird components', () => {
+  it('names the search destination before a visitor opens an archive', () => {
+    setup();
+    const fixture = TestBed.createComponent(UnbirdLanding);
+    fixture.detectChanges();
+    const drop = (fixture.nativeElement as HTMLElement).querySelector('app-unbird-drop');
+    expect(drop?.querySelector('p + mb-file-drop')).toBeTruthy();
+    expect(drop?.querySelector('p')?.textContent).toContain('mastodon.social');
+  });
+
   for (const component of [UnbirdLanding, UnbirdPage]) {
     it(component.name + ' restores an unfinished archive without starting search', async () => {
       const matcher = setup([

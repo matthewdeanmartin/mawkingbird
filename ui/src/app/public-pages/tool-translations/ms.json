@@ -48,7 +48,7 @@
         ],
         [
           "Bagaimana cara mencari akaun Twitter yang saya ikuti?",
-          "Gunakan arkib yang sama untuk mencari akaun itu di Mastodon. Selepas log masuk, carian dihantar ke pelayan Mastodon anda."
+          "Gunakan arkib yang sama untuk mencari akaun itu di Mastodon."
         ]
       ],
       "importLink": "Cari kenalan Twitter di Mastodon"
@@ -330,7 +330,7 @@
   },
   "twitter-import": {
     "title": "Import ikutan Twitter anda ke Mastodon",
-    "description": "Cari orang dalam arkib Twitter yang sudah menyertai Mastodon. Semak padanan sebelum mengikuti mereka.",
+    "description": "Cari orang yang anda ikuti di Twitter dan yang sudah ada di Mastodon.",
     "prerenderCheck": {
       "heading": "Import ikutan Twitter anda ke Mastodon",
       "copy": "Muat turun arkib Twitter anda"
@@ -339,7 +339,7 @@
       "Open the app": "Buka aplikasi",
       "Twitter to Mastodon": "Twitter ke Mastodon",
       "Import your Twitter follows to Mastodon": "Import ikutan Twitter anda ke Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Cari orang yang anda ikuti di Twitter dan yang sudah ada di Mastodon. Pelayar membaca arkib pada peranti anda. Selepas log masuk, carian nama pengguna dihantar ke pelayan Mastodon anda.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Cari orang yang anda ikuti di Twitter dan yang sudah ada di Mastodon.",
       "Loading the importer…": "Memuatkan alat import…",
       "Download your Twitter archive": "Muat turun arkib Twitter anda",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Di Twitter, buka Tetapan → Akaun anda → Muat turun arkib data anda. Arkib mungkin mengambil masa sehari atau lebih untuk tiba. Biarkan fail dalam bentuk ZIP.",
@@ -349,7 +349,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Belum ada akaun? Lihat pelayan pilihan kenalan anda. Selepas mendaftar, anda akan kembali ke halaman ini. Pilih Ikuti pada setiap akaun yang anda mahu.",
       "Questions": "Soalan",
       "Is my archive uploaded anywhere?": "Adakah arkib saya dimuat naik?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Arkib kekal dalam pelayar. Selepas log masuk, nama pengguna daripada arkib dicari pada pelayan Mastodon anda.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arkib kekal dalam pelayar anda. Apabila anda membukanya, Mawkingbird mencari nama pengguna Twitter di mastodon.social jika anda belum log masuk, atau pada pelayan carian Mastodon anda jika anda sudah log masuk.",
       "Does it follow anyone automatically?": "Adakah akaun diikuti secara automatik?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Anda memilih sendiri siapa yang hendak diikuti. Nama pengguna yang sama hanya petunjuk padanan. Anda juga boleh menyimpan senarai sebagai CSV."
     }

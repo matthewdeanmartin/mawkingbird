@@ -334,7 +334,7 @@
   },
   "twitter-import": {
     "title": "استورد متابعاتك من تويتر إلى ماستودون",
-    "description": "انقل متابعاتك من تويتر إلى ماستودون. ابحث عن الحسابات في أرشيف تويتر وتابع من تجده على ماستودون.",
+    "description": "اعثر على الأشخاص الذين كنت تتابعهم على تويتر وتابع حساباتهم على ماستودون.",
     "prerenderCheck": {
       "heading": "استورد متابعاتك من تويتر إلى ماستودون",
       "copy": "في تويتر، افتح الإعدادات، ثم حسابك، ثم تنزيل أرشيف بياناتك. قد يستغرق وصول الملف يومًا أو أكثر. اتركه مضغوطًا."
@@ -343,7 +343,7 @@
       "Open the app": "افتح التطبيق",
       "Twitter to Mastodon": "من تويتر إلى ماستودون",
       "Import your Twitter follows to Mastodon": "استورد متابعاتك من تويتر إلى ماستودون",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "اعثر على الأشخاص الذين كنت تتابعهم على تويتر وتابع حساباتهم على ماستودون. يقرأ المتصفح الأرشيف على جهازك. بعد تسجيل الدخول، يبحث خادم ماستودون عن أسماء المستخدمين التي وجدتها الأداة.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "اعثر على الأشخاص الذين كنت تتابعهم على تويتر وتابع حساباتهم على ماستودون.",
       "Loading the importer…": "جارٍ تحميل أداة الاستيراد…",
       "Download your Twitter archive": "نزّل أرشيف تويتر",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "في تويتر، افتح الإعدادات، ثم حسابك، ثم تنزيل أرشيف بياناتك. قد يستغرق وصول الملف يومًا أو أكثر. اتركه مضغوطًا.",
@@ -353,7 +353,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "إذا لم يكن لديك حساب، يمكنك معرفة الخوادم التي اختارها معارفك. بعد التسجيل ستعود إلى هنا. اضغط «تابع» لكل حساب تختاره.",
       "Questions": "أسئلة شائعة",
       "Is my archive uploaded anywhere?": "هل يُرفع أرشيفي؟",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "يبقى الأرشيف في متصفحك. بعد تسجيل الدخول يرسل المتصفح استعلامات البحث عن الأسماء إلى خادم ماستودون.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "يبقى الأرشيف في متصفحك. عند فتحه يبحث Mawkingbird عن أسماء مستخدمي تويتر على mastodon.social إن لم تسجّل الدخول، أو على خادم البحث الخاص بك في ماستودون إذا سجّلت الدخول.",
       "Does it follow anyone automatically?": "هل تتابع الأداة أحدًا تلقائيًا؟",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "أنت تختار كلّ حساب تتابعه. تطابق اسم المستخدم وحده قد يشير إلى الشخص المقصود. يمكنك تنزيل القائمة في ملف CSV."
     }

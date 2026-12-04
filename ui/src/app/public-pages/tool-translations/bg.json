@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Отвори архива",
-      "intro": "Отвори в браузъра .zip файла, изтеглен от Twitter. Архивът остава в браузъра. Ако търсиш хора, след вход заявките с потребителски адреси се изпращат до сървъра ти на Mastodon.",
+      "intro": "Отвори в браузъра .zip файла, изтеглен от Twitter. Архивът остава в браузъра.",
       "loading": "Зареждане на инструментите…",
       "steps": [
         [
@@ -290,7 +290,7 @@
   },
   "twitter-import": {
     "title": "Намери в Mastodon хората, които следваше в Twitter",
-    "description": "Намери в Mastodon хората, които следваше в Twitter. Отвори архива в браузъра и потърси потребителските имена на своя Mastodon сървър.",
+    "description": "Намери хората, които следваше в Twitter и които вече са в Mastodon.",
     "prerenderCheck": {
       "heading": "Намери в Mastodon хората, които следваше в Twitter",
       "copy": "Изтегли архива си от Twitter"
@@ -299,7 +299,7 @@
       "Open the app": "Отвори приложението",
       "Twitter to Mastodon": "От Twitter към Mastodon",
       "Import your Twitter follows to Mastodon": "Намери в Mastodon хората, които следваше в Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Намери хората, които следваше в Twitter и които вече са в Mastodon. Архивът се чете в браузъра. След вход намерените потребителски имена се търсят на твоя сървър в Mastodon.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Намери хората, които следваше в Twitter и които вече са в Mastodon.",
       "Loading the importer…": "Инструментът за импорт се зарежда…",
       "Download your Twitter archive": "Изтегли архива си от Twitter",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "В Twitter отвори Настройки → Твоят профил → Изтегляне на архив на данните ти. Подготовката може да отнеме ден или повече. Използвай архива направо.",
@@ -309,7 +309,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Ако още нямаш профил, виж кои сървъри са избрали познатите ти. След регистрация ще се върнеш тук. Ти решаваш кого да последваш.",
       "Questions": "Въпроси",
       "Is my archive uploaded anywhere?": "Къде се качва архивът ми?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Файловете остават в браузъра. След вход страницата търси намерените потребителски имена на твоя сървър в Mastodon.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Архивът остава в браузъра ти. Когато го отвориш, Mawkingbird търси потребителските имена от Twitter в mastodon.social, ако не си в профила си, или на твоя сървър за търсене в Mastodon, ако си влязъл.",
       "Does it follow anyone automatically?": "Инструментът следва ли хора автоматично?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Съвпадащото потребителско име е подсказка. Използвай бутона до всеки, когото искаш да последваш. Можеш също да изтеглиш списъка като CSV."
     }

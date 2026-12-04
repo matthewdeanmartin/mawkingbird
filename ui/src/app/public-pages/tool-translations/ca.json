@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Obre l’arxiu",
-      "intro": "Obre al navegador el fitxer .zip que has baixat de Twitter. Tot l’arxiu es queda al navegador. Si cerques persones, s’enviaran els noms d’usuari al teu servidor de Mastodon després que hi iniciïs la sessió.",
+      "intro": "Obre al navegador el fitxer .zip que has baixat de Twitter. Tot l’arxiu es queda al navegador.",
       "loading": "S’estan carregant les eines…",
       "steps": [
         ["Cerca els teus tuits", "Cerca per paraula, frase, any o tipus de publicació."],
@@ -272,7 +272,7 @@
   },
   "twitter-import": {
     "title": "Torna a seguir a Mastodon les persones que seguies a Twitter",
-    "description": "Troba a Mastodon les persones que seguies a Twitter. Obre l’arxiu al navegador i cerca els noms d’usuari al teu servidor de Mastodon.",
+    "description": "Troba les persones que seguies a Twitter i que ja són a Mastodon.",
     "prerenderCheck": {
       "heading": "Torna a seguir a Mastodon les persones que seguies a Twitter",
       "copy": "Baixa l’arxiu de Twitter"
@@ -281,7 +281,7 @@
       "Open the app": "Obre l’aplicació",
       "Twitter to Mastodon": "De Twitter a Mastodon",
       "Import your Twitter follows to Mastodon": "Torna a seguir a Mastodon les persones que seguies a Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Troba les persones que seguies a Twitter i que ja són a Mastodon. L’arxiu es llegeix al navegador. Quan inicies la sessió, els noms d’usuari que s’hi troben es cerquen al teu servidor de Mastodon.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Troba les persones que seguies a Twitter i que ja són a Mastodon.",
       "Loading the importer…": "S’està carregant l’eina d’importació…",
       "Download your Twitter archive": "Baixa l’arxiu de Twitter",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "A Twitter, ves a Configuració → El teu compte → Baixa un arxiu de les teves dades. Pot trigar un dia o més. Pots obrir el fitxer comprimit directament.",
@@ -291,7 +291,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Si encara no tens compte, consulta quins servidors fan servir. Quan et registris, tornaràs aquí. Tria a qui vols seguir.",
       "Questions": "Preguntes",
       "Is my archive uploaded anywhere?": "On s’envia el meu arxiu?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Els fitxers es queden al navegador. Després d’iniciar la sessió, es cerquen els noms d’usuari trobats al teu servidor de Mastodon.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "L’arxiu es queda al navegador. Quan l’obres, Mawkingbird cerca els noms d’usuari de Twitter a mastodon.social si no has iniciat la sessió, o al teu servidor de cerca de Mastodon si l’has iniciada.",
       "Does it follow anyone automatically?": "Segueix persones automàticament?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Un nom d’usuari coincident és una pista. Tria a qui segueixes amb el botó corresponent. També pots baixar la llista en CSV."
     }

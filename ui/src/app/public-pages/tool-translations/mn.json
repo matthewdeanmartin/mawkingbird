@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Архив нээх",
-      "intro": "Twitter-ээс татсан .zip файлыг задлалгүй энд нээгээрэй. Жиргээнүүд болон таалагдсан нийтлэлүүдээс хайж, Twitter-д өнгөрүүлсэн жилүүдийнхээ статистикийг үзэж, жиргээнүүдээ вэбсайт болгон хадгалж болно. Архивыг бүтнээр нь серверт илгээхгүй. Танилуудаа хайвал хэрэглэгчийн нэрээр хайх хүсэлт нэвтэрсний дараа таны Mastodon серверт очно.",
+      "intro": "Twitter-ээс татсан .zip файлыг задлалгүй энд нээгээрэй. Жиргээнүүд болон таалагдсан нийтлэлүүдээс хайж, Twitter-д өнгөрүүлсэн жилүүдийнхээ статистикийг үзэж, жиргээнүүдээ вэбсайт болгон хадгалж болно. Архивыг бүтнээр нь серверт илгээхгүй.",
       "loading": "Архивын хэрэгслүүдийг ачаалж байна…",
       "steps": [
         [
@@ -298,7 +298,7 @@
   },
   "twitter-import": {
     "title": "Twitter дээр дагаж байсан хүмүүсээ Mastodon-оос олох",
-    "description": "Twitter дээр дагаж байсан хүмүүсээ Mastodon-оос олоорой. Архивыг хөтөч дээр уншиж, хэрэглэгчийн нэрийг таны серверээс хайна.",
+    "description": "Twitter дээр дагаж байсан хүмүүсээ Mastodon-оос олоорой.",
     "prerenderCheck": {
       "heading": "Twitter дээр дагаж байсан хүмүүсээ Mastodon-оос олох",
       "copy": "Twitter архиваа татах"
@@ -307,7 +307,7 @@
       "Open the app": "Аппыг нээх",
       "Twitter to Mastodon": "Twitter-ээс Mastodon руу",
       "Import your Twitter follows to Mastodon": "Twitter дээр дагаж байсан хүмүүсээ Mastodon-оос олох",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter дээр дагаж байсан хүмүүсээ Mastodon-оос олоорой. Архивыг хөтөч дээр уншиж, хэрэглэгчийн нэрийг таны серверээс хайна.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter дээр дагаж байсан хүмүүсээ Mastodon-оос олоорой.",
       "Loading the importer…": "Импортын хэрэгслийг ачаалж байна…",
       "Download your Twitter archive": "Twitter архиваа татах",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter дээр Settings → Your account → Download an archive of your data хэсгийг нээнэ үү. Архив бэлэн болоход нэг хоног болон түүнээс ч урт хугацаа шаардагдаж болно. Файлыг задлах шаардлагагүй.",
@@ -317,7 +317,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Бүртгэлгүй бол тэдний ашиглаж буй серверүүдийг харна уу. Бүртгүүлсний дараа энд эргэж ирнэ. Хэнийг дагахаа өөрөө сонгоно уу.",
       "Questions": "Асуултууд",
       "Is my archive uploaded anywhere?": "Архивыг сервер рүү илгээх үү?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Файлууд хөтөч дээр үлдэнэ. Нэвтэрсний дараа олдсон хэрэглэгчийн нэрийг таны Mastodon серверээс хайна.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Архив таны хөтөч дотор үлдэнэ. Архивыг нээхэд Mawkingbird Twitter хэрэглэгчийн нэрсийг хайна. Нэвтрээгүй бол mastodon.social дээр, нэвтэрсэн бол таны Mastodon хайлтын сервер дээр хайна.",
       "Does it follow anyone automatically?": "Хүмүүсийг автоматаар дагах уу?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Ижил хэрэглэгчийн нэр нь зөвхөн нэг шинж тэмдэг. Хэнийг дагахаа товчоор сонгоно уу. Жагсаалтыг CSV болгон татаж авч болно."
     }

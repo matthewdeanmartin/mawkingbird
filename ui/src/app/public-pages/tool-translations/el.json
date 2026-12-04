@@ -48,7 +48,7 @@
         ],
         [
           "Πώς βρίσκω στο Mastodon όσους ακολουθούσα στο Twitter;",
-          "Μετά τη σύνδεση, η αναζήτηση ονομάτων λογαριασμού γίνεται στον διακομιστή Mastodon σου."
+          "Χρησιμοποίησε το ίδιο αρχείο για να τους βρεις (στα αγγλικά).."
         ]
       ],
       "importLink": "Χρησιμοποίησε το ίδιο αρχείο για να τους βρεις (στα αγγλικά)."
@@ -298,7 +298,7 @@
   },
   "twitter-import": {
     "title": "Βρες στο Mastodon όσους ακολουθούσες στο Twitter",
-    "description": "Βρες τις επαφές σου από το Twitter στο Mastodon. Το αρχείο ανοίγει στον φυλλομετρητή και τα ονόματα αναζητούνται στον διακομιστή σου.",
+    "description": "Βρες τις επαφές σου από το Twitter στο Mastodon.",
     "prerenderCheck": {
       "heading": "Βρες στο Mastodon όσους ακολουθούσες στο Twitter",
       "copy": "Κατέβασε το αρχείο Twitter"
@@ -307,7 +307,7 @@
       "Open the app": "Άνοιγμα εφαρμογής",
       "Twitter to Mastodon": "Από το Twitter στο Mastodon",
       "Import your Twitter follows to Mastodon": "Βρες στο Mastodon όσους ακολουθούσες στο Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Βρες τις επαφές σου από το Twitter στο Mastodon. Το αρχείο ανοίγει στον φυλλομετρητή και τα ονόματα αναζητούνται στον διακομιστή σου.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Βρες τις επαφές σου από το Twitter στο Mastodon.",
       "Loading the importer…": "Φόρτωση εισαγωγής…",
       "Download your Twitter archive": "Κατέβασε το αρχείο Twitter",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Στο Twitter, άνοιξε Settings → Your account → Download an archive of your data. Μπορεί να χρειαστεί πάνω από μία ημέρα. Χρησιμοποίησε το συμπιεσμένο αρχείο όπως είναι.",
@@ -317,7 +317,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Αν δεν έχεις λογαριασμό, δες ποιους διακομιστές χρησιμοποιούν οι επαφές σου. Μετά την εγγραφή θα επιστρέψεις εδώ. Διάλεξε ποιον θέλεις να ακολουθήσεις.",
       "Questions": "Ερωτήσεις",
       "Is my archive uploaded anywhere?": "Μεταφορτώνεται κάπου το αρχείο μου;",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Τα αρχεία μένουν στον φυλλομετρητή. Μετά τη σύνδεση, τα ονόματα που βρέθηκαν αναζητούνται στον δικό σου διακομιστή Mastodon.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Το αρχείο παραμένει στον περιηγητή σου. Όταν το ανοίγεις, το Mawkingbird αναζητά ονόματα χρηστών του Twitter στο mastodon.social αν δεν έχεις συνδεθεί, ή στον διακομιστή αναζήτησης Mastodon που χρησιμοποιείς αν έχεις συνδεθεί.",
       "Does it follow anyone automatically?": "Ακολουθεί το εργαλείο άτομα αυτόματα;",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Ένα ίδιο όνομα λογαριασμού είναι ένδειξη. Πάτησε το κουμπί για όποιον θέλεις να ακολουθήσεις. Μπορείς επίσης να κατεβάσεις τη λίστα ως CSV."
     }

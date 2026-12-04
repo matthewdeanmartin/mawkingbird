@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Opna skjalasafn",
-      "intro": "Opnaðu .zip-skrána sem þú sóttir af Twitter. Skjalasafnið verður áfram í vafranum þínum. Ef þú skráir þig inn og leitar að fólki fara fyrirspurnir um notandaauðkenni til Mastodon-netþjónsins þíns.",
+      "intro": "Opnaðu .zip-skrána sem þú sóttir af Twitter. Skjalasafnið verður áfram í vafranum þínum.",
       "loading": "Sæki verkfæri…",
       "steps": [
         ["Leitaðu í tístunum þínum", "Leitaðu eftir orði, orðasambandi, ári eða tegund færslu."],
@@ -260,7 +260,7 @@
   },
   "twitter-import": {
     "title": "Finndu á Mastodon fólkið sem þú fylgdir á Twitter",
-    "description": "Finndu á Mastodon fólkið sem þú fylgdir á Twitter. Opnaðu skjalasafnið í vafranum og leitaðu að notendanöfnunum á eigin netþjóni.",
+    "description": "Finndu fólk sem þú fylgdir á Twitter og er komið á Mastodon.",
     "prerenderCheck": {
       "heading": "Finndu á Mastodon fólkið sem þú fylgdir á Twitter",
       "copy": "Sæktu Twitter-skjalasafnið þitt"
@@ -269,7 +269,7 @@
       "Open the app": "Opna forritið",
       "Twitter to Mastodon": "Frá Twitter yfir á Mastodon",
       "Import your Twitter follows to Mastodon": "Finndu á Mastodon fólkið sem þú fylgdir á Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Finndu fólk sem þú fylgdir á Twitter og er komið á Mastodon. Skrárnar eru lesnar í vafranum. Eftir innskráningu er leitað að notendanöfnunum á Mastodon-netþjóninum þínum.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Finndu fólk sem þú fylgdir á Twitter og er komið á Mastodon.",
       "Loading the importer…": "Innflutningsverkfæri hleðst…",
       "Download your Twitter archive": "Sæktu Twitter-skjalasafnið þitt",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Á Twitter skaltu fara í Settings → Your account → Download an archive of your data. Undirbúningurinn getur tekið sólarhring eða lengur. Notaðu þjöppuðu skrána beint.",
@@ -279,7 +279,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Ef þú átt ekki reikning enn geturðu séð hvaða netþjóna tengiliðirnir nota. Eftir skráningu kemurðu aftur hingað. Þú velur hverjum þú vilt fylgja.",
       "Questions": "Spurningar",
       "Is my archive uploaded anywhere?": "Er skjalasafninu mínu hlaðið upp?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Skrárnar haldast í vafranum. Eftir innskráningu leitar síðan að notendanöfnunum á Mastodon-netþjóninum þínum.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Safnið verður áfram í vafranum þínum. Þegar þú opnar það leitar Mawkingbird að Twitter-notendanöfnum á mastodon.social ef þú ert ekki skráð inn á reikninginn þinn, annars á Mastodon-leitarþjóninum þínum.",
       "Does it follow anyone automatically?": "Fylgir verkfærið fólki sjálfkrafa?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Samsvörun í notandanafni er vísbending. Notaðu hnappinn við hvern þann sem þú vilt fylgja. Þú getur líka sótt listann sem CSV-skrá."
     }

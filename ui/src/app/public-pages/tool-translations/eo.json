@@ -1,14 +1,14 @@
 {
   "twitter-archive-tools": {
     "title": "Iloj por la Twitter-arkivo: serĉo, statistiko kaj eksporto",
-    "description": "Serĉu kaj konservu vian Twitter-arkivon (.zip) en la retumilo. La tuta arkivo ne alŝutiĝas. Se vi serĉas homojn, la petoj pri uzantadresoj iras al via Mastodon-servilo post ensaluto.",
+    "description": "Serĉu kaj konservu vian Twitter-arkivon (.zip) en la retumilo. La tuta arkivo ne alŝutiĝas.",
     "prerenderCheck": {
       "heading": "Iloj por la Twitter-arkivo",
       "copy": "Serĉu viajn tvitojn"
     },
     "pageCopy": {
       "openApp": "Malfermi la aplikaĵon",
-      "intro": "Ĉu vi havas la .zip-dosieron kaj ne scias, kion fari kun ĝi? Malfermu ĝin ĉi tie sen antaŭe elpaki ĝin. Serĉu viajn tvitojn kaj ŝatojn, vidu viajn jarojn en Twitter laŭ la statistiko kaj konservu la afiŝojn kiel retejon. La tuta arkivo ne estas alŝutata. Se vi uzas Trovu viajn konatojn, la serĉpetoj pri uzantadresoj iras al via Mastodon-servilo post ensaluto.",
+      "intro": "Ĉu vi havas la .zip-dosieron kaj ne scias, kion fari kun ĝi? Malfermu ĝin ĉi tie sen antaŭe elpaki ĝin. Serĉu viajn tvitojn kaj ŝatojn, vidu viajn jarojn en Twitter laŭ la statistiko kaj konservu la afiŝojn kiel retejon. La tuta arkivo ne estas alŝutata.",
       "loading": "Ŝargante la arkivilojn…",
       "steps": [
         [
@@ -301,16 +301,16 @@
   },
   "twitter-import": {
     "title": "Trovu ĉe Mastodon la homojn, kiujn vi sekvis ĉe Twitter",
-    "description": "Trovu ĉe Mastodon la homojn, kiujn vi sekvis ĉe Twitter. Via arkivo restas en la retumilo. Post ensaluto, serĉoj de uzantadresoj iras al via servilo.",
+    "description": "Trovu la homojn, kiujn vi sekvis ĉe Twitter kaj kiuj nun estas ĉe Mastodon, kaj sekvu ilin denove.",
     "prerenderCheck": {
       "heading": "Trovu ĉe Mastodon la homojn, kiujn vi sekvis ĉe Twitter",
-      "copy": "Trovu la homojn, kiujn vi sekvis ĉe Twitter kaj kiuj nun estas ĉe Mastodon, kaj sekvu ilin denove. La arkivaj dosieroj estas legataj en ĉi tiu retumilo. Post ensaluto, la serĉoj de trovitaj uzantadresoj iras al via Mastodon-servilo."
+      "copy": "Trovu la homojn, kiujn vi sekvis ĉe Twitter kaj kiuj nun estas ĉe Mastodon, kaj sekvu ilin denove."
     },
     "templateCopy": {
       "Open the app": "Malfermi la aplikaĵon",
       "Twitter to Mastodon": "De Twitter al Mastodon",
       "Import your Twitter follows to Mastodon": "Trovu ĉe Mastodon la homojn, kiujn vi sekvis ĉe Twitter",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Trovu la homojn, kiujn vi sekvis ĉe Twitter kaj kiuj nun estas ĉe Mastodon, kaj sekvu ilin denove. La arkivaj dosieroj estas legataj en ĉi tiu retumilo. Post ensaluto, la serĉoj de trovitaj uzantadresoj iras al via Mastodon-servilo.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Trovu la homojn, kiujn vi sekvis ĉe Twitter kaj kiuj nun estas ĉe Mastodon, kaj sekvu ilin denove.",
       "Loading the importer…": "Ŝargado de la importilo…",
       "Download your Twitter archive": "Elŝutu vian Twitter-arkivon",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "En Twitter, malfermu Settings → Your account → Download an archive of your data. La dosiero povas alveni post tago aŭ pli. Lasu ĝin en formato ZIP.",
@@ -320,7 +320,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Ĉu vi ankoraŭ ne havas konton? Vidu kiujn servilojn viaj konatoj elektis. Post registriĝo vi revenos ĉi tien. Premu la butonon apud ĉiu konto, kiun vi volas sekvi.",
       "Questions": "Demandoj",
       "Is my archive uploaded anywhere?": "Ĉu mia arkivo estas alŝutita ien?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "La arkivaj dosieroj restas en via retumilo. Post ensaluto ĉi tiu paĝo sendas serĉojn de la trovitaj uzantadresoj al via Mastodon-servilo.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "La arkivo restas en via retumilo. Kiam vi malfermas ĝin, Mawkingbird serĉas uzantnomojn de Twitter ĉe mastodon.social sen ensaluto aŭ ĉe via serĉservilo de Mastodon post ensaluto.",
       "Does it follow anyone automatically?": "Ĉu la ilo aŭtomate sekvas kontojn?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Kongrua uzantnomo montras eblan kongruon. Kontrolu ĉiun konton kaj premu la butonon por sekvi ĝin. Vi povas ankaŭ elŝuti la liston kiel CSV-dosieron."
     }

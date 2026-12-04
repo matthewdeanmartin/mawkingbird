@@ -3946,3 +3946,7 @@ Reviewed inventory refresh. Share gains a Field/Control select for the network a
 ### Bluesky sign-in recovery (2026-12-03)
 
 Reviewed inventory refresh. Settings → Connections → Bluesky gains a Sign in again Button beside Unlink for an OAuth link, plus two Notices: one when the saved sign-in stopped working, one when Bluesky's page could not be opened (connection-bluesky.html, 12 to 15 shared, 4 to 5 native buttons, all design components). Home and the offline banner have line shifts only. The existing reconciliation entry covers the file.
+
+### Twitter importer privacy notice (2026-12-04)
+
+The matching notice above the archive picker shifts the existing controls down three lines in `unbird-drop.html`. Their classifications stay the same.

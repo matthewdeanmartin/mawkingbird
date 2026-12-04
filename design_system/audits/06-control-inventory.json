@@ -30263,19 +30263,15 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 19
+          "line": 22
         },
         {
           "pattern": "shared",
-          "line": 32
+          "line": 35
         },
         {
           "pattern": "shared",
-          "line": 40
-        },
-        {
-          "pattern": "shared",
-          "line": 53
+          "line": 43
         },
         {
           "pattern": "shared",
@@ -30283,19 +30279,23 @@
         },
         {
           "pattern": "shared",
-          "line": 62
+          "line": 59
         },
         {
           "pattern": "shared",
-          "line": 67
+          "line": 65
         },
         {
-          "pattern": "nativeButtons",
-          "line": 53
+          "pattern": "shared",
+          "line": 70
         },
         {
           "pattern": "nativeButtons",
           "line": 56
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 59
         }
       ]
     },

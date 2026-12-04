@@ -8,7 +8,7 @@
     },
     "pageCopy": {
       "openApp": "Arxivni ochish",
-      "intro": "Twitterdan yuklab olgan .zip faylni brauzeringizda oching. Arxiv brauzeringizda qoladi. Odamlarni qidirsangiz, tizimga kirganingizdan keyin foydalanuvchi nomlari Mastodon serveringizga yuboriladi.",
+      "intro": "Twitterdan yuklab olgan .zip faylni brauzeringizda oching. Arxiv brauzeringizda qoladi.",
       "loading": "Vositalar yuklanmoqda…",
       "steps": [
         ["Tvitlaringizni qidiring", "Soʻz, ibora, yil yoki post turi boʻyicha qidiring."],
@@ -275,16 +275,16 @@
   },
   "twitter-import": {
     "title": "Twitter’da kuzatgan odamlaringizni Mastodon’da toping",
-    "description": "Twitter’da kuzatgan odamlaringizni Mastodon’da toping. Arxiv brauzeringizda qoladi. Kirganingizdan keyin serveringizga faqat qidiruv soʻrovlari boradi.",
+    "description": "Twitter’da kuzatgan va hozir Mastodon’da boʻlgan odamlarni topib, yana kuzating.",
     "prerenderCheck": {
       "heading": "Twitter’da kuzatgan odamlaringizni Mastodon’da toping",
-      "copy": "Twitter’da kuzatgan va hozir Mastodon’da boʻlgan odamlarni topib, yana kuzating. Arxiv fayllari shu brauzerda oʻqiladi. Kirganingizdan soʻng topilgan foydalanuvchi nomlarini qidirish soʻrovlari Mastodon serveringizga yuboriladi."
+      "copy": "Twitter’da kuzatgan va hozir Mastodon’da boʻlgan odamlarni topib, yana kuzating."
     },
     "templateCopy": {
       "Open the app": "Ilovani ochish",
       "Twitter to Mastodon": "Twitter’dan Mastodon’ga",
       "Import your Twitter follows to Mastodon": "Twitter’da kuzatgan odamlaringizni Mastodon’da toping",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Twitter’da kuzatgan va hozir Mastodon’da boʻlgan odamlarni topib, yana kuzating. Arxiv fayllari shu brauzerda oʻqiladi. Kirganingizdan soʻng topilgan foydalanuvchi nomlarini qidirish soʻrovlari Mastodon serveringizga yuboriladi.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Twitter’da kuzatgan va hozir Mastodon’da boʻlgan odamlarni topib, yana kuzating.",
       "Loading the importer…": "Import vositasi yuklanmoqda…",
       "Download your Twitter archive": "Twitter arxivingizni yuklab oling",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter’da Settings → Your account → Download an archive of your data bandini oching. Arxiv bir kunda yoki undan keyin kelishi mumkin. ZIP faylni ochish shart emas.",
@@ -294,7 +294,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Hali hisobingiz yoʻqmi? Tanishlaringiz qaysi serverlarni tanlaganini koʻring. Roʻyxatdan oʻtgach shu sahifaga qaytasiz. Kuzatmoqchi boʻlgan har bir hisob yonidagi tugmani bosing.",
       "Questions": "Savollar",
       "Is my archive uploaded anywhere?": "Arxivim biror joyga yuklanadimi?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Arxiv fayllari brauzeringizda qoladi. Kirganingizdan soʻng bu sahifa topilgan foydalanuvchi nomlarini qidirish soʻrovlarini Mastodon serveringizga yuboradi.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arxiv brauzeringizda qoladi. Uni ochganingizda Mawkingbird Twitter foydalanuvchi nomlarini qidiradi. Hisobga kirmagan boʻlsangiz, qidiruv mastodon.social saytida, kirgan boʻlsangiz, Mastodon qidiruv serveringizda bajariladi.",
       "Does it follow anyone automatically?": "Vosita odamlarni avtomatik kuzatadimi?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Bir xil foydalanuvchi nomi ehtimoliy moslikni bildiradi. Har bir hisobni tekshiring va istasangiz «Kuzatish»ni bosing. Roʻyxatni CSV fayli sifatida ham yuklab olishingiz mumkin."
     }

@@ -334,7 +334,7 @@
   },
   "twitter-import": {
     "title": "把 Twitter 的关注带到 Mastodon",
-    "description": "找出你在 Twitter 上关注、而且已经在 Mastodon 的人，再次关注他们。存档盘只在你的浏览器中读取，不会上传。",
+    "description": "找出你在 Twitter 上关注、而且已经在 Mastodon 的人，点几下就能再次关注。",
     "prerenderCheck": {
       "heading": "把你在 Twitter 的关注带到 Mastodon",
       "copy": "下载你的 Twitter 存档盘"
@@ -343,7 +343,7 @@
       "Open the app": "打开 App",
       "Twitter to Mastodon": "从 Twitter 到 Mastodon",
       "Import your Twitter follows to Mastodon": "把你在 Twitter 的关注带到 Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "找出你在 Twitter 上关注、而且已经在 Mastodon 的人，点几下就能再次关注。存档盘的文件在这个浏览器中读取，不会上传整份存档盘。登录后，从中找到的用户名会作为搜索查找送到你的 Mastodon 服务器。",
+      "Find the people you followed on Twitter who are already on Mastodon.": "找出你在 Twitter 上关注、而且已经在 Mastodon 的人，点几下就能再次关注。",
       "Loading the importer…": "正在加载导入工具……",
       "Download your Twitter archive": "下载你的 Twitter 存档盘",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "在 Twitter 打开「设置与隐私」→「你的账户」→「下载数据存档盘」。可能要一天以上才会收到，收到后请解压缩。",
@@ -353,7 +353,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Mawkingbird 会在你的 Mastodon 服务器上搜索每个名字，列出可能的对象与相符的线索，由你决定要关注谁。",
       "Questions": "常见问题",
       "Is my archive uploaded anywhere?": "我的存档盘会被上传到哪里吗？",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "不会。文件由这个页面在你的浏览器中读取。只有名字搜索会送到你自己的 Mastodon 服务器，而且要在你登录之后。",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "归档保留在浏览器中。打开后，Mawkingbird 会搜索 Twitter 用户名。未登录时会在 mastodon.social 上搜索，已登录时会在你的 Mastodon 搜索服务器上搜索。",
       "Does it follow anyone automatically?": "会自动帮我关注别人吗？",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "不会。名字相符只是可能的线索，不是证据，所以每一次关注都是由你自己按下按钮。你也可以把名单下载成 CSV 保存。"
     }

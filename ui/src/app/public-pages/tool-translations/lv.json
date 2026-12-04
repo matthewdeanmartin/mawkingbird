@@ -48,7 +48,7 @@
         ],
         [
           "Kā atrast kontus, kuriem sekoju Twitter?",
-          "Izmanto to pašu arhīvu, lai atrastu kontus Mastodon. Pēc pieslēgšanās meklējumi tiek nosūtīti uz tavu Mastodon serveri."
+          "Izmanto to pašu arhīvu, lai atrastu kontus Mastodon."
         ]
       ],
       "importLink": "Atrodi Twitter kontaktus Mastodon"
@@ -295,7 +295,7 @@
   },
   "twitter-import": {
     "title": "Pārnes Twitter sekojumus uz Mastodon",
-    "description": "Atrodi Mastodon cilvēkus, kuriem sekoji Twitter. Arhīvs tiek lasīts pārlūkā. Pēc pieslēgšanās lietotājvārdu meklējumi tiek sūtīti tavam Mastodon serverim.",
+    "description": "Atrodi Mastodon cilvēkus, kuriem sekoji Twitter.",
     "prerenderCheck": {
       "heading": "Pārnes Twitter sekojumus uz Mastodon",
       "copy": "Lejupielādē savu Twitter arhīvu"
@@ -304,7 +304,7 @@
       "Open the app": "Atvērt lietotni",
       "Twitter to Mastodon": "No Twitter uz Mastodon",
       "Import your Twitter follows to Mastodon": "Pārnes Twitter sekojumus uz Mastodon",
-      "Find the people you followed on Twitter who are already on Mastodon, and follow them again in a few clicks. The archive files are read in this browser, not uploaded in full. After you sign in, searches for handles found in them go to your Mastodon server.": "Atrodi Mastodon cilvēkus, kuriem sekoji Twitter. Arhīvs tiek lasīts pārlūkā. Pēc pieslēgšanās lietotājvārdu meklējumi tiek sūtīti tavam Mastodon serverim.",
+      "Find the people you followed on Twitter who are already on Mastodon.": "Atrodi Mastodon cilvēkus, kuriem sekoji Twitter.",
       "Loading the importer…": "Ielādē importēšanas rīku…",
       "Download your Twitter archive": "Lejupielādē savu Twitter arhīvu",
       "On Twitter, open Settings → Your account → Download an archive of your data. It can take a day or more to arrive. There is no need to unzip it.": "Twitter atver Settings → Your account → Download an archive of your data. Arhīva sagatavošana var ilgt dienu vai ilgāk. Atstāj failu .zip formātā.",
@@ -314,7 +314,7 @@
       "No account yet? See which servers your people chose; signing up brings you straight back. Every follow is a button you press.": "Ja tev vēl nav konta, apskati, kurus serverus izvēlējās tavi paziņas. Pēc reģistrēšanās atgriezīsies šeit. Sekošanas pogu nospied pats.",
       "Questions": "Jautājumi",
       "Is my archive uploaded anywhere?": "Vai mans arhīvs tiek augšupielādēts?",
-      "The archive files stay in your browser. After you sign in, this page sends searches for handles found in them to your Mastodon server.": "Arhīva faili paliek pārlūkā. Pēc pieslēgšanās tajos atrasto lietotājvārdu meklējumi tiek sūtīti tavam Mastodon serverim.",
+      "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.": "Arhīvs paliek tavā pārlūkā. To atverot, Mawkingbird meklē Twitter lietotājvārdus. Ja neesi pierakstījies, meklēšana notiek mastodon.social, bet pēc pierakstīšanās — tavā Mastodon meklēšanas serverī.",
       "Does it follow anyone automatically?": "Vai rīks kādam sāk sekot automātiski?",
       "No. A matching username is a likely match, not proof, so every follow is a button you press. You can also download the list as a CSV and keep it.": "Vienāds lietotājvārds norāda uz iespējamu atbilstību. Sekošanas pogu nospied pats. Sarakstu vari arī lejupielādēt CSV formātā."
     }
