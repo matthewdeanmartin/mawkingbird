@@ -10730,6 +10730,7 @@
     "drop.loaded.likes": "{{count}} likes",
     "drop.loaded.notSaved": "Not saved on this device (storage is blocked), so it won't be here if you leave.",
     "drop.loaded.tweets": "{{count}} tweets",
+    "drop.matchingNotice": "Your archive stays in your browser. Opening it searches for Twitter usernames on mastodon.social when you’re signed out, or on your Mastodon search server when you’re signed in.",
     "drop.neverList": "Never opened: your direct messages, email address, phone number, contacts, IP and device logs, and ad data. Your address book is opened only if you ask to export it.",
     "drop.opensAfter": "opened {{opened}} of {{total}} files",
     "drop.opensBefore": "opens only the {{count}} files it needs",
