@@ -171,22 +171,6 @@
   white-space: nowrap;
 }
 
-.nav-badge {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 16px;
-  text-align: center;
-}
-
 .primary-nav svg,
 .more-menu summary svg {
   width: 20px;
@@ -758,21 +742,6 @@
   margin-top: 16px;
 }
 
-/* Pending count on the "Waiting to publish" row (the POSSE queue). The only
-   badge in this menu — see the note above about notification badges — so it
-   stays small and unemphatic rather than demanding attention. */
-.nav-count {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 6px;
-  border-radius: 9999px;
-  background: var(--accent-soft);
-  color: var(--ds-action-text);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 18px;
-  vertical-align: middle;
-}
 .has-activity svg {
   stroke-width: 3;
 }
