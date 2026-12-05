@@ -1,3 +1,6 @@
+import { BskyReply } from '../../connections/bluesky/bluesky-reply';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
+import type { BskyRef } from '../../connections/bluesky/bluesky-types';
 import { StatusReplacement, replaceStatus } from '../../feeds/reconcile-status';
 import {
   afterNextRender,
@@ -138,6 +141,7 @@ function hue(value: string): number {
     MbToolbar,
     MbToolbarButton,
     YoutubeComments,
+    BskyReply,
   ],
   templateUrl: './party-conversation.html',
   styleUrl: './party-conversation.css',
@@ -179,6 +183,16 @@ export class PartyConversation implements OnDestroy {
   readonly repliesDue = output<void>();
   protected prefs = inject(WatchPartyPrefs);
   private api = inject(Api);
+  protected readonly bluesky = inject(BlueskySession);
+  protected readonly blueskyRoot = computed(() => {
+    const root = this.root();
+    return this.showsReplies() && root?.provider === 'bluesky' ? root : null;
+  });
+  protected readonly blueskyRepliesClosed = computed(() => {
+    const ref = this.blueskyRoot()?.providerRef as BskyRef | undefined;
+    return !ref?.uri || !ref.cid || !ref.replyRoot || !!ref.replyDisabled;
+  });
+  protected readonly replyDialog = signal(false);
   private auth = inject(Auth);
   private youtube = inject(YoutubeFeeds);
   private streaming = inject(Streaming);
@@ -684,6 +698,7 @@ export class PartyConversation implements OnDestroy {
     this.removed.update((items) => new Set([...items, canonicalStatusKey(status)]));
   }
   private clear(): void {
+    this.replyDialog.set(false);
     this.requests.forEach((sub) => sub.unsubscribe());
     this.requests.clear();
     this.streams.forEach((sub) => sub.unsubscribe());

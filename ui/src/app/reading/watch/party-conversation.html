@@ -210,50 +210,94 @@
     }
   </ng-template>
 
-  @if (!canPost()) {
-    <!-- Watch hides the shell, so this is the only way to sign in from here. -->
-    <p class="party-note">
-      <a
+  @if (blueskyRoot(); as post) {
+    @if (!bluesky.linked()) {
+      <p class="party-note">
+        <a
+          mbButton
+          variant="outline"
+          size="small"
+          routerLink="/login/bluesky"
+          [queryParams]="signInParams()"
+          (click)="leaveAnonymous()"
+          >{{ 'pages.loginBluesky.title' | transloco }}</a
+        >
+      </p>
+    } @else if (blueskyRepliesClosed()) {
+      <p class="party-note muted">{{ 'statusCard.repliesClosed' | transloco }}</p>
+    } @else {
+      <button
+        aria-haspopup="dialog"
         mbButton
-        variant="outline"
         size="small"
-        routerLink="/login/mastodon"
-        [queryParams]="signInParams()"
-        (click)="leaveAnonymous()"
-        >{{ 'watch.party.signInToChat' | transloco }}</a
+        type="button"
+        (click)="replyDialog.set(true)"
       >
-    </p>
-  } @else if (!chatTag() && !chatReplies() && !startsParty()) {
-    <p class="party-note muted">{{ 'watch.party.needTarget' | transloco }}</p>
-  } @else {
-    <form class="chat-box" (ngSubmit)="send()">
-      <mb-field density="compact" [hideLabel]="true" [label]="'watch.party.chatLabel' | transloco">
-        <textarea
-          mbControl
-          rows="2"
-          name="chat"
-          autocomplete="off"
-          maxlength="480"
-          [ngModel]="chat()"
-          (ngModelChange)="chat.set($event); sendFailed.set(false)"
-          [placeholder]="
-            startsParty()
-              ? ('watch.party.chatPlaceholderStart' | transloco)
-              : chatTag() && !chatReplies()
-                ? ('watch.party.chatPlaceholderTag' | transloco: { tag: chatTag() })
-                : ('watch.party.chatPlaceholderReply' | transloco)
-          "
-        ></textarea>
-      </mb-field>
-      <button mbButton type="submit" size="small" [disabled]="!chat().trim() || sending()">
-        {{ 'watch.party.send' | transloco }}
+        {{ 'watch.party.chatPlaceholderReply' | transloco }}
       </button>
-    </form>
-    @if (startsParty()) {
-      <p class="party-note muted">{{ 'watch.party.startNote' | transloco }}</p>
+      @if (replyDialog()) {
+        <mb-dialog
+          [title]="'watch.party.chatPlaceholderReply' | transloco"
+          [closeLabel]="'common.close' | transloco"
+          (dismissed)="replyDialog.set(false)"
+        >
+          <app-bsky-reply
+            [replyTo]="post"
+            (posted)="replyDialog.set(false); replied.emit($event)"
+          />
+        </mb-dialog>
+      }
     }
-    @if (sendFailed()) {
-      <p role="alert" class="party-note">{{ 'watch.party.sendFailed' | transloco }}</p>
+  }
+  @if (!blueskyRoot() || (chatTag() && canPost())) {
+    @if (!canPost()) {
+      <p class="party-note">
+        <a
+          mbButton
+          variant="outline"
+          size="small"
+          routerLink="/login/mastodon"
+          [queryParams]="signInParams()"
+          (click)="leaveAnonymous()"
+          >{{ 'watch.party.signInToChat' | transloco }}</a
+        >
+      </p>
+    } @else if (!chatTag() && !chatReplies() && !startsParty()) {
+      <p class="party-note muted">{{ 'watch.party.needTarget' | transloco }}</p>
+    } @else {
+      <form class="chat-box" (ngSubmit)="send()">
+        <mb-field
+          density="compact"
+          [hideLabel]="true"
+          [label]="'watch.party.chatLabel' | transloco"
+        >
+          <textarea
+            mbControl
+            rows="2"
+            name="chat"
+            autocomplete="off"
+            maxlength="480"
+            [ngModel]="chat()"
+            (ngModelChange)="chat.set($event); sendFailed.set(false)"
+            [placeholder]="
+              startsParty()
+                ? ('watch.party.chatPlaceholderStart' | transloco)
+                : chatTag() && !chatReplies()
+                  ? ('watch.party.chatPlaceholderTag' | transloco: { tag: chatTag() })
+                  : ('watch.party.chatPlaceholderReply' | transloco)
+            "
+          ></textarea>
+        </mb-field>
+        <button mbButton type="submit" size="small" [disabled]="!chat().trim() || sending()">
+          {{ 'watch.party.send' | transloco }}
+        </button>
+      </form>
+      @if (startsParty()) {
+        <p class="party-note muted">{{ 'watch.party.startNote' | transloco }}</p>
+      }
+      @if (sendFailed()) {
+        <p role="alert" class="party-note">{{ 'watch.party.sendFailed' | transloco }}</p>
+      }
     }
   }
 }

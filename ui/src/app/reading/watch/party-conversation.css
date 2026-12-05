@@ -5,6 +5,8 @@
   flex-direction: column;
   min-height: 0;
   height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   gap: 0.4rem;
 }
 .party-bar {
@@ -37,8 +39,13 @@
 .chat-frame {
   position: relative;
   flex: 1 1 auto;
-  min-height: 8rem;
+  min-height: 3lh;
   display: flex;
+}
+app-youtube-comments {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 .chat-log {
   flex: 1;

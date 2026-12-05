@@ -481,7 +481,8 @@
 }
 
 .column {
-  min-height: calc(100vh - 65px);
+  --shell-chrome-height: 65px;
+  min-height: calc(100vh - var(--shell-chrome-height));
   border-right: 1px solid var(--border);
   border-left: 1px solid var(--border);
   background: var(--col-bg);
@@ -523,6 +524,7 @@
 }
 
 .layout-writing-zen .column {
+  --shell-chrome-height: 0px;
   min-height: 100vh;
   min-height: 100dvh;
   margin-bottom: 0;
@@ -663,7 +665,8 @@
   }
 
   .column {
-    min-height: calc(100vh - 115px);
+    --shell-chrome-height: 115px;
+    min-height: calc(100vh - var(--shell-chrome-height));
     margin-bottom: 58px;
     border: 0;
   }

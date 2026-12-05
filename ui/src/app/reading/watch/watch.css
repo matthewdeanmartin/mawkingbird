@@ -2,8 +2,8 @@
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   box-sizing: border-box;
-  height: 100vh;
-  height: 100dvh;
+  height: calc(100vh - var(--shell-chrome-height, 0px));
+  height: calc(100dvh - var(--shell-chrome-height, 0px));
   overflow: hidden;
   padding: 1rem;
 }
@@ -38,6 +38,7 @@ h2 {
 .watch-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 1.5rem;
   min-height: 0;
 }
@@ -66,18 +67,18 @@ h2 {
 .watch-root {
   margin-block-start: 0.5rem;
 }
-@media (max-width: 850px) {
+@media (max-width: 850px) and (min-height: 501px), (max-width: 600px) {
   :host {
     padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
       max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
   }
   .watch-layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
     gap: 0.75rem;
   }
   .watch-stage {
-    max-height: 45dvh;
+    max-height: 100%;
     --video-player-max-height: 32dvh;
     --video-player-min-height: 0px;
   }

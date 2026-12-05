@@ -3954,3 +3954,7 @@ The matching notice above the archive picker shifts the existing controls down t
 ## Post action dialog, 2026-12-05
 
 StatusCard uses the grouped Tools dialog pattern for its ellipsis. The shared MbPostMenu dropdown remains available. The previous three StatusCard dropdown templates and styles are preserved in revision 7101f088acfcfb71e04074f9c23c0403af00db03.
+
+## Watch conversation, 2026-12-05
+
+Watch opens the existing Bluesky reply composer in MbDialog and reserves the shell navigation space for the video and scrolling conversation.
