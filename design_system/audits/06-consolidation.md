@@ -3950,3 +3950,7 @@ Reviewed inventory refresh. Settings → Connections → Bluesky gains a Sign in
 ### Twitter importer privacy notice (2026-12-04)
 
 The matching notice above the archive picker shifts the existing controls down three lines in `unbird-drop.html`. Their classifications stay the same.
+
+## Post action dialog, 2026-12-05
+
+StatusCard uses the grouped Tools dialog pattern for its ellipsis. The shared MbPostMenu dropdown remains available. The previous three StatusCard dropdown templates and styles are preserved in revision 7101f088acfcfb71e04074f9c23c0403af00db03.

@@ -601,119 +601,19 @@ summary.action {
   padding: 4px 16px 0;
 }
 
-.danger-menu {
-  position: relative;
+.post-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
 }
 
-.danger-menu summary {
-  list-style: none;
+.post-tools h3 {
+  font-size: 1rem;
+  margin: 0 0 0.4rem;
 }
 
-.danger-menu summary::-webkit-details-marker {
-  display: none;
-}
-
-/* The panel hangs from the ••• button, which is `position: relative`. That is
-   only safe while the button is the last thing in the row and pinned right: put
-   it in the middle or the left and a 200px panel anchored `right: 0` reaches
-   back past the edge of the card, or off the screen entirely on a phone.
-
-   `right: auto; left: 0` would just move the problem to the other side, so the
-   panel is instead allowed to sit wherever it fits: it anchors right but clamps
-   its own width to the card, and translates back into view rather than
-   overflowing. On a phone it stops pretending to be anchored at all and becomes
-   a viewport sheet (below). */
-.danger-menu-panel {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  z-index: 50;
-  min-width: 200px;
-  max-width: min(280px, calc(100vw - 32px));
-  padding: 5px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--col-bg);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
-}
-
-/* An open menu has to paint over the cards below it. The panel's own `z-index`
-   could not do that: it is resolved inside the card's stacking context, so a
-   panel at 50 still lost to the next sibling card that made one. Lifting the
-   whole card while its menu is open puts them in the right order. */
-:host:has(.danger-menu[open]) {
-  position: relative;
-  z-index: 60;
-}
-
-/* Phones: stop hanging the panel off a button that may be anywhere in the row.
-   Fixed positioning takes the card out of the equation entirely — the sheet is
-   placed against the viewport, so it is always fully on screen no matter where
-   the ••• that opened it sits, and against its bottom so it is thumb-reachable
-   and cannot be pushed off the top of a short screen by a tall menu.
-
-   This must come after the base `.danger-menu-panel` rule: the selectors tie on
-   specificity, so source order decides. When it sat above the base rule, the
-   base `right: 0; bottom: 100%; min-width: 200px` won but the `left: 12px` from
-   `inset` survived, so the panel stayed anchored to the ••• and grew rightwards
-   off the screen. */
-@media (max-width: 720px) {
-  .danger-menu-panel {
-    position: fixed;
-    inset: auto 12px 12px;
-    min-width: 0;
-    max-width: none;
-    max-height: 60vh;
-    overflow-y: auto;
-    border-radius: 12px;
-  }
-}
-
-/* Neutral "open original" links, distinct from the red destructive actions. */
-.danger-menu-panel a {
-  display: block;
-  padding: 7px 9px;
-  border-radius: 6px;
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.danger-menu-panel a:hover {
-  background: var(--border);
-}
-
-.danger-menu-panel button {
-  width: 100%;
-  padding: 7px 9px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--text);
-  /* Plain rows (mute durations, Block, Report) otherwise take the browser's
-     button font and stand out from the other menu rows. */
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.danger-menu-panel button:hover {
-  background: var(--border);
-}
-
-/* Last row, set off from the commands above it. Neutral: closing is not one of
-   the red actions. */
-.danger-menu-panel button.menu-close {
-  margin-top: 4px;
-  border-top: 1px solid var(--border);
-  border-radius: 0 0 6px 6px;
-  color: var(--text);
-}
-
-.danger-menu-panel .menu-note {
-  display: block;
-  padding: 4px 9px 0;
-  white-space: nowrap;
+.post-tools section {
+  min-width: 0;
 }
 
 /* Mute-duration presets sit in one compact row, less alarming than the red actions. */
@@ -890,10 +790,6 @@ a.open-original {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
-}
-
-.danger-menu-panel button.destructive {
-  color: var(--danger, #e0245e);
 }
 
 .audio-toolbar {

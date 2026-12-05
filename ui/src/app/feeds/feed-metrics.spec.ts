@@ -97,6 +97,15 @@ describe('parseContent', () => {
     expect(parseContent(html).hashtags).toEqual(['one']);
   });
 
+  it('counts a GitHub release as an outbound link', () => {
+    const release = 'https://github.com/brython-dev/brython/releases/tag/3.15.1';
+    expect(parseContent('<a href="' + release + '">Release</a>')).toEqual({
+      hashtags: [],
+      links: [release],
+      internalLinks: [],
+    });
+  });
+
   it('separates outbound links from mentions and fediverse links', () => {
     const html = [
       '<p>',

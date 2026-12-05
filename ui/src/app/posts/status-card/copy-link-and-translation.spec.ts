@@ -118,7 +118,9 @@ describe('StatusCard copy link and translation notes', () => {
   it('opens mawkingbird.com links to the post and its author from the ••• menu, in the reader’s word', () => {
     TestBed.inject(ClientPrefs).postNoun.set('toot');
     const { fixture, el } = render(post());
-    const item = [...el.querySelectorAll<HTMLButtonElement>('.danger-menu-panel button')].find(
+    el.querySelector<HTMLButtonElement>('.post-actions-trigger')!.click();
+    fixture.detectChanges();
+    const item = [...el.querySelectorAll<HTMLButtonElement>('.post-tools button')].find(
       (b) => b.textContent?.trim() === 'Copy link',
     );
     expect(item).toBeTruthy();
@@ -137,7 +139,9 @@ describe('StatusCard copy link and translation notes', () => {
 
   it('links the original author of a boost, not the booster', () => {
     const { fixture, el } = render(post({ id: '9', account: me, reblog: post() }));
-    const item = [...el.querySelectorAll<HTMLButtonElement>('.danger-menu-panel button')].find(
+    el.querySelector<HTMLButtonElement>('.post-actions-trigger')!.click();
+    fixture.detectChanges();
+    const item = [...el.querySelectorAll<HTMLButtonElement>('.post-tools button')].find(
       (b) => b.textContent?.trim() === 'Copy link',
     );
     item!.click();

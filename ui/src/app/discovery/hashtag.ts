@@ -1,5 +1,10 @@
 import { Status } from '../platform/api/models';
 
+/** Recognize only a complete Mastodon or Pleroma hashtag path. */
+export function hashtagPathSegment(pathname: string): string | undefined {
+  return pathname.match(/^\/tags?\/([^/]+)\/?$/i)?.[1];
+}
+
 export function normalizeHashtag(raw: string): string | null {
   if (typeof raw !== 'string') return null;
   const tag = raw.trim().replace(/^#/, '').normalize('NFKC');

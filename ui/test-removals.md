@@ -421,3 +421,60 @@ Traced by hand when the manifest was refreshed: 23 tests removed by changes from
   reason: replaced
   now: src/app/lite/lite-pages.spec.ts :: Lite pages offers the account chooser for an unsupported identity
   why: Commit 4ead8751ee replaced the Mastodon-only message with a working account chooser. The replacement checks its destination for the same unsupported identity.
+
+## 2026-12-05: post action dialog
+
+- test: src/app/posts/status-card/status-card.spec.ts :: StatusCard puts Private like in the post menu in Pseudonymity mode and in More tools otherwise
+  reason: replaced
+  now: src/app/posts/status-card/status-card.spec.ts :: StatusCard offers one private like in the action dialog in either privacy mode
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/status-card.spec.ts :: StatusCard keeps Post analytics in the post menu and Hide for 30 days in More tools
+  reason: replaced
+  now: src/app/posts/status-card/status-card.spec.ts :: StatusCard groups Post analytics and Hide for 30 days in the action dialog
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/status-card.spec.ts :: StatusCard ends the post menu with a close row that shuts it and returns focus to •••
+  reason: replaced
+  now: src/app/posts/status-card/status-card.spec.ts :: StatusCard closes the action dialog and returns focus to •••
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options: someone else's post
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions: someone else's post
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options in Pseudonymity mode: someone else's post
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions in Pseudonymity mode: someone else's post
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options: someone else's post with a recording
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions: someone else's post with a recording
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options in Pseudonymity mode: someone else's post with a recording
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions in Pseudonymity mode: someone else's post with a recording
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options: your own post
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions: your own post
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options in Pseudonymity mode: your own post
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions in Pseudonymity mode: your own post
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options: your own post with a recording
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions: your own post with a recording
+  why: The ellipsis opens one grouped dialog directly.
+
+- test: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget stays within 11 options in Pseudonymity mode: your own post with a recording
+  reason: replaced
+  now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions in Pseudonymity mode: your own post with a recording
+  why: The ellipsis opens one grouped dialog directly.

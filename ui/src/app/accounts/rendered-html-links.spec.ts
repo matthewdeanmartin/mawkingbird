@@ -181,6 +181,11 @@ describe('RenderedHtmlLinks', () => {
       expect(hashtagNameFrom(a, a.getAttribute('href')!)).toBe('fallback');
     });
 
+    it.each(['3.15.1', 'release-candidate', '%2F', '%ZZ'])('declines invalid tag %s', (name) => {
+      const a = anchorFor('<a class="hashtag">#release</a>');
+      expect(hashtagNameFrom(a, 'https://example.social/tag/' + name)).toBeNull();
+    });
+
     it('returns null for a link that is not a hashtag at all', () => {
       const a = anchorFor('<a href="https://example.com/">homepage</a>');
       expect(hashtagNameFrom(a, a.getAttribute('href')!)).toBeNull();

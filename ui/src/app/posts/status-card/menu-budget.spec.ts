@@ -1,27 +1,15 @@
+import { stubModalDialogs } from './dialog-test-helper';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Auth } from '../../platform/session/auth';
 import { FollowTrust } from '../../accounts/follow-trust';
-import {
-  MENU_BUDGET,
-  MenuMeasure,
-  menuOptions,
-  printMenuReport,
-  overBudgetMessage,
-} from '../../shell/menu-budget';
 import { Account, MediaAttachment, Status } from '../../platform/api/models';
 import { SpeechReader } from '../../reading/speech/speech-reader';
 import { Pseudonymity } from '../../accounts/pseudonymity';
 import { StatusCard } from './status-card';
-
-/**
- * The post ••• menu stays scannable: every realistic worst case is rendered
- * and its options counted. A red result names the menu and lists its options;
- * move less-used ones into a dialog rather than raising the budget.
- */
 
 const me = {
   id: 'me',
@@ -86,10 +74,9 @@ function post(account: Account, overrides: Partial<Status> = {}): Status {
   } as Status;
 }
 
-const measured: MenuMeasure[] = [];
-
 describe('post ••• menu budget', () => {
   beforeEach(() => {
+    stubModalDialogs();
     localStorage.clear();
     // Private likes are scoped to the stored account, as in a signed-in browser.
     localStorage.setItem('mastodon_mock_token', 'menu-budget-token');
@@ -104,25 +91,18 @@ describe('post ••• menu budget', () => {
     Object.defineProperty(TestBed.inject(SpeechReader), 'supported', { value: true });
   });
 
-  afterAll(() => {
-    // `npm run menu:sizes` shows this table; the assertions below are the gate.
-    printMenuReport(measured);
-  });
-
-  function measure(scenario: string, status: Status): MenuMeasure {
+  function measure(status: Status) {
     const fixture = TestBed.createComponent(StatusCard);
     fixture.componentRef.setInput('status', status);
     fixture.detectChanges();
-    const panels = [
-      ...(fixture.nativeElement as HTMLElement).querySelectorAll(
-        '.danger-menu-panel, details.danger-menu > div',
-      ),
-    ];
-    expect(panels.length).toBeGreaterThan(0);
-    const options = menuOptions(panels[0]);
-    const row = { menu: 'Post', scenario, options };
-    measured.push(row);
-    return row;
+    const el = fixture.nativeElement as HTMLElement;
+    const trigger = el.querySelector<HTMLButtonElement>('.post-actions-trigger')!;
+    expect(trigger.getAttribute('aria-haspopup')).toBe('dialog');
+    trigger.click();
+    fixture.detectChanges();
+    const panel = el.querySelector('dialog .post-tools')!;
+    expect(panel.querySelectorAll('section h3').length).toBeGreaterThanOrEqual(3);
+    return Array.from(panel.querySelectorAll('button, a'), (item) => item.textContent?.trim());
   }
 
   const scenarios: [string, () => Status][] = [
@@ -135,19 +115,17 @@ describe('post ••• menu budget', () => {
     ],
   ];
 
-  it.each(scenarios)(`stays within ${MENU_BUDGET} options: %s`, (scenario, make) => {
-    const row = measure(scenario, make());
-    expect(row.options.length, overBudgetMessage(row)).toBeLessThanOrEqual(MENU_BUDGET);
+  it.each(scenarios)(`opens grouped actions: %s`, (_scenario, make) => {
+    const options = measure(make());
+    expect(options).toContain('Copy link');
+    expect(options).not.toContain('More tools…');
   });
 
-  // Pseudonymity mode brings Private like up from More tools.
-  it.each(scenarios)(
-    `stays within ${MENU_BUDGET} options in Pseudonymity mode: %s`,
-    (scenario, make) => {
-      TestBed.inject(Pseudonymity).setEnabled(true);
-      const row = measure(`${scenario}, Pseudonymity on`, make());
-      expect(row.options).toContain('Private like');
-      expect(row.options.length, overBudgetMessage(row)).toBeLessThanOrEqual(MENU_BUDGET);
-    },
-  );
+  it.each(scenarios)(`opens grouped actions in Pseudonymity mode: %s`, (_scenario, make) => {
+    TestBed.inject(Pseudonymity).setEnabled(true);
+    const options = measure(make());
+    expect(options).toContain('Private like');
+    expect(options).toContain('Copy link');
+    expect(options).not.toContain('More tools…');
+  });
 });

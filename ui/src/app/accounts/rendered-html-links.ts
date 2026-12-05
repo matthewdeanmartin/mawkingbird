@@ -1,3 +1,4 @@
+import { hashtagPathSegment } from '../discovery/hashtag';
 import { blueskyRouteFor } from './bluesky-links';
 import { Directive, HostListener, inject } from '@angular/core';
 import { Router } from '@angular/router';
@@ -68,14 +69,17 @@ export function profileRouteFor(href: string): (string | number)[] | null {
  * omit the class.
  */
 export function hashtagNameFrom(anchor: HTMLAnchorElement, href: string): string | null {
-  const isHashtag = anchor.classList.contains('hashtag') || /\/tags?\/[^/?#]+\/?$/i.test(href);
-  if (!isHashtag) {
+  try {
+    const url = new URL(href, anchor.baseURI);
+    if (!['http:', 'https:'].includes(url.protocol)) return null;
+    const pathName = hashtagPathSegment(url.pathname);
+    const label = anchor.textContent?.trim() ?? '';
+    if (!anchor.classList.contains('hashtag') && !(pathName && label.startsWith('#'))) return null;
+    const name = pathName ? decodeURIComponent(pathName) : label.replace(/^#/, '');
+    return /^[\p{L}\p{M}\p{N}\p{Pc}·・\u200c]+$/u.test(name) ? name : null;
+  } catch {
     return null;
   }
-  const fromHref = href.match(/\/tags?\/([^/?#]+)\/?$/i)?.[1];
-  const raw = fromHref ?? anchor.textContent ?? '';
-  const name = decodeURIComponent(raw).replace(/^#/, '').trim();
-  return name || null;
 }
 
 /**

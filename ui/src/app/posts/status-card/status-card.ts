@@ -163,7 +163,6 @@ import { reconcileStatus, replaceStatus, StatusReplacement } from '../../feeds/r
 import { redraftSeed, RedraftSeed } from '../../publishing/redraft';
 import { PostEmbedDialog } from '../post-embed/post-embed-dialog';
 import { StatusEditDialog } from '../../publishing/status-edit/status-edit-dialog';
-import { Pseudonymity } from '../../accounts/pseudonymity';
 import { MbDialog } from '../../design-system/dialog/dialog';
 import { focalPointOf, objectPosition } from '../../publishing/focal-point/focal-point';
 import { canEmbedPost } from '../post-embed/post-embed';
@@ -532,8 +531,7 @@ export class StatusCard {
    */
   readonly revealCounts = input(false);
   protected wellness = inject(Wellness);
-  /** Pseudonymity mode puts Private like in the ••• menu; otherwise it is in More tools. */
-  protected pseudonymity = inject(Pseudonymity);
+
   /** "Copy link": mawkingbird.com links to the post and its author (see deep-links.ts). */
   protected copyLinkOpen = signal(false);
   protected postCopyLink = computed(() => postDeepLink(this.display, this.server.baseUrl()));
@@ -1485,7 +1483,11 @@ export class StatusCard {
 
   // i18n statusCard.tools.open: More tools…
   // i18n statusCard.tools.title: More tools
-  /** The occasional utilities, kept out of the ••• menu (see menu-budget.ts). */
+  // i18n statusCard.groups.sharing: Links and sharing
+  // i18n statusCard.groups.tools: Reading and tools
+  // i18n statusCard.groups.filters: Filters and moderation
+  // i18n statusCard.groups.permissions: Post permissions
+  protected actionsTrigger: HTMLElement | null = null;
   protected toolsOpen = signal(false);
 
   // i18n statusCard.postAnalytics: Post analytics
@@ -1534,7 +1536,8 @@ export class StatusCard {
   }
 
   protected openTools(event: Event): void {
-    this.closeMenu(event);
+    event.stopPropagation();
+    this.actionsTrigger = event.currentTarget as HTMLElement;
     this.toolsOpen.set(true);
   }
 
@@ -1545,10 +1548,7 @@ export class StatusCard {
 
   closeMenu(event: Event): void {
     event.stopPropagation();
-    const menu = (event.target as HTMLElement).closest('details');
-    if (!menu) return;
-    menu.open = false;
-    menu.querySelector('summary')?.focus();
+    this.toolsOpen.set(false);
   }
 
   /** Hide this post locally for 30 days (there is no server-side per-post hide). */

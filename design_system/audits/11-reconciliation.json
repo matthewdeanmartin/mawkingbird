@@ -1519,7 +1519,7 @@
     {
       "file": "ui/src/app/posts/status-card/status-card.html",
       "disposition": "partial adoption",
-      "nextStep": "Sprint 11 adopts the action row and feedback. Polls, inline editors, content-warning buttons, disclosure menus and translator choice remain separate consumers. Each ••• panel ends with a Close menu row; keep it when the menus migrate, since the phone sheet can cover its trigger. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
+      "nextStep": "Sprint 11 adopts the action row and feedback. Polls, inline editors, content-warning buttons, disclosure menus and translator choice remain separate consumers. The post ellipsis opens a grouped MbDialog with focus restored to its trigger. Language picker review (2026-11-28): language selection uses shared Language Picker; the feed multi-selection uses shared bounded Popover. Preserve existing saving, rollback, special choices and caller-specific behavior."
     },
     {
       "file": "ui/src/app/posts/status-card/search-excerpt-view.html",

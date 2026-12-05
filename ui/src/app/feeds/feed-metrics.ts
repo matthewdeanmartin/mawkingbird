@@ -1,3 +1,4 @@
+import { hashtagPathSegment } from '../discovery/hashtag';
 import { Account, Status } from '../platform/api/models';
 import { stripHtml } from './sentiment';
 
@@ -122,7 +123,6 @@ function bump(counts: Map<string, number>, key: string, by = 1): void {
 const ANCHOR_RE = /<a\b[^>]*>/gi;
 const HREF_RE = /\bhref\s*=\s*"([^"]*)"/i;
 const CLASS_RE = /\bclass\s*=\s*"([^"]*)"/i;
-const TAG_PATH_RE = /\/tags?\/([^/?#"]+)/i;
 /** Bare `#hashtag` in plain text, for providers that don't linkify. */
 const BARE_TAG_RE = /(?:^|[\s(])#([\p{L}\p{N}_]{2,})/gu;
 
@@ -149,7 +149,7 @@ function hostOf(url: string): string | null {
 
 function pathOf(url: string): string {
   try {
-    return new URL(url).pathname;
+    return new URL(url, 'https://local.invalid').pathname;
   } catch {
     return '';
   }
@@ -167,10 +167,15 @@ export function parseContent(html: string): ParsedContent {
       continue;
     }
     const classes = (anchor.match(CLASS_RE)?.[1] ?? '').toLowerCase();
-    const tagInPath = href.match(TAG_PATH_RE)?.[1];
+    const path = pathOf(href);
+    const tagInPath = hashtagPathSegment(path);
     if (classes.includes('hashtag') || tagInPath) {
       if (tagInPath) {
-        hashtags.add(decodeURIComponent(tagInPath).toLowerCase());
+        try {
+          hashtags.add(decodeURIComponent(tagInPath).toLowerCase());
+        } catch {
+          // Ignore malformed escapes in server-supplied tag links.
+        }
       }
       continue;
     }
@@ -180,7 +185,7 @@ export function parseContent(html: string): ParsedContent {
     if (!/^https?:/i.test(href)) {
       continue;
     }
-    if (INTERNAL_PATH_RE.test(pathOf(href))) {
+    if (INTERNAL_PATH_RE.test(path)) {
       internal.add(href);
     } else {
       links.add(href);

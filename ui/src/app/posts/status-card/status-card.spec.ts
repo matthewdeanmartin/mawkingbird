@@ -1,3 +1,4 @@
+import { stubModalDialogs } from './dialog-test-helper';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { MediaOverride, MediaPolicy } from '../../platform/network/media-policy';
 import { DataSaver } from '../../platform/network/data-saver';
@@ -241,19 +242,17 @@ describe('StatusCard', () => {
     expect(stub?.classList.contains('mutual')).toBe(true);
   });
 
-  it('puts Private like in the post menu in Pseudonymity mode and in More tools otherwise', () => {
+  it('offers one private like in the action dialog in either privacy mode', () => {
     localStorage.setItem('mastodon_mock_token', 'private-like-test');
     const pa = TestBed.inject(Pseudonymity);
     for (const enabled of [true, false]) {
       pa.setEnabled(enabled);
       const fixture = setUp(makeStatus({ url: 'https://social.example/@pizza/1' }));
       const el = fixture.nativeElement as HTMLElement;
-      const inMenu = el.querySelectorAll('.danger-menu-panel app-private-like-button');
-      expect(inMenu).toHaveLength(enabled ? 1 : 0);
-      if (!enabled) openTools(fixture);
+      openTools(fixture);
       const controls = Array.from(el.querySelectorAll('app-private-like-button'));
       expect(controls).toHaveLength(1);
-      expect(controls[0].closest(enabled ? '.danger-menu-panel' : '.post-tools')).not.toBeNull();
+      expect(controls[0].closest('.post-tools')).not.toBeNull();
       controls[0].querySelector('button')!.click();
       fixture.detectChanges();
       expect(TestBed.inject(PrivateLikes).current()!.likes()).toHaveLength(enabled ? 1 : 0);
@@ -262,31 +261,11 @@ describe('StatusCard', () => {
     }
   });
 
-  /** Open "More tools…" from the post's ••• menu, if this post offers it. */
-  function stubModalDialogs(): void {
-    const proto = HTMLDialogElement.prototype as unknown as Record<string, unknown>;
-    if (typeof proto['showModal'] === 'function') return;
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-      configurable: true,
-      value(this: HTMLDialogElement) {
-        this.open = true;
-      },
-    });
-    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-      configurable: true,
-      value(this: HTMLDialogElement) {
-        this.open = false;
-      },
-    });
-  }
-
   function openTools(fixture: ComponentFixture<StatusCard>): boolean {
     stubModalDialogs();
-    const more = [
-      ...(fixture.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>(
-        '.danger-menu-panel button',
-      ),
-    ].find((b) => b.textContent?.trim() === 'More tools…');
+    const more = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>(
+      '.post-actions-trigger',
+    );
     more?.click();
     fixture.detectChanges();
     return !!more;
@@ -299,9 +278,8 @@ describe('StatusCard', () => {
     TestBed.inject(Server).baseUrl.set('https://social.example');
     const links = (status: Status) => {
       const fixture = setUp(status);
-      const found = [
-        ...(fixture.nativeElement as HTMLElement).querySelectorAll('.danger-menu-panel a'),
-      ]
+      openTools(fixture);
+      const found = [...(fixture.nativeElement as HTMLElement).querySelectorAll('.post-tools a')]
         .map((a) => a.textContent?.trim())
         .filter((label) => label?.includes('original site'));
       fixture.destroy();
@@ -321,30 +299,30 @@ describe('StatusCard', () => {
     ).toHaveLength(2);
   });
 
-  it('keeps Post analytics in the post menu and Hide for 30 days in More tools', () => {
+  it('groups Post analytics and Hide for 30 days in the action dialog', () => {
     const fixture = setUp(makeStatus({ url: 'https://social.example/@pizza/1' }));
     const el = fixture.nativeElement as HTMLElement;
     const menuLabels = () =>
-      [...el.querySelectorAll('.danger-menu-panel button, .danger-menu-panel a')].map((b) =>
+      [...el.querySelectorAll('.post-tools button, .post-tools a')].map((b) =>
         b.textContent?.trim(),
       );
-    expect(menuLabels()).toContain('Post analytics');
-    expect(menuLabels()).not.toContain('Hide this post for 30 days');
     expect(openTools(fixture)).toBe(true);
+    expect(menuLabels()).toContain('Post analytics');
     const hide = [...el.querySelectorAll<HTMLButtonElement>('.post-tools button')].find(
       (b) => b.textContent?.trim() === 'Hide this post for 30 days',
     );
     expect(hide).toBeTruthy();
-    expect(
-      [...el.querySelectorAll('.post-tools a')].map((a) => a.textContent?.trim()),
-    ).not.toContain('Post analytics');
+    expect(hide!.closest('section')?.querySelector('h3')?.textContent?.trim()).toBe(
+      'Filters and moderation',
+    );
   });
 
   it('offers Download media in the post menu only when the post carries media', () => {
     const rows = (status: Status) => {
       const fixture = setUp(status);
+      openTools(fixture);
       const found = (fixture.nativeElement as HTMLElement).querySelectorAll(
-        '.danger-menu-panel app-media-download-menu-item',
+        '.post-tools app-media-download-menu-item',
       ).length;
       fixture.destroy();
       return found;
@@ -362,18 +340,17 @@ describe('StatusCard', () => {
     ).toBe(1);
   });
 
-  it('ends the post menu with a close row that shuts it and returns focus to •••', () => {
+  it('closes the action dialog and returns focus to •••', () => {
     const fixture = setUp(makeStatus({ url: 'https://social.example/@pizza/1' }));
     const el = fixture.nativeElement as HTMLElement;
-    const menu = el.querySelector<HTMLDetailsElement>('details.danger-menu')!;
-    menu.open = true;
-    const close = menu.querySelector<HTMLButtonElement>('.danger-menu-panel > button.menu-close')!;
+    openTools(fixture);
+    const close = el.querySelector<HTMLButtonElement>('mb-dialog header button')!;
     expect(close.textContent?.trim()).toBe('Close menu');
-    expect(close.parentElement!.lastElementChild).toBe(close);
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
     close.click();
-    expect(menu.open).toBe(false);
-    expect(document.activeElement).toBe(menu.querySelector('summary'));
+    fixture.detectChanges();
+    expect(el.querySelector('mb-dialog')).toBeNull();
+    expect(document.activeElement).toBe(el.querySelector('.post-actions-trigger'));
     expect(navigate).not.toHaveBeenCalled();
   });
 
@@ -608,6 +585,8 @@ describe('StatusCard', () => {
     expect(item('Embed post…')).toBeTruthy();
     item('Read aloud')!.click();
     expect(speak).toHaveBeenCalledWith('1', 'Hello there', undefined);
+    fixture.detectChanges();
+    openTools(fixture);
     item('Embed post…')!.click();
     fixture.detectChanges();
     await vi.waitFor(() => {
@@ -622,9 +601,7 @@ describe('StatusCard', () => {
     );
     openTools(fixture);
     const labels = [
-      ...(fixture.nativeElement as HTMLElement).querySelectorAll(
-        '.danger-menu-panel button, .post-tools button',
-      ),
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('.post-tools button'),
     ].map((b) => b.textContent?.trim());
     expect(labels).not.toContain('Embed post…');
   });
@@ -1130,6 +1107,7 @@ describe('StatusCard', () => {
 
       expect(setPinnedPost).toHaveBeenCalledWith({ uri: MINE, cid: 'c' });
       expect(changed[0]?.pinned).toBe(true);
+      openTools(f);
       expect((f.nativeElement as HTMLElement).textContent).toContain('Reply and quote controls');
     });
 
@@ -1144,6 +1122,7 @@ describe('StatusCard', () => {
           replyParentUri: MINE,
         }),
       );
+      openTools(f);
       const el = f.nativeElement as HTMLElement;
       const hide = [...el.querySelectorAll('button')].find((b) =>
         b.textContent?.includes('Hide this reply in my thread'),
@@ -1162,6 +1141,7 @@ describe('StatusCard', () => {
       const uri = 'at://did:plc:x/app.bsky.feed.post/1';
       const feedback = { generatorDid: 'did:web:cats.example', feedContext: 'ctx' };
       const f = setUp(bskyStatus(uri, 'did:plc:x', { feedFeedback: feedback }));
+      openTools(f);
       const el = f.nativeElement as HTMLElement;
       const less = [...el.querySelectorAll('button')].find((b) =>
         b.textContent?.includes('Show less like this'),
@@ -1171,8 +1151,10 @@ describe('StatusCard', () => {
       f.detectChanges();
 
       expect(sendFeedback).toHaveBeenCalledWith(feedback, uri, false);
+      openTools(f);
       expect(el.textContent).toContain('The feed will show less like this');
       const plain = setUp(bskyStatus('at://did:plc:x/app.bsky.feed.post/2', 'did:plc:x'));
+      openTools(plain);
       expect((plain.nativeElement as HTMLElement).textContent).not.toContain('Show more like this');
     });
 
@@ -1187,6 +1169,7 @@ describe('StatusCard', () => {
           replyParentUri: root,
         }),
       );
+      openTools(f);
       const el = f.nativeElement as HTMLElement;
       const mute = [...el.querySelectorAll('button')].find((b) =>
         b.textContent?.includes('Mute notifications from this thread'),
@@ -1197,6 +1180,7 @@ describe('StatusCard', () => {
       f.detectChanges();
 
       expect(setThreadMuted).toHaveBeenCalledWith(root, true);
+      openTools(f);
       expect(el.textContent).toContain('Unmute notifications from this thread');
     });
 
@@ -2961,8 +2945,9 @@ describe('StatusCard', () => {
     const rows = (status: Status) => {
       const f = setUp(status);
       const el = f.nativeElement as HTMLElement;
-      const panel = el.querySelector('.danger-menu-panel');
-      const labels = [...el.querySelectorAll('.danger-menu-panel button')].map((b) =>
+      openTools(f);
+      const panel = el.querySelector('.post-tools');
+      const labels = [...el.querySelectorAll('.post-tools button')].map((b) =>
         b.textContent?.trim(),
       );
       f.destroy();
@@ -3038,13 +3023,13 @@ describe('StatusCard', () => {
   it('onContentClick: opens http(s) links in a new tab and prevents in-app nav', () => {
     const f = setUp();
     const openSpy = vi.spyOn(window, 'open').mockReturnValue(null);
-    const event = clickOnAnchor('https://example.com/article');
+    const event = clickOnAnchor('https://github.com/brython-dev/brython/releases/tag/3.15.1');
     const preventSpy = vi.spyOn(event, 'preventDefault');
 
     internals(f).onContentClick(event);
 
     expect(openSpy).toHaveBeenCalledWith(
-      'https://example.com/article',
+      'https://github.com/brython-dev/brython/releases/tag/3.15.1',
       '_blank',
       'noopener,noreferrer',
     );
@@ -3751,6 +3736,7 @@ describe('StatusCard', () => {
           providerRef: ref,
         }),
       );
+      openTools(f);
       const report = Array.from(
         (f.nativeElement as HTMLElement).querySelectorAll<HTMLButtonElement>('button'),
       ).find((button) => button.textContent?.includes('Report post'));

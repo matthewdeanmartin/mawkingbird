@@ -1378,226 +1378,14 @@
                 </button>
               }
               @if (display.id) {
-                <details class="danger-menu" (click)="$event.stopPropagation()">
-                  <summary
-                    class="action"
-                    [attr.aria-label]="'statusCard.moreActions' | transloco: { post: words().post }"
-                  >
-                    •••
-                  </summary>
-                  <div class="danger-menu-panel">
-                    @if (hasCopyLink()) {
-                      <button type="button" mbMenuItem (click)="openCopyLink($event)">
-                        {{ 'copyLink.title' | transloco }}
-                      </button>
-                    }
-                    <ng-container [ngTemplateOutlet]="menuFilter" />
-                    @if (display.provider !== 'bluesky') {
-                      <!-- The Mastodon mute call has no Misskey route; its thread mute isn't wired here. -->
-                      @if (display.provider !== 'misskey') {
-                        <button
-                          type="button"
-                          mbMenuItem
-                          (click)="
-                            applyPermissions({
-                              visibility: display.visibility,
-                              muteNotifications: !display.muted,
-                            })
-                          "
-                        >
-                          {{
-                            (display.muted
-                              ? 'statusCard.notificationsOn'
-                              : 'statusCard.notificationsOff'
-                            ) | transloco
-                          }}
-                        </button>
-                      }
-                      <button
-                        type="button"
-                        mbMenuItem
-                        (click)="
-                          applyPermissions({
-                            visibility: display.visibility,
-                            quoteApprovalPolicy: 'nobody',
-                            muteNotifications: display.muted,
-                          })
-                        "
-                      >
-                        {{ 'statusCard.quotesOff' | transloco }}
-                      </button>
-                      <button type="button" mbMenuItem (click)="permissionsOpen.set(true)">
-                        {{ 'statusCard.permissions' | transloco }}
-                      </button>
-                    } @else {
-                      <button type="button" mbMenuItem (click)="openBskyControls($event)">
-                        {{ 'statusCard.bskyControls' | transloco }}
-                      </button>
-                      <button type="button" mbMenuItem (click)="toggleBskyThreadMuted($event)">
-                        {{
-                          (bskyThreadMuted()
-                            ? 'statusCard.unmuteBskyThread'
-                            : 'statusCard.muteBskyThread'
-                          ) | transloco
-                        }}
-                      </button>
-                    }
-                    <ng-container [ngTemplateOutlet]="menuPrivateLike" />
-                    @if (display.url && !onHomeServer(display.url)) {
-                      <a
-                        [href]="display.url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        (click)="$event.stopPropagation()"
-                      >
-                        {{ 'statusCard.openPostOriginal' | transloco }}
-                      </a>
-                    }
-                    @if (display.account.url && !onHomeServer(display.account.url)) {
-                      <a
-                        [href]="display.account.url"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        (click)="$event.stopPropagation()"
-                      >
-                        {{ 'statusCard.openProfileOriginal' | transloco }}
-                      </a>
-                    }
-                    <ng-container [ngTemplateOutlet]="menuTail" />
-                    <button type="button" class="menu-close" (click)="closeMenu($event)">
-                      {{ 'statusCard.closeMenu' | transloco }}
-                    </button>
-                  </div>
-                </details>
+                <ng-container [ngTemplateOutlet]="postActionsTrigger" />
               }
             } @else if (reported()) {
               <span class="action reported" [title]="'statusCard.reportedTitle' | transloco">{{
                 'statusCard.reported' | transloco
               }}</span>
             } @else {
-              <details class="danger-menu" (click)="$event.stopPropagation()">
-                <summary
-                  class="action"
-                  [attr.aria-label]="'statusCard.moreActions' | transloco: { post: words().post }"
-                >
-                  •••
-                </summary>
-                <div class="danger-menu-panel">
-                  @if (hasCopyLink()) {
-                    <button type="button" mbMenuItem (click)="openCopyLink($event)">
-                      {{ 'copyLink.title' | transloco }}
-                    </button>
-                  }
-                  @if (blueskyQuoteRef && blueskySessionLinked) {
-                    <button type="button" mbMenuItem (click)="toggleBskyThreadMuted($event)">
-                      {{
-                        (bskyThreadMuted()
-                          ? 'statusCard.unmuteBskyThread'
-                          : 'statusCard.muteBskyThread'
-                        ) | transloco
-                      }}
-                    </button>
-                  }
-                  @if (bskyFeedFeedback) {
-                    <!-- Only for a feed that asked for it (acceptsInteractions). -->
-                    <button
-                      type="button"
-                      mbMenuItem
-                      [disabled]="!!feedFeedbackSent()"
-                      (click)="sendFeedFeedback(true, $event)"
-                    >
-                      {{
-                        (feedFeedbackSent() === 'more'
-                          ? 'statusCard.feedMoreSent'
-                          : 'statusCard.feedMore'
-                        ) | transloco
-                      }}
-                    </button>
-                    <button
-                      type="button"
-                      mbMenuItem
-                      [disabled]="!!feedFeedbackSent()"
-                      (click)="sendFeedFeedback(false, $event)"
-                    >
-                      {{
-                        (feedFeedbackSent() === 'less'
-                          ? 'statusCard.feedLessSent'
-                          : 'statusCard.feedLess'
-                        ) | transloco
-                      }}
-                    </button>
-                  }
-                  @if (canHideBskyReply) {
-                    <button type="button" mbMenuItem (click)="toggleBskyReplyHidden($event)">
-                      {{
-                        (bskyReplyHidden() ? 'statusCard.showReply' : 'statusCard.hideReply')
-                          | transloco
-                      }}
-                    </button>
-                  }
-                  <ng-container [ngTemplateOutlet]="menuFilter" />
-                  <ng-container [ngTemplateOutlet]="menuPrivateLike" />
-                  @if (display.url && !onHomeServer(display.url)) {
-                    <a
-                      [href]="display.url"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      (click)="$event.stopPropagation()"
-                    >
-                      {{ 'statusCard.openPostOriginal' | transloco }}
-                    </a>
-                  }
-                  @if (display.account.url && !onHomeServer(display.account.url)) {
-                    <a
-                      [href]="display.account.url"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      (click)="$event.stopPropagation()"
-                    >
-                      {{ 'statusCard.openProfileOriginal' | transloco }}
-                    </a>
-                  }
-                  <!-- Author mute/block: the Anonymous account's browser list, or the
-                       reader's own server. Not offered where neither applies. -->
-                  @if (authorBlockedLocally() || authorMutedLocally()) {
-                    <button type="button" (click)="unsuppressAuthorLocally($event)">
-                      {{
-                        (authorBlockedLocally() ? 'statusCard.unblock' : 'statusCard.unmute')
-                          | transloco
-                      }}
-                      &#64;{{ display.account.acct }}
-                    </button>
-                  } @else if (canModerateAuthor()) {
-                    <div class="menu-note muted small">
-                      {{ 'statusCard.muteAccountFor' | transloco: { acct: display.account.acct } }}
-                    </div>
-                    <div class="mute-durations">
-                      @for (d of muteDurations; track d.label) {
-                        <button type="button" (click)="muteAuthorLocally($event, d.seconds)">
-                          {{ d.label | transloco }}
-                        </button>
-                      }
-                    </div>
-                    <button type="button" class="destructive" (click)="blockAuthorLocally($event)">
-                      {{ 'statusCard.blockAccount' | transloco: { acct: display.account.acct } }}
-                    </button>
-                  }
-                  @if (canReport) {
-                    <button type="button" class="destructive" (click)="openReport($event)">
-                      {{ 'statusCard.reportPost' | transloco }}
-                    </button>
-                  }
-                  @if (canRevokeQuote()) {
-                    <button type="button" class="destructive" (click)="revokeQuote($event)">
-                      {{ 'statusCard.revokeQuotePermission' | transloco }}
-                    </button>
-                  }
-                  <ng-container [ngTemplateOutlet]="menuTail" />
-                  <button type="button" class="menu-close" (click)="closeMenu($event)">
-                    {{ 'statusCard.closeMenu' | transloco }}
-                  </button>
-                </div>
-              </details>
+              <ng-container [ngTemplateOutlet]="postActionsTrigger" />
             }
           } @else if (!isOwn()) {
             <!-- Providers without server actions (Anonymous, foreign feeds) still
@@ -1614,75 +1402,7 @@
                 <span aria-hidden="true">🕘</span>
               </button>
             }
-            <details class="danger-menu" (click)="$event.stopPropagation()">
-              <summary
-                class="action"
-                [attr.aria-label]="'statusCard.moreActions' | transloco: { post: words().post }"
-              >
-                •••
-              </summary>
-              <div class="danger-menu-panel">
-                @if (hasCopyLink()) {
-                  <button type="button" mbMenuItem (click)="openCopyLink($event)">
-                    {{ 'copyLink.title' | transloco }}
-                  </button>
-                }
-                <ng-container [ngTemplateOutlet]="menuFilter" />
-                <ng-container [ngTemplateOutlet]="menuPrivateLike" />
-                @if (display.url && !onHomeServer(display.url)) {
-                  <a
-                    [href]="display.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    (click)="$event.stopPropagation()"
-                  >
-                    {{ 'statusCard.openPostOriginal' | transloco }}
-                  </a>
-                }
-                @if (display.account.url && !onHomeServer(display.account.url)) {
-                  <a
-                    [href]="display.account.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    (click)="$event.stopPropagation()"
-                  >
-                    {{ 'statusCard.openProfileOriginal' | transloco }}
-                  </a>
-                }
-                @if (authorBlockedLocally() || authorMutedLocally()) {
-                  <button type="button" (click)="unsuppressAuthorLocally($event)">
-                    {{
-                      (authorBlockedLocally() ? 'statusCard.unblock' : 'statusCard.unmute')
-                        | transloco
-                    }}
-                    &#64;{{ display.account.acct }}
-                  </button>
-                } @else if (canModerateAuthor()) {
-                  <div class="menu-note muted small">
-                    {{ 'statusCard.muteAccountFor' | transloco: { acct: display.account.acct } }}
-                  </div>
-                  <div class="mute-durations">
-                    @for (d of muteDurations; track d.label) {
-                      <button type="button" (click)="muteAuthorLocally($event, d.seconds)">
-                        {{ d.label | transloco }}
-                      </button>
-                    }
-                  </div>
-                  <button type="button" class="destructive" (click)="blockAuthorLocally($event)">
-                    {{ 'statusCard.blockAccount' | transloco: { acct: display.account.acct } }}
-                  </button>
-                }
-                @if (canReport) {
-                  <button type="button" class="destructive" (click)="openReport($event)">
-                    {{ 'statusCard.reportPost' | transloco }}
-                  </button>
-                }
-                <ng-container [ngTemplateOutlet]="menuTail" />
-                <button type="button" class="menu-close" (click)="closeMenu($event)">
-                  {{ 'statusCard.closeMenu' | transloco }}
-                </button>
-              </div>
-            </details>
+            <ng-container [ngTemplateOutlet]="postActionsTrigger" />
           }
         }
         <ng-template #quotesCount let-icon="icon">
@@ -1896,55 +1616,263 @@
       </button>
     }
   }
-  <!-- Occasional utilities, moved out of the ••• menu to keep it within its
-       budget (menu-budget.ts). Nested dialogs (download, code) stack on top. -->
   @if (toolsOpen()) {
     <mb-dialog
-      [title]="'statusCard.tools.title' | transloco"
+      size="wide"
+      [title]="'statusCard.moreActions' | transloco: { post: words().post }"
       [closeLabel]="'statusCard.closeMenu' | transloco"
+      [returnFocusTo]="actionsTrigger"
       [closeOnBackdrop]="true"
       (dismissed)="toolsOpen.set(false)"
     >
       <div class="post-tools" (click)="$event.stopPropagation()">
-        <button type="button" mbMenuItem (click)="toolsOpen.set(false); mutePost($event)">
-          {{ 'statusCard.muteThisPost' | transloco }}
-        </button>
-        <!-- Outside Pseudonymity mode a real like is one tap away, so this waits here. -->
-        @if (!pseudonymity.enabled()) {
+        @if (
+          hasCopyLink() ||
+          canEmbed ||
+          (display.url && !onHomeServer(display.url)) ||
+          (display.account.url && !onHomeServer(display.account.url))
+        ) {
+          <section>
+            <h3>{{ 'statusCard.groups.sharing' | transloco }}</h3>
+            @if (hasCopyLink()) {
+              <button type="button" mbMenuItem (click)="openCopyLink($event)">
+                {{ 'copyLink.title' | transloco }}
+              </button>
+            }
+            @if (display.url && !onHomeServer(display.url)) {
+              <a
+                mbMenuItem
+                [href]="display.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="$event.stopPropagation()"
+              >
+                {{ 'statusCard.openPostOriginal' | transloco }}
+              </a>
+            }
+            @if (display.account.url && !onHomeServer(display.account.url)) {
+              <a
+                mbMenuItem
+                [href]="display.account.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="$event.stopPropagation()"
+              >
+                {{ 'statusCard.openProfileOriginal' | transloco }}
+              </a>
+            }
+            @if (canEmbed) {
+              <button type="button" mbMenuItem (click)="toolsOpen.set(false); openEmbed($event)">
+                {{ 'statusCard.embedPost' | transloco }}
+              </button>
+            }
+          </section>
+        }
+        <section>
+          <h3>{{ 'statusCard.groups.tools' | transloco }}</h3>
           <app-private-like-button [status]="display" />
-        }
-        @if (radioPost(); as postUrl) {
-          <a
-            mbMenuItem
-            routerLink="/radio"
-            [queryParams]="{ play: postUrl }"
-            (click)="offerRadio(); toolsOpen.set(false)"
-          >
-            {{ 'statusCard.openInRadio' | transloco }}
-          </a>
-        }
-        @if (listenLink(); as params) {
-          <a mbMenuItem routerLink="/listen" [queryParams]="params" (click)="toolsOpen.set(false)">
-            {{ 'statusCard.openInListen' | transloco }}
-          </a>
-        }
-        <app-code-menu-items [content]="display.content" />
-        @if (canEmbed) {
-          <button type="button" mbMenuItem (click)="toolsOpen.set(false); openEmbed($event)">
-            {{ 'statusCard.embedPost' | transloco }}
-          </button>
-        }
-        @if (canReadAloud) {
-          <button type="button" mbMenuItem (click)="toggleReadAloud($event)">
-            {{ (isReadingAloud() ? 'statusCard.stopReading' : 'statusCard.readAloud') | transloco }}
-          </button>
-        }
-        <!-- "Reply to this later." Parks a local draft; publishes nothing, so it
+          @if (downloadable(); as posts) {
+            <app-media-download-menu-item
+              [statuses]="posts"
+              [archiveName]="'media-' + display.id"
+            />
+          }
+          @if (!wellness.hideAnalytics() && analyticsRouteId(); as routeId) {
+            <a
+              mbMenuItem
+              [routerLink]="['/statuses', routeId, 'analytics']"
+              (click)="closeMenu($event)"
+            >
+              {{ 'statusCard.postAnalytics' | transloco }}
+            </a>
+          }
+          @if (radioPost(); as postUrl) {
+            <a
+              mbMenuItem
+              routerLink="/radio"
+              [queryParams]="{ play: postUrl }"
+              (click)="offerRadio(); toolsOpen.set(false)"
+            >
+              {{ 'statusCard.openInRadio' | transloco }}
+            </a>
+          }
+          @if (listenLink(); as params) {
+            <a
+              mbMenuItem
+              routerLink="/listen"
+              [queryParams]="params"
+              (click)="toolsOpen.set(false)"
+            >
+              {{ 'statusCard.openInListen' | transloco }}
+            </a>
+          }
+          <app-code-menu-items [content]="display.content" />
+          @if (canReadAloud) {
+            <button type="button" mbMenuItem (click)="toggleReadAloud($event)">
+              {{
+                (isReadingAloud() ? 'statusCard.stopReading' : 'statusCard.readAloud') | transloco
+              }}
+            </button>
+          }
+          <!-- "Reply to this later." Parks a local draft; publishes nothing, so it
              works anonymously too. -->
-        @if (todosEnabled()) {
-          <button type="button" mbMenuItem (click)="toolsOpen.set(false); saveAsTodo($event)">
-            {{ 'statusCard.saveAsTodo' | transloco }}
+          @if (todosEnabled()) {
+            <button type="button" mbMenuItem (click)="toolsOpen.set(false); saveAsTodo($event)">
+              {{ 'statusCard.saveAsTodo' | transloco }}
+            </button>
+          }
+        </section>
+        <section>
+          <h3>{{ 'statusCard.groups.filters' | transloco }}</h3>
+          <button type="button" mbMenuItem (click)="toolsOpen.set(false); mutePost($event)">
+            {{ 'statusCard.muteThisPost' | transloco }}
           </button>
+          <app-post-filter-menu
+            [tags]="canMuteTags() ? postTags() : []"
+            [status]="display"
+            [advanced]="canFilterPost"
+            (filtered)="onPostFiltered($event)"
+          />
+          @if (!isOwn()) {
+            @if (blueskyQuoteRef && blueskySessionLinked) {
+              <button type="button" mbMenuItem (click)="toggleBskyThreadMuted($event)">
+                {{
+                  (bskyThreadMuted() ? 'statusCard.unmuteBskyThread' : 'statusCard.muteBskyThread')
+                    | transloco
+                }}
+              </button>
+            }
+            @if (bskyFeedFeedback) {
+              <!-- Only for a feed that asked for it (acceptsInteractions). -->
+              <button
+                type="button"
+                mbMenuItem
+                [disabled]="!!feedFeedbackSent()"
+                (click)="sendFeedFeedback(true, $event)"
+              >
+                {{
+                  (feedFeedbackSent() === 'more'
+                    ? 'statusCard.feedMoreSent'
+                    : 'statusCard.feedMore'
+                  ) | transloco
+                }}
+              </button>
+              <button
+                type="button"
+                mbMenuItem
+                [disabled]="!!feedFeedbackSent()"
+                (click)="sendFeedFeedback(false, $event)"
+              >
+                {{
+                  (feedFeedbackSent() === 'less'
+                    ? 'statusCard.feedLessSent'
+                    : 'statusCard.feedLess'
+                  ) | transloco
+                }}
+              </button>
+            }
+            @if (canHideBskyReply) {
+              <button type="button" mbMenuItem (click)="toggleBskyReplyHidden($event)">
+                {{
+                  (bskyReplyHidden() ? 'statusCard.showReply' : 'statusCard.hideReply') | transloco
+                }}
+              </button>
+            }
+            @if (authorBlockedLocally() || authorMutedLocally()) {
+              <button type="button" mbMenuItem (click)="unsuppressAuthorLocally($event)">
+                {{
+                  (authorBlockedLocally() ? 'statusCard.unblock' : 'statusCard.unmute') | transloco
+                }}
+                &#64;{{ display.account.acct }}
+              </button>
+            } @else if (canModerateAuthor()) {
+              <div class="menu-note muted small">
+                {{ 'statusCard.muteAccountFor' | transloco: { acct: display.account.acct } }}
+              </div>
+              <div class="mute-durations">
+                @for (d of muteDurations; track d.label) {
+                  <button type="button" mbMenuItem (click)="muteAuthorLocally($event, d.seconds)">
+                    {{ d.label | transloco }}
+                  </button>
+                }
+              </div>
+              <button type="button" mbMenuItem tone="danger" (click)="blockAuthorLocally($event)">
+                {{ 'statusCard.blockAccount' | transloco: { acct: display.account.acct } }}
+              </button>
+            }
+            @if (canReport) {
+              <button
+                type="button"
+                mbMenuItem
+                tone="danger"
+                (click)="toolsOpen.set(false); openReport($event)"
+              >
+                {{ 'statusCard.reportPost' | transloco }}
+              </button>
+            }
+            @if (canUsePostOwnerActions && canRevokeQuote()) {
+              <button type="button" mbMenuItem tone="danger" (click)="revokeQuote($event)">
+                {{ 'statusCard.revokeQuotePermission' | transloco }}
+              </button>
+            }
+          }
+        </section>
+        @if (isOwn() && canUsePostOwnerActions) {
+          <section>
+            <h3>{{ 'statusCard.groups.permissions' | transloco }}</h3>
+            @if (display.provider !== 'bluesky') {
+              <!-- The Mastodon mute call has no Misskey route; its thread mute isn't wired here. -->
+              @if (display.provider !== 'misskey') {
+                <button
+                  type="button"
+                  mbMenuItem
+                  (click)="
+                    toolsOpen.set(false);
+                    applyPermissions({
+                      visibility: display.visibility,
+                      muteNotifications: !display.muted,
+                    })
+                  "
+                >
+                  {{
+                    (display.muted ? 'statusCard.notificationsOn' : 'statusCard.notificationsOff')
+                      | transloco
+                  }}
+                </button>
+              }
+              <button
+                type="button"
+                mbMenuItem
+                (click)="
+                  toolsOpen.set(false);
+                  applyPermissions({
+                    visibility: display.visibility,
+                    quoteApprovalPolicy: 'nobody',
+                    muteNotifications: display.muted,
+                  })
+                "
+              >
+                {{ 'statusCard.quotesOff' | transloco }}
+              </button>
+              <button
+                type="button"
+                mbMenuItem
+                (click)="toolsOpen.set(false); permissionsOpen.set(true)"
+              >
+                {{ 'statusCard.permissions' | transloco }}
+              </button>
+            } @else {
+              <button type="button" mbMenuItem (click)="openBskyControls($event)">
+                {{ 'statusCard.bskyControls' | transloco }}
+              </button>
+              <button type="button" mbMenuItem (click)="toggleBskyThreadMuted($event)">
+                {{
+                  (bskyThreadMuted() ? 'statusCard.unmuteBskyThread' : 'statusCard.muteBskyThread')
+                    | transloco
+                }}
+              </button>
+            }
+          </section>
         }
       </div>
     </mb-dialog>
@@ -2240,31 +2168,15 @@
   />
 }
 
-<!-- Rows shared by every ••• menu on the card. -->
-<ng-template #menuFilter>
-  <app-post-filter-menu
-    [tags]="canMuteTags() ? postTags() : []"
-    [status]="display"
-    [advanced]="canFilterPost"
-    (filtered)="onPostFiltered($event)"
-  />
-</ng-template>
-<ng-template #menuPrivateLike>
-  <!-- Pseudonymity mode keeps likes off the network, so the local one is up front. -->
-  @if (pseudonymity.enabled()) {
-    <app-private-like-button [status]="display" />
-  }
-</ng-template>
-<ng-template #menuTail>
-  @if (downloadable(); as posts) {
-    <app-media-download-menu-item [statuses]="posts" [archiveName]="'media-' + display.id" />
-  }
-  @if (!wellness.hideAnalytics() && analyticsRouteId(); as routeId) {
-    <a mbMenuItem [routerLink]="['/statuses', routeId, 'analytics']" (click)="closeMenu($event)">
-      {{ 'statusCard.postAnalytics' | transloco }}
-    </a>
-  }
-  <button type="button" mbMenuItem (click)="openTools($event)">
-    {{ 'statusCard.tools.open' | transloco }}
+<ng-template #postActionsTrigger>
+  <button
+    mbPostAction
+    type="button"
+    class="action post-actions-trigger"
+    aria-haspopup="dialog"
+    [attr.aria-label]="'statusCard.moreActions' | transloco: { post: words().post }"
+    (click)="openTools($event)"
+  >
+    •••
   </button>
 </ng-template>

@@ -1,11 +1,4 @@
-/**
- * The ••• menu budget: the most options any one post or profile menu may show.
- *
- * Menus grow one handy entry at a time until nobody can scan them. Past this
- * many, the less-used entries belong in a dialog reached from one menu entry.
- * `menu-budget.spec.ts` files render real scenarios and fail the build when a
- * menu goes over; run `npm run menu:sizes` to see the table.
- */
+/** Maximum number of options in a profile dropdown. Post actions use a grouped dialog. */
 export const MENU_BUDGET = 11;
 
 /**
