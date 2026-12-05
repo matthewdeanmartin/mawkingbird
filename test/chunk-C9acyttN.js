@@ -1,1 +1,0 @@
-import{n as i,r as p,t as c}from"./chunk-BM_8jIvP.js";import"./main-C5UJHQGS.js";export{p as shippedStarterKit};
