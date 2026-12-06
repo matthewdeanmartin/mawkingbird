@@ -1037,6 +1037,7 @@
     "moreWaysLink": "Every way to find people",
     "myLanguages": "My languages",
     "open": "· open →",
+    "searchCollections": "Search collections by curator or URL",
     "title": "People to follow",
     "updated": "Catalogue updated {{date}}"
   },
@@ -8969,6 +8970,7 @@
     "i18n.translateAll.before": "Translate",
     "i18n.translateAll.every": "every",
     "i18n.translateAll.hint": "Translates every post in a language you don't read. Useful for a timeline you share no language with. Watch the daily count below.",
+    "i18n.translatePrivateExternally": "Allow my connected translators to receive private messages for automatic translation",
     "i18n.trending": "Trending tags",
     "i18n.useAi": "Let automatic translation spend OpenRouter credit ($$$)",
     "i18n.useAi.hint": "Off by default. Translates with AI automatically as you scroll. Left off, automatic translation uses {{engine}} only.",

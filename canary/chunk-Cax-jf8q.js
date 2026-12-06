@@ -1,0 +1,1 @@
+import{n as k,t as g}from"./chunk-BjztwlKz.js";import"./main-CICQGO2H.js";export{g as graphemeLength};
