@@ -1,1 +1,0 @@
-import{F as o}from"./main-77RM7JKR.js";function n(r){return{"@type":`BreadcrumbList`,itemListElement:r.map((t,i)=>({"@type":`ListItem`,position:i+1,name:t.name,item:`${o}/${t.path?`${t.path}/`:``}`}))}}export{n as t};
