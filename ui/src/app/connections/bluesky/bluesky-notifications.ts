@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
+import { catchError, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 import { MastodonNotification, Status } from '../../platform/api/models';
 import { BlueskyApi } from './bluesky-api';
 import {
@@ -18,10 +18,7 @@ export interface BlueskyNotificationPage {
 /**
  * Notifications as Mastodon-shaped rows.
  *
- * Two calls per page at most: the page itself, then one batched `getPosts` for
- * the posts that were liked or reposted. Replies, mentions and quotes carry
- * their post inline and cost nothing extra, so a page of only those makes no
- * second call at all.
+ * Batched post views carry counts and the signed-in reader’s like state.
  */
 @Injectable({ providedIn: 'root' })
 export class BlueskyNotifications {
@@ -49,7 +46,10 @@ export class BlueskyNotifications {
       return of(new Map<string, Status>());
     }
     const batches = chunkUris(uris).map((batch) =>
-      this.api.getPosts(batch).pipe(map(({ posts }) => posts)),
+      this.api.getPosts(batch).pipe(
+        map(({ posts }) => posts),
+        catchError(() => of([])),
+      ),
     );
     return forkJoin(batches).pipe(map((results) => postsByUri(results.flat())));
   }

@@ -311,7 +311,9 @@
                first. Model output has been sanitized by nobody. -->
           @if (aiTranslation(); as ai) {
             <div class="ai-translation" (click)="$event.stopPropagation()">
-              <p class="ai-translation-text" dir="auto"><app-linked-text [text]="ai.text" /></p>
+              <p class="ai-translation-text" dir="auto">
+                <app-linked-text [text]="translatedBody(ai.text, display.poll)" />
+              </p>
               <div class="translation-note muted small">
                 <mb-help [label]="'statusCard.translationInfo' | transloco">{{
                   'statusCard.aiTranslationNote' | transloco: { target: ai.target, model: ai.model }
@@ -324,7 +326,9 @@
                model or the browser: rendered as TEXT, like the AI block above. -->
           @if (chainTranslation(); as ct) {
             <div class="ai-translation chain-translation" (click)="$event.stopPropagation()">
-              <p class="ai-translation-text" dir="auto"><app-linked-text [text]="ct.text" /></p>
+              <p class="ai-translation-text" dir="auto">
+                <app-linked-text [text]="translatedBody(ct.text, display.poll)" />
+              </p>
               <div class="translation-note muted small">
                 <mb-help [label]="'statusCard.translationInfo' | transloco">{{
                   (autoTranslated() ? 'statusCard.chain.noteAutomatic' : 'statusCard.chain.note')

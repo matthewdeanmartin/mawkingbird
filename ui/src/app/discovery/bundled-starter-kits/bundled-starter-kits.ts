@@ -11,6 +11,7 @@ import { SHIPPED_STARTER_KITS } from '../starter-kits';
 import { KnownLanguages } from '../../language/trend-language-filter';
 import { LOCALE_ENDONYMS, SupportedLocale, UiLocale } from '../../i18n/locale';
 
+// i18n bundledStarterKits.searchCollections: Search collections by curator or URL
 // i18n bundledStarterKits.bskyPacks: Looking for packs people made on Bluesky?
 // i18n bundledStarterKits.bskyPacksLink: Bluesky starter packs
 // i18n bundledStarterKits.languages: Pack languages

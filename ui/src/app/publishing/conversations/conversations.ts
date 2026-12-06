@@ -1,3 +1,5 @@
+import { adaptPost } from '../../connections/bluesky/bluesky-adapter';
+import { ExcerptTranslation } from '../../translation/excerpt-translation';
 import { translatedComputed } from '../../i18n/translated';
 import { AccountName } from '../../accounts/account-name';
 import { DataSaver } from '../../platform/network/data-saver';
@@ -15,6 +17,8 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
+  Pipe,
+  PipeTransform,
   computed,
   effect,
   inject,
@@ -297,9 +301,31 @@ export function stripLeadingMentions(html: string): string {
 // i18n pages.conversations.replyPrivately: Reply privately…
 // i18n pages.conversations.selectPrompt: Select a conversation.
 // i18n pages.conversations.legend: 🔒 rows are private DMs; 📢 rows are public reply threads.
+@Pipe({ name: 'chatTranslationStatus' })
+class ChatTranslationStatus implements PipeTransform {
+  transform(message: BskyMessageView): Status {
+    const uri = 'bsky-chat:' + message.sender.did + '/' + message.id;
+    const post = adaptPost({
+      uri,
+      cid: message.rev,
+      indexedAt: message.sentAt,
+      author: { did: message.sender.did, handle: message.sender.did },
+      record: {
+        $type: 'chat.bsky.convo.defs#messageView',
+        text: message.text ?? '',
+        createdAt: message.sentAt,
+        facets: message.facets,
+      },
+    });
+    return { ...post, uri, visibility: 'direct' };
+  }
+}
+
 @Component({
   selector: 'app-conversations',
   imports: [
+    ExcerptTranslation,
+    ChatTranslationStatus,
     AccountName,
     ContentLinks,
     LinkedText,

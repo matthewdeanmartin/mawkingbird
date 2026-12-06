@@ -13,3 +13,5 @@
 Use scoped checks between sprints and the heavy gates after integration.
 
 [Live acceptance procedure](../../test_plans/mastodon-5.md)
+
+Curator lookup and collection URL retest: [Notifications, Chat and collection discovery](../../test_plans/notification-chat-collections.md).

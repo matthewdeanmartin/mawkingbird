@@ -82,10 +82,17 @@ describe('subjectUris', () => {
   });
 
   it('skips reasons whose record is already the post', () => {
-    // A reply carries its own post inline; asking for it again wastes a slot.
-    expect(subjectUris([notification({ reason: 'reply' })])).toEqual([]);
-    expect(subjectUris([notification({ reason: 'mention' })])).toEqual([]);
-    expect(subjectUris([notification({ reason: 'quote' })])).toEqual([]);
+    // An inline record with a non-post URI has nothing to hydrate.
+    for (const reason of ['reply', 'mention', 'quote']) {
+      expect(subjectUris([notification({ reason })])).toEqual([]);
+    }
+  });
+
+  it('hydrates the reply itself for viewer state', () => {
+    const uri = 'at://did:plc:bob/app.bsky.feed.post/reply';
+    for (const reason of ['reply', 'mention', 'quote']) {
+      expect(subjectUris([notification({ reason, uri })])).toEqual([uri]);
+    }
   });
 
   it('skips a follow, which has no subject at all', () => {

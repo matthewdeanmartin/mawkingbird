@@ -229,8 +229,9 @@
         </select>
         <span class="hint">
           {{ 'settings.i18n.auto.hint.before' | transloco }}
-          <strong>{{ engineLabels.mastodon }}</strong
-          >{{ 'settings.i18n.auto.hint.after' | transloco }}
+          <strong>{{ engineLabels.mastodon }}</strong>{{
+            'settings.i18n.auto.hint.after' | transloco
+          }}
         </span>
 
         @if (prefs.autoTranslateMode() !== 'off') {
@@ -261,6 +262,15 @@
           <span class="hint">
             {{ 'settings.i18n.useAi.hint' | transloco: { engine: engineLabels.mastodon } }}
           </span>
+          <label class="checkline">
+            <input
+              type="checkbox"
+              [ngModel]="prefs.translatePrivateExternally()"
+              (ngModelChange)="prefs.translatePrivateExternally.set($event)"
+              name="translatePrivateExternally"
+            />
+            {{ 'settings.i18n.translatePrivateExternally' | transloco }}
+          </label>
         }
       </div>
     </div>
@@ -402,8 +412,7 @@
             {{ 'settings.i18n.inferred.browser' | transloco }}
             @if (browserLangs.length) {
               @for (c of browserLangs; track c; let last = $last) {
-                <strong>{{ name(c) }}</strong
-                >{{ last ? '' : ', ' }}
+                <strong>{{ name(c) }}</strong>{{ last ? '' : ', ' }}
               }
             } @else {
               <span class="hint">{{ 'settings.i18n.inferred.noneReported' | transloco }}</span>

@@ -1,3 +1,6 @@
+import { ReadingPostChanges } from '../../posts/reading-post-changes';
+import type { BskyRef } from '../../connections/bluesky/bluesky-types';
+import { ExcerptTranslation } from '../../translation/excerpt-translation';
 import { AccountName } from '../../accounts/account-name';
 import { CompactLinksPipe, ContentLinks } from '../../posts/content-links';
 import { LocalModeration } from '../../moderation/local-moderation';
@@ -332,6 +335,7 @@ export function accountsNewToMe(
 @Component({
   selector: 'app-notifications',
   imports: [
+    ExcerptTranslation,
     AccountName,
     ContentLinks,
     CompactLinksPipe,
@@ -417,7 +421,26 @@ export class Notifications implements OnInit, OnDestroy {
   protected likeError = signal('');
 
   protected canLike(status: Status): boolean {
-    return status.provider === 'bluesky' ? this.bskySession.linked() : !!this.auth.token();
+    if (status.provider === 'bluesky')
+      return (
+        this.bskySession.linked() &&
+        !(status.providerRef as BskyRef | undefined)?.viewerStateUnknown
+      );
+    if (status.provider === 'misskey') return this.misskeyCanWrite();
+    return !!this.auth.token();
+  }
+
+  private readonly postChanges = inject(ReadingPostChanges);
+
+  private applyStatus(updated: Status): void {
+    this.items.update((items) =>
+      items.map((item) =>
+        item.status?.id === updated.id &&
+        (!item.status.uri || !updated.uri || item.status.uri === updated.uri)
+          ? { ...item, status: updated }
+          : item,
+      ),
+    );
   }
 
   protected toggleLike(status: Status): void {
@@ -432,11 +455,8 @@ export class Notifications implements OnInit, OnDestroy {
       });
     this.statusActions.toggleFavourite(status).subscribe({
       next: (updated) => {
-        this.items.update((items) =>
-          items.map((item) =>
-            item.status?.id === updated.id ? { ...item, status: updated } : item,
-          ),
-        );
+        this.applyStatus(updated);
+        this.postChanges.publish({ owner: this, status: updated, deleted: false });
         done();
       },
       error: () => {
@@ -697,6 +717,9 @@ export class Notifications implements OnInit, OnDestroy {
   protected listTarget = signal<{ statusId: string; mode: AccountListMode } | null>(null);
 
   constructor() {
+    this.postChanges.changes.pipe(takeUntilDestroyed()).subscribe((change) => {
+      if (change.owner !== this && !change.deleted) this.applyStatus(change.status);
+    });
     const blueskyApi = inject(BlueskyApi);
     effect(() => {
       if (this.audience() === 'all' && this.tab() !== 'who') {

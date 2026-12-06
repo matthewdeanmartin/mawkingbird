@@ -516,7 +516,7 @@ describe('Notifications', () => {
     TestBed.inject(ClientPrefs).setFavStyle('heart');
     fixture.detectChanges();
     expect(button().textContent).toContain('❤️');
-    expect(button().textContent).toContain('Like');
+    expect(button().textContent).toContain('Undo like');
     expect(button().textContent).not.toContain('Star');
     expect(button().textContent).not.toMatch(/\d/);
     expect(button().getAttribute('aria-label')).toBe('Undo like');

@@ -161,7 +161,8 @@ export class TranslationRouter {
    */
   misskeyCanTry(status: Status | null | undefined): boolean {
     const post = status?.reblog ?? status;
-    if (post?.provider !== 'misskey' || !this.auth.activeMisskeyKey()) return false;
+    // notes/translate returns only the body. Other engines also receive the poll choices.
+    if (post?.provider !== 'misskey' || post.poll || !this.auth.activeMisskeyKey()) return false;
     if (this.auth.isMisskeyVisitor) return false;
     const server = (post.providerRef as { server?: string } | undefined)?.server ?? '';
     return !this.misskeyUnavailable.has(server);

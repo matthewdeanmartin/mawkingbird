@@ -95,6 +95,17 @@ describe('BlueskyNotifications', () => {
     expect(page!.cursor).toBe('cur-1');
   });
 
+  it('shows an existing like on a reply', () => {
+    const uri = 'at://did:plc:bob/app.bsky.feed.post/1';
+    let page: BlueskyNotificationPage | null = null;
+    service.page(null).subscribe((p) => (page = p));
+    httpMock.expectOne((r) => r.url === LIST).flush({ notifications: [reply(uri)] });
+    const request = httpMock.expectOne((r) => r.url === GET_POSTS);
+    expect(request.request.params.getAll('uris')).toEqual([uri]);
+    request.flush({ posts: [{ ...post(uri), viewer: { like: 'at://me/like/1' } }] });
+    expect(page!.notifications[0].status?.favourited).toBe(true);
+  });
+
   it('makes no getPosts call when a page needs no hydration', () => {
     let page: BlueskyNotificationPage | null = null;
     service.page(null).subscribe((p) => (page = p));

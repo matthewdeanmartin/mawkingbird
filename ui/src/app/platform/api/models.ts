@@ -301,6 +301,7 @@ export interface StatusSource {
 
 /** Result of `POST /api/v1/statuses/{id}/translate`. */
 export interface Translation {
+  poll?: { id: string; options: { title: string }[] } | null;
   content: string;
   spoiler_text: string;
   detected_source_language: string;

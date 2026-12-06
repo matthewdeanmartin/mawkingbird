@@ -1039,7 +1039,7 @@ export class Search implements OnInit, OnDestroy {
       case 'accounts':
         return this.transloco.translate('pages.search.placeholder.accounts', { network });
       case 'collections':
-        return this.transloco.translate('pages.profile.navigation.collections');
+        return this.transloco.translate('bundledStarterKits.searchCollections');
       case 'hashtags':
         return this.transloco.translate('pages.search.placeholder.hashtags', { network });
       default:
@@ -2819,6 +2819,40 @@ export class Search implements OnInit, OnDestroy {
     this.expandedRepeats.set(new Set());
   }
 
+  private searchCollections(query: string, curator: string): Observable<SearchResults> {
+    const publicRead = this.capabilities.active || this.searchServer.active();
+    if (!curator) {
+      return publicRead
+        ? this.anonymousPublic.search(this.searchHost(), query, 'collections')
+        : this.api.search(query, 'collections', { resolve: /^https?:\/\//i.test(query) });
+    }
+
+    const [username, host] = curator.split('@');
+    const server = host ? 'https://' + host : this.searchHost();
+    const lookup = publicRead
+      ? this.anonymousPublic.lookupAccount(server, username)
+      : host
+        ? this.api
+            .search(curator, 'accounts', { resolve: true, limit: 5 })
+            .pipe(
+              map((results) =>
+                results.accounts.find(
+                  (account) => qualifiedHandle(account)?.toLowerCase() === curator.toLowerCase(),
+                ),
+              ),
+            )
+        : this.api.lookupAccount(username);
+    return lookup.pipe(
+      mergeMap((account) => {
+        if (!account) return of([]);
+        return publicRead
+          ? this.anonymousPublic.getAccountCollections({ server, id: account.id })
+          : this.api.accountCollections(account.id);
+      }),
+      map((collections) => ({ accounts: [], statuses: [], hashtags: [], collections })),
+    );
+  }
+
   private fetch(q: string, type: SearchType): void {
     // What the kit block matches against: the query that ran, not the box.
     this.ranQuery.set(q);
@@ -2918,25 +2952,30 @@ export class Search implements OnInit, OnDestroy {
       this.firstPageTags = null;
     }
 
-    // Only statuses/hashtags reach here (accounts early-return above).
-    const cost = this.firstPageTags ? this.firstPageTags.length : 1;
-    const request = this.capabilities.active
-      ? type === 'statuses'
-        ? this.anonymousPublic.searchPostsByHashtags(this.searchHost(), q, {
-            maxTags: this.apiBudget(),
-          })
-        : this.anonymousPublic.search(this.searchHost(), q, type)
-      : this.mediaHome()
+    const curator =
+      type === 'collections' && /^(?:@[\w.-]+|@?[\w.-]+@[\w.-]+)$/.test(q)
+        ? q.replace(/^@/, '')
+        : '';
+    const cost = curator ? 2 : this.firstPageTags ? this.firstPageTags.length : 1;
+    let request: Observable<SearchResults>;
+    if (type === 'collections') {
+      request = this.searchCollections(q, curator);
+    } else if (this.capabilities.active) {
+      request =
+        type === 'statuses'
+          ? this.anonymousPublic.searchPostsByHashtags(this.searchHost(), q, {
+              maxTags: this.apiBudget(),
+            })
+          : this.anonymousPublic.search(this.searchHost(), q, type);
+    } else {
+      request = this.mediaHome()
         ? this.mediaHomePage()
         : this.api.search(
             this.postSeeds ? this.nextPostSeed() : media.query,
             type,
-            type === 'statuses'
-              ? { limit: PAGE_SIZE }
-              : type === 'collections'
-                ? { resolve: /^https?:\/\//i.test(q) }
-                : undefined,
+            type === 'statuses' ? { limit: PAGE_SIZE } : undefined,
           );
+    }
     this.startSearchClock(() => this.activeSearch?.unsubscribe());
     this.activeSearch = request.subscribe({
       next: (r) => {

@@ -764,6 +764,18 @@ export class Profile implements OnInit, OnDestroy {
   protected account = signal<Account | null>(null);
 
   /** Where to open this profile on its own server, or null if there is nowhere. */
+  protected profileRssUrl = computed(() => {
+    if (this.isRss()) return this.rssFeedUrl();
+    const did = this.bskyDid();
+    if (this.isBluesky() && did) return `https://bsky.app/profile/${encodeURIComponent(did)}/rss`;
+    const link = this.homeServerLink();
+    if (!link || this.isTwitter()) return null;
+    // Misskey's RSS route accepts a local username, not a remote profile alias.
+    if (this.isMisskey() && this.mkTarget()?.host) return null;
+    const url = new URL(link.url);
+    if (!/^\/@[^/]+\/?$/.test(url.pathname)) return null;
+    return url.origin + url.pathname.replace(/\/$/, '') + '.rss';
+  });
   protected homeServerLink = computed(() => homeServerLink(this.account()));
 
   protected statuses = signal<Status[]>([]);

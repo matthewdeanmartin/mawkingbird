@@ -918,6 +918,15 @@
       @if (!isSelf() && !isRss()) {
         <app-bio-translation [account]="a" />
       }
+      @if (profileRssUrl(); as feed) {
+        <a
+          [href]="feed"
+          rel="alternate noopener noreferrer"
+          type="application/rss+xml"
+          target="_blank"
+          >{{ 'shell.nav.rss' | transloco }}</a
+        >
+      }
       @if (a.fields.length) {
         <div class="profile-fields">
           @for (f of a.fields; track f.name) {

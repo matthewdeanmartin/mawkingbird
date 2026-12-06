@@ -109,6 +109,7 @@ const PICKER_ORDER: LangCode[] = [
 // i18n settings.i18n.translateAll.after: foreign post, not just languages I'm learning
 // i18n settings.i18n.translateAll.hint: Translates every post in a language you don't read. Useful for a timeline you share no language with. Watch the daily count below.
 // i18n settings.i18n.useAi: Let automatic translation spend OpenRouter credit ($$$)
+// i18n settings.i18n.translatePrivateExternally: Allow my connected translators to receive private messages for automatic translation
 // i18n settings.i18n.useAi.hint: Off by default. Translates with AI automatically as you scroll. Left off, automatic translation uses {{engine}} only.
 // i18n settings.i18n.engines: Translators
 // i18n settings.i18n.engines.hint: Pressing 🌐 tries these in order until one can translate the post. Automatic translation uses the free ones only (AI only if you allow it below).

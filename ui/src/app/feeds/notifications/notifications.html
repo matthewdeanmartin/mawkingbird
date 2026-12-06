@@ -219,12 +219,17 @@
   } @else {
     <ul class="digest-posts stats-posts">
       @for (t of statsPosts(); track t.status.id) {
-        <li data-digest-post>
-          <div
-            class="excerpt-content digest-post-text"
-            appContentLinks
-            [innerHTML]="t.status.content | compactLinks | customEmoji: t.status.emojis"
-          ></div>
+        <li data-digest-post [appExcerptTranslation]="t.status" #translation="excerptTranslation">
+          @if (!translation.text() || translation.append()) {
+            <div
+              class="excerpt-content digest-post-text"
+              appContentLinks
+              [innerHTML]="t.status.content | compactLinks | customEmoji: t.status.emojis"
+            ></div>
+          }
+          @if (translation.text(); as translated) {
+            <span class="excerpt-content" dir="auto">{{ translated }}</span>
+          }
           @if (t.status.media_attachments?.length && showImages()) {
             <span class="excerpt-media">
               @for (m of t.status.media_attachments; track m.id) {
@@ -320,7 +325,11 @@
             </a>
           }
         </div>
-        <div class="notif-body">
+        <div
+          class="notif-body"
+          [appExcerptTranslation]="row.status"
+          #translation="excerptTranslation"
+        >
           <span class="group-summary">
             @for (g of row.sample; track g.account.id; let last = $last) {
               <a class="who" [routerLink]="accountProfilePath(g.account)"
@@ -341,11 +350,16 @@
             <span class="what muted">{{ label(row.type) }}</span>
           </span>
           <a class="excerpt" [routerLink]="['/statuses', row.status.id]">
-            <span
-              class="excerpt-content"
-              appContentLinks
-              [innerHTML]="row.status.content | compactLinks | customEmoji: row.status.emojis"
-            ></span>
+            @if (!translation.text() || translation.append()) {
+              <span
+                class="excerpt-content"
+                appContentLinks
+                [innerHTML]="row.status.content | compactLinks | customEmoji: row.status.emojis"
+              ></span>
+            }
+            @if (translation.text(); as translated) {
+              <span class="excerpt-content" dir="auto">{{ translated }}</span>
+            }
             @if (row.status.media_attachments.length && showImages()) {
               <span class="excerpt-media">
                 @for (m of row.status.media_attachments; track m.id) {
@@ -359,7 +373,7 @@
               </span>
             }
           </a>
-          @if (row.status.poll; as poll) {
+          @if (translation.poll(); as poll) {
             <app-poll-results [poll]="poll" [visible]="poll.expired || poll.voted" />
           }
           @if (!row.status.id.startsWith('bsky:') && !row.status.id.startsWith('mk:')) {
@@ -392,7 +406,11 @@
             height="40"
           />
         </a>
-        <div class="notif-body">
+        <div
+          class="notif-body"
+          [appExcerptTranslation]="replyGuyGuarded(row.notif) ? null : row.notif.status"
+          #translation="excerptTranslation"
+        >
           <a class="who" [routerLink]="accountProfilePath(row.notif.account)"
             ><app-account-name [account]="row.notif.account"
           /></a>
@@ -468,13 +486,20 @@
                   [routerLink]="['/conversations']"
                   [queryParams]="{ open: chatKey(row.notif) }"
                 >
-                  <span
-                    class="excerpt-content"
-                    appContentLinks
-                    [innerHTML]="
-                      row.notif.status.content | compactLinks | customEmoji: row.notif.status.emojis
-                    "
-                  ></span>
+                  @if (!translation.text() || translation.append()) {
+                    <span
+                      class="excerpt-content"
+                      appContentLinks
+                      [innerHTML]="
+                        row.notif.status.content
+                          | compactLinks
+                          | customEmoji: row.notif.status.emojis
+                      "
+                    ></span>
+                  }
+                  @if (translation.text(); as translated) {
+                    <span class="excerpt-content" dir="auto">{{ translated }}</span>
+                  }
                   @if (row.notif.status.media_attachments.length && showImages()) {
                     <span class="excerpt-media">
                       @for (m of row.notif.status.media_attachments; track m.id) {
@@ -490,13 +515,20 @@
                 </a>
               } @else {
                 <a class="excerpt" [routerLink]="['/statuses', row.notif.status.id]">
-                  <span
-                    class="excerpt-content"
-                    appContentLinks
-                    [innerHTML]="
-                      row.notif.status.content | compactLinks | customEmoji: row.notif.status.emojis
-                    "
-                  ></span>
+                  @if (!translation.text() || translation.append()) {
+                    <span
+                      class="excerpt-content"
+                      appContentLinks
+                      [innerHTML]="
+                        row.notif.status.content
+                          | compactLinks
+                          | customEmoji: row.notif.status.emojis
+                      "
+                    ></span>
+                  }
+                  @if (translation.text(); as translated) {
+                    <span class="excerpt-content" dir="auto">{{ translated }}</span>
+                  }
                   @if (row.notif.status.media_attachments.length && showImages()) {
                     <span class="excerpt-media">
                       @for (m of row.notif.status.media_attachments; track m.id) {
@@ -511,7 +543,7 @@
                   }
                 </a>
               }
-              @if (row.notif.status.poll; as poll) {
+              @if (translation.poll(); as poll) {
                 <app-poll-results [poll]="poll" [visible]="poll.expired || poll.voted" />
               }
             }
@@ -558,7 +590,10 @@
                   (click)="toggleLike(row.notif.status)"
                 >
                   <span aria-hidden="true">{{ favIcon() }}</span>
-                  <span>{{ favLabel() | transloco }}</span>
+                  <span>{{
+                    (row.notif.status.favourited ? favActionLabel(row.notif.status) : favLabel())
+                      | transloco
+                  }}</span>
                 </button>
               }
             }

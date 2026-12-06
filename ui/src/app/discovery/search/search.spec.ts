@@ -220,6 +220,27 @@ describe('Search', () => {
     fixture.detectChanges();
   }
 
+  it('finds collections published by another curator', () => {
+    TestBed.inject(Auth).setToken('collection-search');
+    const fixture = setUp();
+    internals(fixture).onTypeSelect('collections');
+    search(fixture, '@alice@social.example', 'collections');
+    const lookup = httpMock.expectOne((r) => r.url === '/api/v2/search');
+    expect(lookup.request.params.get('resolve')).toBe('true');
+    expect(lookup.request.params.get('q')).toBe('alice@social.example');
+    lookup.flush({
+      ...makeResults(),
+      accounts: [makeAccount({ id: '42', acct: 'alice@social.example' })],
+    });
+    httpMock.expectOne('/api/v1/accounts/42/collections').flush({
+      collections: [{ id: '17', name: 'Field recordings' }],
+    });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('a[href="/collections/17"]')?.textContent).toContain(
+      'Field recordings',
+    );
+  });
+
   it('resolves a collection URL and opens its members on the signed-in server', () => {
     TestBed.inject(Auth).setToken('collection-search');
     const fixture = setUp();

@@ -486,6 +486,7 @@ interface StoredPrefs extends StoredReaderTypography {
   autoTranslateMode?: AutoTranslateMode;
   translateAllForeign?: boolean;
   autoTranslateUsesAi?: boolean;
+  translatePrivateExternally?: boolean;
   browserTranslator?: boolean;
   skipSameLanguageTranslation?: boolean;
   /** Wellness preset + overrides; see wellness/wellness-model.ts. Synced with the blob. */
@@ -1009,6 +1010,7 @@ export class ClientPrefs {
    * uses the instance endpoint unless this is explicitly switched on.
    */
   readonly autoTranslateUsesAi = signal<boolean>(false);
+  readonly translatePrivateExternally = signal(false);
   /**
    * Whether translation may use the browser's own on-device translator (Chrome's
    * Translator API) when the server cannot. On by default: nothing leaves the device.
@@ -1634,6 +1636,7 @@ export class ClientPrefs {
     );
     this.loadBool(stored.translateAllForeign, this.translateAllForeign);
     this.loadBool(stored.autoTranslateUsesAi, this.autoTranslateUsesAi);
+    this.loadBool(stored.translatePrivateExternally, this.translatePrivateExternally);
     this.loadBool(stored.browserTranslator, this.browserTranslator);
     this.loadBool(stored.skipSameLanguageTranslation, this.skipSameLanguageTranslation);
     this.wellness.set(normalizeWellness(stored.wellness));
@@ -1712,6 +1715,7 @@ export class ClientPrefs {
       autoTranslateMode: this.autoTranslateMode(),
       translateAllForeign: this.translateAllForeign(),
       autoTranslateUsesAi: this.autoTranslateUsesAi(),
+      translatePrivateExternally: this.translatePrivateExternally(),
       browserTranslator: this.browserTranslator(),
       skipSameLanguageTranslation: this.skipSameLanguageTranslation(),
       wellness: this.wellness(),

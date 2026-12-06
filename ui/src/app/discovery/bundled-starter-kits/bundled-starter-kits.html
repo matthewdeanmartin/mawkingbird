@@ -25,6 +25,16 @@
     <a mbContentLink routerLink="/communities">{{ 'exploreMore.kits.communities' | transloco }}</a>
   </p>
 
+  @if (kind() === 'collections') {
+    <p>
+      <a
+        mbContentLink
+        routerLink="/search"
+        [queryParams]="{ type: 'collections', q: filter().trim() || null }"
+        >{{ 'bundledStarterKits.searchCollections' | transloco }}</a
+      >
+    </p>
+  }
   <app-pack-language-picker
     [label]="'bundledStarterKits.languages' | packText: copyLanguage()"
     [value]="language()"

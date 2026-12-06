@@ -1,3 +1,4 @@
+import { translatedBody, translatedPoll } from '../../translation/translated-poll';
 import { MbLanguagePicker } from '../../design-system/language-picker/language-picker';
 import { compactContentLinks, CompactLinksPipe } from '../content-links';
 import { MediaPolicy } from '../../platform/network/media-policy';
@@ -126,6 +127,7 @@ import {
   CHAIN_ENGINE_NAMES,
   SkipReason,
   ChainTranslation,
+  plainText,
   TranslationRouter,
   hasTranslatableText,
 } from '../../translation/translation-router';
@@ -3308,7 +3310,11 @@ export class StatusCard {
     this.translateError.set(null);
     this.usage.record('openrouter');
     try {
-      this.aiTranslation.set(await this.aiTranslate.translateHtml(this.display.content));
+      this.aiTranslation.set(
+        this.display.poll
+          ? await this.aiTranslate.translateText(plainText(this.display))
+          : await this.aiTranslate.translateHtml(this.display.content),
+      );
     } catch (error: unknown) {
       this.translateError.set(
         error instanceof Error
@@ -3477,8 +3483,16 @@ export class StatusCard {
     compactContentLinks(this.md(this.display.content), this.linkQuoteUrl()),
   );
 
+  protected readonly translatedBody = translatedBody;
+
   // --- polls ---
-  protected poll = computed<Poll | null>(() => this.display.poll);
+  protected poll = computed<Poll | null>(() => {
+    return translatedPoll(
+      this.display.poll,
+      this.translation()?.poll,
+      this.chainTranslation()?.text ?? this.aiTranslation()?.text,
+    );
+  });
 
   protected pollClosed = computed<boolean>(() => {
     const p = this.poll();
@@ -3554,7 +3568,7 @@ export class StatusCard {
 
   /** Misskey takes one choice per call; a multiple-choice vote is several calls. */
   private submitMisskeyVote(): void {
-    const p = this.poll();
+    const p = this.display.poll;
     const choices = this.pollSelection();
     if (!p || !choices.length || !this.capabilities.canWriteMisskey) return;
     const ref = this.display.providerRef as MisskeyRef;

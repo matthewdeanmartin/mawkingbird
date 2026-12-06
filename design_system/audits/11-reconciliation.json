@@ -3,6 +3,7 @@
   "oauthIsolationReview": "2026-11-26: 2224 scanned files, all 745 candidates unchanged; OAuth storage and ownership helpers only.",
   "localeProductionReview": "2026-11-29: 2239 scanned source files and 751 candidate files. Nineteen production locale names move the existing language picker finding from line 81 to line 100. Thirty-eight localized tool pages use the existing shared controls.",
   "liteReadingReview": "2026-11-29: 750 candidate files and dispositions unchanged. Thread refresh failures retain replies and expose the existing status/Retry control. The App dropdown gains a shared Menu Item linking to Lite, with its existing translated label and decorative lightning icon.",
+  "notificationChatReview": "Private-message translation uses the existing language settings checkbox. Profile RSS and collection search use links. Reply stars retain the shared post action.",
   "mastodon5Review": "Collection search, topics, attachment cover art and poll limits reuse existing control families.",
   "owner": "The next contributor changing each surface, with a maintainer-selected reviewer. No unassigned backlog is an approved exception.",
   "entries": [

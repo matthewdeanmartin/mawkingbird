@@ -161,6 +161,18 @@ describe('self profile local actions', () => {
     },
   );
 
+  it('links to the RSS feed on the profile’s own server', () => {
+    const fixture = setUp(false);
+    fixture.componentInstance['account'].set({
+      ...friend,
+      url: 'https://remote.example/@friend/?ref=profile',
+    });
+    fixture.detectChanges();
+    expect(
+      fixture.nativeElement.querySelector('a[type="application/rss+xml"]')?.getAttribute('href'),
+    ).toBe('https://remote.example/@friend.rss');
+  });
+
   it.each([true, false])(
     'opens a Mastodon profile in Radio with its qualified account (anonymous=%s)',
     (anonymous) => {

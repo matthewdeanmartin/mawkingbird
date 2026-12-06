@@ -3958,3 +3958,7 @@ StatusCard uses the grouped Tools dialog pattern for its ellipsis. The shared Mb
 ## Watch conversation, 2026-12-05
 
 Watch opens the existing Bluesky reply composer in MbDialog and reserves the shell navigation space for the video and scrolling conversation.
+
+## Notifications, Chat and collections, 2026-12-06
+
+Languages adds a checkbox for external translation of private messages. Collections links to curator search, and profiles link directly to RSS. Notifications uses the existing post action for Undo star and Undo like.

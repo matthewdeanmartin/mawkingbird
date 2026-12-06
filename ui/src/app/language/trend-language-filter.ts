@@ -172,7 +172,12 @@ export class FeedLanguageFilter {
 
   /** Analyze the boosted original's structure without flattening quotes or links. */
   private analysisFor(target: Status): LanguageAnalysis {
-    const spoiler = target.spoiler_text ?? '';
+    const spoiler = [
+      target.spoiler_text,
+      ...(target.poll?.options ?? []).map((option) => option.title),
+    ]
+      .filter(Boolean)
+      .join('\n');
     const cached = this.detected.get(target.id);
     if (cached && cached.content === target.content && cached.spoiler === spoiler)
       return cached.analysis;

@@ -306,8 +306,7 @@
         {{ 'pages.conversations.bskyScopeHint.relink' | transloco }}
         <a routerLink="/settings/connections/bluesky">{{
           'pages.conversations.bskyScopeHint.link' | transloco
-        }}</a
-        >.
+        }}</a>.
       </p>
     }
     @if (loading()) {
@@ -728,7 +727,14 @@
                     }
                   </span>
                 }
-                <div class="bubble" [class.bubble-mine]="bskyIsMine(m)">
+                <div
+                  class="bubble"
+                  [class.bubble-mine]="bskyIsMine(m)"
+                  [appExcerptTranslation]="
+                    bskyIsMine(m) || bskyIsDeleted(m) ? null : (m | chatTranslationStatus)
+                  "
+                  #translation="excerptTranslation"
+                >
                   @if (!bskyIsMine(m) && (chat.members ?? []).length > 1) {
                     <div class="bubble-author small">
                       {{
@@ -742,7 +748,14 @@
                       {{ 'pages.conversations.deletedMessage' | transloco }}
                     </div>
                   } @else {
-                    <div class="bubble-content"><app-linked-text [text]="m.text ?? ''" /></div>
+                    @if (!translation.text() || translation.append()) {
+                      <div class="bubble-content"><app-linked-text [text]="m.text ?? ''" /></div>
+                    }
+                    @if (translation.text(); as translated) {
+                      <div class="bubble-content" dir="auto">
+                        <app-linked-text [text]="translated" />
+                      </div>
+                    }
                     @if (reactionChips(m); as chips) {
                       @if (chips.length) {
                         <div class="bubble-reactions">
@@ -819,17 +832,27 @@
                 />
               </a>
             }
-            <div class="bubble" [class.bubble-mine]="isMine(m)">
+            <div
+              class="bubble"
+              [class.bubble-mine]="isMine(m)"
+              [appExcerptTranslation]="isMine(m) ? null : m"
+              #translation="excerptTranslation"
+            >
               @if (!isMine(m) && chat.accounts.length > 1) {
                 <div class="bubble-author small">
                   <app-account-name [account]="m.account" />
                 </div>
               }
-              <div
-                class="bubble-content"
-                appContentLinks
-                [innerHTML]="stripped(m) | customEmoji: m.emojis"
-              ></div>
+              @if (!translation.text() || translation.append()) {
+                <div
+                  class="bubble-content"
+                  appContentLinks
+                  [innerHTML]="stripped(m) | customEmoji: m.emojis"
+                ></div>
+              }
+              @if (translation.text(); as translated) {
+                <div class="bubble-content" dir="auto"><app-linked-text [text]="translated" /></div>
+              }
               @for (media of m.media_attachments; track media.id) {
                 <img
                   class="bubble-media"

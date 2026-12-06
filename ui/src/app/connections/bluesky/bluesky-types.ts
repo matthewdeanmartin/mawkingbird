@@ -562,6 +562,8 @@ export interface BskyChatLogEntry {
 
 /** What the provider stashes in `Status.providerRef` for later interactions. */
 export interface BskyRef {
+  /** The inline notification record has no viewer state until its post view loads. */
+  viewerStateUnknown?: boolean;
   uri: string;
   cid: string;
   /**

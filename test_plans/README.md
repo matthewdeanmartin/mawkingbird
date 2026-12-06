@@ -17,6 +17,7 @@ its “Not run” labels are recorded status, not a fresh assessment.
 
 | Plan | Covers | Status |
 | --- | --- | --- |
+| [Notifications, Chat and discovery](notification-chat-collections.md) | Translation, reply stars, collection lookup and profile RSS | Not run |
 | [Radio and Bluesky](radio-bluesky-ab.md) | Play in Radio and Save single on Bluesky posts, Bluesky sign-in, any YouTube link | Not run |
 | [Mastodon 5 publishing and collections](mastodon-5.md) | Collection topics and search, cover art, browser OCR and instance poll limits | Awaiting candidate build |
 | [Language discovery](language-discovery-2026-11-29.md) | Language landing pages, login return, Explore, live results and individual Follow on web/Native | Awaiting candidate build |

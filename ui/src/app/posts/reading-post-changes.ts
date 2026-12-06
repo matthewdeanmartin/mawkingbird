@@ -38,7 +38,10 @@ export function reconcileReadingPost(current: Status, changed: Status): Status |
     id: target.id,
     account: { ...update.account, id: target.account.id },
     provider: target.provider,
-    providerRef: target.providerRef,
+    providerRef:
+      target.id === update.id && target.provider === update.provider
+        ? (update.providerRef ?? target.providerRef)
+        : target.providerRef,
   };
   return current.reblog ? { ...current, reblog: merged } : merged;
 }

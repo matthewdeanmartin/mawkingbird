@@ -1,6 +1,6 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2270,
+  "filesScanned": 2272,
   "filesWithCandidates": 761,
   "inventory": [
     {
@@ -2767,51 +2767,47 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 956
+          "line": 965
         },
         {
           "pattern": "nativeButtons",
-          "line": 967
+          "line": 976
         },
         {
           "pattern": "nativeButtons",
-          "line": 975
+          "line": 984
         },
         {
           "pattern": "nativeButtons",
-          "line": 1022
+          "line": 1031
         },
         {
           "pattern": "nativeButtons",
-          "line": 1053
+          "line": 1062
         },
         {
           "pattern": "nativeButtons",
-          "line": 1063
+          "line": 1072
         },
         {
           "pattern": "nativeButtons",
-          "line": 1067
+          "line": 1076
         },
         {
           "pattern": "nativeButtons",
-          "line": 1096
+          "line": 1105
         },
         {
           "pattern": "nativeButtons",
-          "line": 1107
+          "line": 1116
         },
         {
           "pattern": "nativeButtons",
-          "line": 1125
+          "line": 1134
         },
         {
           "pattern": "nativeButtons",
-          "line": 1135
-        },
-        {
-          "pattern": "nativeButtons",
-          "line": 1145
+          "line": 1144
         },
         {
           "pattern": "nativeButtons",
@@ -2819,15 +2815,15 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 1164
+          "line": 1163
         },
         {
           "pattern": "nativeButtons",
-          "line": 1175
+          "line": 1173
         },
         {
           "pattern": "nativeButtons",
-          "line": 1330
+          "line": 1184
         },
         {
           "pattern": "nativeButtons",
@@ -2839,19 +2835,19 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 1361
+          "line": 1357
         },
         {
           "pattern": "nativeButtons",
-          "line": 1401
+          "line": 1370
         },
         {
           "pattern": "nativeButtons",
-          "line": 1408
+          "line": 1410
         },
         {
           "pattern": "nativeButtons",
-          "line": 1433
+          "line": 1417
         },
         {
           "pattern": "nativeButtons",
@@ -2863,39 +2859,43 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 1557
+          "line": 1460
         },
         {
           "pattern": "nativeButtons",
-          "line": 1641
+          "line": 1566
         },
         {
           "pattern": "nativeButtons",
-          "line": 1644
+          "line": 1650
         },
         {
           "pattern": "nativeButtons",
-          "line": 1671
+          "line": 1653
         },
         {
           "pattern": "nativeButtons",
-          "line": 1674
+          "line": 1680
         },
         {
           "pattern": "nativeButtons",
-          "line": 1701
+          "line": 1683
         },
         {
           "pattern": "nativeButtons",
-          "line": 1708
+          "line": 1710
         },
         {
           "pattern": "nativeButtons",
-          "line": 1722
+          "line": 1717
         },
         {
           "pattern": "nativeButtons",
-          "line": 1733
+          "line": 1731
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 1742
         },
         {
           "pattern": "legacyPills",
@@ -2959,35 +2959,31 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 956
+          "line": 965
         },
         {
           "pattern": "legacyPills",
-          "line": 967
+          "line": 976
         },
         {
           "pattern": "legacyPills",
-          "line": 977
+          "line": 986
         },
         {
           "pattern": "legacyPills",
-          "line": 1022
+          "line": 1031
         },
         {
           "pattern": "legacyPills",
-          "line": 1055
+          "line": 1064
         },
         {
           "pattern": "legacyPills",
-          "line": 1063
+          "line": 1072
         },
         {
           "pattern": "legacyPills",
-          "line": 1069
-        },
-        {
-          "pattern": "legacyPills",
-          "line": 1332
+          "line": 1078
         },
         {
           "pattern": "legacyPills",
@@ -2999,15 +2995,15 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 1363
+          "line": 1359
         },
         {
           "pattern": "legacyPills",
-          "line": 1401
+          "line": 1372
         },
         {
           "pattern": "legacyPills",
-          "line": 1435
+          "line": 1410
         },
         {
           "pattern": "legacyPills",
@@ -3019,51 +3015,55 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 1557
+          "line": 1462
         },
         {
           "pattern": "legacyPills",
-          "line": 1641
+          "line": 1566
         },
         {
           "pattern": "legacyPills",
-          "line": 1644
+          "line": 1650
         },
         {
           "pattern": "legacyPills",
-          "line": 1671
+          "line": 1653
         },
         {
           "pattern": "legacyPills",
-          "line": 1674
+          "line": 1680
         },
         {
           "pattern": "legacyPills",
-          "line": 1702
+          "line": 1683
         },
         {
           "pattern": "legacyPills",
-          "line": 1708
+          "line": 1711
         },
         {
           "pattern": "legacyPills",
-          "line": 1722
+          "line": 1717
         },
         {
           "pattern": "legacyPills",
-          "line": 1733
+          "line": 1731
         },
         {
           "pattern": "legacyPills",
-          "line": 1743
+          "line": 1742
         },
         {
           "pattern": "legacyPills",
-          "line": 1754
+          "line": 1752
         },
         {
           "pattern": "legacyPills",
-          "line": 1768
+          "line": 1763
+        },
+        {
+          "pattern": "legacyPills",
+          "line": 1777
         },
         {
           "pattern": "disclosure",
@@ -5748,6 +5748,10 @@
         {
           "pattern": "shared",
           "line": 25
+        },
+        {
+          "pattern": "shared",
+          "line": 31
         }
       ]
     },
@@ -11295,27 +11299,27 @@
         },
         {
           "pattern": "shared",
-          "line": 369
+          "line": 383
         },
         {
           "pattern": "shared",
-          "line": 400
+          "line": 418
         },
         {
           "pattern": "shared",
-          "line": 444
+          "line": 462
         },
         {
           "pattern": "shared",
-          "line": 539
+          "line": 571
         },
         {
           "pattern": "shared",
-          "line": 550
+          "line": 582
         },
         {
           "pattern": "shared",
-          "line": 572
+          "line": 607
         },
         {
           "pattern": "nativeButtons",
@@ -11359,39 +11363,39 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 284
+          "line": 289
         },
         {
           "pattern": "nativeButtons",
-          "line": 331
+          "line": 340
         },
         {
           "pattern": "nativeButtons",
-          "line": 367
+          "line": 381
         },
         {
           "pattern": "nativeButtons",
-          "line": 413
+          "line": 431
         },
         {
           "pattern": "nativeButtons",
-          "line": 420
+          "line": 438
         },
         {
           "pattern": "nativeButtons",
-          "line": 442
+          "line": 460
         },
         {
           "pattern": "nativeButtons",
-          "line": 537
+          "line": 569
         },
         {
           "pattern": "nativeButtons",
-          "line": 549
+          "line": 581
         },
         {
           "pattern": "nativeButtons",
-          "line": 570
+          "line": 605
         },
         {
           "pattern": "selects",
@@ -11403,23 +11407,23 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 284
+          "line": 289
         },
         {
           "pattern": "legacyPills",
-          "line": 414
+          "line": 432
         },
         {
           "pattern": "legacyPills",
-          "line": 421
+          "line": 439
         },
         {
           "pattern": "legacyPills",
-          "line": 525
+          "line": 557
         },
         {
           "pattern": "legacyPills",
-          "line": 532
+          "line": 564
         }
       ]
     },
@@ -14561,11 +14565,7 @@
         },
         {
           "pattern": "shared",
-          "line": 316
-        },
-        {
-          "pattern": "shared",
-          "line": 329
+          "line": 318
         },
         {
           "pattern": "shared",
@@ -14573,419 +14573,423 @@
         },
         {
           "pattern": "shared",
-          "line": 369
+          "line": 337
         },
         {
           "pattern": "shared",
-          "line": 374
+          "line": 373
         },
         {
           "pattern": "shared",
-          "line": 406
+          "line": 378
         },
         {
           "pattern": "shared",
-          "line": 507
+          "line": 410
         },
         {
           "pattern": "shared",
-          "line": 601
+          "line": 511
         },
         {
           "pattern": "shared",
-          "line": 625
+          "line": 605
         },
         {
           "pattern": "shared",
-          "line": 637
+          "line": 629
         },
         {
           "pattern": "shared",
-          "line": 664
+          "line": 641
         },
         {
           "pattern": "shared",
-          "line": 677
+          "line": 668
         },
         {
           "pattern": "shared",
-          "line": 686
+          "line": 681
         },
         {
           "pattern": "shared",
-          "line": 704
+          "line": 690
         },
         {
           "pattern": "shared",
-          "line": 714
+          "line": 708
         },
         {
           "pattern": "shared",
-          "line": 760
+          "line": 718
         },
         {
           "pattern": "shared",
-          "line": 769
+          "line": 764
         },
         {
           "pattern": "shared",
-          "line": 780
+          "line": 773
         },
         {
           "pattern": "shared",
-          "line": 790
+          "line": 784
         },
         {
           "pattern": "shared",
-          "line": 797
+          "line": 794
         },
         {
           "pattern": "shared",
-          "line": 809
+          "line": 801
         },
         {
           "pattern": "shared",
-          "line": 824
+          "line": 813
         },
         {
           "pattern": "shared",
-          "line": 833
+          "line": 828
         },
         {
           "pattern": "shared",
-          "line": 844
+          "line": 837
         },
         {
           "pattern": "shared",
-          "line": 857
+          "line": 848
         },
         {
           "pattern": "shared",
-          "line": 864
+          "line": 861
         },
         {
           "pattern": "shared",
-          "line": 877
+          "line": 868
         },
         {
           "pattern": "shared",
-          "line": 882
+          "line": 881
         },
         {
           "pattern": "shared",
-          "line": 909
+          "line": 886
         },
         {
           "pattern": "shared",
-          "line": 918
+          "line": 913
         },
         {
           "pattern": "shared",
-          "line": 930
+          "line": 922
         },
         {
           "pattern": "shared",
-          "line": 947
+          "line": 934
         },
         {
           "pattern": "shared",
-          "line": 965
+          "line": 951
         },
         {
           "pattern": "shared",
-          "line": 994
+          "line": 969
         },
         {
           "pattern": "shared",
-          "line": 1023
+          "line": 998
         },
         {
           "pattern": "shared",
-          "line": 1047
+          "line": 1027
         },
         {
           "pattern": "shared",
-          "line": 1055
+          "line": 1051
         },
         {
           "pattern": "shared",
-          "line": 1073
+          "line": 1059
         },
         {
           "pattern": "shared",
-          "line": 1082
+          "line": 1077
         },
         {
           "pattern": "shared",
-          "line": 1097
+          "line": 1086
         },
         {
           "pattern": "shared",
-          "line": 1099
+          "line": 1101
         },
         {
           "pattern": "shared",
-          "line": 1118
+          "line": 1103
         },
         {
           "pattern": "shared",
-          "line": 1123
+          "line": 1122
         },
         {
           "pattern": "shared",
-          "line": 1139
+          "line": 1127
         },
         {
           "pattern": "shared",
-          "line": 1148
+          "line": 1143
         },
         {
           "pattern": "shared",
-          "line": 1169
+          "line": 1152
         },
         {
           "pattern": "shared",
-          "line": 1184
+          "line": 1173
         },
         {
           "pattern": "shared",
-          "line": 1205
+          "line": 1188
         },
         {
           "pattern": "shared",
-          "line": 1236
+          "line": 1209
         },
         {
           "pattern": "shared",
-          "line": 1252
+          "line": 1240
         },
         {
           "pattern": "shared",
-          "line": 1272
+          "line": 1256
         },
         {
           "pattern": "shared",
-          "line": 1287
+          "line": 1276
         },
         {
           "pattern": "shared",
-          "line": 1300
+          "line": 1291
         },
         {
           "pattern": "shared",
-          "line": 1312
+          "line": 1304
         },
         {
           "pattern": "shared",
-          "line": 1325
+          "line": 1316
         },
         {
           "pattern": "shared",
-          "line": 1338
+          "line": 1329
         },
         {
           "pattern": "shared",
-          "line": 1350
+          "line": 1342
         },
         {
           "pattern": "shared",
-          "line": 1360
+          "line": 1354
         },
         {
           "pattern": "shared",
-          "line": 1371
+          "line": 1364
         },
         {
           "pattern": "shared",
-          "line": 1396
+          "line": 1375
         },
         {
           "pattern": "shared",
-          "line": 1414
+          "line": 1400
         },
         {
           "pattern": "shared",
-          "line": 1428
+          "line": 1418
         },
         {
           "pattern": "shared",
-          "line": 1445
+          "line": 1432
         },
         {
           "pattern": "shared",
-          "line": 1455
+          "line": 1449
         },
         {
           "pattern": "shared",
-          "line": 1466
+          "line": 1459
         },
         {
           "pattern": "shared",
-          "line": 1468
+          "line": 1470
         },
         {
           "pattern": "shared",
-          "line": 1483
+          "line": 1472
         },
         {
           "pattern": "shared",
-          "line": 1486
+          "line": 1487
         },
         {
           "pattern": "shared",
-          "line": 1493
+          "line": 1490
         },
         {
           "pattern": "shared",
-          "line": 1513
+          "line": 1497
         },
         {
           "pattern": "shared",
-          "line": 1521
+          "line": 1517
         },
         {
           "pattern": "shared",
-          "line": 1554
+          "line": 1525
         },
         {
           "pattern": "shared",
-          "line": 1614
+          "line": 1558
         },
         {
           "pattern": "shared",
-          "line": 1620
+          "line": 1618
         },
         {
           "pattern": "shared",
-          "line": 1638
+          "line": 1624
         },
         {
           "pattern": "shared",
-          "line": 1644
+          "line": 1642
         },
         {
           "pattern": "shared",
-          "line": 1655
+          "line": 1648
         },
         {
           "pattern": "shared",
-          "line": 1665
+          "line": 1659
         },
         {
           "pattern": "shared",
-          "line": 1682
+          "line": 1669
         },
         {
           "pattern": "shared",
-          "line": 1691
+          "line": 1686
         },
         {
           "pattern": "shared",
-          "line": 1701
+          "line": 1695
         },
         {
           "pattern": "shared",
-          "line": 1711
+          "line": 1705
         },
         {
           "pattern": "shared",
-          "line": 1720
+          "line": 1715
         },
         {
           "pattern": "shared",
-          "line": 1727
+          "line": 1724
         },
         {
           "pattern": "shared",
-          "line": 1738
+          "line": 1731
         },
         {
           "pattern": "shared",
-          "line": 1749
+          "line": 1742
         },
         {
           "pattern": "shared",
-          "line": 1762
+          "line": 1753
         },
         {
           "pattern": "shared",
-          "line": 1775
+          "line": 1766
         },
         {
           "pattern": "shared",
-          "line": 1782
+          "line": 1779
         },
         {
           "pattern": "shared",
-          "line": 1794
+          "line": 1786
         },
         {
           "pattern": "shared",
-          "line": 1799
+          "line": 1798
         },
         {
           "pattern": "shared",
-          "line": 1806
+          "line": 1803
         },
         {
           "pattern": "shared",
-          "line": 1814
+          "line": 1810
         },
         {
           "pattern": "shared",
-          "line": 1828
+          "line": 1818
         },
         {
           "pattern": "shared",
-          "line": 1845
+          "line": 1832
         },
         {
           "pattern": "shared",
-          "line": 1859
+          "line": 1849
         },
         {
           "pattern": "shared",
-          "line": 1865
+          "line": 1863
         },
         {
           "pattern": "shared",
-          "line": 1868
+          "line": 1869
         },
         {
           "pattern": "shared",
-          "line": 1906
+          "line": 1872
         },
         {
           "pattern": "shared",
-          "line": 1928
+          "line": 1910
         },
         {
           "pattern": "shared",
-          "line": 1947
+          "line": 1932
         },
         {
           "pattern": "shared",
-          "line": 1966
+          "line": 1951
         },
         {
           "pattern": "shared",
-          "line": 1983
+          "line": 1970
         },
         {
           "pattern": "shared",
-          "line": 2003
+          "line": 1987
         },
         {
           "pattern": "shared",
-          "line": 2037
+          "line": 2007
         },
         {
           "pattern": "shared",
-          "line": 2071
+          "line": 2041
         },
         {
           "pattern": "shared",
-          "line": 2173
+          "line": 2075
+        },
+        {
+          "pattern": "shared",
+          "line": 2177
         },
         {
           "pattern": "nativeButtons",
@@ -15009,319 +15013,319 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 333
+          "line": 337
         },
         {
           "pattern": "nativeButtons",
-          "line": 369
+          "line": 373
         },
         {
           "pattern": "nativeButtons",
-          "line": 405
+          "line": 409
         },
         {
           "pattern": "nativeButtons",
-          "line": 416
+          "line": 420
         },
         {
           "pattern": "nativeButtons",
-          "line": 506
+          "line": 510
         },
         {
           "pattern": "nativeButtons",
-          "line": 533
+          "line": 537
         },
         {
           "pattern": "nativeButtons",
-          "line": 560
+          "line": 564
         },
         {
           "pattern": "nativeButtons",
-          "line": 578
+          "line": 582
         },
         {
           "pattern": "nativeButtons",
-          "line": 600
+          "line": 604
         },
         {
           "pattern": "nativeButtons",
-          "line": 624
+          "line": 628
         },
         {
           "pattern": "nativeButtons",
-          "line": 636
+          "line": 640
         },
         {
           "pattern": "nativeButtons",
-          "line": 663
+          "line": 667
         },
         {
           "pattern": "nativeButtons",
-          "line": 677
+          "line": 681
         },
         {
           "pattern": "nativeButtons",
-          "line": 685
+          "line": 689
         },
         {
           "pattern": "nativeButtons",
-          "line": 704
+          "line": 708
         },
         {
           "pattern": "nativeButtons",
-          "line": 713
+          "line": 717
         },
         {
           "pattern": "nativeButtons",
-          "line": 768
+          "line": 772
         },
         {
           "pattern": "nativeButtons",
-          "line": 779
+          "line": 783
         },
         {
           "pattern": "nativeButtons",
-          "line": 790
+          "line": 794
         },
         {
           "pattern": "nativeButtons",
-          "line": 796
+          "line": 800
         },
         {
           "pattern": "nativeButtons",
-          "line": 809
+          "line": 813
         },
         {
           "pattern": "nativeButtons",
-          "line": 831
+          "line": 835
         },
         {
           "pattern": "nativeButtons",
-          "line": 946
+          "line": 950
         },
         {
           "pattern": "nativeButtons",
-          "line": 992
+          "line": 996
         },
         {
           "pattern": "nativeButtons",
-          "line": 1021
+          "line": 1025
         },
         {
           "pattern": "nativeButtons",
-          "line": 1046
+          "line": 1050
         },
         {
           "pattern": "nativeButtons",
-          "line": 1071
+          "line": 1075
         },
         {
           "pattern": "nativeButtons",
-          "line": 1137
+          "line": 1141
         },
         {
           "pattern": "nativeButtons",
-          "line": 1203
+          "line": 1207
         },
         {
           "pattern": "nativeButtons",
-          "line": 1234
+          "line": 1238
         },
         {
           "pattern": "nativeButtons",
-          "line": 1250
+          "line": 1254
         },
         {
           "pattern": "nativeButtons",
-          "line": 1270
+          "line": 1274
         },
         {
           "pattern": "nativeButtons",
-          "line": 1285
+          "line": 1289
         },
         {
           "pattern": "nativeButtons",
-          "line": 1298
+          "line": 1302
         },
         {
           "pattern": "nativeButtons",
-          "line": 1310
+          "line": 1314
         },
         {
           "pattern": "nativeButtons",
-          "line": 1323
+          "line": 1327
         },
         {
           "pattern": "nativeButtons",
-          "line": 1336
+          "line": 1340
         },
         {
           "pattern": "nativeButtons",
-          "line": 1348
+          "line": 1352
         },
         {
           "pattern": "nativeButtons",
-          "line": 1358
+          "line": 1362
         },
         {
           "pattern": "nativeButtons",
-          "line": 1369
+          "line": 1373
         },
         {
           "pattern": "nativeButtons",
-          "line": 1394
+          "line": 1398
         },
         {
           "pattern": "nativeButtons",
-          "line": 1412
+          "line": 1416
         },
         {
           "pattern": "nativeButtons",
-          "line": 1443
+          "line": 1447
         },
         {
           "pattern": "nativeButtons",
-          "line": 1493
+          "line": 1497
         },
         {
           "pattern": "nativeButtons",
-          "line": 1614
+          "line": 1618
         },
         {
           "pattern": "nativeButtons",
-          "line": 1638
+          "line": 1642
         },
         {
           "pattern": "nativeButtons",
-          "line": 1665
+          "line": 1669
         },
         {
           "pattern": "nativeButtons",
-          "line": 1711
+          "line": 1715
         },
         {
           "pattern": "nativeButtons",
-          "line": 1720
+          "line": 1724
         },
         {
           "pattern": "nativeButtons",
-          "line": 1727
+          "line": 1731
         },
         {
           "pattern": "nativeButtons",
-          "line": 1738
+          "line": 1742
         },
         {
           "pattern": "nativeButtons",
-          "line": 1747
+          "line": 1751
         },
         {
           "pattern": "nativeButtons",
-          "line": 1760
+          "line": 1764
         },
         {
           "pattern": "nativeButtons",
-          "line": 1775
+          "line": 1779
         },
         {
           "pattern": "nativeButtons",
-          "line": 1782
+          "line": 1786
         },
         {
           "pattern": "nativeButtons",
-          "line": 1794
+          "line": 1798
         },
         {
           "pattern": "nativeButtons",
-          "line": 1799
+          "line": 1803
         },
         {
           "pattern": "nativeButtons",
-          "line": 1804
+          "line": 1808
         },
         {
           "pattern": "nativeButtons",
-          "line": 1814
+          "line": 1818
         },
         {
           "pattern": "nativeButtons",
-          "line": 1826
+          "line": 1830
         },
         {
           "pattern": "nativeButtons",
-          "line": 1843
+          "line": 1847
         },
         {
           "pattern": "nativeButtons",
-          "line": 1857
+          "line": 1861
         },
         {
           "pattern": "nativeButtons",
-          "line": 1865
+          "line": 1869
         },
         {
           "pattern": "nativeButtons",
-          "line": 1868
+          "line": 1872
         },
         {
           "pattern": "nativeButtons",
-          "line": 1906
+          "line": 1910
         },
         {
           "pattern": "nativeButtons",
-          "line": 1928
+          "line": 1932
         },
         {
           "pattern": "nativeButtons",
-          "line": 1947
+          "line": 1951
         },
         {
           "pattern": "nativeButtons",
-          "line": 1966
+          "line": 1970
         },
         {
           "pattern": "nativeButtons",
-          "line": 1983
+          "line": 1987
         },
         {
           "pattern": "nativeButtons",
-          "line": 2003
+          "line": 2007
         },
         {
           "pattern": "nativeButtons",
-          "line": 2037
+          "line": 2041
         },
         {
           "pattern": "nativeButtons",
-          "line": 2078
+          "line": 2082
         },
         {
           "pattern": "nativeButtons",
-          "line": 2086
+          "line": 2090
         },
         {
           "pattern": "nativeButtons",
-          "line": 2112
+          "line": 2116
         },
         {
           "pattern": "nativeButtons",
-          "line": 2120
+          "line": 2124
         },
         {
           "pattern": "nativeButtons",
-          "line": 2146
+          "line": 2150
         },
         {
           "pattern": "nativeButtons",
-          "line": 2172
+          "line": 2176
         },
         {
           "pattern": "checkboxes",
-          "line": 2129
+          "line": 2133
         },
         {
           "pattern": "selects",
-          "line": 729
+          "line": 733
         },
         {
           "pattern": "legacyPills",
@@ -15341,39 +15345,39 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 417
+          "line": 421
         },
         {
           "pattern": "legacyPills",
-          "line": 2079
+          "line": 2083
         },
         {
           "pattern": "legacyPills",
-          "line": 2086
+          "line": 2090
         },
         {
           "pattern": "legacyPills",
-          "line": 2113
+          "line": 2117
         },
         {
           "pattern": "legacyPills",
-          "line": 2120
+          "line": 2124
         },
         {
           "pattern": "legacyPills",
-          "line": 2143
+          "line": 2147
         },
         {
           "pattern": "legacyPills",
-          "line": 2146
+          "line": 2150
         },
         {
           "pattern": "overlays",
-          "line": 2064
+          "line": 2068
         },
         {
           "pattern": "overlays",
-          "line": 2104
+          "line": 2108
         }
       ]
     },
@@ -15383,11 +15387,11 @@
       "findings": [
         {
           "pattern": "nativeButtons",
-          "line": 409
+          "line": 411
         },
         {
           "pattern": "disclosure",
-          "line": 1858
+          "line": 1860
         }
       ]
     },
@@ -17199,111 +17203,111 @@
         },
         {
           "pattern": "shared",
-          "line": 479
+          "line": 478
         },
         {
           "pattern": "shared",
-          "line": 484
+          "line": 483
         },
         {
           "pattern": "shared",
-          "line": 492
+          "line": 491
         },
         {
           "pattern": "shared",
-          "line": 496
+          "line": 495
         },
         {
           "pattern": "shared",
-          "line": 504
+          "line": 503
         },
         {
           "pattern": "shared",
-          "line": 509
+          "line": 508
         },
         {
           "pattern": "shared",
-          "line": 514
+          "line": 513
         },
         {
           "pattern": "shared",
-          "line": 522
+          "line": 521
         },
         {
           "pattern": "shared",
-          "line": 525
+          "line": 524
         },
         {
           "pattern": "shared",
-          "line": 531
+          "line": 530
         },
         {
           "pattern": "shared",
-          "line": 547
+          "line": 546
         },
         {
           "pattern": "shared",
-          "line": 551
+          "line": 550
         },
         {
           "pattern": "shared",
-          "line": 573
+          "line": 572
         },
         {
           "pattern": "shared",
-          "line": 657
+          "line": 656
         },
         {
           "pattern": "shared",
-          "line": 751
+          "line": 764
         },
         {
           "pattern": "shared",
-          "line": 774
+          "line": 787
         },
         {
           "pattern": "shared",
-          "line": 785
+          "line": 798
         },
         {
           "pattern": "shared",
-          "line": 789
+          "line": 802
         },
         {
           "pattern": "shared",
-          "line": 846
+          "line": 869
         },
         {
           "pattern": "shared",
-          "line": 902
+          "line": 925
         },
         {
           "pattern": "shared",
-          "line": 910
+          "line": 933
         },
         {
           "pattern": "shared",
-          "line": 1064
+          "line": 1087
         },
         {
           "pattern": "shared",
-          "line": 1076
+          "line": 1099
         },
         {
           "pattern": "shared",
-          "line": 1082
+          "line": 1105
         },
         {
           "pattern": "shared",
-          "line": 1113
+          "line": 1136
         },
         {
           "pattern": "shared",
-          "line": 1123
+          "line": 1146
         },
         {
           "pattern": "shared",
-          "line": 1134
+          "line": 1157
         },
         {
           "pattern": "nativeButtons",
@@ -17375,95 +17379,91 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 325
+          "line": 324
         },
         {
           "pattern": "nativeButtons",
-          "line": 414
+          "line": 413
         },
         {
           "pattern": "nativeButtons",
-          "line": 483
+          "line": 482
         },
         {
           "pattern": "nativeButtons",
-          "line": 492
+          "line": 491
         },
         {
           "pattern": "nativeButtons",
-          "line": 496
+          "line": 495
         },
         {
           "pattern": "nativeButtons",
-          "line": 509
+          "line": 508
         },
         {
           "pattern": "nativeButtons",
-          "line": 513
+          "line": 512
         },
         {
           "pattern": "nativeButtons",
-          "line": 522
+          "line": 521
         },
         {
           "pattern": "nativeButtons",
-          "line": 525
+          "line": 524
         },
         {
           "pattern": "nativeButtons",
-          "line": 530
+          "line": 529
         },
         {
           "pattern": "nativeButtons",
-          "line": 547
+          "line": 546
         },
         {
           "pattern": "nativeButtons",
-          "line": 550
+          "line": 549
         },
         {
           "pattern": "nativeButtons",
-          "line": 573
+          "line": 572
         },
         {
           "pattern": "nativeButtons",
-          "line": 610
+          "line": 609
         },
         {
           "pattern": "nativeButtons",
-          "line": 636
+          "line": 635
         },
         {
           "pattern": "nativeButtons",
-          "line": 656
+          "line": 655
         },
         {
           "pattern": "nativeButtons",
-          "line": 698
+          "line": 697
         },
         {
           "pattern": "nativeButtons",
-          "line": 750
+          "line": 763
         },
         {
           "pattern": "nativeButtons",
-          "line": 773
+          "line": 786
         },
         {
           "pattern": "nativeButtons",
-          "line": 789
+          "line": 802
         },
         {
           "pattern": "nativeButtons",
-          "line": 845
+          "line": 868
         },
         {
           "pattern": "nativeButtons",
-          "line": 872
-        },
-        {
-          "pattern": "nativeButtons",
-          "line": 886
+          "line": 895
         },
         {
           "pattern": "nativeButtons",
@@ -17471,47 +17471,51 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 926
+          "line": 932
         },
         {
           "pattern": "nativeButtons",
-          "line": 936
+          "line": 949
         },
         {
           "pattern": "nativeButtons",
-          "line": 980
+          "line": 959
         },
         {
           "pattern": "nativeButtons",
-          "line": 1006
+          "line": 1003
         },
         {
           "pattern": "nativeButtons",
-          "line": 1076
+          "line": 1029
         },
         {
           "pattern": "nativeButtons",
-          "line": 1082
+          "line": 1099
         },
         {
           "pattern": "nativeButtons",
-          "line": 1112
-        },
-        {
-          "pattern": "nativeButtons",
-          "line": 1122
-        },
-        {
-          "pattern": "nativeButtons",
-          "line": 1133
-        },
-        {
-          "pattern": "selects",
-          "line": 595
-        },
-        {
-          "pattern": "selects",
           "line": 1105
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 1135
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 1145
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 1156
+        },
+        {
+          "pattern": "selects",
+          "line": 594
+        },
+        {
+          "pattern": "selects",
+          "line": 1128
         },
         {
           "pattern": "legacyPills",
@@ -17523,31 +17527,31 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 415
+          "line": 414
         },
         {
           "pattern": "legacyPills",
-          "line": 610
+          "line": 609
         },
         {
           "pattern": "legacyPills",
-          "line": 636
+          "line": 635
         },
         {
           "pattern": "legacyPills",
-          "line": 698
+          "line": 697
         },
         {
           "pattern": "legacyPills",
-          "line": 981
+          "line": 1004
         },
         {
           "pattern": "legacyPills",
-          "line": 1007
+          "line": 1030
         },
         {
           "pattern": "disclosure",
-          "line": 577
+          "line": 576
         }
       ]
     },
@@ -27341,11 +27345,11 @@
         },
         {
           "pattern": "shared",
-          "line": 315
+          "line": 325
         },
         {
           "pattern": "shared",
-          "line": 317
+          "line": 327
         },
         {
           "pattern": "nativeButtons",
@@ -27369,11 +27373,11 @@
         },
         {
           "pattern": "nativeButtons",
-          "line": 377
+          "line": 387
         },
         {
           "pattern": "nativeButtons",
-          "line": 380
+          "line": 390
         },
         {
           "pattern": "checkboxes",
@@ -27393,15 +27397,19 @@
         },
         {
           "pattern": "checkboxes",
-          "line": 239
+          "line": 240
         },
         {
           "pattern": "checkboxes",
-          "line": 254
+          "line": 255
         },
         {
           "pattern": "checkboxes",
-          "line": 286
+          "line": 267
+        },
+        {
+          "pattern": "checkboxes",
+          "line": 296
         },
         {
           "pattern": "selects",
@@ -27421,11 +27429,11 @@
         },
         {
           "pattern": "legacyPills",
-          "line": 377
+          "line": 387
         },
         {
           "pattern": "legacyPills",
-          "line": 380
+          "line": 390
         }
       ]
     },

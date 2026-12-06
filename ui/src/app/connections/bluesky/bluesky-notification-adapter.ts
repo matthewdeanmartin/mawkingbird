@@ -2,7 +2,7 @@
 
 import { MastodonNotification, Status } from '../../platform/api/models';
 import { adaptAuthor, adaptPost, adaptRelationship } from './bluesky-adapter';
-import { BskyNotification, BskyPostRecord, BskyPostView } from './bluesky-types';
+import { BskyNotification, BskyPostRecord, BskyPostView, BskyRef } from './bluesky-types';
 
 /**
  * Bluesky's `reason` → Mastodon's notification `type`.
@@ -42,14 +42,7 @@ export function notificationType(reason: string): string {
   return REASON_TYPES[reason] ?? reason;
 }
 
-/**
- * Reasons whose `record` *is* the post worth showing.
- *
- * For these the notifying record is an `app.bsky.feed.post` — the reply, the
- * mention, the quote someone wrote — so it renders with no extra request. For
- * `like` and `repost` the record is the like/repost record instead, which shows
- * nothing useful; those need `reasonSubject` hydrated separately.
- */
+/** These notifications reference their post by URI; likes and reposts use reasonSubject. */
 const RECORD_IS_THE_POST: ReadonlySet<string> = new Set([
   'reply',
   'mention',
@@ -68,13 +61,8 @@ export function subjectUris(notifications: BskyNotification[]): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
   for (const n of notifications) {
-    const uri = n.reasonSubject;
-    if (
-      !uri ||
-      seen.has(uri) ||
-      RECORD_IS_THE_POST.has(n.reason) ||
-      !uri.includes('/app.bsky.feed.post/')
-    ) {
+    const uri = RECORD_IS_THE_POST.has(n.reason) ? n.uri : n.reasonSubject;
+    if (!uri || seen.has(uri) || !uri.includes('/app.bsky.feed.post/')) {
       continue;
     }
     seen.add(uri);
@@ -124,7 +112,7 @@ function notificationStatus(
   subjects: Map<string, Status>,
 ): Status | undefined {
   if (RECORD_IS_THE_POST.has(notification.reason)) {
-    return recordAsStatus(notification);
+    return subjects.get(notification.uri) ?? recordAsStatus(notification);
   }
   // Missing is normal, not an error: the subject may be a repost record, or a
   // post deleted since the notification was written. The row still renders.
@@ -145,7 +133,7 @@ function recordAsStatus(notification: BskyNotification): Status | undefined {
   if (!record || typeof record.text !== 'string') {
     return undefined;
   }
-  return adaptPost({
+  const status = adaptPost({
     uri: notification.uri,
     cid: notification.cid,
     author: notification.author,
@@ -158,4 +146,8 @@ function recordAsStatus(notification: BskyNotification): Status | undefined {
     } satisfies BskyPostRecord,
     indexedAt: notification.indexedAt,
   });
+  return {
+    ...status,
+    providerRef: { ...(status.providerRef as BskyRef), viewerStateUnknown: true },
+  };
 }
