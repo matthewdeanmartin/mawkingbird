@@ -8960,8 +8960,12 @@
       "status": "needs semantic review",
       "findings": [
         {
-          "pattern": "selects",
-          "line": 39
+          "pattern": "shared",
+          "line": 27
+        },
+        {
+          "pattern": "shared",
+          "line": 29
         }
       ]
     },
@@ -10136,6 +10140,18 @@
         {
           "pattern": "shared",
           "line": 4
+        },
+        {
+          "pattern": "shared",
+          "line": 83
+        },
+        {
+          "pattern": "shared",
+          "line": 84
+        },
+        {
+          "pattern": "shared",
+          "line": 93
         },
         {
           "pattern": "shared",

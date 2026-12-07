@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter, Router, UrlTree } from '@angular/router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AlgoViewTabs } from './algo-view-tabs';
 import { Auth } from '../../platform/session/auth';
@@ -22,37 +22,37 @@ describe('Algo view picker', () => {
   }
 
   function options(el: HTMLElement): string[] {
-    return [...el.querySelectorAll('option')].map((option) => option.value);
+    return [...el.querySelectorAll('a')].map((option) => option.getAttribute('href')!);
   }
 
   it('Native lists Good Stuff, Relationships and Catch-up, with the current view selected', () => {
     const el = render('relationships', true);
-    expect(options(el)).toEqual(['goodStuff', 'relationships', 'catchUp']);
-    expect(el.querySelector<HTMLSelectElement>('select')!.value).toBe('relationships');
+    expect(options(el)).toEqual(['/algo', '/algo/people', '/algo/catch-up']);
+    expect(el.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('/algo/people');
   });
 
   it('the web has no Relationships view', () => {
-    expect(options(render('goodStuff', false))).toEqual(['goodStuff', 'catchUp']);
+    expect(options(render('goodStuff', false))).toEqual(['/algo', '/algo/catch-up']);
   });
 
   it('Wellness demotion drops Good Stuff, except while you are on it', () => {
     const demote = () => TestBed.inject(Wellness).set('demoteGoodStuff', true);
-    expect(options(render('catchUp', true, demote))).toEqual(['relationships', 'catchUp']);
+    expect(options(render('catchUp', true, demote))).toEqual(['/algo/people', '/algo/catch-up']);
     TestBed.resetTestingModule();
     expect(options(render('goodStuff', true, demote))).toEqual([
-      'goodStuff',
-      'relationships',
-      'catchUp',
+      '/algo',
+      '/algo/people',
+      '/algo/catch-up',
     ]);
   });
 
   it('choosing a view navigates to its route', () => {
     const el = render('goodStuff', false);
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
-    const select = el.querySelector<HTMLSelectElement>('select')!;
-    select.value = 'catchUp';
-    select.dispatchEvent(new Event('change'));
-    expect(navigate).toHaveBeenCalledWith('/algo/catch-up');
+    el.querySelector<HTMLAnchorElement>('a[href="/algo/catch-up"]')!.click();
+    expect(TestBed.inject(Router).serializeUrl(navigate.mock.calls[0][0] as UrlTree)).toBe(
+      '/algo/catch-up',
+    );
   });
 
   it('hides itself when only one view is available', () => {
@@ -63,6 +63,6 @@ describe('Algo view picker', () => {
     const fixture = TestBed.createComponent(AlgoViewTabs);
     fixture.componentRef.setInput('view', 'goodStuff');
     fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).querySelector('select')).toBeNull();
+    expect((fixture.nativeElement as HTMLElement).querySelector('nav')).toBeNull();
   });
 });

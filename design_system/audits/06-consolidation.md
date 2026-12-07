@@ -1,5 +1,10 @@
 # Sprint 6 opening consolidation audit
 
+## Home writing actions and Algo views, 2026-12-06
+
+Home groups Write and Quick Post in the shared Toolbar. Algo uses the same
+Navigation tabs as Notifications, including Relationships on eligible Native accounts.
+
 ## Language discovery, 2026-11-29
 
 Added two control candidates: the discovery template and its public landing page.

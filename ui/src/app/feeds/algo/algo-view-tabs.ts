@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
-import { Router } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { MbNavigation, MbNavLink } from '../../design-system/navigation/navigation';
 import { Auth } from '../../platform/session/auth';
 import { NATIVE_PROFILES } from '../../platform/session/platform-login';
 import { Wellness } from '../../wellness/wellness';
@@ -8,7 +9,7 @@ import { Wellness } from '../../wellness/wellness';
 // i18n pages.algo.views.label: Algo views
 // i18n pages.algo.views.goodStuff: Good Stuff
 // i18n pages.algo.views.relationships: Relationships
-// i18n pages.algo.views.catchUp: Catch-up
+// i18n pages.algo.views.catchUp: Catch up
 
 export type AlgoView = 'goodStuff' | 'relationships' | 'catchUp';
 
@@ -18,61 +19,25 @@ const ROUTES: Record<AlgoView, string> = {
   catchUp: '/algo/catch-up',
 };
 
-/**
- * Algo's view picker: a dropdown, because the views kept growing and three
- * route tabs (with long translated names) no longer fit a phone row.
- *
- * - Good Stuff leaves the list when Wellness demotes it; it stays reachable
- *   from Feeds, and while you are on it it is still listed so the picker can
- *   say where you are.
- * - Relationships reads Native's local archive, so the web never lists it.
- * - Catch-up needs someone to follow, so signed-in only.
- */
 @Component({
   selector: 'app-algo-view-tabs',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, RouterLink, MbNavigation, MbNavLink],
   template: `
     @if (views().length > 1) {
-      <nav class="views" [attr.aria-label]="'pages.algo.views.label' | transloco">
-        <label>
-          <span class="label">{{ 'pages.algo.views.label' | transloco }}</span>
-          <select name="algo_view" [value]="view()" (change)="go($any($event.target).value)">
-            @for (option of views(); track option) {
-              <option [value]="option" [selected]="option === view()">
-                {{ 'pages.algo.views.' + option | transloco }}
-              </option>
-            }
-          </select>
-        </label>
+      <nav mbNavigation presentation="tabs" [label]="'pages.algo.views.label' | transloco">
+        @for (option of views(); track option) {
+          <a mbNavLink [routerLink]="routes[option]" [current]="option === view()">{{
+            'pages.algo.views.' + option | transloco
+          }}</a>
+        }
       </nav>
     }
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
-  styles: `
-    .views {
-      display: flex;
-      justify-content: flex-end;
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    label {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      font: 600 14px / 1.4 var(--app-font-family);
-    }
-    .label {
-      color: var(--muted, inherit);
-      font-weight: 400;
-    }
-    select {
-      font: inherit;
-    }
-  `,
 })
 export class AlgoViewTabs {
   readonly view = input.required<AlgoView>();
-  private router = inject(Router);
+  protected readonly routes = ROUTES;
   private auth = inject(Auth);
   private wellness = inject(Wellness);
   private native = inject(NATIVE_PROFILES) !== null;
@@ -87,8 +52,4 @@ export class AlgoViewTabs {
     if (signedIn) list.push('catchUp');
     return list;
   });
-
-  protected go(view: AlgoView): void {
-    if (view !== this.view()) void this.router.navigateByUrl(ROUTES[view]);
-  }
 }

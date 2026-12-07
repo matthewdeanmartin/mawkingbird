@@ -80,9 +80,9 @@
      distance between "landed on Home" and "posted" is the thing worth lengthening.
      Arriving with a draft skips all of it — that IS the deliberate publish step. -->
 @if (offersWriting() && !fromDraft() && !openedDraft() && !miniComposerOpen()) {
-  <div class="write-cta">
-    <button class="btn write-btn" type="button" (click)="startWriting()">
-      ✍ {{ 'pages.home.write.button' | transloco }}
+  <mb-toolbar class="write-cta" [label]="'pages.home.write.button' | transloco">
+    <button mbToolbarButton class="write-btn" type="button" (click)="startWriting()">
+      <span aria-hidden="true">✍</span> {{ 'pages.home.write.button' | transloco }}
     </button>
     <!-- Under thoughtful posting there is no Quick post button and no note
          explaining its absence: the setting is the user's own choice, and
@@ -90,11 +90,11 @@
          about itself instead of showing their feed. Write is the only path,
          and the button says so. -->
     @if (offersMiniComposer()) {
-      <button class="btn btn-outline write-btn" type="button" (click)="openMiniComposer()">
-        💬 {{ 'pages.home.write.quickPost' | transloco }}
+      <button mbToolbarButton class="write-btn" type="button" (click)="openMiniComposer()">
+        <span aria-hidden="true">💬</span> {{ 'pages.home.write.quickPost' | transloco }}
       </button>
     }
-  </div>
+  </mb-toolbar>
 } @else if (offersWriting()) {
   <!-- Un-gated when finishing a draft: that IS the deliberate publish step. -->
   <app-compose

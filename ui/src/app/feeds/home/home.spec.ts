@@ -1465,7 +1465,7 @@ describe('Home', () => {
     const buttons = fixture.nativeElement.querySelectorAll('.write-btn');
     expect(buttons.length).toBe(2);
     expect(buttons[0].textContent).toContain('Write');
-    expect(buttons[1].textContent).toContain('Quick post');
+    expect(buttons[1].textContent).toContain('Quick Post');
   });
 
   /**

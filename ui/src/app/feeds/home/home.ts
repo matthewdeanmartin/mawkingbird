@@ -185,7 +185,7 @@ const VIDEO_FILL_PAGES = 5;
 // i18n pages.home.anonPost.ariaLabel: Login or create an account to {{post}} content, reply and more
 // i18n pages.home.anonPost.pinned: Pinned
 // i18n pages.home.write.button: Write
-// i18n pages.home.write.quickPost: Quick post
+// i18n pages.home.write.quickPost: Quick Post
 // i18n pages.home.filters.ariaLabel: Timeline filters
 // i18n pages.home.filters.retweets: Retweets
 // i18n pages.home.filters.replies: Replies

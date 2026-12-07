@@ -840,7 +840,7 @@
     {
       "file": "ui/src/app/feeds/home/home.html",
       "disposition": "partial adoption",
-      "nextStep": "Compact filter toolbars and Home Default/time-window selects use shared Toolbar and compact Field/Control. Preserve native select labels, keyboard behavior, saved defaults and narrow visibility. Remaining ordinary actions still need review."
+      "nextStep": "Write and Quick Post use a shared Toolbar. Compact filter toolbars and Home Default/time-window selects use shared Toolbar and compact Field/Control. Preserve native select labels, keyboard behavior, saved defaults and narrow visibility. Remaining ordinary actions still need review."
     },
     {
       "file": "ui/src/app/accounts/invites/invites.html",
@@ -1314,8 +1314,8 @@
     },
     {
       "file": "ui/src/app/feeds/algo/algo-view-tabs.ts",
-      "disposition": "backlog",
-      "nextStep": "Algo's view picker is a labelled native select that navigates on change and hides itself with a single view. Adopt Field/Control when shared selects land; preserve Wellness demotion of Good Stuff and the native-only Relationships view."
+      "disposition": "adopted scope",
+      "nextStep": "Shared Navigation tabs link to each available view and identify the current route. The picker hides when only one view is available."
     },
     {
       "file": "ui/src/app/wellness/discovery-closed/discovery-closed.ts",
