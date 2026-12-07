@@ -1,1 +1,0 @@
-import{n as i,r as p,t as c}from"./chunk-B_YjMjMf.js";import"./main-MBX36UM2.js";export{p as shippedStarterKit};
