@@ -1,1 +1,0 @@
-import{n as d,r as l,t as c}from"./chunk-fgF4Kz25.js";import"./main-CICQGO2H.js";export{l as youtuberCopy};
