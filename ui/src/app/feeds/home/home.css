@@ -200,10 +200,6 @@ a.eliza-invite:hover {
   background: var(--accent-soft, rgba(128, 128, 128, 0.06));
 }
 
-.write-btn {
-  flex: 1 1 0;
-}
-
 /* Provider warnings, below the feed. `.older-note` used to sit here for a note
    above the list; that note is gone (see home.html) because anything above the
    list that can appear mid-session displaces what the reader is reading. */

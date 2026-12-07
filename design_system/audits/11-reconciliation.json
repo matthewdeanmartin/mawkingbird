@@ -840,7 +840,7 @@
     {
       "file": "ui/src/app/feeds/home/home.html",
       "disposition": "partial adoption",
-      "nextStep": "Write and Quick Post use a shared Toolbar. Compact filter toolbars and Home Default/time-window selects use shared Toolbar and compact Field/Control. Preserve native select labels, keyboard behavior, saved defaults and narrow visibility. Remaining ordinary actions still need review."
+      "nextStep": "Write and Quick Post use the shared Navigation tabs and keep the active composer accessible. Compact filter toolbars and Home Default/time-window selects use shared Toolbar and compact Field/Control. Preserve native select labels, keyboard behavior, saved defaults and narrow visibility. Remaining ordinary actions still need review."
     },
     {
       "file": "ui/src/app/accounts/invites/invites.html",

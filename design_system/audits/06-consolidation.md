@@ -2,8 +2,9 @@
 
 ## Home writing actions and Algo views, 2026-12-06
 
-Home groups Write and Quick Post in the shared Toolbar. Algo uses the same
-Navigation tabs as Notifications, including Relationships on eligible Native accounts.
+Home and Algo use the same Navigation strip as Notifications. Quick Post stays
+selected during editing, and Write carries the post into the writing workspace.
+Algo includes Relationships on eligible Native accounts.
 
 ## Language discovery, 2026-11-29
 

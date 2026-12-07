@@ -1497,6 +1497,17 @@ describe('Home', () => {
 
     expect(fixture.nativeElement.querySelector('app-compose')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('app-compose button[title*="Write"]')).toBeTruthy();
+    const [write, quick] = fixture.nativeElement.querySelectorAll('.write-cta button');
+    expect(quick.getAttribute('aria-current')).toBe('page');
+    quick.click();
+    const text = fixture.nativeElement.querySelector('app-compose textarea') as HTMLTextAreaElement;
+    text.value = 'A post that needs more room';
+    text.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    write.click();
+    expect(navigate).toHaveBeenCalledWith(['/write'], { queryParams: { handoff: 1 } });
+    expect(TestBed.inject(Drafts).takeHandoff()?.snapshot.segments).toEqual([text.value]);
     // The click bought this visit a composer, not a new default.
     expect(prefs.autoShowMiniComposer()).toBe(false);
   });

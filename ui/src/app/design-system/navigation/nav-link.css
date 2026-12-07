@@ -10,7 +10,18 @@
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-:host(:hover) {
+:host(button) {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-family: inherit;
+}
+:host(button:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+:host(:hover:not(:disabled)) {
   background: var(--hover);
   text-decoration: none;
 }

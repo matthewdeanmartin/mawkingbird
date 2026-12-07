@@ -691,9 +691,10 @@ export class Compose implements OnDestroy {
   readonly fullscreenEdit = input(false);
   protected movingToWrite = signal(false);
 
-  protected canMoveToWrite(): boolean {
+  canMoveToWrite(): boolean {
     return (
       this.fullscreenEdit() &&
+      !this.movingToWrite() &&
       !this.submitting() &&
       !this.uploading() &&
       this.countdown() === null &&
@@ -2683,8 +2684,8 @@ export class Compose implements OnDestroy {
    * one-navigation handoff, and this box's autosave slot is cleared so the text
    * does not come back here later as well.
    */
-  protected async openInWrite(): Promise<void> {
-    if (this.movingToWrite() || !this.canMoveToWrite()) return;
+  async openInWrite(): Promise<void> {
+    if (!this.canMoveToWrite()) return;
     this.movingToWrite.set(true);
     const snapshot = this.snapshot();
     const context = this.contextKey();
@@ -2695,7 +2696,9 @@ export class Compose implements OnDestroy {
     });
     let moved = false;
     try {
-      moved = await this.router.navigate(['/write'], { queryParams: { handoff: 1 } });
+      moved = this.featureFlags.enabled('write')
+        ? await this.router.navigate(['/write'], { queryParams: { handoff: 1 } })
+        : await this.router.navigate(['/drafts'], { queryParams: { write: 1 } });
       if (moved) {
         this.flushAutosave();
         this.drafts.clearAutosave(context);

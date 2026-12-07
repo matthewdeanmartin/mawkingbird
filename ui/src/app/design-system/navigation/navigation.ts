@@ -14,7 +14,7 @@ export class MbNavigation {
 }
 
 @Component({
-  selector: 'a[mbNavLink]',
+  selector: 'a[mbNavLink], button[mbNavLink]',
   template: '<ng-content />',
   styleUrl: './nav-link.css',
   changeDetection: ChangeDetectionStrategy.Eager,

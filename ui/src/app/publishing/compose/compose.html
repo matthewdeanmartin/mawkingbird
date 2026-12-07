@@ -848,7 +848,7 @@
           type="button"
           mbButton
           variant="outline"
-          [disabled]="movingToWrite() || !canMoveToWrite()"
+          [disabled]="!canMoveToWrite()"
           [title]="'compose.fullscreenEditTitle' | transloco"
           (click)="openInWrite()"
         >

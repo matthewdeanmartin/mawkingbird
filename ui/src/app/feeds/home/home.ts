@@ -22,6 +22,7 @@ import {
   OnInit,
   signal,
   untracked,
+  viewChild,
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { compareMastodonIds, ReadMarkers } from './read-markers';
@@ -46,6 +47,7 @@ import { byNewestFirst, statusTime } from '../status-sort';
 import { CalmVerdicts } from '../calm-verdicts';
 import { BookmarkPresence } from '../../reading/bookmark-presence';
 import { FeedLanguageFilter } from '../../language/trend-language-filter';
+import { MbNavigation, MbNavLink } from '../../design-system/navigation/navigation';
 import { MbToolbar, MbToolbarButton } from '../../design-system/toolbar/toolbar';
 import { CommandBar, FeedView } from '../command-bar/command-bar';
 import { FeedAnalytics } from '../feed-analytics/feed-analytics';
@@ -293,6 +295,8 @@ const MARKER_SEEK_PAGES = 5;
     MbField,
     MbControl,
     FormsModule,
+    MbNavigation,
+    MbNavLink,
     MbToolbar,
     MbToolbarButton,
     ConfirmDialog,
@@ -2327,8 +2331,15 @@ export class Home implements OnInit, OnDestroy {
    */
   protected writingError = signal(false);
 
+  protected readonly quickComposer = viewChild<Compose>('homeComposer');
+
   protected startWriting(): void {
     this.writingError.set(false);
+    const composer = this.quickComposer();
+    if (composer) {
+      void composer.openInWrite();
+      return;
+    }
     if (!this.hasWritePage()) {
       void this.router.navigate(['/drafts'], { queryParams: { write: 1 } });
       return;
