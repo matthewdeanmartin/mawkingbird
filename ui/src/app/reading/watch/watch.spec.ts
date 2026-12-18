@@ -18,6 +18,9 @@ import {
 import { loginDestination } from '../../platform/session/login-destination';
 import { StatusCard } from '../../posts/status-card/status-card';
 import { Status } from '../../platform/api/models';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
+import { RUNTIME_POLICY } from '../../platform/build/runtime-policy';
+import { adaptPost } from '../../connections/bluesky/bluesky-adapter';
 import { Auth } from '../../platform/session/auth';
 import { Server } from '../../platform/http/server';
 import { ClientPrefs } from '../../platform/storage/client-prefs';
@@ -64,6 +67,7 @@ class PartyStub {
   readonly initialTags = input<readonly string[]>([]);
   readonly signInNext = input('');
   readonly canReply = input(false);
+  readonly canRefreshReplies = input(true);
   readonly youtubeVideoId = input<string | null>(null);
   readonly shareLink = input<string | null>(null);
   readonly started = output<Status>();
@@ -171,6 +175,7 @@ describe('Watch post access and reveal gates', () => {
             account: signal({ id: 'me' }),
           },
         },
+        { provide: BlueskySession, useValue: { session: signal(null) } },
         { provide: Server, useValue: { baseUrl: signal('https://home.test') } },
         { provide: Api, useValue: { getContext: getContext } },
         {
@@ -519,6 +524,40 @@ describe('Watch post access and reveal gates', () => {
     loader.status.set({ ...status(), id: post, provider: 'bluesky' });
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('video')).not.toBeNull();
+  });
+
+  it('reloads the same video when a linked Bluesky identity changes', () => {
+    const session = signal({ did: 'did:plc:one' });
+    TestBed.overrideProvider(BlueskySession, { useValue: { session } });
+    const post = 'bsky:at://did:plc:alice/app.bsky.feed.post/3kxyz';
+    params.next(convertToParamMap({ post, attachment: 'v1' }));
+    mount();
+    session.set({ did: 'did:plc:two' });
+    fixture.detectChanges();
+    expect(loader.load).toHaveBeenCalledTimes(2);
+    expect(loader.load).toHaveBeenLastCalledWith(post);
+  });
+
+  it('offers the original for an adapted Bluesky HLS clip on Native without mounting a player', () => {
+    TestBed.overrideProvider(RUNTIME_POLICY, { useValue: { hostedServices: false } });
+    const clip = adaptPost({
+      uri: 'at://did:plc:alice/app.bsky.feed.post/3kxyz',
+      cid: 'cid',
+      author: { did: 'did:plc:alice', handle: 'alice.test' },
+      record: { $type: 'app.bsky.feed.post', text: 'a clip', createdAt: '2026-12-01T00:00:00Z' },
+      indexedAt: '2026-12-01T00:00:00Z',
+      embed: {
+        $type: 'app.bsky.embed.video#view',
+        playlist: 'https://video.bsky.app/watch/clip/playlist.m3u8',
+      },
+    });
+    params.next(convertToParamMap({ post: clip.id, attachment: clip.media_attachments[0].id }));
+    mount();
+    loader.status.set(clip);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-video-player-controls')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.watch-stage a').href).toBe(clip.url);
+    expect(fixture.nativeElement.querySelector('.watch-root app-status-card')).toBeTruthy();
   });
 
   it('shows unavailable when a shared Bluesky video is not public', () => {

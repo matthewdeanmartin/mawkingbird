@@ -19,7 +19,7 @@ A developer adding a screen can ask what the reader can do with a post without k
 | [P7](sprint7.md) | Measured Native browser feasibility decision | P6 for integration, isolated investigation can run earlier |
 | [P8](sprint8.md) | Opt-in, read-only Twitter in merged Home | Positive P7 decision |
 
-Only P1 is authorized for implementation in this pass. P2–P8 are proposals. Record surprises and revise downstream plans after each sprint. Each sprint needs its own authorization for Git operations.
+P1 and P2 have separate owner authorizations. P3–P8 are proposals. Record surprises and revise downstream plans after each sprint. Each sprint needs its own authorization for Git operations.
 
 ## Boundaries to preserve
 

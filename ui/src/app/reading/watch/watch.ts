@@ -33,6 +33,9 @@ import { TrustedAccounts } from '../../accounts/trusted-accounts';
 import { FollowTrust } from '../../accounts/follow-trust';
 import { ClientPrefs } from '../../platform/storage/client-prefs';
 import { Server } from '../../platform/http/server';
+import { supportsPartyTags } from './watch-conversation';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
+import { RUNTIME_POLICY } from '../../platform/build/runtime-policy';
 import { Auth } from '../../platform/session/auth';
 import { ReadingZen } from '../reading-zen';
 import { MbButton } from '../../design-system/button/button';
@@ -111,6 +114,7 @@ export class Watch {
   /** What the player plays: the source itself, or a PeerTube link's resolved stream. */
   protected readonly playable = computed(() => {
     const source = this.source();
+    if (this.externalStream()) return null;
     if (source?.kind !== 'peertube') return source;
     return this.peertube()?.playable ?? null;
   });
@@ -121,6 +125,18 @@ export class Watch {
   private route = inject(ActivatedRoute);
   private server = inject(Server);
   private auth = inject(Auth);
+  private bluesky = inject(BlueskySession);
+  private policy = inject(RUNTIME_POLICY);
+  protected readonly allowPartyTags = computed(() => supportsPartyTags(this.auth.kind()));
+  // Native rewrites element sources, but HLS also requests playlists and segments.
+  protected readonly externalStream = computed(() => {
+    const source = this.source();
+    return (
+      !this.policy.hostedServices &&
+      source?.kind === 'native' &&
+      /\.m3u8(?:[?#]|$)/i.test(source.url)
+    );
+  });
   private visibility = inject(StatusVisibility);
   private trusted = inject(TrustedAccounts);
   private followTrust = inject(FollowTrust);
@@ -225,7 +241,7 @@ export class Watch {
     let identity: string | undefined;
     effect(() => {
       const kind = this.auth.kind();
-      const next = `${kind}:${this.auth.token() ?? ''}:${kind === 'bluesky' ? (this.auth.account()?.id ?? '') : ''}:${this.server.baseUrl()}`;
+      const next = `${this.bluesky.session()?.did ?? ''}:${kind}:${this.auth.token() ?? ''}:${kind === 'bluesky' ? (this.auth.account()?.id ?? '') : ''}:${this.server.baseUrl()}`;
       if (identity !== undefined && identity !== next) {
         untracked(() => this.address && this.open(this.address));
       }

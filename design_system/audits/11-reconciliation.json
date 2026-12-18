@@ -300,7 +300,7 @@
     {
       "file": "ui/src/app/reading/watch/party-conversation.html",
       "disposition": "adopted scope",
-      "nextStep": "The party chat bar uses Toolbar (compact view, refresh, add hashtag), a second compact Toolbar of pressed buttons for the conversation mode (replies, hashtag, both, YouTube; chosen per visit), a compact Field/Control select for refresh cadence and a Popover nick list; party tags are added through Dialog with Field/Control and Button; the chat box uses Field/Control and Button. Bluesky replies open the shared reply composer in Dialog. Compact chat lines and nick-list rows stay native full-width buttons because they are text rows, not Button presentations; migrate them if a shared list-row action appears. Preserve label associations, aria-expanded on lines, aria-pressed on nicks, the role=log region, removable tag names, keyboard access and bounded narrow layouts; expanded lines and card view reuse StatusCard."
+      "nextStep": "The party chat bar uses Toolbar (compact view, refresh, add hashtag), a second compact Toolbar of pressed buttons for the conversation mode (replies, hashtag, both, YouTube; chosen per visit), a compact Field/Control select for refresh cadence and a Popover nick list; party tags are added through Dialog with Field/Control and Button; the chat box uses Field/Control and Button. Bluesky replies use an inline chat box. Party modes and refresh controls follow the available sources. Compact chat lines and nick-list rows stay native full-width buttons because they are text rows, not Button presentations; migrate them if a shared list-row action appears. Preserve label associations, aria-expanded on lines, aria-pressed on nicks, the role=log region, removable tag names, keyboard access and bounded narrow layouts; expanded lines and card view reuse StatusCard."
     },
     {
       "file": "ui/src/app/moderation/tag-filter-dialog/tag-filter-dialog.ts",
@@ -1581,6 +1581,11 @@
       "file": "ui/src/app/design-system/help/help.ts",
       "disposition": "shared implementation",
       "nextStep": "Optional help composes the shared popover with a named circled-question-mark trigger. Preserve keyboard/touch activation, light dismissal, focus restoration, narrow viewport placement and parent-action isolation."
+    },
+    {
+      "file": "ui/src/app/reading/watch/watch-bluesky-reply.ts",
+      "disposition": "adopted scope",
+      "nextStep": "The inline Bluesky reply uses the same compact Field, Control, two-row textarea, Button and layout as Mastodon chat. Check the public destination label, character count, failure recovery and disabled state on narrow screens."
     },
     {
       "file": "ui/src/app/reading/watch/watch.html",

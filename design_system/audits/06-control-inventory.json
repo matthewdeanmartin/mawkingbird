@@ -1,7 +1,7 @@
 {
   "scope": "All maintained ui/src/app HTML, non-spec TypeScript and CSS. Lexical candidates include comments and inline templates; counts are NOT violations or adoption percentages.",
-  "filesScanned": 2272,
-  "filesWithCandidates": 761,
+  "filesScanned": 2275,
+  "filesWithCandidates": 762,
   "inventory": [
     {
       "file": "ui/src/app/accounts/account-analytics/account-analytics.html",
@@ -23923,83 +23923,83 @@
       "findings": [
         {
           "pattern": "shared",
-          "line": 2
+          "line": 3
         },
         {
           "pattern": "shared",
-          "line": 5
+          "line": 6
         },
         {
           "pattern": "shared",
-          "line": 14
+          "line": 16
         },
         {
           "pattern": "shared",
-          "line": 21
+          "line": 25
         },
         {
           "pattern": "shared",
-          "line": 26
+          "line": 32
         },
         {
           "pattern": "shared",
-          "line": 30
+          "line": 36
         },
         {
           "pattern": "shared",
-          "line": 40
+          "line": 47
         },
         {
           "pattern": "shared",
-          "line": 42
+          "line": 49
         },
         {
           "pattern": "shared",
-          "line": 57
+          "line": 67
         },
         {
           "pattern": "shared",
-          "line": 88
+          "line": 98
         },
         {
           "pattern": "shared",
-          "line": 119
+          "line": 129
         },
         {
           "pattern": "shared",
-          "line": 192
+          "line": 202
         },
         {
           "pattern": "shared",
-          "line": 204
+          "line": 214
         },
         {
           "pattern": "shared",
-          "line": 217
+          "line": 227
         },
         {
           "pattern": "shared",
-          "line": 231
+          "line": 246
         },
         {
           "pattern": "shared",
-          "line": 239
+          "line": 259
         },
         {
           "pattern": "shared",
-          "line": 256
+          "line": 265
         },
         {
           "pattern": "shared",
-          "line": 269
+          "line": 281
         },
         {
           "pattern": "shared",
-          "line": 275
+          "line": 296
         },
         {
           "pattern": "shared",
-          "line": 291
+          "line": 304
         },
         {
           "pattern": "shared",
@@ -24007,79 +24007,89 @@
         },
         {
           "pattern": "shared",
-          "line": 314
+          "line": 319
         },
         {
           "pattern": "shared",
-          "line": 316
-        },
-        {
-          "pattern": "shared",
-          "line": 329
-        },
-        {
-          "pattern": "shared",
-          "line": 332
+          "line": 322
         },
         {
           "pattern": "nativeButtons",
-          "line": 3
+          "line": 4
         },
         {
           "pattern": "nativeButtons",
-          "line": 12
+          "line": 14
         },
         {
           "pattern": "nativeButtons",
-          "line": 21
+          "line": 25
         },
         {
           "pattern": "nativeButtons",
-          "line": 28
+          "line": 34
         },
         {
           "pattern": "nativeButtons",
-          "line": 62
+          "line": 72
         },
         {
           "pattern": "nativeButtons",
-          "line": 87
+          "line": 97
         },
         {
           "pattern": "nativeButtons",
-          "line": 118
+          "line": 128
         },
         {
           "pattern": "nativeButtons",
-          "line": 133
+          "line": 143
         },
         {
           "pattern": "nativeButtons",
-          "line": 192
+          "line": 202
         },
         {
           "pattern": "nativeButtons",
-          "line": 204
+          "line": 214
         },
         {
           "pattern": "nativeButtons",
-          "line": 229
+          "line": 281
         },
         {
           "pattern": "nativeButtons",
-          "line": 291
+          "line": 319
         },
         {
           "pattern": "nativeButtons",
-          "line": 329
-        },
-        {
-          "pattern": "nativeButtons",
-          "line": 332
+          "line": 322
         },
         {
           "pattern": "selects",
-          "line": 41
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "ui/src/app/reading/watch/watch-bluesky-reply.ts",
+      "status": "needs semantic review",
+      "findings": [
+        {
+          "pattern": "shared",
+          "line": 31
+        },
+        {
+          "pattern": "shared",
+          "line": 37
+        },
+        {
+          "pattern": "shared",
+          "line": 49
+        },
+        {
+          "pattern": "nativeButtons",
+          "line": 48
         }
       ]
     },
@@ -24136,6 +24146,10 @@
         {
           "pattern": "shared",
           "line": 67
+        },
+        {
+          "pattern": "shared",
+          "line": 75
         },
         {
           "pattern": "nativeButtons",

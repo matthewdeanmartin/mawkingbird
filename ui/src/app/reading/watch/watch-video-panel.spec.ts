@@ -66,6 +66,7 @@ describe('WatchVideoPanel', () => {
 
   function mount(options: {
     native?: boolean;
+    bluesky?: boolean;
     details?: Partial<YoutubeVideoDetails>;
     status?: Status | null;
     resolve?: YoutubeFeeds['resolve'];
@@ -114,7 +115,7 @@ describe('WatchVideoPanel', () => {
         { provide: VideoSubscriptions, useValue: subs },
         { provide: VideoPostFinder, useValue: finder },
         { provide: Server, useValue: { baseUrl: signal('https://home.test') } },
-        { provide: Auth, useValue: { isBlueskyPrimary: false, isAnonymous: false } },
+        { provide: Auth, useValue: { isBlueskyPrimary: !!options.bluesky, isAnonymous: false } },
         { provide: BlueskySession, useValue: { linked: () => false } },
         { provide: CreatorLinks, useValue: creators },
         { provide: SponsorBlock, useValue: sponsorBlock },
@@ -432,6 +433,15 @@ describe('WatchVideoPanel', () => {
   it('does not offer Find posts when the video already has its post', () => {
     mount({ status: { id: '1', url: 'https://home.test/@a/1' } as Status });
     expect(button('Find posts')).toBeUndefined();
+  });
+
+  it('shares a YouTube video from a Bluesky-primary viewer with the Bluesky composer', () => {
+    mount({ bluesky: true });
+    button('Share')!.click();
+    fixture.detectChanges();
+    const composer = fixture.debugElement.query((el) => el.name === 'app-compose')
+      .componentInstance as ComposeStub;
+    expect(composer.initialTarget()).toBe('bsky');
   });
 
   it('shares the video at its cue with the party tag, and quotes YouTube comments', () => {

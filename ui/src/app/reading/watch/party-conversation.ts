@@ -1,6 +1,6 @@
-import { BskyReply } from '../../connections/bluesky/bluesky-reply';
+import { WatchBlueskyReply } from './watch-bluesky-reply';
+import { watchConversation } from './watch-conversation';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
-import type { BskyRef } from '../../connections/bluesky/bluesky-types';
 import { StatusReplacement, replaceStatus } from '../../feeds/reconcile-status';
 import {
   afterNextRender,
@@ -56,6 +56,8 @@ import { YoutubeComments } from './youtube-comments';
 // i18n watch.party.mode.both: Replies + hashtag
 // i18n watch.party.mode.replies: Post replies
 // i18n watch.party.mode.hashtag: Hashtag
+// i18n watch.party.mastodonTag: Mastodon hashtag
+// i18n watch.party.mastodonBoth: Replies + Mastodon hashtag
 // i18n watch.party.mode.youtube: YouTube
 // i18n watch.party.refreshLabel: Updates
 // i18n watch.party.refreshMode.stream: Live
@@ -141,10 +143,10 @@ function hue(value: string): number {
     MbToolbar,
     MbToolbarButton,
     YoutubeComments,
-    BskyReply,
+    WatchBlueskyReply,
   ],
   templateUrl: './party-conversation.html',
-  styleUrl: './party-conversation.css',
+  styleUrls: ['./party-conversation.css', './watch-chat-box.css'],
   changeDetection: ChangeDetectionStrategy.Eager,
   host: { '[attr.data-view]': 'prefs.view()' },
 })
@@ -163,6 +165,7 @@ export class PartyConversation implements OnDestroy {
   readonly signInNext = input('/home');
   /** Whether the chat box may reply to {@link root} (a post on the signed-in server). */
   readonly canReply = input(false);
+  readonly canRefreshReplies = input(true);
   /**
    * The video's address, when there is no post to reply to (a YouTube video
    * from RSS or a subscription). The first message shares it as a public post,
@@ -188,11 +191,16 @@ export class PartyConversation implements OnDestroy {
     const root = this.root();
     return this.showsReplies() && root?.provider === 'bluesky' ? root : null;
   });
-  protected readonly blueskyRepliesClosed = computed(() => {
-    const ref = this.blueskyRoot()?.providerRef as BskyRef | undefined;
-    return !ref?.uri || !ref.cid || !ref.replyRoot || !!ref.replyDisabled;
-  });
-  protected readonly replyDialog = signal(false);
+  protected readonly options = computed(() =>
+    watchConversation({
+      root: this.root(),
+      kind: this.auth.kind(),
+      linked: this.bluesky.linked(),
+      canReply: this.canReply(),
+      canRefreshReplies: this.canRefreshReplies(),
+      youtube: !!this.youtubeVideoId() && this.youtube.canReadDetails(),
+    }),
+  );
   private auth = inject(Auth);
   private youtube = inject(YoutubeFeeds);
   private streaming = inject(Streaming);
@@ -236,22 +244,29 @@ export class PartyConversation implements OnDestroy {
    * a bare video, the hashtag. The toolbar switches for this visit only.
    */
   protected autoMode = computed<PartyMode>(() =>
-    this.root() ? (this.initialTags().length ? 'both' : 'replies') : 'hashtag',
+    this.root() && this.initialTags().length && this.options().tags
+      ? 'both'
+      : (this.modes()[0] ?? 'hashtag'),
   );
   /** The modes this video can offer: replies need a post, YouTube needs Native. */
-  protected modes = computed<PartyMode[]>(() => [
-    ...(this.root() ? (['replies'] as const) : []),
-    'hashtag',
-    ...(this.root() ? (['both'] as const) : []),
-    ...(this.youtubeVideoId() && this.youtube.canReadDetails() ? (['youtube'] as const) : []),
-  ]);
+  protected modes = computed(() => this.options().modes);
   protected mode = computed<PartyMode>(() => {
     const chosen = this.chosen();
     return chosen && this.modes().includes(chosen) ? chosen : this.autoMode();
   });
   /** Whether the hashtag posts / the post's replies are part of the current mode. */
-  protected showsTags = computed(() => this.mode() === 'hashtag' || this.mode() === 'both');
+  protected showsTags = computed(
+    () => this.options().tags && (this.mode() === 'hashtag' || this.mode() === 'both'),
+  );
   protected showsReplies = computed(() => this.mode() === 'replies' || this.mode() === 'both');
+  protected canRefresh = computed(
+    () =>
+      (this.showsReplies() && this.options().refreshReplies) ||
+      (this.showsTags() && !!this.tags().length),
+  );
+  protected refreshChoice = computed(() =>
+    this.prefs.refresh() === 'stream' && !this.canStream() ? 'poll15' : this.prefs.refresh(),
+  );
   protected canStream = computed(() => this.auth.kind() === 'mastodon');
   protected hasMore = computed(
     () => this.showsTags() && this.tags().some((tag) => !this.exhausted().has(tag)),
@@ -339,7 +354,9 @@ export class PartyConversation implements OnDestroy {
   );
   /** Where the chat box posts: the first party tag and/or a reply to the video post. */
   protected chatTag = computed(() => (this.showsTags() ? (this.tags()[0] ?? null) : null));
-  protected chatReplies = computed(() => this.showsReplies() && this.canReply() && !!this.root());
+  protected chatReplies = computed(
+    () => this.showsReplies() && this.options().reply === 'mastodon' && !!this.root(),
+  );
   /** No post yet but a video to share: the next message starts the party. */
   protected startsParty = computed(() => !this.root() && !!this.shareLink());
   protected canPost = computed(() => this.auth.kind() === 'mastodon' && !this.auth.isAnonymous);
@@ -358,6 +375,7 @@ export class PartyConversation implements OnDestroy {
   constructor() {
     effect(() => {
       this.session();
+      this.auth.kind();
       this.clear();
       untracked(() =>
         this.initialTags()
@@ -377,6 +395,7 @@ export class PartyConversation implements OnDestroy {
       });
     });
     effect((onCleanup) => {
+      if (!this.canRefresh()) return;
       const seconds = PARTY_REFRESH_SECONDS[this.prefs.refresh()];
       if (!seconds) return;
       const timer = setInterval(() => this.tick(), seconds * 1000);
@@ -403,6 +422,7 @@ export class PartyConversation implements OnDestroy {
   }
 
   addTag(raw: string): void {
+    if (!this.options().tags) return;
     const tag = normalizeHashtag(raw);
     if (
       !tag ||
@@ -473,7 +493,15 @@ export class PartyConversation implements OnDestroy {
     if (this.modeBeforeDialog && !this.tags().length) this.chosen.set(this.modeBeforeDialog);
     this.modeBeforeDialog = null;
   }
+  protected modeLabel(mode: PartyMode): string {
+    if (this.root()?.provider === 'bluesky') {
+      if (mode === 'hashtag') return 'watch.party.mastodonTag';
+      if (mode === 'both') return 'watch.party.mastodonBoth';
+    }
+    return 'watch.party.mode.' + mode;
+  }
   protected setMode(mode: PartyMode): void {
+    if (!this.modes().includes(mode)) return;
     const previous = this.mode();
     this.chosen.set(mode);
     if (mode === 'hashtag' && !this.tags().length) {
@@ -522,7 +550,7 @@ export class PartyConversation implements OnDestroy {
   /** Fetch everything the current mode shows, now. */
   protected refresh(): void {
     this.now.set(Date.now());
-    if (this.showsReplies()) this.repliesDue.emit();
+    if (this.showsReplies() && this.options().refreshReplies) this.repliesDue.emit();
     if (this.showsTags()) this.tags().forEach((tag) => this.load(tag));
   }
   /**
@@ -534,7 +562,7 @@ export class PartyConversation implements OnDestroy {
     if (typeof document !== 'undefined' && document.hidden) return;
     this.ticks++;
     // YouTube comments are never polled: they load when asked for.
-    if (this.showsReplies()) this.repliesDue.emit();
+    if (this.showsReplies() && this.options().refreshReplies) this.repliesDue.emit();
     if (this.showsTags())
       this.tags()
         .filter((tag) => !this.streams.has(tag) || this.ticks % 4 === 0)
@@ -698,7 +726,9 @@ export class PartyConversation implements OnDestroy {
     this.removed.update((items) => new Set([...items, canonicalStatusKey(status)]));
   }
   private clear(): void {
-    this.replyDialog.set(false);
+    this.chat.set('');
+    this.tagDialog.set(false);
+    this.modeBeforeDialog = null;
     this.requests.forEach((sub) => sub.unsubscribe());
     this.requests.clear();
     this.streams.forEach((sub) => sub.unsubscribe());

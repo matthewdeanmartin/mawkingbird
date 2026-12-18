@@ -25,3 +25,9 @@ Implemented 2026-12-18. All 232 tests in the 11 changed spec files passed via np
 The original estimate missed private follows and Feed Doctor. Private follows now expose empty batches to the aggregator. Independent author queues can cross the time window out of order. Keep these cases when unifying Mastodon in P5. Feed Doctor still samples arrays and can end its own sample early. Revisit if diagnostics disagree with Home.
 
 Next is [P2](sprint2.md) after canary feedback. No network endpoint, storage or visible copy change is intended.
+
+## Canary feedback, 2026-12-18
+
+The owner reported a longer initial pause on accounts with Bluesky and repeated More actions. Mastodon-only accounts felt faster. P1 can now follow several filtered pages in a round, and forkJoin still waits for the slowest source. A timeout or four empty pages leaves that source eligible again. This is a plausible explanation. No timing trace yet confirms which case occurred.
+
+Before P5, capture per-source latency, cursor progress without raw identifiers, in-window items, visible additions and stop reasons over several rounds. Distinguish an endless valid feed from repeated zero-progress rounds. Test a fast Mastodon source alongside a delayed Bluesky source and evaluate rendering healthy results before the slow one settles. Preserve stable ordering, cancellation and the user's place. Feed Doctor needs a wider review of what it detects, including sparse feeds with about twelve follows, stalled sources, timeouts and the difference between filtered and unavailable posts.

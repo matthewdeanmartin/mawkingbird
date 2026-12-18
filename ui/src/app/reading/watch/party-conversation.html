@@ -1,27 +1,33 @@
 <div class="party-bar">
-  <mb-toolbar density="compact" embedded [label]="'watch.party.toolbar' | transloco">
-    <button
-      type="button"
-      mbToolbarButton
-      [pressed]="prefs.view() === 'compact'"
-      [title]="'watch.party.compactTitle' | transloco"
-      (click)="toggleView()"
-    >
-      💬 {{ 'watch.party.compact' | transloco }}
-    </button>
-    <button
-      type="button"
-      mbToolbarButton
-      [title]="'watch.party.refresh' | transloco"
-      [disabled]="!!busy().length"
-      (click)="refresh()"
-    >
-      ↻ {{ 'watch.party.refreshShort' | transloco }}
-    </button>
-    <button type="button" mbToolbarButton (click)="openTagDialog()">
-      # {{ 'watch.party.addTag' | transloco }}
-    </button>
-  </mb-toolbar>
+  @if (mode() !== 'youtube' && modes().length) {
+    <mb-toolbar density="compact" embedded [label]="'watch.party.toolbar' | transloco">
+      <button
+        type="button"
+        mbToolbarButton
+        [pressed]="prefs.view() === 'compact'"
+        [title]="'watch.party.compactTitle' | transloco"
+        (click)="toggleView()"
+      >
+        💬 {{ 'watch.party.compact' | transloco }}
+      </button>
+      @if (canRefresh()) {
+        <button
+          type="button"
+          mbToolbarButton
+          [title]="'watch.party.refresh' | transloco"
+          [disabled]="!!busy().length"
+          (click)="refresh()"
+        >
+          ↻ {{ 'watch.party.refreshShort' | transloco }}
+        </button>
+      }
+      @if (options().tags) {
+        <button type="button" mbToolbarButton (click)="openTagDialog()">
+          # {{ 'watch.party.addTag' | transloco }}
+        </button>
+      }
+    </mb-toolbar>
+  }
   @if (modes().length > 1) {
     <mb-toolbar density="compact" embedded [label]="'watch.party.modeLabel' | transloco">
       @for (option of modes(); track option) {
@@ -31,29 +37,33 @@
           [pressed]="mode() === option"
           (click)="setMode(option)"
         >
-          {{ 'watch.party.mode.' + option | transloco }}
+          {{ modeLabel(option) | transloco }}
         </button>
       }
     </mb-toolbar>
   }
-  @if (mode() !== 'youtube') {
-    <mb-field hideLabel density="compact" [label]="'watch.party.refreshLabel' | transloco">
-      <select
-        mbControl
-        [ngModel]="prefs.refresh()"
-        (ngModelChange)="setRefresh($event)"
-        [attr.aria-label]="'watch.party.refreshLabel' | transloco"
-        [title]="
-          prefs.refresh() === 'stream' ? ('watch.party.refreshMode.streamTitle' | transloco) : ''
-        "
-      >
-        <option value="stream">{{ 'watch.party.refreshMode.stream' | transloco }}</option>
-        <option value="poll5">{{ 'watch.party.refreshMode.poll5' | transloco }}</option>
-        <option value="poll15">{{ 'watch.party.refreshMode.poll15' | transloco }}</option>
-        <option value="poll60">{{ 'watch.party.refreshMode.poll60' | transloco }}</option>
-        <option value="manual">{{ 'watch.party.refreshMode.manual' | transloco }}</option>
-      </select>
-    </mb-field>
+  @if (mode() !== 'youtube' && modes().length) {
+    @if (canRefresh()) {
+      <mb-field hideLabel density="compact" [label]="'watch.party.refreshLabel' | transloco">
+        <select
+          mbControl
+          [ngModel]="refreshChoice()"
+          (ngModelChange)="setRefresh($event)"
+          [attr.aria-label]="'watch.party.refreshLabel' | transloco"
+          [title]="
+            refreshChoice() === 'stream' ? ('watch.party.refreshMode.streamTitle' | transloco) : ''
+          "
+        >
+          @if (canStream()) {
+            <option value="stream">{{ 'watch.party.refreshMode.stream' | transloco }}</option>
+          }
+          <option value="poll5">{{ 'watch.party.refreshMode.poll5' | transloco }}</option>
+          <option value="poll15">{{ 'watch.party.refreshMode.poll15' | transloco }}</option>
+          <option value="poll60">{{ 'watch.party.refreshMode.poll60' | transloco }}</option>
+          <option value="manual">{{ 'watch.party.refreshMode.manual' | transloco }}</option>
+        </select>
+      </mb-field>
+    }
     <mb-popover
       layout="list"
       [label]="'watch.party.chattersLabel' | transloco: { count: activeChatters() }"
@@ -153,7 +163,7 @@
               <app-status-card
                 [status]="line.status"
                 [filterContext]="line.context"
-                [partyTagsEnabled]="true"
+                [partyTagsEnabled]="options().tags"
                 (partyTagAdded)="addTag($event)"
                 (changed)="changed.emit($event); update($event)"
                 [showOwnReplies]="!root()"
@@ -174,7 +184,7 @@
             <app-status-card
               [status]="item.status"
               [filterContext]="item.context"
-              [partyTagsEnabled]="true"
+              [partyTagsEnabled]="options().tags"
               (partyTagAdded)="addTag($event)"
               (changed)="changed.emit($event); update($event)"
               [showOwnReplies]="!root()"
@@ -198,7 +208,7 @@
   <ng-template #empty>
     @if (busy().length) {
       <p role="status" class="muted">{{ 'watch.party.loading' | transloco }}</p>
-    } @else if (mode() === 'hashtag' && !tags().length) {
+    } @else if (showsTags() && mode() === 'hashtag' && !tags().length) {
       <p class="muted">
         {{ 'watch.party.emptyHashtag' | transloco }}
         <button mbButton type="button" variant="outline" size="small" (click)="openTagDialog()">
@@ -211,7 +221,7 @@
   </ng-template>
 
   @if (blueskyRoot(); as post) {
-    @if (!bluesky.linked()) {
+    @if (options().reply === 'login-bluesky') {
       <p class="party-note">
         <a
           mbButton
@@ -223,30 +233,10 @@
           >{{ 'pages.loginBluesky.title' | transloco }}</a
         >
       </p>
-    } @else if (blueskyRepliesClosed()) {
+    } @else if (options().reply === 'closed') {
       <p class="party-note muted">{{ 'statusCard.repliesClosed' | transloco }}</p>
     } @else {
-      <button
-        aria-haspopup="dialog"
-        mbButton
-        size="small"
-        type="button"
-        (click)="replyDialog.set(true)"
-      >
-        {{ 'watch.party.chatPlaceholderReply' | transloco }}
-      </button>
-      @if (replyDialog()) {
-        <mb-dialog
-          [title]="'watch.party.chatPlaceholderReply' | transloco"
-          [closeLabel]="'common.close' | transloco"
-          (dismissed)="replyDialog.set(false)"
-        >
-          <app-bsky-reply
-            [replyTo]="post"
-            (posted)="replyDialog.set(false); replied.emit($event)"
-          />
-        </mb-dialog>
-      }
+      <app-watch-bluesky-reply [replyTo]="post" (posted)="replied.emit($event)" />
     }
   }
   @if (!blueskyRoot() || (chatTag() && canPost())) {

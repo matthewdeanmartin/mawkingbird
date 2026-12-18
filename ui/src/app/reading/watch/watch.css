@@ -1,10 +1,6 @@
 :host {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  display: block;
   box-sizing: border-box;
-  height: calc(100vh - var(--shell-chrome-height, 0px));
-  height: calc(100dvh - var(--shell-chrome-height, 0px));
-  overflow: hidden;
   padding: 1rem;
 }
 .watch-header {
@@ -38,7 +34,7 @@ h2 {
 .watch-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
   gap: 1.5rem;
   min-height: 0;
 }
@@ -48,12 +44,14 @@ h2 {
   min-width: 0;
 }
 .watch-stage {
-  align-self: start;
-  max-height: 100%;
-  overflow-y: auto;
+  /* Keep the entire source post in the document scroll, even below a tall player. */
+  overflow-wrap: anywhere;
   --video-player-max-height: min(70dvh, calc(100dvh - 12rem));
 }
 .watch-conversation {
+  position: sticky;
+  top: var(--shell-chrome-height, 0px);
+  height: max(18rem, calc(100dvh - var(--shell-chrome-height, 0px) - 5rem));
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -74,11 +72,14 @@ h2 {
   }
   .watch-layout {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
+    grid-template-rows: auto auto;
     gap: 0.75rem;
   }
+  .watch-conversation {
+    position: static;
+    height: max(22rem, 65dvh);
+  }
   .watch-stage {
-    max-height: 100%;
     --video-player-max-height: 32dvh;
     --video-player-min-height: 0px;
   }

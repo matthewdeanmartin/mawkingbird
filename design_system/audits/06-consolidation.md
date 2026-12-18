@@ -1,5 +1,12 @@
 # Sprint 6 opening consolidation audit
 
+## Watch conversation parity, 2026-12-18
+
+The Bluesky reply box uses the same compact Field, Control and Button as
+Mastodon chat. The hashtag dialog stays separate. The original-post link
+uses Button when Native cannot play an HLS attachment. The author card flows
+below the video. Reviewed 2,275 source files and 762 candidates.
+
 ## Home writing actions and Algo views, 2026-12-06
 
 Home and Algo use the same Navigation strip as Notifications. Quick Post stays

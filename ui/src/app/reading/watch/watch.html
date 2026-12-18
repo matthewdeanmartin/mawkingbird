@@ -70,6 +70,14 @@
       } @else if (source(); as video) {
         @if (playable(); as stream) {
           <app-video-player-controls #player [source]="stream" [showLinks]="false" />
+        } @else if (externalStream()) {
+          @if (loader.publicOriginalUrl() || loader.status()?.url; as original) {
+            <a mbButton variant="link" [href]="original" target="_blank" rel="noopener noreferrer">
+              {{ 'pages.thread.error.openOriginal' | transloco }}
+            </a>
+          } @else {
+            <p role="alert">{{ 'watch.unavailable' | transloco }}</p>
+          }
         } @else if (peertubeFailed()) {
           <p role="alert">{{ 'watch.peertube.failed' | transloco }}</p>
           <p>
@@ -101,7 +109,7 @@
             #postCard
             [status]="status"
             [showMedia]="false"
-            [partyTagsEnabled]="true"
+            [partyTagsEnabled]="allowPartyTags()"
             (partyTagAdded)="party()?.addTag($event)"
             filterContext="thread"
             (changed)="loader.status.set($event)"
@@ -125,6 +133,7 @@
           [initialTags]="partyTags()"
           [signInNext]="signInNext()"
           [canReply]="canReply()"
+          [canRefreshReplies]="loader.canRefreshReplies"
           [youtubeVideoId]="youtubeVideoId()"
           (quoted)="onQuoted($event)"
           (changed)="onCommentChanged($event)"

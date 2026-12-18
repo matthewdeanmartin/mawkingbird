@@ -1,12 +1,11 @@
-import { By } from '@angular/platform-browser';
-import { BskyReply } from '../../connections/bluesky/bluesky-reply';
+import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { provideRouter } from '@angular/router';
-import { Subject } from 'rxjs';
+import { Subject, of, throwError } from 'rxjs';
 import { PartyConversation } from './party-conversation';
 import { WatchPartyPrefs } from '../videos/watch-party-prefs';
 import { StatusCard } from '../../posts/status-card/status-card';
@@ -19,12 +18,6 @@ import { AnonymousAccount } from '../../accounts/anonymous/anonymous-account';
 import { StatusVisibility } from '../../moderation/status-visibility';
 import { YoutubeFeeds } from '../videos/youtube-feeds';
 import { YoutubeComments } from './youtube-comments';
-
-@Component({ selector: 'app-bsky-reply', template: '' })
-class BlueskyReplyStub {
-  readonly replyTo = input.required<Status>();
-  readonly posted = output<Status>();
-}
 
 @Component({
   selector: 'app-youtube-comments',
@@ -71,11 +64,14 @@ describe('Temporary party conversations', () => {
   let api: { tagTimeline: ReturnType<typeof vi.fn>; postStatus: ReturnType<typeof vi.fn> };
   let posted: Subject<Status>;
   const linked = signal(false);
+  const bskyPost = vi.fn();
+  const viewer = { did: 'did:plc:me', handle: 'me.bsky.social' };
   const native = signal(false);
   const kind = signal<string | null>('mastodon');
   const exitAnonymous = vi.fn();
   beforeEach(() => {
     linked.set(false);
+    bskyPost.mockReset();
     native.set(false);
     kind.set('mastodon');
     exitAnonymous.mockClear();
@@ -95,7 +91,11 @@ describe('Temporary party conversations', () => {
       imports: [PartyConversation],
       providers: [
         { provide: Api, useValue: api },
-        { provide: BlueskySession, useValue: { linked } },
+        {
+          provide: BlueskySession,
+          useValue: { linked, session: () => (linked() ? viewer : null) },
+        },
+        { provide: BlueskyApi, useValue: { post: bskyPost } },
         provideRouter([{ path: '**', children: [] }]),
         {
           provide: Auth,
@@ -131,8 +131,8 @@ describe('Temporary party conversations', () => {
       ],
     });
     TestBed.overrideComponent(PartyConversation, {
-      remove: { imports: [StatusCard, YoutubeComments, BskyReply] },
-      add: { imports: [Card, YoutubeCommentsStub, BlueskyReplyStub] },
+      remove: { imports: [StatusCard, YoutubeComments] },
+      add: { imports: [Card, YoutubeCommentsStub] },
     });
     fixture = TestBed.createComponent(PartyConversation);
     fixture.componentRef.setInput('session', 'first');
@@ -282,7 +282,7 @@ describe('Temporary party conversations', () => {
       fixture.detectChanges();
     });
 
-    it('replies to the Bluesky video through the linked account and respects closed replies', () => {
+    it('replies to the Bluesky video through the linked account and respects closed replies', async () => {
       const uri = 'at://did:plc:video/app.bsky.feed.post/123';
       const ref = { uri, cid: 'cid', replyRoot: { uri, cid: 'cid' } };
       const video: Status = { ...root, provider: 'bluesky', providerRef: ref };
@@ -292,19 +292,46 @@ describe('Temporary party conversations', () => {
 
       linked.set(true);
       fixture.detectChanges();
-      const open = fixture.nativeElement.querySelector(':scope > button[aria-haspopup="dialog"]');
-      open.click();
-      fixture.detectChanges();
-      const composer = fixture.debugElement.query(By.directive(BlueskyReplyStub))
-        .componentInstance as BlueskyReplyStub;
-      expect(composer.replyTo()).toBe(video);
+      await fixture.whenStable();
+      const box = fixture.nativeElement.querySelector('.chat-box textarea') as HTMLTextAreaElement;
+      expect(box.rows).toBe(2);
+      expect(fixture.nativeElement.querySelector('dialog')).toBeNull();
       const received = vi.fn();
       fixture.componentInstance.replied.subscribe(received);
-      const reply = post('7');
-      composer.posted.emit(reply);
+      const form = fixture.nativeElement.querySelector('form.chat-box');
+      const type = (text: string) => {
+        box.value = text;
+        box.dispatchEvent(new Event('input'));
+        fixture.detectChanges();
+      };
+      type('a'.repeat(301));
+      expect(form.querySelector('button').disabled).toBe(true);
+      type('hello');
+      bskyPost
+        .mockReturnValueOnce(throwError(() => new Error('offline')))
+        .mockReturnValueOnce(of({ uri: 'at://did:plc:me/app.bsky.feed.post/7', cid: '7' }));
+      form.dispatchEvent(new Event('submit'));
+      await fixture.whenStable();
       fixture.detectChanges();
-      expect(received).toHaveBeenCalledWith(reply);
-      expect(fixture.nativeElement.querySelector('app-bsky-reply')).toBeNull();
+      expect(bskyPost).toHaveBeenCalledTimes(1);
+      expect(box.value).toBe('hello');
+      expect(received).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('[role=alert]')).toBeTruthy();
+      form.dispatchEvent(new Event('submit'));
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(bskyPost).toHaveBeenCalledWith(
+        expect.objectContaining({
+          text: 'hello',
+          reply: { parent: { uri, cid: 'cid' }, root: ref.replyRoot },
+        }),
+        expect.anything(),
+      );
+      expect(bskyPost.mock.calls[1][1]).toEqual(bskyPost.mock.calls[0][1]);
+      expect(received).toHaveBeenCalledWith(
+        expect.objectContaining({ provider: 'bluesky', in_reply_to_id: 'bsky:' + uri }),
+      );
+      expect(fixture.nativeElement.querySelector('.chat-box textarea')).toBeTruthy();
       expect(api.postStatus).not.toHaveBeenCalled();
 
       fixture.componentRef.setInput('root', {
@@ -313,9 +340,47 @@ describe('Temporary party conversations', () => {
       });
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('The author limits who can reply');
+      expect(fixture.nativeElement.querySelector('.chat-box')).toBeNull();
       expect(
         fixture.nativeElement.querySelector(':scope > button[aria-haspopup="dialog"]'),
       ).toBeNull();
+    });
+
+    it('keeps Bluesky-primary replies independent from Mastodon hashtag parties', () => {
+      kind.set('bluesky');
+      linked.set(true);
+      fixture.componentRef.setInput('root', {
+        ...root,
+        provider: 'bluesky',
+        providerRef: {
+          uri: 'at://post',
+          cid: 'cid',
+          replyRoot: { uri: 'at://root', cid: 'other' },
+        },
+      });
+      fixture.componentRef.setInput('initialTags', ['show']);
+      fixture.componentRef.setInput('session', 'linked-video');
+      fixture.detectChanges();
+      expect(state().modes()).toEqual(['replies']);
+      expect(fixture.nativeElement.querySelector('option[value=stream]')).toBeNull();
+      expect(state().mode()).toBe('replies');
+      fixture.componentInstance.addTag('show');
+      expect(api.tagTimeline).not.toHaveBeenCalled();
+      expect(fixture.nativeElement.querySelector('.chat-box textarea')).toBeTruthy();
+      expect(fixture.nativeElement.querySelector('a[href^="/login/mastodon"]')).toBeNull();
+    });
+
+    it('omits refresh controls when the loader cannot refresh this conversation', () => {
+      fixture.componentRef.setInput('canRefreshReplies', false);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.party-bar select')).toBeNull();
+      const due = vi.fn();
+      fixture.componentInstance.repliesDue.subscribe(due);
+      (fixture.componentInstance as unknown as { refresh(): void }).refresh();
+      expect(due).not.toHaveBeenCalled();
+      fixture.componentInstance.addTag('show');
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.party-bar select')).toBeTruthy();
     });
 
     it("opens on the post's replies as a compact chat, updating live", () => {
