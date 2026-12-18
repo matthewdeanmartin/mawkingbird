@@ -19,7 +19,7 @@ A developer adding a screen can ask what the reader can do with a post without k
 | [P7](sprint7.md) | Measured Native browser feasibility decision | P6 for integration, isolated investigation can run earlier |
 | [P8](sprint8.md) | Opt-in, read-only Twitter in merged Home | Positive P7 decision |
 
-P1 and P2 have separate owner authorizations. P3–P8 are proposals. Record surprises and revise downstream plans after each sprint. Each sprint needs its own authorization for Git operations.
+P1 and P2 shipped to canary in `1b0f7f64a4` and `f675edce6b`. P2 passed Actions and awaits owner feedback. P3 is implemented locally. P4–P8 are proposals. Each sprint needs its own authorization for Git operations. Track [Home latency, repeated More and Feed Doctor](sprint1.md#canary-feedback-2026-12-18) separately.
 
 ## Boundaries to preserve
 

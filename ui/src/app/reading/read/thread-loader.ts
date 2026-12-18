@@ -1,8 +1,8 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
 import {
   catchError,
   finalize,
-  forkJoin,
+  filter,
   from,
   map,
   Observable,
@@ -17,11 +17,11 @@ import { Api } from '../../platform/api/api';
 import { Auth } from '../../platform/session/auth';
 import { SearchServer } from '../../platform/http/search-server';
 import { Status } from '../../platform/api/models';
+import { blueskyThread, misskeyThread, SocialThreadReader } from './social-thread-readers';
+import { misskeyRoute, parseMisskeyRoute } from '../../platform/api/post-reference';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
-import { flattenReplies, adaptPost } from '../../connections/bluesky/bluesky-adapter';
-import { BskyThreadNode } from '../../connections/bluesky/bluesky-types';
 import { BlueskyModerationState } from '../../connections/bluesky/bluesky-moderation-state';
-import { sortThreadReplies } from '../../connections/bluesky/bluesky-reading-prefs';
 import { RssProvider } from '../rss/rss-provider';
 import { MisskeyApi } from '../../connections/misskey/misskey-api';
 import { misskeyIdentity } from '../../connections/misskey/misskey-identity-store';
@@ -70,12 +70,6 @@ const RESOLVE_TIMEOUT_MS = 15_000;
  * does not pay for it twice.
  */
 
-/** `at://did/app.bsky.feed.post/rkey` → the post on bsky.app; null for anything else. */
-function blueskyWebUrl(uri: string): string | null {
-  const match = /^at:\/\/([^/]+)\/app\.bsky\.feed\.post\/([^/]+)$/.exec(uri);
-  return match ? `https://bsky.app/profile/${match[1]}/post/${match[2]}` : null;
-}
-
 /** Everything a reading surface needs to know about what it just loaded. */
 @Injectable()
 export class ThreadLoader {
@@ -83,6 +77,38 @@ export class ThreadLoader {
   private auth = inject(Auth);
   private searchServer = inject(SearchServer);
   private bsky = inject(BlueskyApi);
+  private bskySession = inject(BlueskySession);
+  private activeRead = signal<{ id: string; viewer: string } | null>(null);
+
+  /** Media pages only need to resolve server-relative links themselves. */
+  get tracksViewer(): boolean {
+    return this.activeRead() !== null;
+  }
+
+  private viewer(id: string): string {
+    const linked = id.startsWith('bsky:') ? this.bskySession.session()?.did : null;
+    return JSON.stringify([this.auth.identityKey(), linked]);
+  }
+
+  constructor() {
+    effect(() => {
+      const read = this.activeRead();
+      if (!read || read.viewer === this.viewer(read.id)) return;
+      untracked(() => {
+        // A viewer change cannot authorize a second paid lookup.
+        if (read.id.startsWith('twitter:')) {
+          this.destroy();
+          this.activeRead.set({ id: read.id, viewer: this.viewer(read.id) });
+          this.status.set(null);
+          this.descendants.set([]);
+          this.loading.set(false);
+          this.loadError.set('pages.thread.error.twitterUnavailable');
+        } else {
+          this.load(read.id);
+        }
+      });
+    });
+  }
   private bskyPrefs = inject(BlueskyModerationState);
   private misskey = inject(MisskeyApi);
   private rss = inject(RssProvider);
@@ -183,6 +209,8 @@ export class ThreadLoader {
 
   /** Drop any in-flight requests. Callers must do this on destroy. */
   destroy(): void {
+    this.activeRead.set(null);
+    this.repliesSource = null;
     this.sub.unsubscribe();
     this.sub = new Subscription();
   }
@@ -260,11 +288,12 @@ export class ThreadLoader {
     }
 
     if (id.startsWith('bsky:')) {
-      this.loadBsky(id.slice('bsky:'.length));
+      this.activeRead.set({ id, viewer: this.viewer(id) });
+      this.loadSocial(blueskyThread(this.bsky, this.bskyPrefs, id.slice('bsky:'.length)));
       return;
     }
     if (id.startsWith('mk:')) {
-      this.loadMisskey(id.slice('mk:'.length));
+      this.loadMisskey(id);
       return;
     }
     if (id.startsWith('rss:')) {
@@ -272,6 +301,7 @@ export class ThreadLoader {
       return;
     }
     if (id.startsWith('twitter:')) {
+      this.activeRead.set({ id, viewer: this.viewer(id) });
       this.loadTwitter(id.slice('twitter:'.length));
       return;
     }
@@ -507,38 +537,20 @@ export class ThreadLoader {
     }
   }
 
-  /** Replies in the reader's Bluesky thread order (`threadViewPref`), flattened. */
-  private bskyReplies(replies: BskyThreadNode[] | undefined): Status[] {
-    return flattenReplies(sortThreadReplies(replies ?? [], this.bskyPrefs.threadSort()));
-  }
-
-  /** Bluesky thread: `getPostThread` mapped onto ancestors/descendants. */
-  private loadBsky(uri: string): void {
-    // A shared link must never end at a bare "not found": whatever happens
-    // below, the reader can still open the post where it lives.
-    this.publicOriginalUrl.set(blueskyWebUrl(uri));
-    const unavailable = () => {
+  private loadSocial(reader: SocialThreadReader): void {
+    this.publicOriginalUrl.set(reader.original);
+    this.repliesSource = reader.replies;
+    const unavailable = (error?: unknown) => {
       this.loading.set(false);
-      this.loadError.set('pages.thread.error.blueskyUnavailable');
+      this.loadError.set(reader.errorKey(error));
     };
-    this.repliesSource = () =>
-      this.bsky.getPostThread(uri).pipe(map(({ thread }) => this.bskyReplies(thread.replies)));
     this.sub.add(
-      this.bsky.getPostThread(uri).subscribe({
-        next: ({ thread }) => {
-          if (!thread.post) {
-            unavailable();
-            return;
-          }
-          this.status.set(adaptPost(thread.post));
-          const ancestors: Status[] = [];
-          for (let node = thread.parent; node; node = node.parent) {
-            if (node.post) {
-              ancestors.unshift(adaptPost(node.post));
-            }
-          }
-          this.ancestors.set(ancestors);
-          this.descendants.set(this.bskyReplies(thread.replies));
+      reader.read().subscribe({
+        next: (thread) => {
+          if (!thread) return unavailable();
+          this.status.set(thread.status);
+          this.ancestors.set(thread.ancestors);
+          this.descendants.set(thread.descendants);
           this.loading.set(false);
         },
         error: unavailable,
@@ -546,48 +558,21 @@ export class ThreadLoader {
     );
   }
 
-  /**
-   * A Misskey note with its parents and direct replies, read as the active
-   * Misskey identity. Three requests in parallel; a failed parent or reply
-   * lookup leaves the note itself readable. The adapter is imported here, not
-   * at the top, to keep the MFM parser out of this page's eager code.
-   */
-  private loadMisskey(noteId: string): void {
-    const identity = misskeyIdentity(this.auth.activeMisskeyKey());
-    if (!identity) {
+  private loadMisskey(id: string): void {
+    const server = misskeyIdentity(this.auth.activeMisskeyKey())?.profile.server;
+    // Older /statuses/mk:... links are local. Pin their first issuer for
+    // this visit so switching accounts never reinterprets the same note id.
+    const legacy = /^mk:([A-Za-z0-9_-]+)$/.exec(id);
+    const ref = legacy && server ? { server, noteId: legacy[1] } : parseMisskeyRoute(id);
+    if (!ref) {
       this.loading.set(false);
-      this.loadError.set('pages.thread.error.misskeySignIn');
+      this.loadError.set(
+        legacy ? 'pages.thread.error.misskeySignIn' : 'pages.thread.error.notFound',
+      );
       return;
     }
-    const server = identity.profile.server;
-    const adapter = from(import('../../connections/misskey/misskey-adapter'));
-    this.repliesSource = () =>
-      forkJoin([this.misskey.children(noteId), adapter]).pipe(
-        map(([notes, { adaptMisskeyNote }]) => notes.map((n) => adaptMisskeyNote(n, server))),
-      );
-    this.sub.add(
-      forkJoin([
-        this.misskey.note(noteId),
-        this.misskey.conversation(noteId).pipe(catchError(() => of([]))),
-        this.misskey.children(noteId).pipe(catchError(() => of([]))),
-        adapter,
-      ]).subscribe({
-        next: ([note, parents, children, { adaptMisskeyNote }]) => {
-          this.status.set(adaptMisskeyNote(note, server));
-          // `notes/conversation` lists the nearest parent first; a thread reads oldest first.
-          this.ancestors.set([...parents].reverse().map((n) => adaptMisskeyNote(n, server)));
-          this.descendants.set(children.map((n) => adaptMisskeyNote(n, server)));
-          this.loading.set(false);
-        },
-        error: (error: unknown) => {
-          const code = (error as { code?: string | null })?.code;
-          this.loading.set(false);
-          this.loadError.set(
-            code === 'NO_SUCH_NOTE' ? 'pages.thread.error.notFound' : 'pages.thread.error.loadPost',
-          );
-        },
-      }),
-    );
+    this.activeRead.set({ id: misskeyRoute(ref), viewer: this.viewer(id) });
+    this.loadSocial(misskeyThread(this.misskey, ref, server));
   }
 
   /**
@@ -609,7 +594,12 @@ export class ThreadLoader {
     // Wait for the saved timelines to load before deciding to pay. On a reload
     // this is the difference between the post being already in hand and buying
     // it again.
-    void this.twitterFeed.hydrated.then(() => this.showTwitterPost(tweetId));
+    const read = this.activeRead();
+    this.sub.add(
+      from(this.twitterFeed.hydrated)
+        .pipe(filter(() => !!read && this.viewer(read.id) === read.viewer))
+        .subscribe(() => this.showTwitterPost(tweetId)),
+    );
   }
 
   private showTwitterPost(tweetId: string): void {

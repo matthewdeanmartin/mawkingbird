@@ -217,7 +217,10 @@ export class ListenPage {
     effect(() => {
       const next = `${this.auth.kind()}:${this.auth.token() ?? ''}:${this.server.baseUrl()}`;
       if (identity !== undefined && identity !== next) {
-        untracked(() => this.address && this.open(this.address));
+        untracked(() => {
+          this.threadCwOpen.set(null);
+          if (this.address && !this.loader.tracksViewer) this.open(this.address);
+        });
       }
       identity = next;
     });
@@ -236,7 +239,11 @@ export class ListenPage {
     this.error.set('');
     this.message.set('');
     // As on Watch: a link from another server resolves to this reader's copy.
-    const target = postLoadTarget(this.params(), this.server.baseUrl() || location.origin);
+    const target = postLoadTarget(
+      this.params(),
+      this.server.baseUrl() || location.origin,
+      this.auth.kind() === 'misskey' ? this.auth.activeMisskeyKey() : null,
+    );
     if (!target) {
       this.loader.loading.set(false);
       this.error.set('listen.unavailable');

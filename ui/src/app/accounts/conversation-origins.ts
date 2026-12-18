@@ -1,9 +1,10 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { firstValueFrom, Observable, map } from 'rxjs';
+import { firstValueFrom, Observable, map, of } from 'rxjs';
 import { adaptPost } from '../connections/bluesky/bluesky-adapter';
 import { BlueskyApi } from '../connections/bluesky/bluesky-api';
 import { BskyRef } from '../connections/bluesky/bluesky-types';
-import { MisskeyRef } from '../connections/misskey/misskey-adapter';
+import { Auth } from '../platform/session/auth';
+import { localMisskeyRef } from '../connections/misskey/misskey-identity-store';
 import { MisskeyApi } from '../connections/misskey/misskey-api';
 import { Api } from '../platform/api/api';
 import { Status } from '../platform/api/models';
@@ -35,6 +36,7 @@ export class ConversationOrigins {
   private api = inject(Api);
   private bluesky = inject(BlueskyApi);
   private misskey = inject(MisskeyApi);
+  private auth = inject(Auth);
   private replyGuys = inject(ReplyGuys);
 
   /** status id → the stranger started this (true) or joined the reader's crowd (false). */
@@ -90,7 +92,9 @@ export class ConversationOrigins {
         .pipe(map(({ posts }) => !!posts[0] && isMyQuietConversation(adaptPost(posts[0]), isMine)));
     }
     if (status.provider === 'misskey') {
-      const noteId = (status.providerRef as MisskeyRef).noteId;
+      const ref = localMisskeyRef(status, this.auth.activeMisskeyKey());
+      if (!ref) return of(false);
+      const { noteId } = ref;
       // Nearest first; the last note is the root when the walk reached it.
       return this.misskey.conversation(noteId).pipe(
         map((notes) => {

@@ -56,8 +56,7 @@
       {{ 'pages.thread.anonymous.contextUnavailable' | transloco }}
       @if (publicOriginalUrl(); as originalUrl) {
         <a [href]="originalUrl" target="_blank" rel="noopener noreferrer">
-          {{ 'pages.thread.anonymous.openOriginal' | transloco }} </a
-        >.
+          {{ 'pages.thread.anonymous.openOriginal' | transloco }} </a>.
       }
     </p>
   }
@@ -165,7 +164,7 @@
     }
   } @else if (s.provider === 'misskey') {
     <!-- A Misskey note is answered with the Misskey composer, when the token may write. -->
-    @if (capabilities.canWriteMisskey) {
+    @if (capabilities.canWriteNote(s)) {
       <app-misskey-compose
         [replyTo]="s"
         [compact]="true"
@@ -241,8 +240,7 @@
     {{ 'pages.thread.error.notFound' | transloco }}
     @if (publicOriginalUrl(); as originalUrl) {
       <a [href]="originalUrl" target="_blank" rel="noopener noreferrer">
-        {{ 'pages.thread.error.openOriginal' | transloco }} </a
-      >.
+        {{ 'pages.thread.error.openOriginal' | transloco }} </a>.
     }
   </p>
 }

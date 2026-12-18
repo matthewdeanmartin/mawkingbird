@@ -1,3 +1,5 @@
+import type { Status } from '../../platform/api/models';
+import { misskeyRef } from '../../platform/api/post-reference';
 import { forgetNativeAccount } from '../../platform/session/platform-login';
 // Saved Misskey-primary identities, kept in localStorage.
 //
@@ -9,6 +11,13 @@ import { forgetNativeAccount } from '../../platform/session/platform-login';
 //
 // An identity key is `<origin>#<userId>`. Misskey user ids are per server
 // (like Mastodon's), so the origin must be part of it.
+
+// A note id is meaningful only on the server that returned it. Visitor
+// identities have no signed origin and cannot act on public notes.
+export function localMisskeyRef(status: Status, identityKey: string | null) {
+  const ref = misskeyRef(status);
+  return ref && identityKey?.startsWith(ref.server + '#') ? ref : null;
+}
 
 export const ACCOUNT_MODE_KEY = 'mastodon_mock_account_mode';
 export const MK_IDENTITY_PROFILE_KEY = 'mockingbird_misskey_identity_profile';

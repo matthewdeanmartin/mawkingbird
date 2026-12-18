@@ -171,6 +171,26 @@ describe('Misskey visitor (MA)', () => {
       expect((await page).items.map((s) => s.id)).toHaveLength(1);
     });
 
+    it('keeps two followed notes with the same local id on different servers', async () => {
+      enterVisitor();
+      const follows = TestBed.inject(MisskeyVisitorFollows);
+      follows.follow({ id: 'u1', username: 'one' }, IO);
+      follows.follow({ id: 'u2', username: 'two' }, DESIGN);
+      const provider = TestBed.inject(MisskeyProvider);
+      provider.setTimeline('following');
+      provider.reset();
+      const page = firstValueFrom(provider.fetchPage());
+      http
+        .match((req) => req.url.endsWith('/api/users/notes'))
+        .forEach((req) =>
+          req.flush([note('shared', '2026-11-10T01:00:00.000Z', req.request.body.userId)]),
+        );
+      expect((await page).items.map((s) => s.id).sort()).toEqual([
+        'mk:shared@misskey.design',
+        'mk:shared@misskey.io',
+      ]);
+    });
+
     it("reads Following from each followed user's notes, merged newest first", async () => {
       enterVisitor();
       const follows = TestBed.inject(MisskeyVisitorFollows);

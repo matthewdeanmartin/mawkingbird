@@ -14,6 +14,7 @@ import { TranslationPairCatalog } from './pair-catalog';
 import { resolveSource } from './source-language';
 import { TranslationConnectors } from './translation-connectors';
 import { Auth } from '../platform/session/auth';
+import { localMisskeyRef } from '../connections/misskey/misskey-identity-store';
 import { MisskeyApi, MisskeyApiError } from '../connections/misskey/misskey-api';
 import { TranslationCache, translationCacheKey } from './translation-cache';
 import { AiBudget } from './ai-budget';
@@ -163,7 +164,7 @@ export class TranslationRouter {
     const post = status?.reblog ?? status;
     // notes/translate returns only the body. Other engines also receive the poll choices.
     if (post?.provider !== 'misskey' || post.poll || !this.auth.activeMisskeyKey()) return false;
-    if (this.auth.isMisskeyVisitor) return false;
+    if (!localMisskeyRef(post, this.auth.activeMisskeyKey())) return false;
     const server = (post.providerRef as { server?: string } | undefined)?.server ?? '';
     return !this.misskeyUnavailable.has(server);
   }

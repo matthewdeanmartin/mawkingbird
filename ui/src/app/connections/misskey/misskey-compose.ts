@@ -20,8 +20,7 @@ import { MbControl, MbField } from '../../design-system/field/field';
 import { Status } from '../../platform/api/models';
 import { MisskeyApi, MisskeyApiError } from './misskey-api';
 import { MisskeyAuth } from './misskey-auth';
-import { misskeyIdentity } from './misskey-identity-store';
-import type { MisskeyRef } from './misskey-adapter';
+import { localMisskeyRef, misskeyIdentity } from './misskey-identity-store';
 import { MkCreateNote, MkVisibility } from './misskey-types';
 
 // i18n misskeyCompose.placeholder: What's happening?
@@ -124,6 +123,9 @@ export class MisskeyCompose implements OnInit, OnDestroy {
   protected readonly canPost = computed(
     () =>
       !this.posting() &&
+      [this.replyTo(), this.quote()].every(
+        (post) => !post || localMisskeyRef(post, this.auth.activeMisskeyKey()),
+      ) &&
       this.remaining() >= 0 &&
       (this.text().trim().length > 0 || this.files().length > 0 || !!this.quote()),
   );
@@ -244,9 +246,18 @@ export class MisskeyCompose implements OnInit, OnDestroy {
         ...(fileIds.length ? { fileIds } : {}),
       };
       const reply = this.replyTo();
-      if (reply) body.replyId = (reply.providerRef as MisskeyRef).noteId;
       const quote = this.quote();
-      if (quote) body.renoteId = (quote.providerRef as MisskeyRef).noteId;
+      if (this.auth.activeMisskeyKey() !== author) return;
+      if (reply) {
+        const ref = localMisskeyRef(reply, author);
+        if (!ref) return;
+        body.replyId = ref.noteId;
+      }
+      if (quote) {
+        const ref = localMisskeyRef(quote, author);
+        if (!ref) return;
+        body.renoteId = ref.noteId;
+      }
       const [created, { adaptMisskeyNote }] = await Promise.all([
         firstValueFrom(this.api.createNote(body)),
         import('./misskey-adapter'),

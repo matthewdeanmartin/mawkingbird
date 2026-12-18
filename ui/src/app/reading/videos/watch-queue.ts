@@ -1,4 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
+import { selfContainedPostId } from '../../platform/api/post-reference';
 import { scopedKey } from '../../platform/session/account-scope';
 import { PEERTUBE_ID, VideoSource } from '../video-player/media-source';
 
@@ -28,8 +29,9 @@ export interface QueuedVideo {
 
 /** Identity of a Watch destination, so the same video is queued once. */
 export function queueKey(params: Record<string, string>): string {
+  const issuer = selfContainedPostId(params['post'] ?? '') ? '' : (params['server'] ?? '');
   return params['post']
-    ? `post:${params['server'] ?? ''}|${params['post']}|${params['attachment'] ?? params['youtube'] ?? (params['peertube'] ? `peertube:${params['peertube']}` : '')}`
+    ? `post:${issuer}|${params['post']}|${params['attachment'] ?? params['youtube'] ?? (params['peertube'] ? `peertube:${params['peertube']}` : '')}`
     : `youtube:${params['youtube'] ?? ''}`;
 }
 

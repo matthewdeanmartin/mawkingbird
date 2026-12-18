@@ -1285,7 +1285,7 @@
               🤖🌐
             </button>
           }
-          @if (display.provider === 'misskey' && isOwn() && capabilities.canWriteMisskey) {
+          @if (display.provider === 'misskey' && isOwn() && capabilities.canWriteNote(display)) {
             <button
               type="button"
               mbPostAction

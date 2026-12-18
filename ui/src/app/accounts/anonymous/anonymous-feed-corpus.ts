@@ -1,4 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
+import { postRouteId } from '../../platform/api/post-reference';
 import { Status } from '../../platform/api/models';
 
 const STORAGE_KEY = 'mockingbird_anonymous_feed_corpus';
@@ -22,6 +23,13 @@ interface AnonymousCorpusState {
 
 export function canonicalStatusKey(status: Status): string {
   const target = status.reblog ?? status;
+  if (
+    target.provider === 'bluesky' ||
+    target.provider === 'twitter' ||
+    target.provider === 'misskey'
+  ) {
+    return postRouteId(target);
+  }
   if (target.url) return target.url;
   const ref = target.providerRef as { server?: string; statusId?: string } | undefined;
   if (ref?.server && ref.statusId) return `${ref.server}:${ref.statusId}`;

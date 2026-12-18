@@ -1,9 +1,6 @@
 import { Status } from '../platform/api/models';
-import { postAcctParam } from '../posts/copy-link/deep-links';
-import {
-  AnonymousPublicRef,
-  anonymousStatusRouteRef,
-} from '../accounts/anonymous/anonymous-route-ref';
+import { mediaPostParams } from '../posts/copy-link/deep-links';
+import { AnonymousPublicRef } from '../accounts/anonymous/anonymous-route-ref';
 
 /** Portable public identifiers; never share server-local IDs or private list state. */
 export function radioPostRef(raw: string | null): AnonymousPublicRef | null {
@@ -68,19 +65,8 @@ export function listenParams(
   server: string,
   media?: string,
 ): Record<string, string> {
-  const post = status.reblog ?? status;
-  const ref = post.providerRef as { server?: string; statusId?: string } | undefined;
   return {
-    post:
-      post.provider === 'anonymous-mastodon' && ref?.server && ref.statusId
-        ? anonymousStatusRouteRef({
-            server: ref.server,
-            id: ref.statusId,
-            originalUrl: post.url ?? undefined,
-          })
-        : post.id,
-    server: new URL(server || location.origin).origin,
-    ...postAcctParam(post, server || location.origin),
+    ...mediaPostParams(status, server),
     ...(media ? { media } : {}),
   };
 }

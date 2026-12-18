@@ -243,7 +243,10 @@ export class Watch {
       const kind = this.auth.kind();
       const next = `${this.bluesky.session()?.did ?? ''}:${kind}:${this.auth.token() ?? ''}:${kind === 'bluesky' ? (this.auth.account()?.id ?? '') : ''}:${this.server.baseUrl()}`;
       if (identity !== undefined && identity !== next) {
-        untracked(() => this.address && this.open(this.address));
+        untracked(() => {
+          this.revealed.set(false);
+          if (this.address && !this.loader.tracksViewer) this.open(this.address);
+        });
       }
       identity = next;
     });
@@ -271,7 +274,11 @@ export class Watch {
     }
     // A shared link names its post by the sharer's server-local id; the loader
     // finds this reader's copy, whatever account or server they read from.
-    const target = postLoadTarget(this.params(), this.server.baseUrl() || location.origin);
+    const target = postLoadTarget(
+      this.params(),
+      this.server.baseUrl() || location.origin,
+      this.auth.kind() === 'misskey' ? this.auth.activeMisskeyKey() : null,
+    );
     if (!target) {
       this.error.set('watch.unavailable');
       return;

@@ -3,6 +3,7 @@ import { catchError, defer, forkJoin, from, map, Observable, of, throwError } fr
 import { scopedKey } from '../../platform/session/account-scope';
 import { Auth } from '../../platform/session/auth';
 import { HomeDiagnostics } from '../../feeds/home-diagnostics';
+import { misskeyRoute } from '../../platform/api/post-reference';
 import { FeedPage, FeedProvider, lastPage } from '../provider';
 import { MisskeyApi, MisskeyApiError } from './misskey-api';
 import { isMisskeyVisitor, misskeyIdentity } from './misskey-identity-store';
@@ -175,12 +176,12 @@ export class MisskeyProvider implements FeedProvider {
       map(([pages, { adaptMisskeyNote }]) => {
         const items = pages
           .flatMap(({ server, notes }) =>
-            notes
-              .filter((note) => !note.isHidden && !this.seen.has(note.id))
-              .map((note) => {
-                this.seen.add(note.id);
-                return adaptMisskeyNote(note, server);
-              }),
+            notes.flatMap((note) => {
+              const id = misskeyRoute({ server, noteId: note.id });
+              if (note.isHidden || this.seen.has(id)) return [];
+              this.seen.add(id);
+              return [{ ...adaptMisskeyNote(note, server), id }];
+            }),
           )
           .sort((a, b) => b.created_at.localeCompare(a.created_at));
         return { items, hasMore: this.cursors.some((cursor) => !cursor.exhausted) };

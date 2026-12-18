@@ -73,6 +73,15 @@ describe('Misskey writing', () => {
   describe('StatusActions', () => {
     beforeEach(() => signIn(true));
 
+    it('rejects writes when another server issued the same note id', async () => {
+      const foreign = note({ providerRef: { server: 'https://elsewhere.test', noteId: 'n1' } });
+      const actions = TestBed.inject(StatusActions);
+      expect(TestBed.inject(AnonymousCapabilities).canWriteNote(foreign)).toBe(false);
+      await expect(firstValueFrom(actions.toggleFavourite(foreign))).rejects.toThrow();
+      await expect(firstValueFrom(actions.toggleReblog(foreign))).rejects.toThrow();
+      http.expectNone(() => true);
+    });
+
     it('likes with the server default reaction (❤)', async () => {
       const result = firstValueFrom(TestBed.inject(StatusActions).toggleFavourite(note()));
       const req = http.expectOne(api('notes/reactions/create'));

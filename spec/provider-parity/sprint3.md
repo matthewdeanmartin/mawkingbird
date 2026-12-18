@@ -14,3 +14,19 @@ A Misskey mk: ID drops its issuing server when reading/read/thread-loader.ts res
 ## Exit
 
 Test same note ID on two servers, identical AT URI from two origins, repost versus original, legacy saved links, account changes and a delayed Twitter hydration after navigating away. No stale write to the loader or extra paid lookup. Run the deep-link audit if routes change. Pass typed references and viewer rules to [P4](sprint4.md).
+
+## Local implementation, 2026-12-18
+
+P2 passed all four Actions jobs, including canary. P3 awaits Git authorization.
+
+- Use `platform/api/post-reference.ts` for post identity. Keep the feed event ID for the timeline. Open the original post for reposts. The Watch queue recomputes keys from saved parameters. The same Bluesky AT URI counts once across home servers. CID stays available for writes. Playback recording IDs are unchanged.
+- New public Misskey links carry `mk:<noteId>@<host>` in the existing status route. Public sharing supports HTTPS DNS hosts. Visitor Following needed issuer-aware deduplication before rendering, since equal note IDs from different servers were being dropped.
+- Old bare thread links assume the active Misskey server on first open. There is no way to recover a lost issuer. The loader pins that public issuer across viewer switches. Older media links sometimes stored a Mastodon home server. Only upgrade a bare media note when its recorded server matches the signed-in Misskey identity. Otherwise the link is unavailable.
+- `reading/read/social-thread-readers.ts` isolates Bluesky and Misskey behind ThreadLoader. Foreign Misskey reads use the existing three public note methods without credentials. Native already lists these methods. No new endpoint or host code. Mastodon resolution, RSS, local and metered Twitter reads retain their own paths.
+- ThreadLoader watches the viewer and linked Bluesky DID. Watch and Listen defer to it for managed reads. Twitter cache hydration is cancellable. A viewer change clears the thread and requires an explicit reopen to spend again.
+
+## Verification and P4 handoff
+
+503 focused tests across 19 files and six feed design browser tests passed. Scoped Angular lint, Prettier, static checks, design inventory and the deep-link audit passed. Leave full suites, builds and Native validation to Actions. Live multi-account verification remains open.
+
+For P4, reuse `localMisskeyRef` and `AnonymousCapabilities.canWriteNote`. Check the issuing server at dispatch too. Compare foreign-note profile links, moderation and local saves separately from reactions, replies and reposts. Account IDs are also server-local. Keep the Home latency and Feed Doctor investigation in the [P1 follow-up](sprint1.md#canary-feedback-2026-12-18).

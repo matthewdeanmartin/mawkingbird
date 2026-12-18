@@ -1,3 +1,7 @@
+import { signal } from '@angular/core';
+import { TwitterFeed } from '../../connections/twitter/twitter-feed';
+import { TwitterApi } from '../../connections/twitter/twitter-api';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -11,7 +15,7 @@ import { anonymousStatusRouteRef } from '../../accounts/anonymous/anonymous-rout
 import { saveMisskeyIdentity } from '../../connections/misskey/misskey-identity-store';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
-import { of, throwError } from 'rxjs';
+import { of, throwError, Subject } from 'rxjs';
 
 const ORIGINAL = 'https://graz.social/@publicvoit/117170026233980502';
 
@@ -54,7 +58,10 @@ describe('ThreadLoader resolving a remote post through the home server', () => {
         provideHttpClientTesting(),
         {
           provide: Auth,
-          useValue: { lacksMastodonToken: options.mastodonToken === false },
+          useValue: {
+            identityKey: () => 'test',
+            lacksMastodonToken: options.mastodonToken === false,
+          },
         },
         { provide: SearchServer, useValue: { active: () => options.searchServer === true } },
       ],
@@ -206,7 +213,7 @@ describe('ThreadLoader with a preloaded thread', () => {
         ThreadLoader,
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
-        { provide: Auth, useValue: { lacksMastodonToken: false } },
+        { provide: Auth, useValue: { identityKey: () => 'test', lacksMastodonToken: false } },
         { provide: SearchServer, useValue: { active: () => false } },
       ],
     });
@@ -246,7 +253,7 @@ describe('ThreadLoader refreshing replies', () => {
         ThreadLoader,
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
-        { provide: Auth, useValue: { lacksMastodonToken: false } },
+        { provide: Auth, useValue: { identityKey: () => 'test', lacksMastodonToken: false } },
         { provide: SearchServer, useValue: { active: () => false } },
       ],
     });
@@ -302,7 +309,7 @@ describe('ThreadLoader with a Misskey note', () => {
     replyId,
   });
 
-  function setUp(activeKey: string | null): ThreadLoader {
+  function setUp(activeKey: string | null, current = signal(activeKey)): ThreadLoader {
     TestBed.configureTestingModule({
       providers: [
         ThreadLoader,
@@ -310,7 +317,11 @@ describe('ThreadLoader with a Misskey note', () => {
         provideHttpClientTesting(),
         {
           provide: Auth,
-          useValue: { activeMisskeyKey: () => activeKey, lacksMastodonToken: true },
+          useValue: {
+            identityKey: () => current() ?? 'none',
+            activeMisskeyKey: current,
+            lacksMastodonToken: true,
+          },
         },
         { provide: SearchServer, useValue: { active: () => false } },
       ],
@@ -326,6 +337,64 @@ describe('ThreadLoader with a Misskey note', () => {
     loader.load('mk:n2');
     expect(loader.loading()).toBe(false);
     expect(loader.loadError()).toBeTruthy();
+    httpMock.verify();
+  });
+
+  it('pins a legacy note to its initial issuer on a viewer switch', async () => {
+    const key = saveMisskeyIdentity(
+      { server: 'https://misskey.io', userId: 'me', username: 'me', name: null, avatarUrl: null },
+      { token: 'secret' },
+    );
+    const current = signal<string | null>(key);
+    const loader = setUp(key, current);
+    loader.load('mk:n2');
+    TestBed.tick();
+    const initial = httpMock.match(() => true);
+    expect(initial).toHaveLength(3);
+    current.set(null);
+    TestBed.tick();
+    expect(initial.every((req) => req.cancelled)).toBe(true);
+    const requests = httpMock.match((req) => req.url.startsWith('https://misskey.io/api/notes/'));
+    expect(requests).toHaveLength(3);
+    for (const req of requests) {
+      expect(req.request.body.i).toBeUndefined();
+      req.flush(req.request.url.endsWith('/show') ? mkNote('n2') : []);
+    }
+    await vi.waitFor(() => expect(loader.status()?.url).toBe('https://misskey.io/notes/n2'));
+    httpMock.verify();
+  });
+
+  it('reads the qualified issuer publicly without the active token, including refreshes', async () => {
+    const key = saveMisskeyIdentity(
+      { server: 'https://misskey.io', userId: 'me', username: 'me', name: null, avatarUrl: null },
+      { token: 'secret' },
+    );
+    const loader = setUp(key);
+    loader.load('mk:n2@other.test');
+    const calls = httpMock.match((req) => req.url.startsWith('https://other.test/api/notes/'));
+    expect(calls).toHaveLength(3);
+    for (const req of calls) {
+      expect(req.request.body.noteId).toBe('n2');
+      expect(req.request.body.i).toBeUndefined();
+      req.flush(req.request.url.endsWith('/show') ? mkNote('n2') : []);
+    }
+    await vi.waitFor(() => expect(loader.status()?.url).toBe('https://other.test/notes/n2'));
+    loader.refreshReplies();
+    const refresh = httpMock.expectOne('https://other.test/api/notes/children');
+    expect(refresh.request.body.i).toBeUndefined();
+    refresh.flush([mkNote('n3', 'n2')]);
+    await vi.waitFor(() =>
+      expect(loader.descendants()[0]?.url).toBe('https://other.test/notes/n3'),
+    );
+    httpMock.verify();
+  });
+
+  it('never falls back to the active server for malformed qualified ids', () => {
+    const loader = setUp(null);
+    for (const id of ['mk:x@user@other.test', 'mk:x@other.test/path', 'mk:x@127.0.0.1']) {
+      loader.load(id);
+      expect(loader.loadError()).toBeTruthy();
+    }
     httpMock.verify();
   });
 
@@ -411,13 +480,83 @@ describe('ThreadLoader when a shared post cannot be loaded', () => {
         ThreadLoader,
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
-        { provide: Auth, useValue: { lacksMastodonToken: true, isAnonymous: true } },
+        {
+          provide: Auth,
+          useValue: { identityKey: () => 'test', lacksMastodonToken: true, isAnonymous: true },
+        },
         { provide: SearchServer, useValue: { active: () => false } },
         ...(providers as never[]),
       ],
     });
     return TestBed.inject(ThreadLoader);
   }
+
+  it('drops pending paid lookups when a thread is replaced before Twitter hydration', async () => {
+    let finish!: () => void;
+    const hydrated = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const api = { getPost: vi.fn(), getReplies: vi.fn() };
+    const feed = { hydrated, findCached: vi.fn() };
+    const loader = setUp([
+      { provide: TwitterApi, useValue: api },
+      { provide: TwitterFeed, useValue: feed },
+    ]);
+    loader.load('twitter:123');
+    TestBed.inject(ThreadPreload).offer('next', {
+      status: localStatus('next'),
+      ancestors: [],
+      descendants: [],
+    });
+    loader.load('next');
+    finish();
+    await hydrated;
+    expect(loader.status()?.id).toBe('next');
+    expect(feed.findCached).not.toHaveBeenCalled();
+    expect(api.getPost).not.toHaveBeenCalled();
+    expect(api.getReplies).not.toHaveBeenCalled();
+  });
+
+  it('does not buy a tweet when the viewer changes during hydration', async () => {
+    const identityKey = signal('first');
+    const api = { getPost: vi.fn(), getReplies: vi.fn() };
+    const feed = { hydrated: Promise.resolve(), findCached: vi.fn() };
+    const loader = setUp([
+      { provide: Auth, useValue: { identityKey } },
+      { provide: TwitterApi, useValue: api },
+      { provide: TwitterFeed, useValue: feed },
+    ]);
+    loader.load('twitter:123');
+    TestBed.tick();
+    identityKey.set('second');
+    TestBed.tick();
+    await feed.hydrated;
+    expect(loader.loading()).toBe(false);
+    expect(loader.loadError()).toBeTruthy();
+    expect(feed.findCached).not.toHaveBeenCalled();
+    expect(api.getPost).not.toHaveBeenCalled();
+    expect(api.getReplies).not.toHaveBeenCalled();
+  });
+
+  it('cancels the old thread and reloads when a linked Bluesky DID changes', () => {
+    const session = signal({ did: 'did:plc:first' });
+    const old = new Subject<unknown>();
+    const getPostThread = vi
+      .fn()
+      .mockReturnValueOnce(old)
+      .mockReturnValueOnce(of({ thread: {} }));
+    const loader = setUp([
+      { provide: BlueskyApi, useValue: { getPostThread } },
+      { provide: BlueskySession, useValue: { session } },
+    ]);
+    loader.load('bsky:at://did:plc:alice/app.bsky.feed.post/3k');
+    TestBed.tick();
+    expect(old.observed).toBe(true);
+    session.set({ did: 'did:plc:second' });
+    TestBed.tick();
+    expect(old.observed).toBe(false);
+    expect(getPostThread).toHaveBeenCalledTimes(2);
+  });
 
   it('explains a Bluesky post it cannot load and links to it on bsky.app', () => {
     const loader = setUp([

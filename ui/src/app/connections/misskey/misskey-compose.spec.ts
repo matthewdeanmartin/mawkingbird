@@ -104,6 +104,22 @@ describe('MisskeyCompose', () => {
     await done;
   });
 
+  it.each(['replyTo', 'quote'] as const)(
+    'does not submit %s for a foreign note id',
+    async (field) => {
+      const foreign = {
+        id: 'mk:n1',
+        provider: 'misskey',
+        providerRef: { server: 'https://elsewhere.test', noteId: 'n1' },
+        visibility: 'public',
+      } as Status;
+      const { c } = setUp({ [field]: foreign });
+      c.text.set('hello');
+      await c.submit();
+      http.expectNone(api('notes/create'));
+    },
+  );
+
   it('quotes with renoteId', async () => {
     const quoted = {
       id: 'mk:q1',

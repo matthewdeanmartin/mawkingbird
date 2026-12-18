@@ -95,6 +95,32 @@ describe('WatchQueue', () => {
     ).toEqual([A, B]);
   });
 
+  it('rekeys old Bluesky entries across viewers while keeping distinct attachments and local issuers', () => {
+    const post = 'bsky:at://did:plc:alice/app.bsky.feed.post/clip';
+    const params = { post, attachment: '1', server: 'https://one.test' };
+    const other = { ...params, server: 'https://two.test' };
+    localStorage.setItem(
+      key(),
+      JSON.stringify(
+        [params, other, { ...other, attachment: '2' }].map((p, i) => ({
+          params: p,
+          key: 'old' + i,
+          title: 'clip' + i,
+          addedAt: i,
+        })),
+      ),
+    );
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const restored = TestBed.inject(WatchQueue);
+    expect(restored.items().map((entry) => entry.title)).toEqual(['clip0', 'clip2']);
+    expect(restored.has(queueKey(other))).toBe(true);
+    expect(queueKey({ ...params, post: '1' })).not.toBe(queueKey({ ...other, post: '1' }));
+    expect(queueKey({ ...params, post: 'twitter:123' })).toBe(
+      queueKey({ ...other, post: 'twitter:123' }),
+    );
+  });
+
   it('refuses entries Watch could not replay', () => {
     expect(queue.add({ title: 'x', params: { youtube: A, href: 'https://evil.example' } })).toBe(
       false,

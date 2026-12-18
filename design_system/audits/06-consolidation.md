@@ -1,5 +1,11 @@
 # Sprint 6 opening consolidation audit
 
+## Misskey post origin, 2026-12-18
+
+StatusCard and Thread gate existing controls by the issuing server. The two
+new reference and reader modules bring the scan to 2,277 files. Only source
+offsets changed across the 762 candidate files.
+
 ## Watch conversation parity, 2026-12-18
 
 The Bluesky reply box uses the same compact Field, Control and Button as

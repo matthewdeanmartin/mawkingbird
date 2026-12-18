@@ -1,4 +1,5 @@
 import { UrlMatchResult, UrlSegment } from '@angular/router';
+import { postRouteId, parseMisskeyRoute, misskeyRef } from '../../platform/api/post-reference';
 import { Account, Status } from '../../platform/api/models';
 import {
   anonymousStatusRouteRef,
@@ -86,6 +87,7 @@ export function postAnalyticsDeepLink(status: Status, viewerServer: string): str
 
 /** A shareable mawkingbird.com link to a post, or null when the post has none. */
 export function postDeepLink(status: Status, viewerServer: string): string | null {
+  status = status.reblog ?? status;
   const provider = status.provider ?? 'mastodon';
   switch (provider) {
     case 'mastodon':
@@ -96,17 +98,21 @@ export function postDeepLink(status: Status, viewerServer: string): string | nul
       if (!home || !id || !MASTODON_ID.test(id) || !acct) return null;
       return `${DEEP_LINK_ORIGIN}/${home}/@${acct}/${id}`;
     }
+    case 'misskey': {
+      const id = postRouteId(status);
+      return parseMisskeyRoute(id) ? `${DEEP_LINK_ORIGIN}/statuses/${id}` : null;
+    }
     case 'bluesky': {
-      const match = BSKY_POST_ID.exec(status.id);
+      const match = BSKY_POST_ID.exec(postRouteId(status));
       return match ? `${DEEP_LINK_ORIGIN}/bsky/profile/${match[1]}/post/${match[2]}` : null;
     }
     case 'twitter': {
-      const match = TWITTER_POST_ID.exec(status.id);
+      const match = TWITTER_POST_ID.exec(postRouteId(status));
       const user = twitterHandle(status.account);
       return match && user ? `${DEEP_LINK_ORIGIN}/twitter/${user}/status/${match[1]}` : null;
     }
     default:
-      // Misskey note ids, RSS items and local practice posts have no public
+      // RSS items and local practice posts have no public
       // address another reader could resolve.
       return null;
   }
@@ -162,6 +168,25 @@ function twitterHandle(account: Account): string | null {
 
 // --- Query-string post addresses (Watch, Listen) --------------------------------
 
+// Watch and Listen need the same issuer and author information on reopen.
+export function mediaPostParams(status: Status, server: string): Record<string, string> {
+  const post = status.reblog ?? status;
+  const ref = post.providerRef as { server?: string; statusId?: string } | undefined;
+  const issuer = misskeyRef(post)?.server ?? new URL(server || location.origin).origin;
+  return {
+    post:
+      post.provider === 'anonymous-mastodon' && ref?.server && ref.statusId
+        ? anonymousStatusRouteRef({
+            server: ref.server,
+            id: ref.statusId,
+            originalUrl: post.url ?? undefined,
+          })
+        : postRouteId(post),
+    server: issuer,
+    ...postAcctParam(post, issuer),
+  };
+}
+
 /**
  * The author half of a `?post=&server=&acct=` address, or nothing for a post
  * whose id is already global (Bluesky, Twitter) or already a public ref.
@@ -187,9 +212,18 @@ export function postAcctParam(status: Status, server: string): { acct?: string }
 export function postLoadTarget(
   params: Readonly<Record<string, string | undefined>>,
   homeServer: string,
+  activeMisskeyKey?: string | null,
 ): string | null {
   const post = params['post'] ?? '';
   if (!post || post.length > 4000) return null;
+  // Older media links recorded the current home server, which could be
+  // unrelated to the note. Only accept a matching signed-in instance.
+  if (/^mk:[A-Za-z0-9_-]+$/.test(post)) {
+    const server = params['server'];
+    if (!server?.startsWith('https://') || !activeMisskeyKey?.startsWith(server + '#')) return null;
+    const qualified = post + '@' + server.slice('https://'.length);
+    return parseMisskeyRoute(qualified)?.server === server ? qualified : null;
+  }
   // Public refs and `bsky:`/`twitter:`/`rss:` ids name the same post everywhere.
   if (parseAnonymousStatusRouteRef(post) || post.includes(':')) return post;
   try {

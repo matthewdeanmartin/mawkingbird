@@ -12,6 +12,7 @@ import { FeedLanguageFilter } from '../../language/trend-language-filter';
 import { StatusReactions } from './status-reactions';
 import { MisskeyCompose } from '../../connections/misskey/misskey-compose';
 import { MisskeyApi } from '../../connections/misskey/misskey-api';
+import { postRouteId } from '../../platform/api/post-reference';
 import type { MisskeyRef } from '../../connections/misskey/misskey-adapter';
 import { MbHelp } from '../../design-system/help/help';
 import { accountScopeSuffix } from '../../platform/session/account-scope';
@@ -1699,6 +1700,7 @@ export class StatusCard {
     }
     this.actionError.set(null);
     if (this.display.provider === 'misskey') {
+      if (!this.capabilities.canWriteNote(this.display)) return;
       const ref = this.display.providerRef as MisskeyRef;
       this.misskeyApi.deleteNote(ref.noteId).subscribe({
         next: () => this.deleted.emit(this.status()),
@@ -2173,7 +2175,7 @@ export class StatusCard {
     return (
       provider === 'mastodon' ||
       provider === 'bluesky' ||
-      // `mk:` ids open through ThreadLoader as the active Misskey identity.
+      // Misskey links retain the note's issuing server.
       provider === 'misskey' ||
       provider === 'rss' ||
       // tweets open a thread view backed by `tweet/replies`. Costs one request
@@ -2202,7 +2204,7 @@ export class StatusCard {
         }),
       ];
     }
-    return ['/statuses', this.display.id];
+    return ['/statuses', postRouteId(this.display)];
   }
 
   protected get longTextLink(): (string | number)[] | null {
@@ -2295,7 +2297,11 @@ export class StatusCard {
 
   /** Which interactions this post's network supports (buttons hide per provider). */
   get caps(): ProviderCapabilities {
-    if (this.remoteMastodonReadOnly) return { reply: false, favourite: false, reblog: false };
+    if (
+      this.remoteMastodonReadOnly ||
+      (this.display.provider === 'misskey' && !this.capabilities.canWriteNote(this.display))
+    )
+      return { reply: false, favourite: false, reblog: false };
     return this.capabilities.statusCaps(this.display.provider ?? 'mastodon');
   }
 
@@ -2452,7 +2458,7 @@ export class StatusCard {
         }),
       ];
     }
-    return ['/statuses', status.id];
+    return ['/statuses', postRouteId(status)];
   }
 
   /** True when a quote exists but the quoted status is hidden (e.g. revoked). */
@@ -2493,6 +2499,7 @@ export class StatusCard {
   });
 
   protected get canQuote(): boolean {
+    if (this.display.provider === 'misskey') return this.capabilities.canWriteNote(this.display);
     return this.display.provider === 'bluesky'
       ? this.blueskySession.linked() && !this.blueskyQuoteRef?.quoteDisabled
       : !this.foreign && this.capabilities.canCompose;
@@ -3502,7 +3509,7 @@ export class StatusCard {
       !p ||
       p.expired ||
       p.voted ||
-      (this.display.provider === 'misskey' && !this.capabilities.canWriteMisskey)
+      (this.display.provider === 'misskey' && !this.capabilities.canWriteNote(this.display))
     );
   });
 
@@ -3570,7 +3577,7 @@ export class StatusCard {
   private submitMisskeyVote(): void {
     const p = this.display.poll;
     const choices = this.pollSelection();
-    if (!p || !choices.length || !this.capabilities.canWriteMisskey) return;
+    if (!p || !choices.length || !this.capabilities.canWriteNote(this.display)) return;
     const ref = this.display.providerRef as MisskeyRef;
     concat(...choices.map((choice) => this.misskeyApi.vote(ref.noteId, choice)))
       .pipe(last())

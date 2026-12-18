@@ -1,6 +1,5 @@
 import { MediaAttachment, Status } from '../../platform/api/models';
-import { anonymousStatusRouteRef } from '../../accounts/anonymous/anonymous-route-ref';
-import { postAcctParam } from '../../posts/copy-link/deep-links';
+import { mediaPostParams } from '../../posts/copy-link/deep-links';
 
 export interface VideoSource {
   /**
@@ -185,19 +184,8 @@ export function watchParams(
   server: string,
   attachmentId?: string,
 ): Record<string, string> {
-  const ref = status.providerRef as { server?: string; statusId?: string } | undefined;
-  const post =
-    status.provider === 'anonymous-mastodon' && ref?.server && ref.statusId
-      ? anonymousStatusRouteRef({
-          server: ref.server,
-          id: ref.statusId,
-          originalUrl: status.url ?? undefined,
-        })
-      : status.id;
   return {
-    post,
-    server: new URL(server || location.origin).origin,
-    ...postAcctParam(status, server || location.origin),
+    ...mediaPostParams(status, server),
     ...(attachmentId
       ? { attachment: attachmentId }
       : source.kind === 'peertube'

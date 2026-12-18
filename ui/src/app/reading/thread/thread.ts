@@ -33,6 +33,7 @@ import { BskyReply } from '../../connections/bluesky/bluesky-reply';
 import { StatusActions } from '../../connections/status-actions';
 import { capabilitiesFor } from '../../connections/provider';
 import { AnonymousCapabilities } from '../../accounts/anonymous/anonymous-capabilities';
+import { postRouteId } from '../../platform/api/post-reference';
 import { MisskeyCompose } from '../../connections/misskey/misskey-compose';
 import { RssProvider } from '../rss/rss-provider';
 import { TwitterApi } from '../../connections/twitter/twitter-api';
@@ -190,7 +191,9 @@ export class Thread implements OnInit {
   private thread = this.loader.thread;
 
   /** The author chain reader mode renders (root post + same-author self-replies). */
-  protected chain = computed<Status[]>(() => readerChain(this.thread(), this.currentId()));
+  protected chain = computed<Status[]>(() =>
+    readerChain(this.thread(), this.status()?.id ?? this.currentId()),
+  );
 
   // ---- Article expansion -------------------------------------------------
   //
@@ -218,6 +221,7 @@ export class Thread implements OnInit {
     if (this.isMessageStatus()) {
       return true;
     }
+    if (post.provider === 'misskey') return !this.capabilities.canWriteNote(post);
     const caps = capabilitiesFor(post.provider, this.canActOn(post.provider));
     return !caps.reply && !caps.favourite && !caps.reblog;
   });
@@ -422,7 +426,7 @@ export class Thread implements OnInit {
       new Set(
         [this.status(), ...this.ancestors(), ...this.descendants()]
           .filter((post): post is Status => !!post)
-          .map((post) => post.id),
+          .flatMap((post) => [post.id, postRouteId(post)]),
       ),
   );
   protected readonly threadReader = signal(false);

@@ -6,7 +6,8 @@ import { AnonymousProviderRef } from '../accounts/anonymous/anonymous-mastodon-p
 import { BlueskyApi } from './bluesky/bluesky-api';
 import { BskyRef } from './bluesky/bluesky-types';
 import { MisskeyApi } from './misskey/misskey-api';
-import type { MisskeyRef } from './misskey/misskey-adapter';
+import { localMisskeyRef } from './misskey/misskey-identity-store';
+import { Auth } from '../platform/session/auth';
 import { StatusReaction } from '../platform/api/models';
 
 /**
@@ -47,6 +48,7 @@ export class StatusActions {
   private api = inject(Api);
   private bsky = inject(BlueskyApi);
   private misskey = inject(MisskeyApi);
+  private auth = inject(Auth);
 
   /**
    * React to a Misskey note with `reaction` (a Unicode emoji or `:name:` for a
@@ -55,7 +57,8 @@ export class StatusActions {
    * Pass null to remove the reaction. Returns the note as it now stands.
    */
   react(status: Status, reaction: string | null): Observable<Status> {
-    const ref = status.providerRef as MisskeyRef;
+    const ref = localMisskeyRef(status, this.auth.activeMisskeyKey());
+    if (!ref) return throwError(() => new OriginUnresolvedError());
     const mine = status.reactions?.find((r) => r.me) ?? null;
     const clear$ = mine || status.favourited ? this.misskey.unreact(ref.noteId) : of(undefined);
     const add$ = reaction ? this.misskey.react(ref.noteId, reaction) : of(undefined);
@@ -124,7 +127,8 @@ export class StatusActions {
       return this.resolveOrigin(status).pipe(switchMap((home) => this.toggleReblog(home)));
     }
     if (status.provider === 'misskey') {
-      const ref = status.providerRef as MisskeyRef;
+      const ref = localMisskeyRef(status, this.auth.activeMisskeyKey());
+      if (!ref) return throwError(() => new OriginUnresolvedError());
       // Misskey does not say whether the reader renoted, so the flag is only
       // known for renotes made here; unrenote removes any of the reader's.
       if (status.reblogged) {

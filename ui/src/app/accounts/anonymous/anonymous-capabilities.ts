@@ -1,8 +1,11 @@
 import { inject, Injectable } from '@angular/core';
 import { Auth } from '../../platform/session/auth';
-import { ProviderId } from '../../platform/api/models';
+import { ProviderId, Status } from '../../platform/api/models';
 import { capabilitiesFor, ProviderCapabilities } from '../../connections/provider';
-import { misskeyIdentityCanWrite } from '../../connections/misskey/misskey-identity-store';
+import {
+  localMisskeyRef,
+  misskeyIdentityCanWrite,
+} from '../../connections/misskey/misskey-identity-store';
 
 /**
  * Central policy for features that require a real signed-in identity.
@@ -30,6 +33,10 @@ export class AnonymousCapabilities {
   /** The active Misskey identity's token may write (post, react, follow). */
   get canWriteMisskey(): boolean {
     return this.auth.isMisskeyPrimary && misskeyIdentityCanWrite(this.auth.activeMisskeyKey());
+  }
+
+  canWriteNote(status: Status): boolean {
+    return this.canWriteMisskey && !!localMisskeyRef(status, this.auth.activeMisskeyKey());
   }
 
   get canManageRelationships(): boolean {
