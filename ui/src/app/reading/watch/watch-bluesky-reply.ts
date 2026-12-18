@@ -27,6 +27,9 @@ import type { Status } from '../../platform/api/models';
   imports: [FormsModule, TranslocoPipe, MbButton, MbControl, MbField],
   styleUrl: './watch-chat-box.css',
   template: `
+    @if (session.session()?.handle; as handle) {
+      <span class="muted">&#64;{{ handle }}</span>
+    }
     <form class="chat-box" (ngSubmit)="send()">
       <mb-field
         density="compact"
@@ -66,7 +69,7 @@ export class WatchBlueskyReply {
   readonly replyTo = input.required<Status>();
   readonly posted = output<Status>();
   private api = inject(BlueskyApi);
-  private session = inject(BlueskySession);
+  protected session = inject(BlueskySession);
   private destroyRef = inject(DestroyRef);
   private target = computed(() => JSON.stringify([this.session.session()?.did, this.replyTo().id]));
   protected chat = linkedSignal({ source: this.target, computation: () => '' });

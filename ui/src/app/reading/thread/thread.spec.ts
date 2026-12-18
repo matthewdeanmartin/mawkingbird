@@ -7,6 +7,7 @@ import { WritableSignal } from '@angular/core';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { BehaviorSubject, of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { Auth } from '../../platform/session/auth';
 import { ClientPrefs } from '../../platform/storage/client-prefs';
 import { Account, Context, Status } from '../../platform/api/models';
@@ -689,10 +690,26 @@ describe('Thread', () => {
     fixture.detectChanges();
 
     const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('app-bsky-reply')).toBeNull();
+    expect(el.querySelector('a[href^="/login/bluesky"]')).toBeTruthy();
+    TestBed.inject(BlueskySession).session.set({
+      did: 'did:plc:me',
+      handle: 'me.test',
+      service: 'https://bsky.social',
+      accessJwt: 'a',
+      refreshJwt: 'r',
+    });
+    fixture.detectChanges();
     expect(el.querySelector('app-bsky-reply')).not.toBeNull();
     const composer = fixture.debugElement.query(By.directive(Compose)).componentInstance as Compose;
     expect(composer.initialTarget()).toBe('bsky');
     expect(composer.blueskyReplyTo()).toEqual(makeBskyStatus().providerRef);
+    const closed = makeBskyStatus();
+    Object.assign(closed.providerRef as object, { replyDisabled: true });
+    internals(fixture).status.set(closed);
+    fixture.detectChanges();
+    expect(el.querySelector('app-bsky-reply')).toBeNull();
+    expect(el.querySelector('app-compose')).toBeNull();
   });
 
   // ---------------------------------------------------------------------- RSS

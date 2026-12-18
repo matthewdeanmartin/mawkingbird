@@ -17,7 +17,7 @@ Test same note ID on two servers, identical AT URI from two origins, repost vers
 
 ## Local implementation, 2026-12-18
 
-P2 passed all four Actions jobs, including canary. P3 awaits Git authorization.
+P3 pushed as `558b2e8bf5` on 2026-12-18. All four Actions jobs passed, including canary.
 
 - Use `platform/api/post-reference.ts` for post identity. Keep the feed event ID for the timeline. Open the original post for reposts. The Watch queue recomputes keys from saved parameters. The same Bluesky AT URI counts once across home servers. CID stays available for writes. Playback recording IDs are unchanged.
 - New public Misskey links carry `mk:<noteId>@<host>` in the existing status route. Public sharing supports HTTPS DNS hosts. Visitor Following needed issuer-aware deduplication before rendering, since equal note IDs from different servers were being dropped.

@@ -856,6 +856,25 @@
               }}</span
             >
           </button>
+        } @else if (
+          decisions().reply === 'login-bluesky' ||
+          (decisions().reply === 'login-mastodon' && auth.isForeignPrimary)
+        ) {
+          <a
+            mbPostAction
+            class="action"
+            [routerLink]="
+              decisions().reply === 'login-bluesky' ? '/login/bluesky' : '/login/mastodon'
+            "
+            [queryParams]="loginParams"
+            (click)="$event.stopPropagation(); auth.exitAnonymous()"
+            >{{
+              (decisions().reply === 'login-bluesky'
+                ? 'pages.loginBluesky.title'
+                : 'settings.connections.mastodon.signInWith'
+              ) | transloco
+            }}</a
+          >
         } @else if (auth.isAnonymous && threadLink) {
           <a
             mbPostAction
@@ -1041,7 +1060,7 @@
             }
           </button>
         }
-        @if (auth.isAnonymous && display.provider !== 'bluesky') {
+        @if (decisions().favourite === 'login-mastodon' && auth.isAnonymous) {
           <!-- Liking needs an identity on the post's own server, so this cannot
                act. It used to be an inert span wearing `.action`, which gave it a
                pointer cursor and a hover highlight — a control in every visible
@@ -1511,7 +1530,7 @@
         </div>
       }
 
-      @if (replying()) {
+      @if (replying() && caps.reply) {
         <div class="inline-compose" (click)="$event.stopPropagation()">
           @if (replyTranslatedFrom(); as warning) {
             <mb-notice class="reply-translated" tone="error" announcement="alert">{{

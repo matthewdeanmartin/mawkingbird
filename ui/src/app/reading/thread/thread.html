@@ -142,7 +142,7 @@
       'statusCard.replyGuy.replyWarning' | transloco: { handle: s.account.acct }
     }}</mb-notice>
   }
-  @if (isBluesky(s)) {
+  @if (isBluesky(s) && replyDecision() === 'available') {
     <app-bsky-reply [replyTo]="s" (posted)="onReply($event, s.id)" />
   } @else if (isLocal(s)) {
     <app-local-compose [inReplyTo]="s.id" (posted)="onReply($event, s.id)" />
@@ -164,7 +164,7 @@
     }
   } @else if (s.provider === 'misskey') {
     <!-- A Misskey note is answered with the Misskey composer, when the token may write. -->
-    @if (capabilities.canWriteNote(s)) {
+    @if (replyDecision() === 'available') {
       <app-misskey-compose
         [replyTo]="s"
         [compact]="true"
@@ -172,7 +172,7 @@
         (posted)="onReply($event, s.id)"
       />
     }
-  } @else if (!isRss() && !isAnonymousPublic() && !isMessageStatus()) {
+  } @else if (replyDecision() === 'available' && (!s.provider || s.provider === 'mastodon')) {
     <app-compose
       [inReplyToId]="s.id"
       [replyToHandle]="s.account.acct"

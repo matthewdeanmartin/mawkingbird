@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { concat, last, map, Observable, of, switchMap, throwError } from 'rxjs';
+import { PostActionPolicy } from './post-action-policy';
 import { Api } from '../platform/api/api';
 import { Status } from '../platform/api/models';
 import { AnonymousProviderRef } from '../accounts/anonymous/anonymous-mastodon-provider';
@@ -45,6 +46,7 @@ export class OriginUnresolvedError extends Error {
 
 @Injectable({ providedIn: 'root' })
 export class StatusActions {
+  private policy = inject(PostActionPolicy);
   private api = inject(Api);
   private bsky = inject(BlueskyApi);
   private misskey = inject(MisskeyApi);
@@ -57,6 +59,8 @@ export class StatusActions {
    * Pass null to remove the reaction. Returns the note as it now stands.
    */
   react(status: Status, reaction: string | null): Observable<Status> {
+    if (this.policy.forPost(status).favourite !== 'available')
+      return throwError(() => new OriginUnresolvedError());
     const ref = localMisskeyRef(status, this.auth.activeMisskeyKey());
     if (!ref) return throwError(() => new OriginUnresolvedError());
     const mine = status.reactions?.find((r) => r.me) ?? null;
@@ -75,6 +79,7 @@ export class StatusActions {
    * with {@link OriginUnresolvedError} when the server cannot find it.
    */
   resolveOrigin(status: Status): Observable<Status> {
+    const viewer = this.auth.identityKey();
     const query = status.uri ?? status.url;
     if (!status.originServer) return of(status);
     if (!query) return throwError(() => new OriginUnresolvedError());
@@ -82,7 +87,7 @@ export class StatusActions {
       .search(query, 'statuses', { resolve: true, limit: 1 })
       .pipe(
         switchMap((results) =>
-          results.statuses[0]
+          this.auth.identityKey() === viewer && results.statuses[0]
             ? of(results.statuses[0])
             : throwError(() => new OriginUnresolvedError()),
         ),
@@ -90,6 +95,8 @@ export class StatusActions {
   }
 
   toggleFavourite(status: Status): Observable<Status> {
+    if (this.policy.forPost(status).favourite !== 'available')
+      return throwError(() => new OriginUnresolvedError());
     if (status.originServer) {
       return this.resolveOrigin(status).pipe(switchMap((home) => this.toggleFavourite(home)));
     }
@@ -123,6 +130,8 @@ export class StatusActions {
   }
 
   toggleReblog(status: Status): Observable<Status> {
+    if (this.policy.forPost(status).reblog !== 'available')
+      return throwError(() => new OriginUnresolvedError());
     if (status.originServer) {
       return this.resolveOrigin(status).pipe(switchMap((home) => this.toggleReblog(home)));
     }

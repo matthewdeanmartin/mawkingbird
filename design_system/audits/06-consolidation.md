@@ -1,5 +1,12 @@
 # Sprint 6 opening consolidation audit
 
+## Provider actions, 2026-12-18
+
+StatusCard adds one shared Post Action link for the network that needs
+sign-in. Thread, Watch and the photo viewer reuse existing controls.
+The Bluesky composers show the acting handle. Reviewed 2,278 files with
+762 candidate files. The remaining changes are source offsets.
+
 ## Misskey post origin, 2026-12-18
 
 StatusCard and Thread gate existing controls by the issuing server. The two

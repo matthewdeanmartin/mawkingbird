@@ -1,7 +1,7 @@
 import type { AccountKind } from '../../platform/session/auth';
 import type { Status } from '../../platform/api/models';
 import type { PartyMode } from '../videos/watch-party-prefs';
-import type { BskyRef } from '../../connections/bluesky/bluesky-types';
+import type { ActionDecision } from '../../connections/post-action-policy';
 
 export function supportsPartyTags(kind: AccountKind | null): boolean {
   return kind === 'mastodon' || kind === 'anonymous';
@@ -11,12 +11,12 @@ export function supportsPartyTags(kind: AccountKind | null): boolean {
 export function watchConversation(options: {
   root: Status | null;
   kind: AccountKind | null;
-  linked: boolean;
+  decision: ActionDecision;
   canReply: boolean;
   canRefreshReplies: boolean;
   youtube: boolean;
 }) {
-  const { root, kind, linked, canReply, canRefreshReplies, youtube } = options;
+  const { root, kind, decision, canReply, canRefreshReplies, youtube } = options;
   const tags = supportsPartyTags(kind);
   const modes: PartyMode[] = [];
   if (root) modes.push('replies');
@@ -24,16 +24,18 @@ export function watchConversation(options: {
   if (root && tags) modes.push('both');
   if (youtube) modes.push('youtube');
 
-  const ref = root?.providerRef as BskyRef | undefined;
-  const reply =
-    root?.provider === 'bluesky'
-      ? !linked
-        ? 'login-bluesky'
-        : ref?.uri && ref.cid && ref.replyRoot?.uri && ref.replyRoot.cid && !ref.replyDisabled
-          ? 'bluesky'
-          : 'closed'
-      : canReply && kind === 'mastodon'
-        ? 'mastodon'
-        : 'none';
+  let reply: 'login-bluesky' | 'bluesky' | 'closed' | 'mastodon' | 'none' = 'none';
+  if (root?.provider === 'bluesky') {
+    if (decision === 'available') reply = 'bluesky';
+    if (decision === 'login-bluesky' || decision === 'closed') reply = decision;
+  } else if (
+    root &&
+    canReply &&
+    kind === 'mastodon' &&
+    decision === 'available' &&
+    (!root.provider || root.provider === 'mastodon')
+  ) {
+    reply = 'mastodon';
+  }
   return { modes, tags, reply, refreshReplies: !!root && canRefreshReplies };
 }

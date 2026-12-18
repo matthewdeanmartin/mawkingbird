@@ -143,6 +143,7 @@ import { TrustedAccounts } from '../../accounts/trusted-accounts';
 import { ReplyGuys } from '../../accounts/reply-guys';
 import { hasHashtags, ReplyGuyMode } from '../../accounts/reply-guys-model';
 import { StatusVisibility } from '../../moderation/status-visibility';
+import { PostActionPolicy, actionCaps, remoteMastodon } from '../../connections/post-action-policy';
 import { serverKnowsStatus, ProviderCapabilities } from '../../connections/provider';
 import { BskyReply } from '../../connections/bluesky/bluesky-reply';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
@@ -1004,7 +1005,18 @@ export class StatusCard {
   });
 
   // Inline composers (reply / quote), shown beneath the status when toggled.
-  protected replying = signal(false);
+  private actionContext = computed(
+    () => {
+      const post = this.reposted() ?? this.status().reblog ?? this.status();
+      return {
+        id: postRouteId(post),
+        viewer: this.auth.identityKey(),
+        did: post.provider === 'bluesky' ? this.blueskySession.session()?.did : null,
+      };
+    },
+    { equal: (a, b) => a.id === b.id && a.viewer === b.viewer && a.did === b.did },
+  );
+  protected replying = linkedSignal({ source: this.actionContext, computation: () => false });
   protected readonly directReplyText = computed(() => {
     const post = this.display;
     if (post.visibility !== 'direct') return '';
@@ -2015,7 +2027,10 @@ export class StatusCard {
    * `input` owned by the feed: mutating it would make a parent re-render undo
    * the feedback, and a failed request would need the original back.
    */
-  private optimistic = signal<Partial<Pick<Status, 'favourited' | 'reblogged'>> | null>(null);
+  private optimistic = linkedSignal({
+    source: this.actionContext,
+    computation: (): Partial<Pick<Status, 'favourited' | 'reblogged'>> | null => null,
+  });
 
   /**
    * An avatar URL, and whether `NgOptimizedImage` is allowed to handle it.
@@ -2295,27 +2310,18 @@ export class StatusCard {
     }
   }
 
-  /** Which interactions this post's network supports (buttons hide per provider). */
+  private policy = inject(PostActionPolicy);
+  protected decisions = computed(() => this.policy.forPost(this.display));
+  private available = computed(() => actionCaps(this.decisions()));
   get caps(): ProviderCapabilities {
-    if (
-      this.remoteMastodonReadOnly ||
-      (this.display.provider === 'misskey' && !this.capabilities.canWriteNote(this.display))
-    )
-      return { reply: false, favourite: false, reblog: false };
-    return this.capabilities.statusCaps(this.display.provider ?? 'mastodon');
+    return this.available();
+  }
+  protected get remoteMastodonReadOnly(): boolean {
+    return remoteMastodon(this.display, this.server.baseUrl());
   }
 
-  /** Public ids from another instance must never become writes against our home server. */
-  protected get remoteMastodonReadOnly(): boolean {
-    if (this.display.provider !== 'anonymous-mastodon') return false;
-    try {
-      return (
-        new URL(this.anonymousRef?.server ?? '').origin !==
-        new URL(this.server.baseUrl() || location.origin).origin
-      );
-    } catch {
-      return true;
-    }
+  protected get loginParams() {
+    return { next: this.router.url, ...(this.auth.isAnonymous ? {} : { add: 1 }) };
   }
 
   /** A browser-local practice post — the viewer's own (`local:`) or one of
@@ -2327,15 +2333,14 @@ export class StatusCard {
     return id.startsWith('local:') || isElizaId(id);
   }
 
-  /** Whether to show an enabled reply affordance: either the network supports it,
-   *  or it's a local practice post the viewer can always reply to. */
+  /** Closed Bluesky replies keep a disabled control explaining the restriction. */
   protected get canReply(): boolean {
-    return this.caps.reply || this.isLocalPractice;
+    return this.caps.reply || this.bskyReplyDisabled;
   }
 
   /** The author of this Bluesky post limits replies and the viewer is not allowed. */
   protected get bskyReplyDisabled(): boolean {
-    return !!this.blueskyQuoteRef?.replyDisabled;
+    return this.decisions().reply === 'closed';
   }
 
   protected get replyLabel(): string {
@@ -2472,7 +2477,7 @@ export class StatusCard {
     event.stopPropagation();
     // Local practice posts are always replyable; otherwise a real compose
     // capability is required.
-    if (!this.capabilities.canCompose && !this.isLocalPractice) {
+    if (!this.caps.reply) {
       return;
     }
     this.quoting.set(false);
@@ -2480,12 +2485,17 @@ export class StatusCard {
     // resolve it there first, and say so if the server cannot find it.
     if (this.display.originServer && !this.replying() && !this.replyTargetId()) {
       this.actionError.set(null);
+      const context = this.actionContext();
       this.actions.resolveOrigin(this.display).subscribe({
         next: (home) => {
+          if (this.actionContext() !== context) return;
           this.replyTargetId.set(home.id);
           this.replying.set(true);
         },
-        error: () => this.actionError.set(this.transloco.translate('statusCard.originUnresolved')),
+        error: () => {
+          if (this.actionContext() === context)
+            this.actionError.set(this.transloco.translate('statusCard.originUnresolved'));
+        },
       });
       return;
     }
@@ -2494,7 +2504,7 @@ export class StatusCard {
 
   /** The home-server id to reply to, once an origin-only reply was resolved. */
   protected readonly replyTargetId = linkedSignal({
-    source: this.status,
+    source: this.actionContext,
     computation: (): string | null => null,
   });
 
@@ -2569,7 +2579,10 @@ export class StatusCard {
    * Naming the action fixes the second and lets {@link busyWith} drive a visible
    * state for the first.
    */
-  protected inFlight = signal<'favourite' | 'reblog' | 'bookmark' | null>(null);
+  protected inFlight = linkedSignal({
+    source: this.actionContext,
+    computation: (): 'favourite' | 'reblog' | 'bookmark' | null => null,
+  });
 
   /** Whether *this* action is the one waiting on the network. */
   protected busyWith(action: 'favourite' | 'reblog' | 'bookmark'): boolean {
@@ -2584,7 +2597,10 @@ export class StatusCard {
    */
   protected actionBusy = computed(() => this.inFlight() !== null);
   /** Last fav/boost failure, shown under the actions row until the next attempt. */
-  readonly actionError = signal<string | null>(null);
+  readonly actionError = linkedSignal({
+    source: this.actionContext,
+    computation: (): string | null => null,
+  });
   /** Successful external actions are announced without styling them as failures. */
   protected actionNotice = signal<string | null>(null);
   protected showBookmarkProviders = signal(false);
@@ -2634,14 +2650,17 @@ export class StatusCard {
     // request — and it is the only feedback that arrives within one frame,
     // which is what a tap on a phone needs.
     this.optimistic.set({ favourited: !target.favourited });
+    const context = this.actionContext();
     this.actions.toggleFavourite(target).subscribe({
       next: (updated) => {
+        if (this.actionContext() !== context) return;
         this.inFlight.set(null);
         this.optimistic.set(null);
         this.recordPosse('like', target, updated.favourited);
         this.changed.emit(updated);
       },
       error: (error) => {
+        if (this.actionContext() !== context) return;
         this.inFlight.set(null);
         // Put the heart back. The failure message says why.
         this.optimistic.set(null);
@@ -2703,8 +2722,10 @@ export class StatusCard {
     // Same reasoning as the heart above: show the boost immediately, let the
     // response overwrite it, put it back if the request fails.
     this.optimistic.set({ reblogged: !target.reblogged });
+    const context = this.actionContext();
     this.actions.toggleReblog(target).subscribe({
       next: (updated) => {
+        if (this.actionContext() !== context) return;
         this.inFlight.set(null);
         this.optimistic.set(null);
         const result = updated.reblog ?? updated;
@@ -2712,6 +2733,7 @@ export class StatusCard {
         this.changed.emit(result);
       },
       error: (error: unknown) => {
+        if (this.actionContext() !== context) return;
         this.inFlight.set(null);
         this.optimistic.set(null);
         this.actionError.set(
@@ -3610,12 +3632,15 @@ export class StatusCard {
     if (!this.caps.favourite || this.display.provider !== 'misskey') return;
     this.inFlight.set('favourite');
     this.actionError.set(null);
+    const context = this.actionContext();
     this.actions.react(this.display, reaction).subscribe({
       next: (updated) => {
+        if (this.actionContext() !== context) return;
         this.inFlight.set(null);
         this.changed.emit(updated);
       },
       error: () => {
+        if (this.actionContext() !== context) return;
         this.inFlight.set(null);
         this.actionError.set(this.actionFailureMessage('react'));
       },

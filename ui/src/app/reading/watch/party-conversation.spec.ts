@@ -101,6 +101,7 @@ describe('Temporary party conversations', () => {
           provide: Auth,
           useValue: {
             kind,
+            identityKey: () => kind(),
             get isAnonymous() {
               return kind() === 'anonymous';
             },
@@ -282,6 +283,25 @@ describe('Temporary party conversations', () => {
       fixture.detectChanges();
     });
 
+    it('does not offer Mastodon sign-in or send a reply for a read-only post', () => {
+      kind.set('anonymous');
+      fixture.componentRef.setInput('root', { ...root, provider: 'twitter' });
+      fixture.componentRef.setInput('canReply', true);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('a[href^="/login/mastodon"]')).toBeNull();
+      kind.set('mastodon');
+      fixture.detectChanges();
+      state().chat.set('test');
+      state().send();
+      expect(api.postStatus).not.toHaveBeenCalled();
+    });
+    it('keeps an incomplete Bluesky reference read-only without blaming the author', () => {
+      linked.set(true);
+      fixture.componentRef.setInput('root', { ...root, provider: 'bluesky' });
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('app-watch-bluesky-reply')).toBeNull();
+      expect(fixture.nativeElement.textContent).not.toContain('The author limits who can reply');
+    });
     it('replies to the Bluesky video through the linked account and respects closed replies', async () => {
       const uri = 'at://did:plc:video/app.bsky.feed.post/123';
       const ref = { uri, cid: 'cid', replyRoot: { uri, cid: 'cid' } };
@@ -295,6 +315,7 @@ describe('Temporary party conversations', () => {
       await fixture.whenStable();
       const box = fixture.nativeElement.querySelector('.chat-box textarea') as HTMLTextAreaElement;
       expect(box.rows).toBe(2);
+      expect(fixture.nativeElement.textContent).toContain('@me.bsky.social');
       expect(fixture.nativeElement.querySelector('dialog')).toBeNull();
       const received = vi.fn();
       fixture.componentInstance.replied.subscribe(received);
@@ -508,6 +529,7 @@ describe('Temporary party conversations', () => {
         'textarea[name="chat"]',
       ) as HTMLTextAreaElement;
       expect(box.rows).toBe(2);
+
       await fixture.whenStable();
       box.value = 'here we go\non two lines';
       box.dispatchEvent(new Event('input'));

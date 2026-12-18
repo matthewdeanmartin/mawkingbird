@@ -235,11 +235,11 @@
       </p>
     } @else if (options().reply === 'closed') {
       <p class="party-note muted">{{ 'statusCard.repliesClosed' | transloco }}</p>
-    } @else {
+    } @else if (options().reply === 'bluesky') {
       <app-watch-bluesky-reply [replyTo]="post" (posted)="replied.emit($event)" />
     }
   }
-  @if (!blueskyRoot() || (chatTag() && canPost())) {
+  @if (showMastodonChat()) {
     @if (!canPost()) {
       <p class="party-note">
         <a

@@ -1,6 +1,6 @@
 import { WatchBlueskyReply } from './watch-bluesky-reply';
 import { watchConversation } from './watch-conversation';
-import { BlueskySession } from '../../connections/bluesky/bluesky-session';
+import { PostActionPolicy } from '../../connections/post-action-policy';
 import { StatusReplacement, replaceStatus } from '../../feeds/reconcile-status';
 import {
   afterNextRender,
@@ -186,7 +186,11 @@ export class PartyConversation implements OnDestroy {
   readonly repliesDue = output<void>();
   protected prefs = inject(WatchPartyPrefs);
   private api = inject(Api);
-  protected readonly bluesky = inject(BlueskySession);
+  private policy = inject(PostActionPolicy);
+  protected replyDecision = computed(() => {
+    const post = this.root();
+    return post ? this.policy.forPost(post).reply : 'unsupported';
+  });
   protected readonly blueskyRoot = computed(() => {
     const root = this.root();
     return this.showsReplies() && root?.provider === 'bluesky' ? root : null;
@@ -195,7 +199,7 @@ export class PartyConversation implements OnDestroy {
     watchConversation({
       root: this.root(),
       kind: this.auth.kind(),
-      linked: this.bluesky.linked(),
+      decision: this.replyDecision(),
       canReply: this.canReply(),
       canRefreshReplies: this.canRefreshReplies(),
       youtube: !!this.youtubeVideoId() && this.youtube.canReadDetails(),
@@ -359,7 +363,16 @@ export class PartyConversation implements OnDestroy {
   );
   /** No post yet but a video to share: the next message starts the party. */
   protected startsParty = computed(() => !this.root() && !!this.shareLink());
-  protected canPost = computed(() => this.auth.kind() === 'mastodon' && !this.auth.isAnonymous);
+  protected canPost = computed(
+    () =>
+      this.auth.kind() === 'mastodon' && !this.auth.isAnonymous && !this.auth.lacksMastodonToken,
+  );
+
+  protected showMastodonChat = computed(() => {
+    if (this.blueskyRoot()) return !!this.chatTag() && this.canPost();
+    if (!this.root() || this.showsTags() || this.replyDecision() === 'login-mastodon') return true;
+    return this.canPost();
+  });
 
   /** `add` keeps the login page open for someone signed in to another network. */
   protected signInParams = computed(() => ({
@@ -375,6 +388,7 @@ export class PartyConversation implements OnDestroy {
   constructor() {
     effect(() => {
       this.session();
+      this.auth.identityKey();
       this.auth.kind();
       this.clear();
       untracked(() =>

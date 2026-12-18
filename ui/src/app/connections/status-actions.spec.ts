@@ -1,6 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom, of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Auth } from '../platform/session/auth';
+import { Server } from '../platform/http/server';
+import { BlueskySession } from './bluesky/bluesky-session';
 import { Api } from '../platform/api/api';
 import { Status } from '../platform/api/models';
 import { BlueskyApi } from './bluesky/bluesky-api';
@@ -67,10 +70,34 @@ describe('StatusActions', () => {
     bsky = { like: vi.fn(), repost: vi.fn(), deleteRecord: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
+        { provide: Auth, useValue: { isAnonymous: false, lacksMastodonToken: false } },
+        { provide: Server, useValue: { baseUrl: () => 'http://localhost:8080' } },
+        { provide: BlueskySession, useValue: { linked: () => true } },
         { provide: Api, useValue: api },
         { provide: BlueskyApi, useValue: bsky },
       ],
     });
+  });
+
+  it('rejects unsupported actions and unlinked Bluesky calls before dispatch', async () => {
+    TestBed.overrideProvider(BlueskySession, { useValue: { linked: () => false } });
+    const actions = TestBed.inject(StatusActions);
+    for (const post of [
+      bskyStatus(),
+      makeStatus({ provider: 'twitter' }),
+      makeStatus({ provider: 'rss' }),
+      makeStatus({
+        provider: 'anonymous-mastodon',
+        providerRef: { server: 'https://other.test', statusId: '1' },
+      }),
+    ]) {
+      await expect(firstValueFrom(actions.toggleFavourite(post))).rejects.toThrow();
+      await expect(firstValueFrom(actions.toggleReblog(post))).rejects.toThrow();
+    }
+    expect(api.favourite).not.toHaveBeenCalled();
+    expect(api.reblog).not.toHaveBeenCalled();
+    expect(bsky.like).not.toHaveBeenCalled();
+    expect(bsky.repost).not.toHaveBeenCalled();
   });
 
   it('routes Mastodon statuses through the Mastodon API, exactly as before', async () => {

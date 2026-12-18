@@ -28,11 +28,9 @@ import { HumanTimePipe } from '../../i18n/human-time.pipe';
 import { readerChain } from '../read/reader-document';
 import { ThreadLoader } from '../read/thread-loader';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
-import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { BskyReply } from '../../connections/bluesky/bluesky-reply';
 import { StatusActions } from '../../connections/status-actions';
-import { capabilitiesFor } from '../../connections/provider';
-import { AnonymousCapabilities } from '../../accounts/anonymous/anonymous-capabilities';
+import { PostActionPolicy } from '../../connections/post-action-policy';
 import { postRouteId } from '../../platform/api/post-reference';
 import { MisskeyCompose } from '../../connections/misskey/misskey-compose';
 import { RssProvider } from '../rss/rss-provider';
@@ -119,7 +117,7 @@ export class Thread implements OnInit {
   private api = inject(Api);
   private auth = inject(Auth);
   private bsky = inject(BlueskyApi);
-  private bskySession = inject(BlueskySession);
+
   private rss = inject(RssProvider);
   private twitterApi = inject(TwitterApi);
   private twitterFeed = inject(TwitterFeed);
@@ -136,7 +134,7 @@ export class Thread implements OnInit {
   private loadSub = new Subscription();
 
   protected readonly prefs = inject(ClientPrefs);
-  protected readonly capabilities = inject(AnonymousCapabilities);
+  private policy = inject(PostActionPolicy);
   protected words = inject(Terminology).words;
 
   /**
@@ -202,52 +200,12 @@ export class Thread implements OnInit {
   // reader page share one copy of it. This page links to the reader; it no
   // longer contains one. See sprint/kindle-1-page-and-shell.md.
 
-  /**
-   * Whether the focused post can be written to at all.
-   *
-   * Derived from {@link capabilitiesFor} rather than from a list of provider
-   * flags. Reader mode previously chose its action row with
-   * `isRss() || isAnonymousPublic()`, which is a denylist — so tweets, added
-   * long afterwards, fell into the writable branch and offered Reply, Boost and
-   * Favourite buttons for actions that cannot exist, plus a composer that would
-   * have POSTed a `twitter:` id to the Mastodon API. Asking the capability
-   * table means the next read-only provider is handled before it is written.
-   */
-  protected readOnlyPost = computed(() => {
+  protected replyDecision = computed(() => {
     const post = this.status();
-    if (!post) {
-      return false;
-    }
-    if (this.isMessageStatus()) {
-      return true;
-    }
-    if (post.provider === 'misskey') return !this.capabilities.canWriteNote(post);
-    const caps = capabilitiesFor(post.provider, this.canActOn(post.provider));
-    return !caps.reply && !caps.favourite && !caps.reblog;
+    if (!post || this.isMessageStatus() || this.isAnonymousPublic() || this.isRss())
+      return 'unsupported';
+    return this.policy.forPost(post).reply;
   });
-
-  /**
-   * Whether this session holds credentials for the network a post came from.
-   *
-   * Not one flag but a pairing, because "am I signed in?" stopped being a single
-   * question once Bluesky could be the identity. A Bluesky-primary account can
-   * act on a `bluesky` post and not on a `mastodon` one; a Mastodon account is
-   * the mirror image; Anonymous can act on neither. Asking `!isAnonymous` gave a
-   * Bluesky-primary reader Reply and Favourite buttons on Mastodon posts, wired
-   * to an API it has no token for.
-   */
-  private canActOn(provider: Status['provider']): boolean {
-    if (this.auth.isAnonymous) {
-      return false;
-    }
-    if (this.auth.isForeignPrimary) {
-      // Each foreign identity can act only on its own network's posts.
-      return provider === this.auth.kind();
-    }
-    // Mastodon-primary: Bluesky posts are writable when the connector is linked,
-    // which is what the capability table already assumes for a linked provider.
-    return true;
-  }
 
   /** Everything in the thread that is not part of the author chain: the comments. */
   protected comments = computed<Status[]>(() => {
@@ -266,13 +224,16 @@ export class Thread implements OnInit {
    * anonymous threads don't participate: those don't have a Mastodon DM to open.
    */
   protected chatPartner = computed(() => {
-    // Read-only posts have no Mastodon DM to open: there is no account on this
-    // server to message. Asking readOnlyPost() rather than listing providers
-    // means X was covered the moment it was added, instead of offering "Open in
-    // chat" for an account that exists only on Twitter.
-    if (this.isAnonymousPublic() || this.readOnlyPost()) {
+    const root = this.status();
+    if (
+      !root ||
+      this.isAnonymousPublic() ||
+      this.isMessageStatus() ||
+      this.auth.isAnonymous ||
+      (this.auth.isForeignPrimary && this.auth.lacksMastodonToken) ||
+      (root.provider && root.provider !== 'mastodon')
+    )
       return null;
-    }
     const me = this.auth.account();
     const posts = this.thread();
     if (!me || !posts.some((post) => post.account.id === me.id)) {

@@ -9,6 +9,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   output,
   signal,
   untracked,
@@ -19,6 +20,8 @@ import { Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Api } from '../../../platform/api/api';
 import { Terminology } from '../../../i18n/terminology';
+import { postRouteId } from '../../../platform/api/post-reference';
+import { BlueskySession } from '../../../connections/bluesky/bluesky-session';
 import { Auth } from '../../../platform/session/auth';
 import { FocusTrap } from '../../../shell/a11y/focus-trap';
 import { Compose } from '../../../publishing/compose/compose';
@@ -29,6 +32,7 @@ import { TrustedAccounts } from '../../trusted-accounts';
 import { AuthorModeration, ModerationTarget } from '../../../moderation/author-moderation';
 import { StatusActions } from '../../../connections/status-actions';
 import { ImageActions } from '../../../posts/media-download/image-actions';
+import { actionCaps, PostActionPolicy } from '../../../connections/post-action-policy';
 import { AnonymousCapabilities } from '../../anonymous/anonymous-capabilities';
 import { ProviderCapabilities } from '../../../connections/provider';
 import { AnonymousPublicApi } from '../../anonymous/anonymous-public-api';
@@ -174,6 +178,7 @@ export class ProfilePhotoView {
   private authorModeration = inject(AuthorModeration);
   private actions = inject(StatusActions);
   private blueskyApi = inject(BlueskyApi);
+  private policy = inject(PostActionPolicy);
   private capabilities = inject(AnonymousCapabilities);
   private router = inject(Router);
   protected auth = inject(Auth);
@@ -257,7 +262,9 @@ export class ProfilePhotoView {
       return false;
     }
     const provider = status.provider;
-    return !provider || provider === 'mastodon';
+    return (
+      (!provider || provider === 'mastodon') && this.policy.forPost(status).reply === 'available'
+    );
   });
 
   /** Why the reply box is absent, phrased for the specific source. */
@@ -461,7 +468,15 @@ export class ProfilePhotoView {
    * an updated status that the parent's media list does not know about. Without
    * this the heart would fill and then revert on the next re-render.
    */
-  private patched = signal<Map<string, Status>>(new Map());
+  private blueskySession = inject(BlueskySession);
+  private viewer = computed(() =>
+    [this.auth.identityKey(), this.blueskySession.session()?.did].join(':'),
+  );
+  private patched = linkedSignal({
+    source: this.viewer,
+    computation: () => new Map<string, Status>(),
+  });
+  private picture = computed(() => ({ viewer: this.viewer(), key: this.activeKey() }));
 
   /** The open picture's post, with any local like/boost applied. */
   protected post = computed<Status | null>(() => {
@@ -469,16 +484,21 @@ export class ProfilePhotoView {
     if (!status) {
       return null;
     }
-    return this.patched().get(status.id) ?? status;
+    return this.patched().get(postRouteId(status)) ?? status;
   });
 
   /** What this post's network actually supports; buttons hide rather than fail. */
   protected caps = computed<ProviderCapabilities>(() =>
-    this.capabilities.statusCaps(this.post()?.provider ?? 'mastodon'),
+    this.post()
+      ? actionCaps(this.policy.forPost(this.post()!))
+      : { reply: false, favourite: false, reblog: false },
   );
 
-  protected actionBusy = signal(false);
-  protected actionError = signal<string | null>(null);
+  protected actionBusy = linkedSignal({ source: this.picture, computation: () => false });
+  protected actionError = linkedSignal({
+    source: this.picture,
+    computation: (): string | null => null,
+  });
   protected menuOpen = signal(false);
   protected notice = signal<string | null>(null);
 
@@ -514,7 +534,7 @@ export class ProfilePhotoView {
     if (!original) {
       return;
     }
-    this.patched.update((map) => new Map(map).set(original.id, updated));
+    this.patched.update((map) => new Map(map).set(postRouteId(original), updated));
   }
 
   protected toggleFavourite(): void {
@@ -524,12 +544,15 @@ export class ProfilePhotoView {
     }
     this.actionBusy.set(true);
     this.actionError.set(null);
+    const picture = this.picture();
     this.actions.toggleFavourite(target).subscribe({
       next: (updated) => {
+        if (picture !== this.picture()) return;
         this.actionBusy.set(false);
         this.applyPatch(updated);
       },
       error: () => {
+        if (picture !== this.picture()) return;
         this.actionBusy.set(false);
         this.actionError.set('Could not like this post.');
       },
@@ -543,14 +566,17 @@ export class ProfilePhotoView {
     }
     this.actionBusy.set(true);
     this.actionError.set(null);
+    const picture = this.picture();
     this.actions.toggleReblog(target).subscribe({
       next: (updated) => {
+        if (picture !== this.picture()) return;
         this.actionBusy.set(false);
         // A boost returns the wrapper; the inner status is the one whose counts
         // the bar is showing.
         this.applyPatch(updated.reblog ?? updated);
       },
       error: () => {
+        if (picture !== this.picture()) return;
         this.actionBusy.set(false);
         this.actionError.set('Could not boost this post.');
       },

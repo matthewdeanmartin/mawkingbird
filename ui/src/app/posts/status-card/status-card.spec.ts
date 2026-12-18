@@ -1,4 +1,5 @@
 import { stubModalDialogs } from './dialog-test-helper';
+import { StatusActions } from '../../connections/status-actions';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { MediaOverride, MediaPolicy } from '../../platform/network/media-policy';
 import { DataSaver } from '../../platform/network/data-saver';
@@ -34,7 +35,7 @@ import { LocalModeration } from '../../moderation/local-moderation';
 import { StatusCard } from './status-card';
 import { SpeechReader } from '../../reading/speech/speech-reader';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
-import { of, throwError } from 'rxjs';
+import { of, Subject, throwError } from 'rxjs';
 import {
   parseAnonymousAccountRouteRef,
   parseAnonymousStatusRouteRef,
@@ -995,6 +996,13 @@ describe('StatusCard', () => {
     });
 
     it('puts Bluesky counts in the same places, as buttons that open who engaged', () => {
+      TestBed.inject(BlueskySession).session.set({
+        service: 'https://bsky.social',
+        handle: 'me.test',
+        did: 'did:plc:me',
+        accessJwt: 'a',
+        refreshJwt: 'r',
+      });
       const uri = 'at://did:plc:x/app.bsky.feed.post/1';
       const f = setUp(
         makeStatus({
@@ -1067,6 +1075,57 @@ describe('StatusCard', () => {
       });
     }
 
+    it('requires the Bluesky account for network actions and keeps sharing available', () => {
+      const f = setUp({
+        ...bskyStatus('at://did:plc:x/app.bsky.feed.post/1', 'did:plc:x'),
+        url: 'https://bsky.app/profile/x/post/1',
+      });
+      const card = f.componentInstance;
+      const actions = TestBed.inject(StatusActions);
+      const like = vi.spyOn(actions, 'toggleFavourite');
+      const boost = vi.spyOn(actions, 'toggleReblog');
+      expect(f.nativeElement.querySelector('a[href^="/login/bluesky"]')).toBeTruthy();
+      card.toggleFavourite(new Event('click'));
+      card.toggleReblog(new Event('click'));
+      card.toggleReply(new Event('click'));
+      f.detectChanges();
+      expect(like).not.toHaveBeenCalled();
+      expect(boost).not.toHaveBeenCalled();
+      expect(f.nativeElement.querySelector('app-bsky-reply')).toBeNull();
+      expect(card.hasRepostControl()).toBe(true);
+      linkBluesky();
+      f.detectChanges();
+      expect(card.caps).toEqual({ reply: true, favourite: true, reblog: true });
+      card.toggleReply(new Event('click'));
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-bsky-reply')).toBeTruthy();
+      TestBed.inject(BlueskySession).session.set(null);
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-bsky-reply')).toBeNull();
+      linkBluesky();
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-bsky-reply')).toBeNull();
+    });
+
+    it('drops an optimistic like and ignores a late response after switching Bluesky accounts', () => {
+      linkBluesky();
+      const pending = new Subject<Status>();
+      vi.spyOn(TestBed.inject(StatusActions), 'toggleFavourite').mockReturnValue(pending);
+      const post = bskyStatus('at://did:plc:x/app.bsky.feed.post/1', 'did:plc:x');
+      const f = setUp(post);
+      const card = f.componentInstance;
+      const changed = vi.fn();
+      card.changed.subscribe(changed);
+      card.toggleFavourite(fakeEvent());
+      expect(card.display.favourited).toBe(true);
+      const session = TestBed.inject(BlueskySession).session;
+      session.set({ ...session()!, did: 'did:plc:other' });
+      expect(card.display.favourited).toBe(false);
+      pending.next({ ...post, favourited: true });
+      pending.complete();
+      expect(changed).not.toHaveBeenCalled();
+    });
+
     it('disables Reply with the reason when the author limits replies', () => {
       linkBluesky();
       const f = setUp(
@@ -1076,6 +1135,9 @@ describe('StatusCard', () => {
         'button[title="The author limits who can reply to this post"]',
       );
       expect(reply?.disabled).toBe(true);
+      f.componentInstance.toggleReply(fakeEvent());
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-bsky-reply')).toBeNull();
     });
 
     it('leaves Quote out of the repost dialog when the author turned quoting off', () => {
@@ -1651,7 +1713,17 @@ describe('StatusCard', () => {
         externalUri: null,
       },
     });
-    // BlueskyApi has no session in tests → toggleFavourite errors immediately.
+    // A linked account may still be rejected by the PDS.
+    TestBed.inject(BlueskySession).session.set({
+      service: 'https://bsky.social',
+      handle: 'me.test',
+      did: 'did:plc:me',
+      accessJwt: 'a',
+      refreshJwt: 'r',
+    });
+    vi.spyOn(TestBed.inject(BlueskyApi), 'like').mockReturnValue(
+      throwError(() => new Error('Expired session')),
+    );
     const f = setUp(bsky);
     const cmp = f.componentInstance as any;
 
@@ -2396,6 +2468,21 @@ describe('StatusCard', () => {
     expect(TestBed.inject(AnonymousBookmarks).bookmarks()).toHaveLength(1);
     httpMock.expectNone('/api/v1/statuses/bsky:at://did:plc:them/app.bsky.feed.post/1/bookmark');
     httpMock.expectNone('https://bsky.social/xrpc/app.bsky.bookmark.createBookmark');
+  });
+
+  it('offers a Mastodon login for a Bluesky primary without the connector', () => {
+    seedBskyIdentity({ did: 'did:plc:me', handle: 'me.bsky.social' });
+    const auth = TestBed.inject(Auth);
+    expect(auth.enterBluesky()).toBe(true);
+    auth.token.set(null);
+    const f = setUp(makeStatus());
+    const link = f.nativeElement.querySelector('a[href^="/login/mastodon"]') as HTMLAnchorElement;
+    expect(new URL(link.href).searchParams.get('add')).toBe('1');
+    expect(f.componentInstance.caps.favourite).toBe(false);
+    auth.token.set('connector');
+    f.detectChanges();
+    expect(f.nativeElement.querySelector('a[href^="/login/mastodon"]')).toBeNull();
+    expect(f.componentInstance.caps.favourite).toBe(true);
   });
 
   it('routes own Bluesky post deletion natively and hides Mastodon-only owner actions', async () => {
@@ -3770,6 +3857,13 @@ describe('StatusCard', () => {
     });
 
     it('replying to a Bluesky post opens the Bluesky composer, not the Mastodon one', () => {
+      TestBed.inject(BlueskySession).session.set({
+        service: 'https://bsky.social',
+        handle: 'me.test',
+        did: 'did:plc:me',
+        accessJwt: 'a',
+        refreshJwt: 'r',
+      });
       const f = setUp(
         makeStatus({
           id: 'bsky:at://did:plc:x/app.bsky.feed.post/1',
