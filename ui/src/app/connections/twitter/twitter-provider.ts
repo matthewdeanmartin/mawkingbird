@@ -14,6 +14,7 @@ import {
 import { Status } from '../../platform/api/models';
 import { PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
 import { FeedPage, FeedProvider, lastPage } from '../provider';
+import { TwitterReads } from './twitter-reader';
 import { TwitterFeed } from './twitter-feed';
 import { TwitterFollow, TwitterFollows } from './twitter-follows';
 import { TwitterSettings } from './twitter-settings';
@@ -88,6 +89,7 @@ export const COOLDOWN_MS = 5 * 60 * 1000;
 @Injectable({ providedIn: 'root' })
 export class TwitterProvider implements FeedProvider {
   private feed = inject(TwitterFeed);
+  private reads = inject(TwitterReads);
   private follows = inject(TwitterFollows);
   private settings = inject(TwitterSettings);
   private diagnostics = inject(PageDiagnostics);
@@ -103,7 +105,17 @@ export class TwitterProvider implements FeedProvider {
    * looks broken, and follows with no working key produce an error on every
    * Home load. Neither is worth showing a chip for.
    */
-  readonly linked = computed(() => this.settings.usable() && this.follows.enabled().length > 0);
+  readonly linked = computed(() =>
+    this.reads.session
+      ? !this.reads.session.closed() && this.reads.hasHome
+      : this.settings.usable() && this.follows.enabled().length > 0,
+  );
+
+  readonly setupProblem = computed(() =>
+    !this.reads.session && this.follows.enabled().length && !this.settings.usable()
+      ? this.settings.blockedReason()
+      : null,
+  );
 
   readonly errors = signal<string[]>([]);
 
@@ -194,6 +206,10 @@ export class TwitterProvider implements FeedProvider {
       return of(lastPage());
     }
     this.exhausted = true;
+    if (this.reads.session) {
+      if (!this.linked()) return of(lastPage());
+      return this.reads.savedHome().pipe(map((snapshot) => lastPage(snapshot.statuses)));
+    }
     // Wait for the saved timelines before deciding what is "cold". Reading the
     // cache too early would classify every account as unfetched and spend the
     // cold-start budget re-buying tweets already on disk.

@@ -20,7 +20,7 @@ A developer adding a screen can ask what the reader can do with a post without k
 | [P7](sprint7.md) | Measured Native browser feasibility decision | P6 for integration, isolated investigation can run earlier |
 | [P8](sprint8.md) | Opt-in, read-only Twitter in merged Home | Positive P7 decision |
 
-P1, P2 and P3 shipped to canary in `1b0f7f64a4`, `f675edce6b` and `558b2e8bf5`. P4 pushed as `d11a492b56` but exceeded the Lite budget. P4.1 shipped the budget fix and browser suite as `d5d40d1263`. All five workflows passed. [P5](sprint5.md) is implemented locally. Check its canary outcome before [P6](sprint6.md). Each sprint needs its own authorization for Git operations. Feed Doctor still needs a separate investigation.
+P1, P2 and P3 shipped to canary in `1b0f7f64a4`, `f675edce6b` and `558b2e8bf5`. P4 pushed as `d11a492b56` but exceeded the Lite budget. P4.1 shipped the budget fix and browser suite as `d5d40d1263`. All five workflows passed. [P5](sprint5.md) reached canary as `64fb22bbfe`. Client validation failed on the Watch queue reload. [P6](sprint6.md) includes a stronger navigation and persistence check alongside the local Twitter reader changes. Stop for owner review of the [P7 proposal](sprint7.md#proposal-for-review) before any experiment. Each sprint needs its own authorization for Git operations. Feed Doctor still needs a separate investigation.
 
 ## Boundaries to preserve
 

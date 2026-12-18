@@ -34,8 +34,6 @@ import { PostActionPolicy } from '../../connections/post-action-policy';
 import { postRouteId } from '../../platform/api/post-reference';
 import { MisskeyCompose } from '../../connections/misskey/misskey-compose';
 import { RssProvider } from '../rss/rss-provider';
-import { TwitterApi } from '../../connections/twitter/twitter-api';
-import { TwitterFeed } from '../../connections/twitter/twitter-feed';
 import { nitterHost, toNitterUrl } from '../../connections/twitter/nitter';
 import { Subscription } from 'rxjs';
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
@@ -119,8 +117,6 @@ export class Thread implements OnInit {
   private bsky = inject(BlueskyApi);
 
   private rss = inject(RssProvider);
-  private twitterApi = inject(TwitterApi);
-  private twitterFeed = inject(TwitterFeed);
   private anonymousPublic = inject(AnonymousPublicApi);
   private anonymousBookmarks = inject(AnonymousBookmarks);
   private eliza = inject(ElizaService);

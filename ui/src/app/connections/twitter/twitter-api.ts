@@ -11,21 +11,14 @@ import { normalizeTimestamp, toAccount, toStatus } from './twitterapi-io/normali
 import { TwitterTransport } from './twitter-transport';
 import { WireFollowing } from './twitterapi-io/wire-types';
 
+import type { TwitterPage, TwitterReader } from './twitter-reader';
+export type { TwitterPage } from './twitter-reader';
+
 /** One page of a followings list, plus the cursor for the next. */
 export interface TwitterFollowingsPage {
   users: WireFollowing[];
   cursor: string | null;
   hasMore: boolean;
-}
-
-/** One page of a timeline, plus what is needed to ask for the next. */
-export interface TwitterPage {
-  statuses: Status[];
-  /** Opaque provider cursor. Never parsed, modified, or reused across endpoints. */
-  cursor: string | null;
-  hasMore: boolean;
-  /** Posts dropped because they were unrenderable, so the UI can say so. */
-  skipped: number;
 }
 
 /**
@@ -44,7 +37,7 @@ export interface TwitterPage {
  * integration has avoided by measuring first.
  */
 @Injectable({ providedIn: 'root' })
-export class TwitterApi {
+export class TwitterApi implements TwitterReader {
   private transport = inject(TwitterTransport);
 
   batchAvailable(): boolean {

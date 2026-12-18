@@ -592,6 +592,11 @@ export class Home implements OnInit, OnDestroy {
   private noNewPostsTimer?: ReturnType<typeof setTimeout>;
   private refreshBaseline: Set<string> | null = null;
   private flags = inject(FeatureFlags);
+  protected readonly twitterSetupProblem = computed(() =>
+    this.flags.enabled('connector-twitter') && this.prefs.isProviderVisible('twitter')
+      ? this.twitterProvider.setupProblem()
+      : null,
+  );
 
   /** A draft opened from /drafts (?draft=<id>), handed to the composer. */
   protected openedDraft = toSignal(

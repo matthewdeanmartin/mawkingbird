@@ -25,7 +25,7 @@ import { BlueskyModerationState } from '../../connections/bluesky/bluesky-modera
 import { RssProvider } from '../rss/rss-provider';
 import { MisskeyApi } from '../../connections/misskey/misskey-api';
 import { misskeyIdentity } from '../../connections/misskey/misskey-identity-store';
-import { TwitterApi } from '../../connections/twitter/twitter-api';
+import { TwitterReads } from '../../connections/twitter/twitter-reader';
 import { TwitterFeed } from '../../connections/twitter/twitter-feed';
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
 import {
@@ -112,7 +112,7 @@ export class ThreadLoader {
   private bskyPrefs = inject(BlueskyModerationState);
   private misskey = inject(MisskeyApi);
   private rss = inject(RssProvider);
-  private twitterApi = inject(TwitterApi);
+  private twitterReads = inject(TwitterReads);
   private twitterFeed = inject(TwitterFeed);
   private anonymousPublic = inject(AnonymousPublicApi);
   private anonymousBookmarks = inject(AnonymousBookmarks);
@@ -611,7 +611,7 @@ export class ThreadLoader {
       // Genuinely not held: a link to a post from an account nobody here
       // follows. One request, paid only on this path.
       this.sub.add(
-        this.twitterApi.getPost(tweetId).subscribe({
+        this.twitterReads.getPost(tweetId).subscribe({
           next: (status) => {
             this.status.set(status);
             this.loading.set(false);
@@ -631,8 +631,9 @@ export class ThreadLoader {
       );
     }
 
+    if (!this.twitterReads.hasReplies) return;
     this.sub.add(
-      this.twitterApi.getReplies(tweetId).subscribe({
+      this.twitterReads.getReplies(tweetId).subscribe({
         next: (page) => {
           this.descendants.set(page.statuses);
           // A cold load (reload, shared link) has no cached focus post. The

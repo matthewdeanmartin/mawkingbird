@@ -31,6 +31,7 @@ import { AnonymousHomeFeedCache } from '../../accounts/anonymous/anonymous-home-
 import { AnonymousMastodonProvider } from '../../accounts/anonymous/anonymous-mastodon-provider';
 import { JustMyServer } from '../just-my-server';
 import { AnonymousTags } from '../../accounts/anonymous/anonymous-tags';
+import { TwitterFollows } from '../../connections/twitter/twitter-follows';
 import { TwitterProvider } from '../../connections/twitter/twitter-provider';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
@@ -289,6 +290,18 @@ describe('Home', () => {
       }
     },
   );
+
+  it('offers setup when enabled Twitter follows have no key and respects a hidden feed', () => {
+    TestBed.inject(TwitterFollows).add({ username: 'reader', displayName: 'Reader' });
+    const fixture = setUp();
+    fixture.detectChanges();
+    const setup = () =>
+      fixture.nativeElement.querySelector('.feed-warning a[href="/settings/connections/twitter"]');
+    expect(setup()).not.toBeNull();
+    TestBed.inject(ClientPrefs).toggleProvider('twitter');
+    fixture.detectChanges();
+    expect(setup()).toBeNull();
+  });
 
   it('retains its pagination cursor when another Home visit loads newer posts', () => {
     const first = TestBed.createComponent(Home);

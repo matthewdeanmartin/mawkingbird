@@ -22,6 +22,7 @@ import { firstValueFrom } from 'rxjs';
 import { CorsProxy } from '../../../connections/cors-proxy/cors-proxy';
 import { CorsProxyEntry } from '../../../connections/cors-proxy/cors-proxy-catalog';
 import { ProxyConsent } from '../../../connections/proxy-consent-store';
+import { TwitterReads } from '../../../connections/twitter/twitter-reader';
 import { TwitterConsentDialog } from '../../../connections/twitter/twitter-consent-dialog/twitter-consent-dialog';
 import { Account } from '../../../platform/api/models';
 import {
@@ -254,6 +255,7 @@ export class ConnectionTwitter implements OnInit {
   private proxy = inject(CorsProxy);
   private reachability = inject(TwitterReachability);
   private twitterApi = inject(TwitterApi);
+  private twitterReads = inject(TwitterReads);
   private pacer = inject(TwitterPacer);
 
   protected readonly followLimit = TWITTER_FOLLOW_LIMIT;
@@ -552,7 +554,7 @@ export class ConnectionTwitter implements OnInit {
     this.followNotice.set(null);
     this.lookupResult.set(null);
     try {
-      this.lookupResult.set(await firstValueFrom(this.twitterApi.getProfile(handle)));
+      this.lookupResult.set(await firstValueFrom(this.twitterReads.getProfile(handle)));
     } catch (error: unknown) {
       this.diagnostics.error('Twitter', 'profile-lookup:error', error);
       this.followError.set(

@@ -1,4 +1,5 @@
 {
+  "twitterReaderReview": "2026-12-18. Home reuses its connector link. Scanned 2280 files. All 762 candidate files retain their dispositions.",
   "homePagingReview": "2026-12-18. The new Mastodon pager adds one scanned file and no controls. All 762 candidate files retain their dispositions.",
   "bookmarkDialogLoadingReview": "2026-12-18. Deferring the bookmark dialog changed only offsets. All 762 candidate files retain their dispositions.",
   "providerActionsReview": "2026-12-18. Scanned 2278 files. One shared sign-in link on StatusCard. All 762 candidate files keep their existing dispositions.",

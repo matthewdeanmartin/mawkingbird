@@ -12,7 +12,7 @@ import {
   toArray,
 } from 'rxjs';
 import { Status } from '../../platform/api/models';
-import { TwitterApi, TwitterPage } from './twitter-api';
+import { TwitterReads, TwitterPage } from './twitter-reader';
 import { TwitterCache } from './twitter-cache';
 import { TwitterFollow, TwitterFollows } from './twitter-follows';
 import { TwitterUsage } from './twitter-usage';
@@ -74,10 +74,10 @@ interface CacheEntry {
  */
 @Injectable({ providedIn: 'root' })
 export class TwitterFeed {
-  private api = inject(TwitterApi);
+  private api = inject(TwitterReads);
   private follows = inject(TwitterFollows);
   private usage = inject(TwitterUsage);
-  private store = inject(TwitterCache);
+  private store = this.api.session ? null : inject(TwitterCache);
 
   private cache = new Map<string, CacheEntry>();
   /** Handles whose last fetch failed, so a broken one is not billed repeatedly. */
@@ -93,6 +93,13 @@ export class TwitterFeed {
   readonly hydrated: Promise<void> = this.hydrate();
 
   private async hydrate(): Promise<void> {
+    if (!this.store) {
+      this.api.session?.ended.subscribe(() => {
+        this.cache.clear();
+        this.failed.clear();
+      });
+      return;
+    }
     for (const record of await this.store.load()) {
       // Never overwrite a fetch that already happened this session: it is newer
       // than anything on disk by definition.
@@ -254,14 +261,15 @@ export class TwitterFeed {
         // that was happening anyway.
         const author = page.statuses[0]?.reblog?.account ?? page.statuses[0]?.account;
         const userId = authorIdOf(page, follow.username);
-        this.follows.recordProfile(follow.username, {
-          userId,
-          displayName: author?.display_name,
-          avatar: author?.avatar,
-        });
+        if (this.store)
+          this.follows.recordProfile(follow.username, {
+            userId,
+            displayName: author?.display_name,
+            avatar: author?.avatar,
+          });
         // Fire-and-forget: a storage failure must not fail a fetch whose posts
         // are already in hand and about to render.
-        void this.store.put({
+        void this.store?.put({
           handle: cacheKey,
           statuses: page.statuses,
           fetchedAt,
@@ -364,7 +372,7 @@ export class TwitterFeed {
   evict(username: string): void {
     this.cache.delete(key(username));
     this.failed.delete(key(username));
-    void this.store.evict(key(username));
+    void this.store?.evict(key(username));
   }
 
   /**
@@ -377,12 +385,12 @@ export class TwitterFeed {
   async clear(): Promise<void> {
     this.cache.clear();
     this.failed.clear();
-    await this.store.clear();
+    await this.store?.clear();
   }
 
   /** How many handles have posts held on disk, for the connector page to report. */
   async storedCount(): Promise<number> {
-    return (await this.store.entries()).length;
+    return this.store ? (await this.store.entries()).length : 0;
   }
 }
 

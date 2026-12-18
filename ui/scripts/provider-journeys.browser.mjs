@@ -101,8 +101,9 @@ test('Queue a film, watch and reply', async ({ page, garden }) => {
     },
   ]);
   await page.locator('a[href*="/videos/queue"]').first().click();
-  await page.reload();
   const queue = page.locator('a[mbItemTitle][href*="/watch?"]');
+  await expect(queue).toHaveCount(2);
+  await page.reload();
   await expect(queue).toHaveCount(2);
   await queue.first().click();
   await expect(page.locator('.watch-root')).toContainText('Herons in flight');

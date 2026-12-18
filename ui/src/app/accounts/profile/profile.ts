@@ -96,7 +96,7 @@ import { NewPeoplePanel } from '../new-people-panel/new-people-panel';
 import { AccountAnalytics } from '../account-analytics/account-analytics';
 import { RssProvider } from '../../reading/rss/rss-provider';
 import { RssSubscriptions } from '../../reading/rss/rss-subscriptions';
-import { TwitterApi } from '../../connections/twitter/twitter-api';
+import { TwitterReads } from '../../connections/twitter/twitter-reader';
 import { TwitterFeed } from '../../connections/twitter/twitter-feed';
 import { TwitterFollow, TwitterFollows } from '../../connections/twitter/twitter-follows';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
@@ -516,7 +516,7 @@ export class Profile implements OnInit, OnDestroy {
   private rss = inject(RssProvider);
   private twitterFollows = inject(TwitterFollows);
   private twitterFeed = inject(TwitterFeed);
-  private twitterApi = inject(TwitterApi);
+  private twitterReads = inject(TwitterReads);
   private rssSubs = inject(RssSubscriptions);
   private bskyApi = inject(BlueskyApi);
   private bskyGraph = inject(BlueskyGraph);
@@ -1953,7 +1953,7 @@ export class Profile implements OnInit, OnDestroy {
     const follow = this.twitterFollows.find(handle);
     const known: Observable<TwitterFollow> = follow
       ? of(follow)
-      : this.twitterApi.getProfile(handle).pipe(
+      : this.twitterReads.getProfile(handle).pipe(
           map((account): TwitterFollow => ({
             username: account.username,
             displayName: account.display_name,

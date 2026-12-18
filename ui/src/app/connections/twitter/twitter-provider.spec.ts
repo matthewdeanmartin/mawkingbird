@@ -1,5 +1,8 @@
+import { FeedAggregator } from '../../feeds/feed-aggregator';
+import { Api } from '../../platform/api/api';
+import { ProviderRegistry } from '../provider-registry';
 import { TestBed } from '@angular/core/testing';
-import { firstValueFrom, Observable, of, throwError } from 'rxjs';
+import { firstValueFrom, Observable, Subject, of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Status } from '../../platform/api/models';
 import { TwitterApi } from './twitter-api';
@@ -29,6 +32,11 @@ describe('TwitterProvider', () => {
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
       providers: [
+        { provide: Api, useValue: { homeTimelinePage: vi.fn() } },
+        {
+          provide: ProviderRegistry,
+          useValue: { linked: () => [TestBed.inject(TwitterProvider)] },
+        },
         { provide: TwitterApi, useValue: { getUserPosts, batchAvailable: () => batchAvailable } },
         {
           provide: TwitterCache,
@@ -57,6 +65,34 @@ describe('TwitterProvider', () => {
     stored = [];
     batchAvailable = false;
     getUserPosts = vi.fn().mockReturnValue(of(page([status('1')])));
+  });
+
+  it('never repeats a timed out paid read while More pages another network', async () => {
+    vi.useFakeTimers();
+    try {
+      build();
+      follow(['bird']);
+      const pending = new Subject<never>();
+      getUserPosts.mockReturnValue(pending);
+      const home = vi.mocked(TestBed.inject(Api).homeTimelinePage);
+      for (const nextMaxId of ['first', 'next', null]) {
+        home.mockReturnValueOnce(of({ statuses: [], nextMaxId, cursorSource: 'link' as const }));
+      }
+      const agg = TestBed.inject(FeedAggregator);
+      agg.reset();
+      const initial = firstValueFrom(agg.nextPage());
+      await vi.advanceTimersByTimeAsync(1);
+      expect(pending.observed).toBe(true);
+      await vi.advanceTimersByTimeAsync(10000);
+      await initial;
+      expect(pending.observed).toBe(false);
+      await firstValueFrom(agg.nextPage());
+      await firstValueFrom(agg.nextPage());
+      expect(home).toHaveBeenCalledTimes(3);
+      expect(getUserPosts).toHaveBeenCalledOnce();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('serves saved tweets without spending anything', async () => {

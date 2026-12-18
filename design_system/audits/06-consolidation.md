@@ -1,5 +1,9 @@
 # Sprint 6 opening consolidation audit
 
+## Twitter connection recovery, 2026-12-18
+
+Home reuses the feed warning and connector link for enabled follows without a usable key. The reader adds one scanned file, bringing the total to 2,280. All 762 candidate files keep their existing dispositions.
+
 ## Home paging, 2026-12-18
 
 The Mastodon pager brings the scan to 2,279 files. It adds no controls. All 762 candidate files keep their existing dispositions.
