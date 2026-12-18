@@ -70,6 +70,7 @@ const PROVIDER_IDS: ProviderId[] = [
   'bluesky',
   'rss',
   'twitter',
+  'connector',
   'paste',
 ];
 

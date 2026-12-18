@@ -27,6 +27,7 @@ export type FeatureFlagId =
   | 'connector-link-shortener'
   | 'connector-cors-proxy'
   | 'connector-rss'
+  | 'connector-generic'
   | 'connector-wikidata'
   | 'connector-sponsorblock'
   | 'proxy-mawkingbird-plus'
@@ -117,6 +118,8 @@ interface StoredFeatureFlags {
 // i18n flags.connectorCorsProxy.description: Relaying requests for sites that refuse browsers. Turning this off also stops the connectors that depend on it.
 // i18n flags.connectorRss.label: RSS feeds
 // i18n flags.connectorRss.description: Subscribing to RSS and Atom feeds, and merging them into your home timeline.
+// i18n flags.connectorGeneric.label: Connectors
+// i18n flags.connectorGeneric.description: Reading posts from other networks through a connector running on your computer.
 // i18n flags.connectorWikidata.label: Wikidata
 // i18n flags.connectorSponsorblock.label: SponsorBlock
 // i18n flags.connectorSponsorblock.description: Marking sponsor reads, intros and self-promotion in YouTube videos so you can skip them. Only part of a scrambled video ID is sent.
@@ -284,6 +287,15 @@ export const FEATURE_FLAGS: readonly FeatureFlagDefinition[] = [
     group: 'connectors',
   },
   {
+    id: 'connector-generic',
+    labelKey: 'flags.connectorGeneric.label',
+    descriptionKey: 'flags.connectorGeneric.description',
+    // Production like every connector: with nothing paired it sends and shows
+    // nothing beyond its catalog card.
+    defaultState: 'production',
+    group: 'connectors',
+  },
+  {
     id: 'connector-wikidata',
     labelKey: 'flags.connectorWikidata.label',
     descriptionKey: 'flags.connectorWikidata.description',
@@ -442,7 +454,14 @@ export function isFeatureAvailableInBuild(
 ): boolean {
   return (
     policy.hostedServices ||
-    !(id === 'mawkingbird-plus' || id.startsWith('proxy-') || id === 'connector-cors-proxy')
+    !(
+      id === 'mawkingbird-plus' ||
+      id.startsWith('proxy-') ||
+      id === 'connector-cors-proxy' ||
+      // Native cannot reach a local connector until the host forwards it
+      // (spec/generic-connector/sprint3.md, spec/native-transport-gaps.md).
+      id === 'connector-generic'
+    )
   );
 }
 

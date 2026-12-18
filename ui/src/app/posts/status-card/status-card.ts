@@ -196,6 +196,7 @@ import { firstExternalLink, RaindropSession } from '../../connections/raindrop/r
 import { TranslatedText, translatedComputed } from '../../i18n/translated';
 import { Server } from '../../platform/http/server';
 import { RadioHandoff } from '../../reading/radio-handoff';
+import { connectorRef } from '../../connections/connector/connector-ref';
 import {
   anonymousAccountRouteRef,
   anonymousStatusRouteRef,
@@ -2151,6 +2152,8 @@ export class StatusCard {
       this.display.provider === 'bluesky' ||
       // Misskey: real counts, no actions until writing ships (M2).
       this.display.provider === 'misskey' ||
+      // Connectors report counts from their network and accept no actions yet.
+      this.display.provider === 'connector' ||
       this.remoteMastodonReadOnly
     );
   }
@@ -2303,6 +2306,9 @@ export class StatusCard {
         return '🐦 Twitter';
       case 'blog':
         return '✍️ Blog';
+      case 'connector':
+        // The connector names its own network; the store kept it at pairing.
+        return `🔌 ${connectorRef(this.display)?.badge ?? ''}`.trim();
       default:
         return null;
     }

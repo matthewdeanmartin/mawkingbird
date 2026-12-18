@@ -6,7 +6,16 @@
  * shapes and tag it, so the rest of the app renders everything identically.
  */
 export type ProviderId =
-  'mastodon' | 'anonymous-mastodon' | 'bluesky' | 'misskey' | 'rss' | 'paste' | 'blog' | 'twitter';
+  | 'mastodon'
+  | 'anonymous-mastodon'
+  | 'bluesky'
+  | 'misskey'
+  | 'rss'
+  | 'paste'
+  | 'blog'
+  | 'twitter'
+  // A paired local connector (connections/connector/, connector/PROTOCOL.md).
+  | 'connector';
 
 export interface Role {
   id: string;

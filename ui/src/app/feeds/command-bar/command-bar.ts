@@ -272,6 +272,7 @@ export class CommandBar {
       ['bluesky', 0],
       ['rss', 1],
       ['twitter', 2],
+      ['connector', 3],
     ]);
     const providers: { id: ProviderId; label: string; badge: string }[] = this.registry
       .linked()

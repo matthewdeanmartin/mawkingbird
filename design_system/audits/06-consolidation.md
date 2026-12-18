@@ -1,5 +1,9 @@
 # Sprint 6 opening consolidation audit
 
+## Generic connector pairing, 2026-12-18
+
+Settings → Connections → Connectors pairs a local connector. Its page uses Field/Control for the address and token, Button to pair, Notice for results, an Item List for paired connectors, and an embedded compact Toolbar per row for Show in Home (pressed), Check and Remove. The scan grows to 2,292 files and 763 candidates. Every other candidate keeps its disposition; two offsets move in edited files.
+
 ## Twitter connection recovery, 2026-12-18
 
 Home reuses the feed warning and connector link for enabled follows without a usable key. The reader adds one scanned file, bringing the total to 2,280. All 762 candidate files keep their existing dispositions.

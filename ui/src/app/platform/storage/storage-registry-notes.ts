@@ -43,6 +43,8 @@ export const STORAGE_KEY_NOTES: Readonly<Record<string, string>> = {
     'Bearer token for a Mastodon CONNECTOR — Mastodon attached to a Bluesky-primary account, not the identity itself. Split out of mockingbird_mastodon_connector so the server can be exported and the credential cannot. Account-scoped, unlike mastodon_mock_session_tokens: a connector hangs off one identity.',
   mockingbird_github_credentials:
     'GitHub personal access token. Split out of mockingbird_github_user.',
+  mockingbird_connectors:
+    'Paired local connectors: loopback address, pairing token and the last GetInfo answer. Unscoped because the connector runs on this computer for the person here. The token makes it a secret.',
   mockingbird_raindrop_token:
     'Raindrop.io test token. Unscoped: one bookmark drawer per browser, shared by every account. An account-suffixed copy from before that change is adopted on first read and may linger.',
   mockingbird_mataroa_connection:

@@ -136,11 +136,12 @@ export class AuthorModeration {
   }
 }
 
-/** An account read without its post's provider: Bluesky, Twitter and RSS ids carry a prefix. */
+/** An account read without its post's provider: Bluesky, Twitter, RSS and connector ids carry a prefix. */
 function providerFromId(id: string): string {
   if (id.startsWith('bsky:') || id.startsWith('did:')) return 'bluesky';
   if (id.startsWith('twitter:')) return 'twitter';
   if (id.startsWith('rss:')) return 'rss';
+  if (id.startsWith('cx:')) return 'connector';
   return 'mastodon';
 }
 

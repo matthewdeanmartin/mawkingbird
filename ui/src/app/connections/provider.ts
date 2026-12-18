@@ -46,6 +46,8 @@ export const PROVIDER_CAPS: Record<ProviderId, ProviderCapabilities> = {
   // password, no session cookie, no `auth_token`. Cards show "Open on Twitter ↗"
   // where reply/boost/favourite would be, exactly like RSS.
   twitter: { reply: false, favourite: false, reblog: false },
+  // Protocol version 1 is read-only; writes arrive as new connector capabilities.
+  connector: { reply: false, favourite: false, reblog: false },
 };
 
 const NO_WRITES: ProviderCapabilities = { reply: false, favourite: false, reblog: false };
@@ -68,6 +70,8 @@ const CLIENT_SIDE_ONLY: ReadonlySet<ProviderId> = new Set<ProviderId>([
   'rss',
   'paste',
   'blog',
+  // `cx:<key>:p:<id>` names a post inside one local connector and nowhere else.
+  'connector',
 ]);
 
 /**

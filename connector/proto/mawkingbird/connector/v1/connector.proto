@@ -1,0 +1,182 @@
+// The Mawkingbird connector protocol, version 1.
+//
+// A connector is a small server on the reader's own machine that fetches posts
+// from some social network and hands them to Mawkingbird in this shape.
+// Mawkingbird calls it over the Connect protocol: every RPC below is
+// `POST /mawkingbird.connector.v1.ConnectorService/<Method>` with a JSON body.
+// See PROTOCOL.md for the full contract, including auth and CORS.
+//
+// Rules that keep the JSON simple for hand-written connectors:
+//   - No 64-bit integers (proto JSON would encode them as strings).
+//   - Times are RFC 3339 strings in UTC, e.g. "2026-12-18T09:30:00Z".
+//   - Text is plain text, never HTML. Mawkingbird escapes and links it.
+//   - Every list is paged with an opaque `cursor`. An empty `next_cursor`
+//     means there are no more pages.
+syntax = "proto3";
+
+package mawkingbird.connector.v1;
+
+option go_package = "github.com/matthewdeanmartin/mawkingbird/connector/gen/mawkingbird/connector/v1;connectorv1";
+
+service ConnectorService {
+  // Who this connector is and what it supports. Always implemented.
+  rpc GetInfo(GetInfoRequest) returns (GetInfoResponse);
+  // Recent posts from the accounts the connector follows, newest first.
+  rpc GetTimeline(GetTimelineRequest) returns (GetTimelineResponse);
+  // One account, by id or by handle.
+  rpc GetAccount(GetAccountRequest) returns (GetAccountResponse);
+  // One account's posts, newest first.
+  rpc ListAccountPosts(ListAccountPostsRequest) returns (ListAccountPostsResponse);
+  // One post by id.
+  rpc GetPost(GetPostRequest) returns (GetPostResponse);
+}
+
+// What a connector can do. GetInfo is implied and never listed.
+// A connector must answer `unimplemented` for every RPC it does not list.
+enum Capability {
+  CAPABILITY_UNSPECIFIED = 0;
+  CAPABILITY_TIMELINE = 1;
+  CAPABILITY_ACCOUNT = 2;
+  CAPABILITY_ACCOUNT_POSTS = 3;
+  CAPABILITY_POST = 4;
+}
+
+message GetInfoRequest {}
+
+message GetInfoResponse {
+  // The protocol version this connector speaks. Version 1 is this file.
+  int32 protocol_version = 1;
+  // The connector's own name, e.g. "Garden Club connector".
+  string name = 2;
+  // The connector's own version, free text, e.g. "0.3.1".
+  string version = 3;
+  // The network's name as readers know it, e.g. "Garden Club".
+  string network = 4;
+  // A short label shown on post cards and filter chips, at most 16 characters.
+  string badge = 5;
+  repeated Capability capabilities = 6;
+}
+
+message GetTimelineRequest {
+  // Empty for the newest page.
+  string cursor = 1;
+  // How many posts to return. 0 means the connector's default. At most 100.
+  int32 limit = 2;
+}
+
+message GetTimelineResponse {
+  repeated Post posts = 1;
+  string next_cursor = 2;
+}
+
+message GetAccountRequest {
+  // Exactly one of these is set.
+  string id = 1;
+  string handle = 2;
+}
+
+message GetAccountResponse {
+  Account account = 1;
+}
+
+message ListAccountPostsRequest {
+  string account_id = 1;
+  string cursor = 2;
+  int32 limit = 3;
+}
+
+message ListAccountPostsResponse {
+  repeated Post posts = 1;
+  string next_cursor = 2;
+}
+
+message GetPostRequest {
+  string id = 1;
+}
+
+message GetPostResponse {
+  Post post = 1;
+}
+
+message Account {
+  // Stable and unique within this connector. Never reused for another account.
+  string id = 1;
+  // The handle without a leading @, e.g. "alice".
+  string handle = 2;
+  string display_name = 3;
+  // The account's page on the network. https only.
+  string url = 4;
+  string avatar_url = 5;
+  string header_url = 6;
+  // The profile bio, plain text.
+  string bio = 7;
+  optional int32 followers_count = 8;
+  optional int32 following_count = 9;
+  optional int32 posts_count = 10;
+  // True when the account's posts are restricted to approved followers.
+  // Mawkingbird does not show posts from protected accounts.
+  bool protected = 11;
+  // When the account was created, RFC 3339.
+  string created_at = 12;
+}
+
+message Post {
+  // Stable and unique within this connector.
+  string id = 1;
+  // The post's page on the network. https only. Used for "Open original".
+  string url = 2;
+  Account author = 3;
+  // RFC 3339.
+  string created_at = 4;
+  // Plain text. Mawkingbird links https URLs and highlights #hashtags and
+  // @mentions.
+  string text = 5;
+  // BCP 47 language tag when known, e.g. "en".
+  string language = 6;
+  // True when the media or text should be hidden behind a warning.
+  bool sensitive = 7;
+  // The warning shown in place of hidden content.
+  string spoiler_text = 8;
+  repeated Media media = 9;
+  // Set when this post replies to another.
+  string in_reply_to_post_id = 10;
+  string in_reply_to_account_id = 11;
+  // Set when this post is a repost: `repost_of` is the original, and this
+  // post's own author is the person who reposted it. Its text is ignored.
+  Post repost_of = 12;
+  // Set when this post quotes another.
+  Post quote = 13;
+  optional int32 replies_count = 14;
+  optional int32 reposts_count = 15;
+  optional int32 likes_count = 16;
+  // A link preview for the first URL in the text, when the network has one.
+  LinkCard card = 17;
+}
+
+enum MediaKind {
+  MEDIA_KIND_UNSPECIFIED = 0;
+  MEDIA_KIND_IMAGE = 1;
+  MEDIA_KIND_VIDEO = 2;
+  // A short looping video without sound.
+  MEDIA_KIND_GIF = 3;
+  MEDIA_KIND_AUDIO = 4;
+}
+
+message Media {
+  MediaKind kind = 1;
+  // The full-size file. https only.
+  string url = 2;
+  // A still image for videos and large images. https only.
+  string preview_url = 3;
+  // Alt text, plain.
+  string description = 4;
+  optional int32 width = 5;
+  optional int32 height = 6;
+}
+
+message LinkCard {
+  string url = 1;
+  string title = 2;
+  string description = 3;
+  string image_url = 4;
+}

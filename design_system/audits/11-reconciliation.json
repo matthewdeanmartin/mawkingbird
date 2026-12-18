@@ -1,4 +1,5 @@
 {
+  "genericConnectorReview": "2026-12-18. Scanned 2292 files. One candidate added, connection-connector.html, on shared controls. All other candidate files retain their dispositions.",
   "twitterReaderReview": "2026-12-18. Home reuses its connector link. Scanned 2280 files. All 762 candidate files retain their dispositions.",
   "homePagingReview": "2026-12-18. The new Mastodon pager adds one scanned file and no controls. All 762 candidate files retain their dispositions.",
   "bookmarkDialogLoadingReview": "2026-12-18. Deferring the bookmark dialog changed only offsets. All 762 candidate files retain their dispositions.",
@@ -3821,6 +3822,11 @@
       "file": "ui/src/app/accounts/setup/steps/setup-twitter.ts",
       "disposition": "adopted scope",
       "nextStep": "Archive readiness uses the shared Radio Group; the existing archive importer opens only when ready. Deferred import uses a normal link to the archive page."
+    },
+    {
+      "file": "ui/src/app/settings/connections/connector/connection-connector.html",
+      "disposition": "adopted scope",
+      "nextStep": "Token connection batch: address and token use Field/Control, Pair is a Button, results use Notice, paired connectors are an Item List with an embedded compact Toolbar (Show in Home pressed state, Check, Remove). Keep new controls on these contracts."
     }
   ]
 }

@@ -1,0 +1,17 @@
+.connector-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.connector-form mb-field {
+  flex: 1;
+  min-width: 0;
+  flex-basis: 220px;
+}
+
+.connector-list {
+  margin: 12px 0;
+}

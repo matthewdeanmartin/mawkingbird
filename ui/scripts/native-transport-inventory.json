@@ -999,6 +999,7 @@
     "fetch `${baseUrl}/api/v2/search?${params}` options",
     "fetch `${service}${path}` options",
     "fetch `${service}/xrpc/com.atproto.server.refreshSession` 'POST'",
+    "fetch `${target.url}/${SERVICE}/${method}` 'POST'",
     "fetch `${this.accountBase}/auth/email/start` 'POST'",
     "fetch `${this.accountBase}/auth/signout` 'POST'",
     "fetch `${this.authBase}/mint` 'POST'",

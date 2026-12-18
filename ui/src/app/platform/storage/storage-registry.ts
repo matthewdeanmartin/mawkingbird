@@ -257,6 +257,14 @@ export const STORAGE_KEYS: readonly StorageKeySpec[] = [
     sensitivity: 'secret',
   },
   {
+    // Paired local connectors: address, pairing token and last GetInfo
+    // (connections/connector/connector-store.ts). The token makes it a credential.
+    base: 'mockingbird_connectors',
+    storage: 'local',
+    suffix: 'none',
+    sensitivity: 'secret',
+  },
+  {
     base: 'mockingbird_raindrop_token',
     storage: 'local',
     suffix: 'none',

@@ -1,0 +1,105 @@
+<a mbContentLink class="conn-back" [routerLink]="['/settings/connections']">{{
+  'settings.connections.backLink' | transloco
+}}</a>
+
+<mb-page-header [title]="'settings.connections.connector.title' | transloco" />
+<div class="connection-intro">
+  <p>{{ 'settings.connections.connector.intro' | transloco }}</p>
+  <p class="muted small">{{ scopeDetail | transloco }}</p>
+  <p>
+    <a mbContentLink [href]="docsUrl" target="_blank" rel="noopener noreferrer">{{
+      'settings.connections.connector.docs' | transloco
+    }}</a>
+  </p>
+</div>
+
+@if (store.all().length) {
+  <ul
+    mbItemList
+    class="connector-list"
+    [attr.aria-label]="'settings.connections.connector.listLabel' | transloco"
+  >
+    @for (connector of store.all(); track connector.key) {
+      <li mbItemRow>
+        <span mbItemTitle>🔌 {{ connector.info.network }}</span>
+        <span mbItemMeta>
+          {{ connector.info.name }} {{ connector.info.version }} · {{ connector.url }}
+          @if (!hasTimeline(connector)) {
+            · {{ 'settings.connections.connector.noTimeline' | transloco }}
+          }
+        </span>
+        <mb-toolbar
+          density="compact"
+          embedded
+          [label]="
+            'settings.connections.connector.actions'
+              | transloco: { network: connector.info.network }
+          "
+        >
+          @if (hasTimeline(connector)) {
+            <button
+              type="button"
+              mbToolbarButton
+              class="connector-home"
+              [pressed]="connector.enabled"
+              (click)="toggle(connector)"
+            >
+              {{ 'settings.connections.connector.showInHome' | transloco }}
+            </button>
+          }
+          <button
+            type="button"
+            mbToolbarButton
+            class="connector-check"
+            [disabled]="busy()"
+            (click)="check(connector)"
+          >
+            {{ 'settings.connections.connector.check' | transloco }}
+          </button>
+          <button
+            type="button"
+            mbToolbarButton
+            class="connector-remove"
+            (click)="remove(connector)"
+          >
+            {{ 'settings.connections.connector.remove' | transloco }}
+          </button>
+        </mb-toolbar>
+      </li>
+    }
+  </ul>
+}
+
+<form class="connector-form" (ngSubmit)="pair()">
+  <mb-field [label]="'settings.connections.connector.addressLabel' | transloco">
+    <input
+      mbControl
+      type="url"
+      name="connectorAddress"
+      autocomplete="off"
+      inputmode="url"
+      [ngModel]="address()"
+      (ngModelChange)="address.set($event)"
+    />
+  </mb-field>
+  <mb-field [label]="'settings.connections.connector.tokenLabel' | transloco">
+    <input
+      mbControl
+      type="password"
+      name="connectorToken"
+      autocomplete="off"
+      [ngModel]="token()"
+      (ngModelChange)="token.set($event)"
+    />
+  </mb-field>
+  <button mbButton type="submit" [disabled]="busy() || !token().trim() || !address().trim()">
+    {{ 'settings.connections.connector.pair' | transloco }}
+  </button>
+</form>
+
+@if (notice(); as msg) {
+  <mb-notice announcement="status">{{ msg }}</mb-notice>
+}
+@if (error(); as msg) {
+  <mb-notice tone="error" announcement="alert">{{ msg }}</mb-notice>
+}

@@ -18,6 +18,7 @@ import { TranslationConnectors } from '../../translation/translation-connectors'
 import { CorsProxySettings } from '../../connections/cors-proxy/cors-proxy-settings';
 import { ShortenerSettings } from '../../connections/shortener/shortener-settings';
 import { TwitterSettings } from '../../connections/twitter/twitter-settings';
+import { ConnectorStore } from '../../connections/connector/connector-store';
 import { MataroaSettings } from '../../connections/mataroa/mataroa-settings';
 import { GistSettings } from '../../connections/paste/gist-settings';
 import { BloggerSession } from '../../connections/blogger/blogger-session';
@@ -141,6 +142,7 @@ export class SettingsConnections implements OnInit {
   private corsProxy = inject(CorsProxySettings);
   private shortener = inject(ShortenerSettings);
   private twitter = inject(TwitterSettings);
+  private connectors = inject(ConnectorStore);
   private mataroa = inject(MataroaSettings);
   private gist = inject(GistSettings);
   private blogger = inject(BloggerSession);
@@ -334,6 +336,8 @@ export class SettingsConnections implements OnInit {
             connected: this.twitter.usable() || this.needsVaultFetch(entry),
             unavailableReason: null,
           };
+        case 'connectors':
+          return { entry, connected: this.connectors.all().length > 0, unavailableReason: null };
         case 'mataroa':
           return {
             entry,

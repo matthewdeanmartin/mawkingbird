@@ -19,6 +19,7 @@ help:
 	@echo "make markdown-check   Check Markdown changed since MARKDOWN_BASE (default HEAD)"
 	@echo "make native-changelog | native-changelog-check   Copy NATIVE_CHANGELOG.md to the private Native repo"
 	@echo "make news | news-check | news-link   Static /news/ blog from news/posts (fediblog engine)"
+	@echo "make connector-test | connector-example | connector-check TOKEN=... | connector-generate | connector-lint   Connector protocol (connector/)"
 install:
 	cd ui && npm ci
 dev:
@@ -63,6 +64,22 @@ news-check:
 	cd news && npm ci --no-audit --no-fund && npm run check
 news-link:
 	cd news && npm ci --no-audit --no-fund && npm run link
+# Generic connector protocol: a Go module (connector/README.md). BUF runs
+# through go run at a pinned version, so nothing is installed globally.
+.PHONY: connector-test connector-example connector-check connector-generate connector-lint
+BUF := go run github.com/bufbuild/buf/cmd/buf@v1.76.0
+URL ?= http://127.0.0.1:7460
+TOKEN ?=
+connector-test:
+	cd connector && go vet ./... && go test ./...
+connector-example:
+	cd connector && go run ./examples/fakefeed $(if $(TOKEN),-token "$(TOKEN)",)
+connector-check:
+	cd connector && go run ./cmd/connector-check -url "$(URL)" -token "$(TOKEN)"
+connector-generate:
+	cd connector && $(BUF) generate
+connector-lint:
+	cd connector && $(BUF) lint
 # NATIVE_CHANGELOG.md is the source of truth; the private repo keeps a copy
 # (ops/NATIVE_CHANGELOG_RUNBOOK.md).
 .PHONY: native-changelog native-changelog-check

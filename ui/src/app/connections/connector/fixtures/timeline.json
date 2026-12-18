@@ -1,0 +1,94 @@
+{
+  "posts": [
+    {
+      "id": "900",
+      "url": "https://garden.example/@alice/900",
+      "author": {
+        "id": "1",
+        "handle": "alice",
+        "displayName": "Alice",
+        "url": "https://garden.example/@alice",
+        "avatarUrl": "https://garden.example/a/alice.png",
+        "bio": "Tomatoes and #compost",
+        "followersCount": 12,
+        "followingCount": 3,
+        "postsCount": 40,
+        "createdAt": "2020-04-01T12:00:00Z"
+      },
+      "createdAt": "2026-12-18T09:30:00Z",
+      "text": "First frost tonight <b>cover</b> the beds! #gardening @bob\n\nGuide: https://garden.example/frost.",
+      "language": "en",
+      "media": [
+        {
+          "kind": "MEDIA_KIND_IMAGE",
+          "url": "https://garden.example/m/900.jpg",
+          "previewUrl": "https://garden.example/m/900-s.jpg",
+          "description": "Covered raised beds",
+          "width": 1200,
+          "height": 800
+        },
+        { "kind": "MEDIA_KIND_IMAGE", "url": "http://garden.example/m/insecure.jpg" }
+      ],
+      "repliesCount": 2,
+      "repostsCount": 1,
+      "likesCount": 9,
+      "card": {
+        "url": "https://garden.example/frost",
+        "title": "Frost guide",
+        "description": "Protecting beds",
+        "imageUrl": "https://garden.example/frost.png"
+      }
+    },
+    {
+      "id": "899",
+      "url": "https://garden.example/@bob/899",
+      "author": {
+        "id": "2",
+        "handle": "bob",
+        "displayName": "Bob",
+        "url": "https://garden.example/@bob"
+      },
+      "createdAt": "2026-12-18T09:00:00Z",
+      "repostOf": {
+        "id": "850",
+        "url": "https://garden.example/@alice/850",
+        "author": { "id": "1", "handle": "alice", "url": "https://garden.example/@alice" },
+        "createdAt": "2026-12-17T20:00:00Z",
+        "text": "Seed swap on Saturday"
+      }
+    },
+    {
+      "id": "898",
+      "url": "https://garden.example/@bob/898",
+      "author": { "id": "2", "handle": "bob", "url": "https://garden.example/@bob" },
+      "createdAt": "2026-12-18T08:00:00Z",
+      "text": "Count me in",
+      "inReplyToPostId": "850",
+      "inReplyToAccountId": "1",
+      "quote": {
+        "id": "850",
+        "url": "https://garden.example/@alice/850",
+        "author": { "id": "1", "handle": "alice", "url": "https://garden.example/@alice" },
+        "createdAt": "2026-12-17T20:00:00Z",
+        "text": "Seed swap on Saturday"
+      }
+    },
+    {
+      "id": "897",
+      "url": "https://garden.example/@carol/897",
+      "author": { "id": "3", "handle": "carol", "protected": true },
+      "createdAt": "2026-12-18T07:00:00Z",
+      "text": "Followers only"
+    },
+    {
+      "id": "896",
+      "url": "https://garden.example/@dave/896",
+      "author": { "id": "4", "handle": "dave" },
+      "createdAt": "not a date",
+      "text": "Broken date",
+      "sensitive": true,
+      "spoilerText": "Pests"
+    }
+  ],
+  "nextCursor": "after-896"
+}

@@ -37,6 +37,7 @@ export type ConnectionId =
   | 'cors-proxy'
   | 'link-shortener'
   | 'twitter'
+  | 'connectors'
   | 'mataroa'
   | 'blogger'
   | 'hugo'
@@ -108,6 +109,7 @@ export const CONNECTION_FLAGS: Record<ConnectionId, FeatureFlagId> = {
   mastodon: 'connector-mastodon',
   bluesky: 'connector-bluesky',
   twitter: 'connector-twitter',
+  connectors: 'connector-generic',
   mataroa: 'connector-mataroa',
   blogger: 'connector-blogger',
   hugo: 'connector-hugo',
@@ -141,6 +143,10 @@ export const CONNECTION_FLAGS: Record<ConnectionId, FeatureFlagId> = {
 // i18n settings.connections.catalog.bluesky.enables.timeline: Bluesky posts merged into your home timeline
 // i18n settings.connections.catalog.bluesky.enables.interact: Reply, like and repost without leaving Mawkingbird
 // i18n settings.connections.catalog.bluesky.enables.dms: Bluesky DMs in Chat
+// i18n settings.connections.catalog.connectors.label: Connectors
+// i18n settings.connections.catalog.connectors.pitch: Read posts from other networks through a connector on your computer.
+// i18n settings.connections.catalog.connectors.enables.home: Posts from a paired connector appear in Home
+// i18n settings.connections.catalog.connectors.enables.any: Any network someone has written a connector for
 // i18n settings.connections.catalog.twitter.label: Twitter
 // i18n settings.connections.catalog.twitter.pitch: Read public tweets, so the friends who never left stay in your reading.
 // i18n settings.connections.catalog.twitter.enables.follow: Follow public Twitter accounts and read their posts here
@@ -277,6 +283,19 @@ export const CONNECTION_CATALOG: readonly ConnectionCatalogEntry[] = [
       'settings.connections.catalog.twitter.enables.follow',
       'settings.connections.catalog.twitter.enables.readOnly',
       'settings.connections.catalog.twitter.enables.credentials',
+    ],
+  },
+  {
+    id: 'connectors',
+    label: 'settings.connections.catalog.connectors.label',
+    emoji: '🔌',
+    pitch: 'settings.connections.catalog.connectors.pitch',
+    // A connector runs on this computer, so it belongs to the person here,
+    // not to a persona.
+    scope: 'browser',
+    enables: [
+      'settings.connections.catalog.connectors.enables.home',
+      'settings.connections.catalog.connectors.enables.any',
     ],
   },
   {

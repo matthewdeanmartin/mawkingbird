@@ -950,6 +950,14 @@ export const routes: Routes = [
                   ),
               },
               {
+                path: 'connectors',
+                title: 'Connectors',
+                loadComponent: () =>
+                  import('./settings/connections/connector/connection-connector').then(
+                    (m) => m.ConnectionConnector,
+                  ),
+              },
+              {
                 path: 'twitter',
                 title: 'Twitter',
                 loadComponent: () =>
