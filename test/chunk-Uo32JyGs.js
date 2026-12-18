@@ -1,0 +1,1 @@
+import{Gs as Jo,Jc as ee,Mu as rr}from"./main-4VNJAI6Z.js";var n=class e{loaded=new rr(1);snapshot=Jo(null);publish(t){this.loaded.next(t)}static ɵfac=function(s){return new(s||e)};static ɵprov=ee({token:e,factory:e.ɵfac,providedIn:`root`})};export{n as t};

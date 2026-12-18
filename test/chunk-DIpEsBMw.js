@@ -1,1 +1,0 @@
-import{Bs as Jo,Uc as ee}from"./main-HTL5UIJ4.js";var t=class n{component=Jo(null);static ɵfac=function(a){return new(a||n)};static ɵprov=ee({token:n,factory:n.ɵfac,providedIn:`root`})};export{t};
