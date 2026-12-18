@@ -1,1 +1,0 @@
-import{Bs as Jo,Du as rr,Uc as ee}from"./main-V6I6GG6S.js";var n=class e{loaded=new rr(1);snapshot=Jo(null);publish(t){this.loaded.next(t)}static ɵfac=function(s){return new(s||e)};static ɵprov=ee({token:e,factory:e.ɵfac,providedIn:`root`})};export{n as t};
