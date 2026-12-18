@@ -154,24 +154,27 @@ export function capabilitiesFor(
 export interface FeedPage {
   items: Status[];
   hasMore: boolean;
+  /** Diagnostics only. Opaque cursor values stay with the pager. */
+  cursor?: { source: string; advanced: boolean; stalled: boolean };
 }
 
 export function lastPage(items: Status[] = []): FeedPage {
   return { items, hasMore: false };
 }
 
-/**
- * A non-Mastodon content source that contributes to the home timeline.
- *
- * Providers adapt their native content into Mastodon-shaped `Status` objects
- * (tagged with `provider` and namespaced ids) so nothing outside `providers/`
- * ever learns another protocol exists. The `FeedAggregator` drives paging:
- * `reset()` then repeated `fetchPage()` while `hasMore` is true.
- */
-export interface FeedProvider {
-  /** Independent author queues can return newer posts after an older page. */
-  readonly unorderedPages?: boolean;
+/** One visit owns each pager, including the authenticated Home timeline. */
+export interface FeedPager {
   readonly id: ProviderId;
+  readonly unorderedPages?: boolean;
+  /** Stop after one native page even when it falls short of the round quota. */
+  readonly singlePagePerRound?: boolean;
+  reset(): void;
+  /** Report more only after advancing a cursor or author queue. */
+  fetchPage(): Observable<FeedPage>;
+}
+
+/** Configurable feeds also expose account state and presentation metadata. */
+export interface FeedProvider extends FeedPager {
   readonly label: string;
   /** Short badge shown on status cards and filter chips, e.g. "📡 RSS". */
   readonly badge: string;
@@ -179,8 +182,4 @@ export interface FeedProvider {
   readonly linked: Signal<boolean>;
   /** Human-readable problems from the last fetch (bad feed, CORS, …). */
   readonly errors: Signal<string[]>;
-  /** Start over from the newest content. */
-  reset(): void;
-  /** Return one page. Only report more after advancing a cursor or author queue. */
-  fetchPage(): Observable<FeedPage>;
 }

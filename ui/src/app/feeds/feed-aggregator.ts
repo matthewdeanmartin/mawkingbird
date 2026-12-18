@@ -7,7 +7,11 @@ import {
   of,
   switchMap,
   tap,
-  throwError,
+  defaultIfEmpty,
+  defer,
+  Subject,
+  take,
+  takeUntil,
   timeout,
   TimeoutError,
 } from 'rxjs';
@@ -18,12 +22,13 @@ import { HomeDiagnostics } from './home-diagnostics';
 import { Status } from '../platform/api/models';
 import { byNewestFirst } from './status-sort';
 import { MastodonConnector } from '../connections/mastodon/mastodon-connector';
-import { FeedPage, FeedProvider } from '../connections/provider';
+import { MastodonHomePager } from '../connections/mastodon/mastodon-home-pager';
+import { FeedPager, lastPage } from '../connections/provider';
 import { ProviderRegistry } from '../connections/provider-registry';
 import { PrivateFollowFeeds, withoutPrivateFollowDuplicates } from './private-follow-feeds';
 import { FeatureFlags } from '../platform/build/feature-flags';
 
-/** Each active source earns at least this many posts in one loading round. */
+/** Target for sources that fill a round across multiple pages. */
 const SOURCE_PAGE_SIZE = 20;
 
 // A fast provider can return an unbounded run of filtered or duplicate pages
@@ -31,7 +36,7 @@ const SOURCE_PAGE_SIZE = 20;
 const MAX_EMPTY_PAGES = 4;
 
 /**
- * How long one foreign source may hold up the whole round.
+ * How long one source may hold up the whole round.
  *
  * The round is a `forkJoin`, so Home renders nothing until every source settles
  * — which means the slowest source sets the time-to-first-post for all of them.
@@ -71,9 +76,9 @@ const SOURCE_TIMEOUT_MS = 10_000;
  */
 const SOURCE_HARD_CAP = 500;
 
-interface ForeignSource {
-  provider: FeedProvider;
-  exhausted: boolean;
+interface Source {
+  provider: FeedPager;
+  kind: 'timeline' | 'linked' | 'private';
   reason: FeedSourceReason;
 }
 
@@ -87,10 +92,8 @@ export interface FeedSourceState {
 /**
  * Loads the home feed in per-source rounds, then merges each round newest-first.
  *
- * Every visible active source contributes at least 20 posts when available:
- * Mastodon first, then each linked foreign provider. Provider pages are kept
- * whole, so a page that crosses 20 may make the round larger. This prevents a
- * busy Mastodon timeline from squeezing RSS or Bluesky out of the loaded feed.
+ * Mastodon contributes one native page. Other sources keep whole pages up to
+ * and including the page crossing the quota, so busy feeds cannot crowd them out.
  */
 @Injectable({ providedIn: 'root' })
 export class FeedAggregator {
@@ -103,10 +106,8 @@ export class FeedAggregator {
   private privateFeeds = inject(PrivateFollowFeeds);
   private flags = inject(FeatureFlags);
 
-  private mastodonMaxId: string | undefined;
-  private mastodonExhausted = false;
-  private mastodonReason: FeedSourceReason = 'active';
-  private foreign: ForeignSource[] = [];
+  private sources: Source[] = [];
+  private readonly resetVisit = new Subject<void>();
   /** Epoch ms before which posts are not loaded, or null for no limit. */
   private cutoff: number | null = null;
 
@@ -123,10 +124,9 @@ export class FeedAggregator {
   private round = 0;
 
   private reportState(): void {
-    this.sourceStates.set([
-      { provider: 'mastodon', reason: this.mastodonReason },
-      ...this.foreign.map((source) => ({ provider: source.provider.id, reason: source.reason })),
-    ]);
+    this.sourceStates.set(
+      this.sources.map(({ provider, reason }) => ({ provider: provider.id, reason })),
+    );
     this.failedSources.set(
       this.sourceStates()
         .filter((source) => ['error', 'cursor-stalled', 'oversized'].includes(source.reason))
@@ -158,102 +158,53 @@ export class FeedAggregator {
    * to load exactly "since last time" and stop.
    */
   reset(cutoffMs?: number): void {
+    this.resetVisit.next();
     this.round = 0;
     const windowMs = homeWindowMs(this.prefs.homeWindow());
     this.cutoff =
       cutoffMs !== undefined ? cutoffMs : windowMs === null ? null : Date.now() - windowMs;
     this.droppedByWindow.set(0);
-    this.mastodonMaxId = undefined;
-    // Anonymous *or* Bluesky-primary: neither can call /api/v1/timelines/home.
-    // A Bluesky-primary account has no Mastodon token until Sprint 4 attaches
-    // one, and querying anyway returns 401 — which, because the round is a
-    // forkJoin, took the *whole* round down and discarded the Bluesky posts that
-    // had loaded perfectly well. A Bluesky-primary home feed was empty for
-    // exactly this reason.
-    //
-    // Deliberately not `lacksMastodonToken`, which is also true when signed out:
-    // a signed-out session never reaches Home in the real app (the auth guard
-    // redirects), so treating it as Mastodon-capable is both harmless and what
-    // the aggregator's own specs assume.
-    // A Bluesky-primary account reaches Mastodon's home timeline only through a
-    // **signed-in** connector. The other two connector states are both excluded,
-    // for different reasons:
-    //
-    //   absent    — the user never opted into Mastodon. Calling anyway spends
-    //               their bandwidth on a network they declined.
-    //   anonymous — no follows exist, so /timelines/home is a public firehose:
-    //               strangers mixed into a timeline that otherwise contains only
-    //               people the user chose. Explore, trends and tags still work —
-    //               they never went through the aggregator. Merging Home is the
-    //               payoff for signing the connector in, and is what makes the
-    //               upgrade mean something.
     const connectorFeedsHome = this.auth.isBlueskyPrimary && this.connector.signedIn();
-    this.mastodonExhausted =
-      this.auth.isAnonymous ||
-      (this.auth.isForeignPrimary && !connectorFeedsHome) ||
-      !this.prefs.isProviderVisible('mastodon');
-    this.foreign = this.registry
-      .linked()
-      .filter((provider) => this.prefs.isProviderVisible(provider.id))
-      .map((provider) => {
-        provider.reset();
-        return { provider, exhausted: false, reason: 'active' as const };
-      });
-    // The same recovery as Mastodon: a primary Bluesky identity must not be
-    // stranded by filters hiding every source. Never enable a Mastodon call
-    // as a substitute for the reader's own network.
-    // Applies to every foreign-primary kind; the account kind names its provider.
-    const primaryKind = this.auth.kind();
-    if (
-      this.auth.isForeignPrimary &&
-      primaryKind &&
-      this.mastodonExhausted &&
-      !this.foreign.length
-    ) {
-      const primary = this.registry.linked().find((provider) => provider.id === primaryKind);
+    const eligible = !this.auth.isAnonymous && (!this.auth.isForeignPrimary || connectorFeedsHome);
+    let timeline = eligible && this.prefs.isProviderVisible('mastodon');
+    const linked = this.registry.linked();
+    const selected = linked.filter((provider) => this.prefs.isProviderVisible(provider.id));
+    // Recover a hidden primary before adding supplemental private follows.
+    if (!timeline && !selected.length) {
+      const primary = this.auth.isForeignPrimary && linked.find((p) => p.id === this.auth.kind());
       if (primary) {
-        if (!this.prefs.isProviderVisible(primary.id)) this.prefs.toggleProvider(primary.id);
-        primary.reset();
-        this.foreign = [{ provider: primary, exhausted: false, reason: 'active' }];
+        this.prefs.toggleProvider(primary.id);
+        selected.push(primary);
         this.diagnostics.warn('aggregator:all-sources-hidden-fallback', { provider: primary.id });
+      } else if (eligible) {
+        this.prefs.toggleProvider('mastodon');
+        timeline = true;
+        this.diagnostics.warn('aggregator:all-sources-hidden-fallback');
       }
     }
-    // Safety net: an authenticated reader whose persisted filters hide *every*
-    // source (e.g. mastodon + all linked providers toggled off, from a shared
-    // localStorage prefs blob) would otherwise get a permanently empty home
-    // feed with no visible chip to recover — Mastodon is their primary network,
-    // so keep it enabled rather than honour a filter that shows nothing.
-    //
-    // Not for anonymous readers, nor for a Bluesky-primary reader without a
-    // signed-in connector: re-enabling Mastodon for them would reinstate the 401
-    // above, and "every source is hidden" is not the situation they are in
-    // anyway. A Bluesky-primary reader *with* a signed-in connector does have a
-    // usable Mastodon token, so the net catches them like anyone else.
-    if (
-      !this.auth.isAnonymous &&
-      (!this.auth.isForeignPrimary || connectorFeedsHome) &&
-      this.mastodonExhausted &&
-      !this.foreign.length
-    ) {
-      if (!this.prefs.isProviderVisible('mastodon')) this.prefs.toggleProvider('mastodon');
-      this.mastodonExhausted = false;
-      this.diagnostics.warn('aggregator:all-sources-hidden-fallback');
-    }
+    this.sources = [
+      {
+        provider: new MastodonHomePager(this.api),
+        kind: 'timeline',
+        reason: timeline ? 'active' : 'disabled',
+      },
+    ];
+    for (const provider of selected)
+      this.sources.push({ provider, kind: 'linked', reason: 'active' });
     for (const provider of this.privateFeeds.sources()) {
       if (!this.prefs.isProviderVisible(provider.id)) continue;
       if (provider.id === 'bluesky' && !this.flags.enabled('connector-bluesky')) continue;
-      provider.reset();
-      this.foreign.push({ provider, exhausted: false, reason: 'active' });
+      this.sources.push({ provider, kind: 'private', reason: 'active' });
     }
-    this.mastodonReason = this.mastodonExhausted ? 'disabled' : 'active';
+    for (const source of this.sources) source.provider.reset();
     this.reportState();
     this.diagnostics.info('aggregator:reset', {
       mode: this.auth.mode() ?? 'unauthenticated',
       mastodonVisible: this.prefs.isProviderVisible('mastodon'),
-      mastodonEnabled: !this.mastodonExhausted,
+      mastodonEnabled: timeline,
       mastodonConnector: this.connector.current().state,
-      linkedProviders: this.registry.linked().map((provider) => provider.id),
-      enabledForeignProviders: this.foreign.map((source) => source.provider.id),
+      linkedProviders: linked.map((provider) => provider.id),
+      enabledForeignProviders: this.sources.slice(1).map((source) => source.provider.id),
       window: this.prefs.homeWindow(),
       cutoff: this.cutoff,
     });
@@ -263,94 +214,32 @@ export class FeedAggregator {
     return this.sourceStates().some((source) => source.reason === 'active');
   }
 
-  /** Fetch one quota-sized round from every active source and merge it by date. */
   nextPage(): Observable<Status[]> {
-    const sourcePages: Observable<Status[]>[] = [];
-    // The round is a forkJoin: nothing renders until the slowest source settles,
-    // so pairing this with `round-success`'s elapsedMs and the per-source timeout
-    // warnings is what names the culprit behind a Home feed that felt frozen.
-    const roundStartedAt = Date.now();
+    return defer(() => this.loadRound());
+  }
+
+  private loadRound(): Observable<Status[]> {
+    const started = Date.now();
     const round = ++this.round;
+    const active = this.sources.filter((s) => s.reason === 'active');
     this.diagnostics.info('aggregator:round-start', {
       round,
-      mastodonEnabled: !this.mastodonExhausted,
-      foreignProviders: this.foreign
-        .filter((source) => !source.exhausted)
-        .map((source) => source.provider.id),
+      mastodonEnabled: active.some((s) => s.kind === 'timeline'),
+      foreignProviders: active.filter((s) => s.kind !== 'timeline').map((s) => s.provider.id),
       sourceTimeoutMs: SOURCE_TIMEOUT_MS,
     });
-
-    if (!this.mastodonExhausted) {
-      sourcePages.push(
-        this.api.homeTimelinePage(this.mastodonMaxId).pipe(
-          map(({ statuses: items, nextMaxId, cursorSource }) => {
-            const previousCursor = this.mastodonMaxId;
-            this.mastodonReason = 'active';
-            if (!nextMaxId) {
-              this.mastodonExhausted = true;
-              this.mastodonReason = items.length ? 'end' : 'empty';
-            } else if (nextMaxId === previousCursor) {
-              this.mastodonExhausted = true;
-              this.mastodonReason = 'cursor-stalled';
-            }
-            this.mastodonMaxId = nextMaxId ?? previousCursor;
-            // A page is newest-first, so once it crosses the cutoff everything
-            // beyond it is older still — stop rather than paging into the
-            // archive. This is what keeps "Today" from loading a year.
-            const fresh = items.filter((item) => this.withinWindow(item));
-            if (fresh.length < items.length) {
-              this.droppedByWindow.update((n) => n + (items.length - fresh.length));
-              this.mastodonExhausted = true;
-              this.mastodonReason = 'window';
-            }
-            this.reportState();
-            this.diagnostics.info('mastodon:page-state', {
-              round,
-              received: items.length,
-              withinWindow: fresh.length,
-              droppedByWindow: items.length - fresh.length,
-              cursorSource,
-              cursorAdvanced: nextMaxId !== null && nextMaxId !== previousCursor,
-              reason: this.mastodonReason,
-            });
-            return fresh;
-          }),
-          tap({
-            next: (items) =>
-              this.diagnostics.info('mastodon:page-success', {
-                posts: items.length,
-                exhausted: this.mastodonExhausted,
-              }),
-            error: (error: unknown) =>
-              this.diagnostics.error('mastodon:page-error', error, { round }),
-          }),
-          catchError(() => {
-            this.mastodonExhausted = true;
-            this.mastodonReason = 'error';
-            this.reportState();
-            return of([] as Status[]);
-          }),
-        ),
-      );
-    }
-
-    sourcePages.push(
-      ...this.foreign
-        .filter((source) => !source.exhausted)
-        .map((source) => this.fetchForeignPage(source)),
-    );
-
-    if (!sourcePages.length) {
+    if (!active.length) {
       this.diagnostics.warn('aggregator:no-enabled-sources');
       return of([]);
     }
-    return forkJoin(sourcePages).pipe(
+    return forkJoin(active.map((source) => this.fetchRound(source, round, started))).pipe(
+      takeUntil(this.resetVisit),
       map((pages) => withoutPrivateFollowDuplicates(pages.flat()).sort(byNewestFirst)),
       tap((items) =>
         this.diagnostics.info('aggregator:round-success', {
           round,
           posts: items.length,
-          elapsedMs: Date.now() - roundStartedAt,
+          elapsedMs: Date.now() - started,
           providerCounts: this.providerCounts(items),
           hasMore: this.hasMore(),
           sources: this.sourceStates(),
@@ -359,139 +248,118 @@ export class FeedAggregator {
     );
   }
 
-  /**
-   * Keep paging one foreign source until its round reaches the quota or exhausts.
-   *
-   * `deadline` is shared across the recursion so the *source* gets
-   * {@link SOURCE_TIMEOUT_MS} in total, not that much per page. Applying the
-   * timeout to each call individually would let a source that pages five times
-   * hold the round for fifty seconds while never once tripping the limit.
-   */
-  private fetchForeignPage(
-    source: ForeignSource,
-    collected: Status[] = [],
-    deadline = Date.now() + SOURCE_TIMEOUT_MS,
-    emptyPages = 0,
-  ): Observable<Status[]> {
-    if (source.exhausted || collected.length >= SOURCE_PAGE_SIZE || emptyPages >= MAX_EMPTY_PAGES) {
-      return of(collected);
-    }
-    const remaining = deadline - Date.now();
-    if (remaining <= 0) {
-      this.diagnostics.warn('foreign:round-deadline', {
-        provider: source.provider.id,
-        collected: collected.length,
-        budgetMs: SOURCE_TIMEOUT_MS,
-      });
-      return of(collected);
-    }
-    const startedAt = Date.now();
-    return source.provider.fetchPage().pipe(
-      // A source that has stopped answering must not hold Home hostage. It keeps
-      // whatever it already collected and is left *unexhausted*: a timeout says
-      // "not now", not "nothing left", and next round its cache may answer at once.
-      timeout({
-        each: remaining,
-        with: () => throwError(() => new TimeoutError()),
-      }),
-      // A browser-only source can fail for reasons outside our control (most
-      // commonly an RSS server without CORS headers). One unavailable source
-      // must never reject forkJoin and discard every healthy Home source.
-      catchError((error: unknown) => {
-        const timedOut = error instanceof TimeoutError;
-        // Only a real failure exhausts the source. Marking a timed-out source
-        // exhausted would drop it for the rest of the session over one slow round.
-        source.exhausted = !timedOut;
-        source.reason = timedOut ? 'active' : 'error';
-        this.reportState();
-        if (timedOut) {
-          this.diagnostics.warn('foreign:page-timeout', {
-            provider: source.provider.id,
-            waitedMs: Date.now() - startedAt,
-            budgetMs: SOURCE_TIMEOUT_MS,
-            collected: collected.length,
-            note: 'dropped from this round only; source stays eligible',
-          });
-        } else {
-          this.diagnostics.error('foreign:page-error', error, {
-            provider: source.provider.id,
-            waitedMs: Date.now() - startedAt,
-            collected: collected.length,
-          });
-        }
-        // No page arrived. The timeout or error above already decided eligibility.
-        return of<FeedPage | null>(null);
-      }),
-      switchMap((page) => {
-        if (page === null) {
-          return of(collected);
-        }
-        const { items: rawItems, hasMore } = page;
-        this.diagnostics.info('foreign:page-success', {
-          provider: source.provider.id,
-          received: rawItems.length,
-          withinWindow: rawItems.filter((item) => this.withinWindow(item)).length,
-          elapsedMs: Date.now() - startedAt,
+  private fetchRound(source: Source, round: number, started: number): Observable<Status[]> {
+    const { provider, kind } = source;
+    const prefix = kind === 'timeline' ? 'mastodon' : 'foreign';
+    const context = { round, provider: provider.id, kind };
+    const collected: Status[] = [];
+    let emptyPages = 0;
+    let pages = 0;
+    let outcome = 'quota';
+
+    const read = (): Observable<Status[]> => {
+      const pageStart = Date.now();
+      const remaining = SOURCE_TIMEOUT_MS - (pageStart - started);
+      if (remaining <= 0) {
+        outcome = 'deadline';
+        this.diagnostics.warn(prefix + ':round-deadline', {
+          ...context,
+          collected: collected.length,
+          budgetMs: SOURCE_TIMEOUT_MS,
         });
-        if (!rawItems.length && !hasMore) {
-          source.exhausted = true;
-          source.reason = 'empty';
-          this.reportState();
-          this.diagnostics.info('foreign:source-stopped', {
-            provider: source.provider.id,
-            reason: source.reason,
+        return of(collected);
+      }
+      return defer(() => provider.fetchPage()).pipe(
+        timeout(remaining),
+        take(1),
+        defaultIfEmpty(lastPage()),
+        catchError((error: unknown) => {
+          const details = {
+            ...context,
+            waitedMs: Date.now() - pageStart,
             collected: collected.length,
-          });
-          return of(collected);
-        }
-        // Truncate before anything else looks at the page. A source that
-        // overruns this badly is not paging, it is dumping an archive, so there
-        // is nothing more to collect from it this round either.
-        let items = rawItems;
-        if (rawItems.length > SOURCE_HARD_CAP) {
-          this.diagnostics.warn('foreign:page-oversized', {
-            provider: source.provider.id,
-            returned: rawItems.length,
-            cap: SOURCE_HARD_CAP,
-            note: 'page truncated and source stopped for this round; the provider should cap its own output',
-          });
-          items = rawItems.slice(0, SOURCE_HARD_CAP);
-          source.exhausted = true;
-          source.reason = 'oversized';
-          this.reportState();
-          return of([...collected, ...items.filter((item) => this.withinWindow(item))]);
-        }
-        // Same rule as Mastodon: a source that has gone past the cutoff has
-        // nothing newer left to give, so stop paging it. Without this, a
-        // provider that merges many low-rate sources (RSS, and Anonymous
-        // client-side follows worst of all) keeps paging until it has loaded
-        // every post it has ever seen.
-        const fresh = items.filter((item) => this.withinWindow(item));
-        if (fresh.length < items.length) {
-          this.droppedByWindow.update((n) => n + (items.length - fresh.length));
-          if (!source.provider.unorderedPages) {
-            source.exhausted = true;
-            source.reason = 'window';
-            this.reportState();
-            this.diagnostics.info('foreign:source-stopped', {
-              provider: source.provider.id,
-              reason: source.reason,
-              dropped: items.length - fresh.length,
+          };
+          if (error instanceof TimeoutError) {
+            outcome = 'timeout';
+            this.diagnostics.warn(prefix + ':page-timeout', {
+              ...details,
+              budgetMs: SOURCE_TIMEOUT_MS,
             });
+          } else {
+            source.reason = 'error';
+            outcome = 'error';
+            this.reportState();
+            this.diagnostics.error(prefix + ':page-error', error, details);
           }
-        }
-        if (!hasMore && !source.exhausted) {
-          source.exhausted = true;
-          source.reason = 'end';
-          this.reportState();
-        }
-        return this.fetchForeignPage(
-          source,
-          [...collected, ...fresh],
-          deadline,
-          fresh.length ? 0 : emptyPages + 1,
-        );
-      }),
+          return of(null);
+        }),
+        switchMap((page) => {
+          if (!page) return of(collected);
+          pages++;
+          const { items, hasMore, cursor } = page;
+          const oversized = items.length > SOURCE_HARD_CAP;
+          const bounded = oversized ? items.slice(0, SOURCE_HARD_CAP) : items;
+          const fresh = bounded.filter((item) => this.withinWindow(item));
+          const dropped = bounded.length - fresh.length;
+          if (dropped) this.droppedByWindow.update((n) => n + dropped);
+          collected.push(...fresh);
+          if (oversized) {
+            source.reason = 'oversized';
+            this.diagnostics.warn(prefix + ':page-oversized', {
+              ...context,
+              returned: items.length,
+              cap: SOURCE_HARD_CAP,
+            });
+          } else if (dropped && !provider.unorderedPages) source.reason = 'window';
+          else if (cursor?.stalled) source.reason = 'cursor-stalled';
+          else if (!hasMore) source.reason = items.length ? 'end' : 'empty';
+
+          const details = {
+            ...context,
+            received: items.length,
+            withinWindow: fresh.length,
+            droppedByWindow: dropped,
+            cursorSource: cursor?.source,
+            cursorAdvanced: cursor?.advanced ?? hasMore,
+            reason: source.reason,
+            elapsedMs: Date.now() - pageStart,
+          };
+          if (kind === 'timeline') {
+            this.diagnostics.info('mastodon:page-state', details);
+            this.diagnostics.info('mastodon:page-success', {
+              posts: fresh.length,
+              exhausted: source.reason !== 'active',
+            });
+          } else this.diagnostics.info('foreign:page-success', details);
+
+          emptyPages = fresh.length ? 0 : emptyPages + 1;
+          if (source.reason !== 'active') {
+            this.reportState();
+            outcome = source.reason;
+            this.diagnostics.info(prefix + ':source-stopped', {
+              ...context,
+              reason: source.reason,
+              collected: collected.length,
+              dropped,
+            });
+          } else if (provider.singlePagePerRound) outcome = 'single-page';
+          else if (emptyPages >= MAX_EMPTY_PAGES) outcome = 'filtered-limit';
+          else if (collected.length < SOURCE_PAGE_SIZE) return read();
+          return of(collected);
+        }),
+      );
+    };
+    return defer(read).pipe(
+      tap(() =>
+        this.diagnostics.info('aggregator:source-round', {
+          ...context,
+          pages,
+          posts: collected.length,
+          elapsedMs: Date.now() - started,
+          outcome,
+          reason: source.reason,
+        }),
+      ),
     );
   }
 

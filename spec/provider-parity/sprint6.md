@@ -1,5 +1,9 @@
 # P6 · Separate Twitter from its data supplier
 
+## Paging constraint from P5
+
+A pager can stop after one native page per round and still receive another call on More. A one-shot supplier must return a terminal page and enforce its spend limit inside the supplier. Test repeated More with another active source, timeout cancellation and a fresh visit with a warm cache.
+
 ## Work
 
 1. Trace connections/twitter/twitter-api.ts, twitter-feed.ts, twitter-cache.ts, twitter-source.ts, twitter-settings.ts, twitter-provider.ts and reading/read/thread-loader.ts. Inventory direct consumers, paid operations and existing consent checks.

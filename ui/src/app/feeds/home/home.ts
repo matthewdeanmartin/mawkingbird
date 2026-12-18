@@ -1695,6 +1695,7 @@ export class Home implements OnInit, OnDestroy {
       });
       return;
     }
+    const loadStarted = Date.now();
     this.diagnostics.info('load:start', {
       mode: this.auth.mode() ?? 'unauthenticated',
       server: this.server.baseUrl() || 'same-origin',
@@ -1719,6 +1720,7 @@ export class Home implements OnInit, OnDestroy {
         this.noteMaximum();
         this.finishRefresh();
         const details = {
+          elapsedMs: Date.now() - loadStarted,
           received: s.length,
           stored: this.statuses().length,
           visible: this.visible().length,
@@ -1994,6 +1996,7 @@ export class Home implements OnInit, OnDestroy {
    */
   private mergeStatuses(more: Status[], placement: 'newer' | 'older' | 'continue' = 'older'): void {
     const before = this.statuses().length;
+    const previousVisible = new Set(this.visible().map((post) => post.id));
     const previousTail = this.visible().at(-1);
     this.statuses.update((statuses) => {
       // Sort only incoming items. The held feed is the reader's position, not
@@ -2026,6 +2029,7 @@ export class Home implements OnInit, OnDestroy {
       before,
       stored: this.statuses().length,
       added: this.statuses().length - before,
+      visibleAdded: visible.filter((post) => !previousVisible.has(post.id)).length,
       visible: visible.length,
       hiddenByFilters: this.hiddenByFilters(),
       hiddenByCalm: this.hiddenByCalm(),

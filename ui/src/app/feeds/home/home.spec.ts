@@ -254,6 +254,42 @@ describe('Home', () => {
     });
   });
 
+  it.each([false, true])(
+    'shows the first Home card when the merged round settles (linked Bluesky %s)',
+    (linked) => {
+      vi.useFakeTimers();
+      try {
+        const fixture = TestBed.createComponent(Home);
+        const provider = fixture.debugElement.injector.get(BlueskyProvider);
+        const pending = new Subject<{ items: Status[]; hasMore: boolean }>();
+        const fetchPage = vi.spyOn(provider, 'fetchPage').mockReturnValue(pending);
+        vi.spyOn(fixture.debugElement.injector.get(ProviderRegistry), 'linked').mockReturnValue(
+          linked ? [provider] : [],
+        );
+        fixture.detectChanges();
+        httpMock.expectOne('/api/v1/announcements').flush([]);
+        vi.advanceTimersByTime(25);
+        flushHomePage(httpMock.expectOne('/api/v1/timelines/home?limit=20'), [makeStatus('first')]);
+        fixture.detectChanges();
+        if (linked) {
+          expect(fixture.nativeElement.querySelector('app-status-card')).toBeNull();
+          vi.advanceTimersByTime(1975);
+          pending.next({ items: [], hasMore: false });
+          pending.complete();
+          fixture.detectChanges();
+        }
+        expect(fetchPage).toHaveBeenCalledTimes(linked ? 1 : 0);
+        expect(fixture.nativeElement.querySelector('app-status-card')).not.toBeNull();
+        expect(diagnostics.info).toHaveBeenCalledWith(
+          'load:first-page-success',
+          expect.objectContaining({ visible: 1, elapsedMs: linked ? 2000 : 25 }),
+        );
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
+
   it('retains its pagination cursor when another Home visit loads newer posts', () => {
     const first = TestBed.createComponent(Home);
     first.detectChanges();
@@ -1205,6 +1241,7 @@ describe('Home', () => {
           'feed:merge',
           expect.objectContaining({
             placement: 'older',
+            visibleAdded: 20,
             appendedBelowPreviousTail: 20,
             previousTailStillLast: false,
           }),

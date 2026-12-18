@@ -37,9 +37,9 @@ The client-build workflow reuses the standalone build and Chromium installation.
 
 ## Surprises and handoff
 
-Local verification on 2026-12-18 passed the root production build, all 12 journeys twice with zero retries (24 passes in 47.9 seconds), 231 StatusCard and bookmark tests, six feed refinement browser cases, scoped Angular lint, Prettier, design inventory and static checks. The new workflow step still needs its first hosted run. Full suites and Native builds remain with Actions.
+Local verification on 2026-12-18 passed the root production build, all 12 journeys twice with zero retries (24 passes in 47.9 seconds), 231 StatusCard and bookmark tests, six feed refinement browser cases, scoped Angular lint, Prettier, design inventory and static checks. The first hosted run on `d5d40d1263` passed all five workflows, including client validation and canary deployment.
 
 - P4 reached 2,141.52 kB in canary against Lite's 2,140 kB cap. StatusCard also ships in Lite. Deferring the bookmark-provider dialog required separating its type import so Angular could split the code. The local root build now measures 2,137.70 kB. Keep the existing budget.
 - A synthetic token without a corresponding saved session produced two storage scopes for singles after a reload. The journeys seed the complete saved account. Investigate token-only migration separately before drawing conclusions about real accounts.
 - A filled heart can appear before the provider accepts a like. The suite checks the outgoing record as well as the UI. The filtered-page journey verifies cursor use but does not measure the latency reported in P1.
-- Stop after P4.1. Confirm the next canary build and browser gate before starting [P5](sprint5.md).
+- Continue with [P5](sprint5.md).

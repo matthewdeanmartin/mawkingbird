@@ -1,5 +1,9 @@
 # Sprint 6 opening consolidation audit
 
+## Home paging, 2026-12-18
+
+The Mastodon pager brings the scan to 2,279 files. It adds no controls. All 762 candidate files keep their existing dispositions.
+
 ## Bookmark dialog loading, 2026-12-18
 
 StatusCard loads the existing bookmark-provider dialog on demand. Only

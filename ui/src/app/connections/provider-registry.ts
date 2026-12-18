@@ -28,8 +28,8 @@ const PROVIDER_FLAGS: Record<string, FeatureFlagId> = {
 };
 
 /**
- * The foreign providers this build knows about. Mastodon is not listed — it is
- * the primary network, not a provider.
+ * Linked and anonymous feeds. FeedAggregator creates the authenticated
+ * Mastodon pager separately, once per visit, after checking session eligibility.
  */
 @Injectable({ providedIn: 'root' })
 export class ProviderRegistry {

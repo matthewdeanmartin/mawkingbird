@@ -8,7 +8,7 @@ import { AnonymousMastodonProvider } from '../../accounts/anonymous/anonymous-ma
 import { AnonymousBlueskyProvider } from '../../accounts/anonymous/anonymous-bluesky-provider';
 import { RssProvider } from '../../reading/rss/rss-provider';
 
-/** A second Home/video visit must never reset the first visit's provider cursors. */
+/** A second Home visit must never reset the first visit's provider cursors. */
 export const HOME_PAGING_PROVIDERS = [
   FeedAggregator,
   HomeSession,

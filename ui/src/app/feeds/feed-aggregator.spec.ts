@@ -7,6 +7,7 @@ import { Auth } from '../platform/session/auth';
 import { ClientPrefs } from '../platform/storage/client-prefs';
 import { HomeDiagnostics } from './home-diagnostics';
 import { Status } from '../platform/api/models';
+import { PrivateFollowFeeds } from './private-follow-feeds';
 import { FeedAggregator } from './feed-aggregator';
 import { BlueskyProvider } from '../connections/bluesky/bluesky-provider';
 import { MastodonConnector } from '../connections/mastodon/mastodon-connector';
@@ -134,6 +135,158 @@ describe('FeedAggregator', () => {
     // sit outside the default 24h loading window. The window has its own
     // describe block below; here it would only mask what is being tested.
     TestBed.inject(ClientPrefs).setHomeWindow('all');
+  });
+
+  it('waits for four filtered Bluesky pages before releasing the first Mastodon post', async () => {
+    vi.useFakeTimers();
+    try {
+      const agg = TestBed.inject(FeedAggregator);
+      homeTimeline.mockReturnValue(of(mastodonPage(59, 1)).pipe(delay(25)));
+      fakeBluesky.fetchPage.mockImplementation(() =>
+        of({ items: [], hasMore: true }).pipe(delay(500)),
+      );
+      for (const linked of [false, true]) {
+        fakeBluesky.linked.set(linked);
+        agg.reset();
+        const start = Date.now();
+        const result = firstValueFrom(agg.nextPage()).then((items) => ({
+          items,
+          elapsed: Date.now() - start,
+        }));
+        await vi.advanceTimersByTimeAsync(2000);
+        expect(await result).toEqual({ items: mastodonPage(59, 1), elapsed: linked ? 2000 : 25 });
+      }
+      expect(fakeBluesky.fetchPage).toHaveBeenCalledTimes(4);
+      expect(homeTimeline).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('stops repeated More on a stuck timeline but resumes valid filtered pages', async () => {
+    const agg = TestBed.inject(FeedAggregator);
+    homeTimeline.mockReturnValue(of(mastodonPage(59, 1)));
+    fakeBluesky.linked.set(true);
+    for (let i = 0; i < 8; i++)
+      fakeBluesky.fetchPage.mockReturnValueOnce(of({ items: [], hasMore: true }));
+    const post = blueskyStatus('older', '2026-07-14T10:50:00Z');
+    fakeBluesky.pages.push([post]);
+    agg.reset();
+    await firstValueFrom(agg.nextPage());
+    await firstValueFrom(agg.nextPage());
+    expect(agg.failedSources()).toEqual(['mastodon']);
+    expect(agg.hasMore()).toBe(true);
+    expect(await firstValueFrom(agg.nextPage())).toEqual([post]);
+    expect(agg.hasMore()).toBe(false);
+    expect(homeTimeline).toHaveBeenCalledTimes(2);
+    expect(fakeBluesky.fetchPage).toHaveBeenCalledTimes(10);
+  });
+
+  it('keeps a fast provider when Mastodon times out and retries the same cursor', async () => {
+    vi.useFakeTimers();
+    try {
+      const agg = TestBed.inject(FeedAggregator);
+      const post = blueskyStatus('fast', '2026-07-14T10:58:00Z');
+      fakeBluesky.linked.set(true);
+      fakeBluesky.fetchPage.mockReturnValueOnce(of({ items: [post], hasMore: false }));
+      homeTimeline.mockReturnValueOnce(NEVER).mockReturnValueOnce(of([]));
+      agg.reset();
+      const first = firstValueFrom(agg.nextPage());
+      await vi.advanceTimersByTimeAsync(10000);
+      expect(await first).toEqual([post]);
+      expect(agg.hasMore()).toBe(true);
+      expect(diagnostics.warn).toHaveBeenCalledWith(
+        'mastodon:page-timeout',
+        expect.objectContaining({ round: 1, waitedMs: 10000 }),
+      );
+      await firstValueFrom(agg.nextPage());
+      expect(homeTimeline.mock.calls).toEqual([[undefined], [undefined]]);
+      expect(agg.hasMore()).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('cancels an in-flight round on reset and starts again at the newest page', async () => {
+    const agg = TestBed.inject(FeedAggregator);
+    const cancelled = vi.fn();
+    homeTimeline
+      .mockReturnValueOnce(of(mastodonPage(59, 1)))
+      .mockReturnValueOnce(new Observable<Status[]>(() => cancelled))
+      .mockReturnValueOnce(of([]));
+    agg.reset();
+    await firstValueFrom(agg.nextPage());
+    const next = vi.fn();
+    const sub = agg.nextPage().subscribe(next);
+    agg.reset();
+    expect(cancelled).toHaveBeenCalledOnce();
+    expect(next).not.toHaveBeenCalled();
+    expect(sub.closed).toBe(true);
+    await firstValueFrom(agg.nextPage());
+    expect(homeTimeline.mock.calls).toEqual([[undefined], ['m59'], [undefined]]);
+  });
+
+  it('stops cycling cursors without logging post identifiers', async () => {
+    const agg = TestBed.inject(FeedAggregator);
+    for (const minute of [59, 58, 59])
+      homeTimeline.mockReturnValueOnce(of(mastodonPage(minute, 1)));
+    agg.reset();
+    for (let i = 0; i < 3; i++) await firstValueFrom(agg.nextPage());
+    expect(agg.hasMore()).toBe(false);
+    expect(diagnostics.info).toHaveBeenCalledWith(
+      'mastodon:page-state',
+      expect.objectContaining({ round: 3, cursorAdvanced: false, reason: 'cursor-stalled' }),
+    );
+    expect(JSON.stringify(vi.mocked(diagnostics.info).mock.calls)).not.toContain('m59');
+  });
+
+  it('isolates a synchronous provider failure and a source completing without a page', async () => {
+    const agg = TestBed.inject(FeedAggregator);
+    fakeBluesky.linked.set(true);
+    fakeRss.linked.set(true);
+    fakeBluesky.fetchPage.mockImplementation(() => {
+      throw new Error('unavailable');
+    });
+    fakeRss.fetchPage.mockReturnValue(of());
+    homeTimeline.mockReturnValue(of(mastodonPage(59, 1)));
+    agg.reset();
+    expect(await firstValueFrom(agg.nextPage())).toEqual(mastodonPage(59, 1));
+    expect(agg.failedSources()).toEqual(['bluesky']);
+    expect(agg.sourceStates()).toContainEqual({ provider: 'rss', reason: 'empty' });
+  });
+
+  it('keeps private Mastodon reads separate and prefers the authenticated copy', async () => {
+    const agg = TestBed.inject(FeedAggregator);
+    const [post, older] = mastodonPage(59, 2);
+    const fetchPage = vi.fn(() =>
+      of({
+        items: [
+          { ...post, privateFollow: true },
+          { ...older, privateFollow: true },
+        ],
+        hasMore: false,
+      }),
+    );
+    vi.spyOn(TestBed.inject(PrivateFollowFeeds), 'sources').mockReturnValue([
+      {
+        id: 'mastodon',
+        label: 'Private',
+        badge: '',
+        linked: signal(true),
+        errors: signal<string[]>([]),
+        reset: vi.fn(),
+        fetchPage,
+      },
+    ]);
+    homeTimeline.mockReturnValue(of([post]));
+    agg.reset();
+    expect(await firstValueFrom(agg.nextPage())).toEqual([post, { ...older, privateFollow: true }]);
+    expect(fetchPage).toHaveBeenCalledOnce();
+    expect(homeTimeline).toHaveBeenCalledOnce();
+    expect(diagnostics.info).toHaveBeenCalledWith(
+      'aggregator:source-round',
+      expect.objectContaining({ kind: 'private', outcome: 'end' }),
+    );
   });
 
   it('with no providers linked, passes the Mastodon timeline through page by page', async () => {
