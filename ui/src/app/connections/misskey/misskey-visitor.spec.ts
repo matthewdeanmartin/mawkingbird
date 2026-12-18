@@ -168,7 +168,7 @@ describe('Misskey visitor (MA)', () => {
       const req = http.expectOne(`${IO}/api/notes/local-timeline`);
       expect(req.request.body.i).toBeUndefined();
       req.flush([note('n1', '2026-11-10T00:00:00.000Z')]);
-      expect((await page).map((s) => s.id)).toHaveLength(1);
+      expect((await page).items.map((s) => s.id)).toHaveLength(1);
     });
 
     it("reads Following from each followed user's notes, merged newest first", async () => {
@@ -192,7 +192,7 @@ describe('Misskey visitor (MA)', () => {
       calls[1].flush([note('b', '2026-11-10T03:00:00.000Z', 'u2')]);
       // One unreadable user is skipped and named, not the whole page.
       calls[2].flush(null, { status: 500, statusText: 'Server Error' });
-      const statuses = await vi.waitFor(() => page);
+      const { items: statuses } = await vi.waitFor(() => page);
       expect(statuses.map((s) => s.created_at)).toEqual([
         '2026-11-10T03:00:00.000Z',
         '2026-11-10T01:00:00.000Z',

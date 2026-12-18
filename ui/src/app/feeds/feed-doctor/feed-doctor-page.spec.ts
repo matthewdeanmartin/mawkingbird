@@ -61,7 +61,7 @@ describe('FeedDoctorPage', () => {
     vi.spyOn(provider, 'fetchPage').mockImplementation(() => {
       const page = served ? [] : posts;
       served = true;
-      return of(page);
+      return of({ items: page, hasMore: false });
     });
     // Stubbed so `reset()` does not rebuild cursors from an empty follow store and
     // wipe the outcomes the test just staged.

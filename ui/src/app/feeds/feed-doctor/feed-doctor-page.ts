@@ -12,6 +12,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api } from '../../platform/api/api';
 import { AnonymousTags } from '../../accounts/anonymous/anonymous-tags';
 import { FollowState } from '../../accounts/follow-state';
+import { map } from 'rxjs';
 import { Account, ProviderId, Status } from '../../platform/api/models';
 import { ClientPrefs } from '../../platform/storage/client-prefs';
 import { Wellness } from '../../wellness/wellness';
@@ -179,7 +180,7 @@ export class FeedDoctorPage implements OnInit {
           type: 'home',
           query: 'Anonymous home',
           pageSize: 20,
-          fetch: () => this.provider.fetchPage(),
+          fetch: () => this.provider.fetchPage().pipe(map((page) => page.items)),
         },
         SAMPLE_SIZE,
       ).subscribe({

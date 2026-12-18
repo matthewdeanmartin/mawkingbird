@@ -150,13 +150,23 @@ export function capabilitiesFor(
   return PROVIDER_CAPS[provider ?? 'mastodon'] ?? PROVIDER_CAPS.mastodon;
 }
 
+/** Providers own their cursors. Filtering can leave a nonterminal page empty. */
+export interface FeedPage {
+  items: Status[];
+  hasMore: boolean;
+}
+
+export function lastPage(items: Status[] = []): FeedPage {
+  return { items, hasMore: false };
+}
+
 /**
  * A non-Mastodon content source that contributes to the home timeline.
  *
  * Providers adapt their native content into Mastodon-shaped `Status` objects
  * (tagged with `provider` and namespaced ids) so nothing outside `providers/`
  * ever learns another protocol exists. The `FeedAggregator` drives paging:
- * `reset()` then repeated `fetchPage()` until `[]` (exhausted).
+ * `reset()` then repeated `fetchPage()` while `hasMore` is true.
  */
 export interface FeedProvider {
   /** Independent author queues can return newer posts after an older page. */
@@ -171,6 +181,6 @@ export interface FeedProvider {
   readonly errors: Signal<string[]>;
   /** Start over from the newest content. */
   reset(): void;
-  /** The next (older) page of home content; `[]` means exhausted. */
-  fetchPage(): Observable<Status[]>;
+  /** Return one page. Only report more after advancing a cursor or author queue. */
+  fetchPage(): Observable<FeedPage>;
 }

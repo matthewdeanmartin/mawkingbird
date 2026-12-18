@@ -69,7 +69,8 @@ describe('TwitterProvider', () => {
     const provider = build();
     follow(['NASA', 'ESA']);
 
-    const posts = await firstValueFrom(provider.fetchPage());
+    const { items: posts, hasMore } = await firstValueFrom(provider.fetchPage());
+    expect(hasMore).toBe(false);
     expect(posts).toHaveLength(2);
     expect(getUserPosts).not.toHaveBeenCalled();
   });
@@ -83,7 +84,10 @@ describe('TwitterProvider', () => {
     follow(['NASA']);
 
     await firstValueFrom(provider.fetchPage());
-    await expect(firstValueFrom(provider.fetchPage())).resolves.toEqual([]);
+    await expect(firstValueFrom(provider.fetchPage())).resolves.toEqual({
+      items: [],
+      hasMore: false,
+    });
     expect(getUserPosts).not.toHaveBeenCalled();
   });
 
@@ -164,7 +168,8 @@ describe('TwitterProvider', () => {
     const provider = build();
     follow(['NASA', 'deleted']);
 
-    const posts = await firstValueFrom(provider.fetchPage());
+    const { items: posts, hasMore } = await firstValueFrom(provider.fetchPage());
+    expect(hasMore).toBe(false);
     expect(posts).toHaveLength(1);
     expect(provider.errors()[0]).toMatch(/@deleted/);
   });
@@ -177,7 +182,8 @@ describe('TwitterProvider', () => {
     const provider = build();
     follow(['old', 'new']);
 
-    const posts = await firstValueFrom(provider.fetchPage());
+    const { items: posts, hasMore } = await firstValueFrom(provider.fetchPage());
+    expect(hasMore).toBe(false);
     expect(posts.map((p) => p.id)).toEqual(['twitter:2', 'twitter:1']);
   });
 

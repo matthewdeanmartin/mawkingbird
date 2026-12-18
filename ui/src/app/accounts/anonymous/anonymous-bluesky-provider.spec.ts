@@ -144,7 +144,7 @@ describe('AnonymousBlueskyProvider', () => {
         cursor: null,
       });
 
-      const statuses = await page;
+      const { items: statuses } = await page;
       expect(statuses).toHaveLength(2);
       // Merged across authors and sorted newest-first, like the Mastodon side.
       expect(statuses[0].created_at > statuses[1].created_at).toBe(true);
@@ -191,7 +191,7 @@ describe('AnonymousBlueskyProvider', () => {
 
       // One unreadable account must not discard the posts that loaded fine —
       // the same rule the Mastodon side follows.
-      const statuses = await page;
+      const { items: statuses } = await page;
       expect(statuses).toHaveLength(1);
       expect(provider.errors()).toHaveLength(1);
     });

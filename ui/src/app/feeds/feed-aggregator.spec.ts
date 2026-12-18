@@ -79,7 +79,10 @@ describe('FeedAggregator', () => {
     homeTimeline = vi.fn<(maxId?: string) => Observable<Status[]>>();
     const fakeProvider = (): FakeProvider => {
       const fake: FakeProvider = { linked: signal(false), pages: [], fetchPage: vi.fn() };
-      fake.fetchPage.mockImplementation(() => of(fake.pages.shift() ?? []));
+      fake.fetchPage.mockImplementation(() => {
+        const items = fake.pages.shift() ?? [];
+        return of({ items, hasMore: items.length > 0 });
+      });
       return fake;
     };
     fakeRss = fakeProvider();
@@ -151,6 +154,32 @@ describe('FeedAggregator', () => {
       posts: 20,
       exhausted: false,
     });
+  });
+
+  it('keeps terminal items without probing a finished provider again', async () => {
+    const aggregator = TestBed.inject(FeedAggregator);
+    homeTimeline.mockReturnValue(of([]));
+    fakeRss.linked.set(true);
+    const post = rssStatus('last', '2026-07-14T10:58:00.000Z');
+    fakeRss.fetchPage.mockReturnValueOnce(of({ items: [post], hasMore: false }));
+    aggregator.reset();
+    expect(await firstValueFrom(aggregator.nextPage())).toEqual([post]);
+    expect(aggregator.hasMore()).toBe(false);
+    expect(fakeRss.fetchPage).toHaveBeenCalledTimes(1);
+  });
+
+  it('bounds consecutive empty pages and resumes the same provider next round', async () => {
+    const aggregator = TestBed.inject(FeedAggregator);
+    homeTimeline.mockReturnValue(of([]));
+    fakeBluesky.linked.set(true);
+    fakeBluesky.fetchPage.mockReturnValue(of({ items: [], hasMore: true }));
+    aggregator.reset();
+    expect(await firstValueFrom(aggregator.nextPage())).toEqual([]);
+    expect(fakeBluesky.fetchPage).toHaveBeenCalledTimes(4);
+    expect(aggregator.hasMore()).toBe(true);
+    fakeBluesky.fetchPage.mockReturnValueOnce(of({ items: [], hasMore: false }));
+    expect(await firstValueFrom(aggregator.nextPage())).toEqual([]);
+    expect(aggregator.hasMore()).toBe(false);
   });
 
   it('interleaves RSS items chronologically among Mastodon posts', async () => {
@@ -564,7 +593,7 @@ describe('FeedAggregator', () => {
       const flood = Array.from({ length: 15_291 }, (_, i) =>
         rssStatus(`r${i}`, new Date(Date.UTC(2026, 6, 14) - i * 1000).toISOString()),
       );
-      fakeRss.fetchPage.mockReturnValue(of(flood));
+      fakeRss.fetchPage.mockReturnValue(of({ items: flood, hasMore: true }));
 
       aggregator.reset();
       const page = await firstValueFrom(aggregator.nextPage());
@@ -585,8 +614,10 @@ describe('FeedAggregator', () => {
       fakeRss.linked.set(true);
       homeTimeline.mockReturnValue(of([]));
       fakeRss.fetchPage
-        .mockReturnValueOnce(of([rssStatus('r1', '2026-07-14T10:58:00.000Z')]))
-        .mockReturnValue(of([]));
+        .mockReturnValueOnce(
+          of({ items: [rssStatus('r1', '2026-07-14T10:58:00.000Z')], hasMore: true }),
+        )
+        .mockReturnValue(of({ items: [], hasMore: false }));
 
       aggregator.reset();
       const page = await firstValueFrom(aggregator.nextPage());
@@ -648,8 +679,10 @@ describe('FeedAggregator', () => {
         // One page then empty, so it exhausts rather than paging the same post
         // until it reaches the round quota.
         fakeRss.fetchPage
-          .mockReturnValueOnce(of([rssStatus('r1', '2026-07-14T10:58:00.000Z')]))
-          .mockReturnValue(of([]));
+          .mockReturnValueOnce(
+            of({ items: [rssStatus('r1', '2026-07-14T10:58:00.000Z')], hasMore: true }),
+          )
+          .mockReturnValue(of({ items: [], hasMore: false }));
         const second = firstValueFrom(aggregator.nextPage());
         await vi.advanceTimersByTimeAsync(11_000);
 
@@ -670,7 +703,10 @@ describe('FeedAggregator', () => {
         let n = 0;
         fakeRss.fetchPage.mockImplementation(() => {
           n += 1;
-          return of([rssStatus(`r${n}`, '2026-07-14T10:58:00.000Z')]).pipe(delay(6_000));
+          return of({
+            items: [rssStatus(`r${n}`, '2026-07-14T10:58:00.000Z')],
+            hasMore: true,
+          }).pipe(delay(6_000));
         });
 
         aggregator.reset();

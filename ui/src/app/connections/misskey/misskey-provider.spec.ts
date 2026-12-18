@@ -57,7 +57,7 @@ describe('MisskeyProvider', () => {
   async function page(notes: MkNote[], endpoint = 'notes/timeline'): Promise<unknown> {
     const result = firstValueFrom(provider.fetchPage());
     http.expectOne(`https://misskey.io/api/${endpoint}`).flush(notes);
-    return result;
+    return (await result).items;
   }
 
   it('is linked only while a Misskey identity is active', () => {
@@ -69,7 +69,22 @@ describe('MisskeyProvider', () => {
   });
 
   it('returns nothing and makes no request when signed out', async () => {
-    expect(await firstValueFrom(provider.fetchPage())).toEqual([]);
+    expect(await firstValueFrom(provider.fetchPage())).toEqual({ items: [], hasMore: false });
+  });
+
+  it('advances past hidden notes and stops on a repeated cursor', async () => {
+    signIn();
+    provider.reset();
+    const hidden = firstValueFrom(provider.fetchPage());
+    http
+      .expectOne('https://misskey.io/api/notes/timeline')
+      .flush([{ ...note('n2'), isHidden: true }]);
+    expect(await hidden).toEqual({ items: [], hasMore: true });
+    const next = firstValueFrom(provider.fetchPage());
+    const request = http.expectOne('https://misskey.io/api/notes/timeline');
+    expect(request.request.body.untilId).toBe('n2');
+    request.flush([{ ...note('n2'), isHidden: true }]);
+    expect(await next).toEqual({ items: [], hasMore: false });
   });
 
   it('pages backwards with untilId and adapts notes', async () => {
@@ -81,9 +96,9 @@ describe('MisskeyProvider', () => {
     const req = http.expectOne('https://misskey.io/api/notes/timeline');
     expect(req.request.body.untilId).toBe('n2');
     req.flush([]);
-    expect(await second).toEqual([]);
+    expect(await second).toEqual({ items: [], hasMore: false });
     // Exhausted: no further request.
-    expect(await firstValueFrom(provider.fetchPage())).toEqual([]);
+    expect(await firstValueFrom(provider.fetchPage())).toEqual({ items: [], hasMore: false });
   });
 
   it('reads the chosen timeline and remembers it per account', async () => {

@@ -14,7 +14,7 @@ import {
 } from 'rxjs';
 import { Auth } from '../../platform/session/auth';
 import { Account, Status } from '../../platform/api/models';
-import { FeedProvider } from '../../connections/provider';
+import { FeedPage, FeedProvider, lastPage } from '../../connections/provider';
 import {
   AnonymousFollow,
   AnonymousFollows,
@@ -169,9 +169,7 @@ export class AnonymousMastodonProvider implements FeedProvider {
   /**
    * Per-source diagnosis for the last Home page, for `/feed-doctor`.
    *
-   * A signal rather than part of the returned page because `fetchPage()` hands back
-   * a bare `Status[]` that a dozen callers already destructure — and because the
-   * Doctor is a separate page that wants to read this without re-fetching anything.
+   * Feed Doctor reads these outcomes without re-fetching the page.
    *
    * Labels carry their kind (`@handle`, `#tag`, or a provider name), which is what
    * makes the "are the sources mixing" verdict free.
@@ -192,7 +190,7 @@ export class AnonymousMastodonProvider implements FeedProvider {
     this.tagCursors = this.tagStore.tags().map((tag) => ({ tag, exhausted: false }));
   }
 
-  fetchPage(): Observable<Status[]> {
+  fetchPage(): Observable<FeedPage> {
     const active: ActiveSource[] = [
       ...this.cursors
         .filter(
@@ -212,7 +210,7 @@ export class AnonymousMastodonProvider implements FeedProvider {
         })),
     ];
     if (!active.length) {
-      return of([]);
+      return of(lastPage());
     }
     const failures: string[] = [];
     const outcomes: SourceOutcome[] = [];
@@ -243,7 +241,7 @@ export class AnonymousMastodonProvider implements FeedProvider {
           ...[...this.rssFallbacks].map((handle) => `Using RSS fallback for @${handle}.`),
           ...failures,
         ]);
-        return pages
+        const items = pages
           .flat()
           .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
           .filter((status) => {
@@ -255,6 +253,7 @@ export class AnonymousMastodonProvider implements FeedProvider {
             this.seen.add(key);
             return true;
           });
+        return { items, hasMore: active.some((source) => !source.cursor.exhausted) };
       }),
     );
   }
@@ -488,9 +487,13 @@ export class AnonymousMastodonProvider implements FeedProvider {
     return this.http.get<Status[]>(url, { params, context: externalFetch() }).pipe(
       timeout(REQUEST_TIMEOUT_MS),
       map((statuses) => {
+        const next = statuses.at(-1)?.id;
+        source.exhausted =
+          statuses.length < PAGE_SIZE ||
+          !next ||
+          (source.routeKey === routeKey && next === source.maxId);
         source.routeKey = routeKey;
-        source.maxId = statuses.at(-1)?.id ?? source.maxId;
-        if (statuses.length < PAGE_SIZE) source.exhausted = true;
+        source.maxId = next;
         this.followStore.markApiSuccess(source.follow.key, ref);
         source.follow = { ...source.follow, readRef: ref };
         return statuses.map((status) => adaptAnonymousStatus(status, ref.server));
@@ -547,10 +550,9 @@ export class AnonymousMastodonProvider implements FeedProvider {
       .pipe(
         timeout(REQUEST_TIMEOUT_MS),
         map((statuses) => {
-          source.maxId = statuses.at(-1)?.id ?? source.maxId;
-          if (statuses.length < PAGE_SIZE) {
-            source.exhausted = true;
-          }
+          const next = statuses.at(-1)?.id;
+          source.exhausted = statuses.length < PAGE_SIZE || !next || next === source.maxId;
+          source.maxId = next;
           return statuses.map((status) => adaptAnonymousStatus(status, server));
         }),
       );

@@ -18,13 +18,17 @@ import { HomeDiagnostics } from './home-diagnostics';
 import { Status } from '../platform/api/models';
 import { byNewestFirst } from './status-sort';
 import { MastodonConnector } from '../connections/mastodon/mastodon-connector';
-import { FeedProvider } from '../connections/provider';
+import { FeedPage, FeedProvider } from '../connections/provider';
 import { ProviderRegistry } from '../connections/provider-registry';
 import { PrivateFollowFeeds, withoutPrivateFollowDuplicates } from './private-follow-feeds';
 import { FeatureFlags } from '../platform/build/feature-flags';
 
 /** Each active source earns at least this many posts in one loading round. */
 const SOURCE_PAGE_SIZE = 20;
+
+// A fast provider can return an unbounded run of filtered or duplicate pages
+// before the deadline fires. Yield to the next round without losing its cursor.
+const MAX_EMPTY_PAGES = 4;
 
 /**
  * How long one foreign source may hold up the whole round.
@@ -367,8 +371,9 @@ export class FeedAggregator {
     source: ForeignSource,
     collected: Status[] = [],
     deadline = Date.now() + SOURCE_TIMEOUT_MS,
+    emptyPages = 0,
   ): Observable<Status[]> {
-    if (source.exhausted || collected.length >= SOURCE_PAGE_SIZE) {
+    if (source.exhausted || collected.length >= SOURCE_PAGE_SIZE || emptyPages >= MAX_EMPTY_PAGES) {
       return of(collected);
     }
     const remaining = deadline - Date.now();
@@ -414,22 +419,21 @@ export class FeedAggregator {
             collected: collected.length,
           });
         }
-        // `null`, not `[]`: an empty page below means "this source is spent" and
-        // exhausts it. A timeout must not be read that way, and the exhaustion
-        // decision for a real failure has already been made right here.
-        return of<Status[] | null>(null);
+        // No page arrived. The timeout or error above already decided eligibility.
+        return of<FeedPage | null>(null);
       }),
-      switchMap((rawItems) => {
-        if (rawItems === null) {
+      switchMap((page) => {
+        if (page === null) {
           return of(collected);
         }
+        const { items: rawItems, hasMore } = page;
         this.diagnostics.info('foreign:page-success', {
           provider: source.provider.id,
           received: rawItems.length,
           withinWindow: rawItems.filter((item) => this.withinWindow(item)).length,
           elapsedMs: Date.now() - startedAt,
         });
-        if (!rawItems.length) {
+        if (!rawItems.length && !hasMore) {
           source.exhausted = true;
           source.reason = 'empty';
           this.reportState();
@@ -476,7 +480,17 @@ export class FeedAggregator {
             });
           }
         }
-        return this.fetchForeignPage(source, [...collected, ...fresh], deadline);
+        if (!hasMore && !source.exhausted) {
+          source.exhausted = true;
+          source.reason = 'end';
+          this.reportState();
+        }
+        return this.fetchForeignPage(
+          source,
+          [...collected, ...fresh],
+          deadline,
+          fresh.length ? 0 : emptyPages + 1,
+        );
       }),
     );
   }

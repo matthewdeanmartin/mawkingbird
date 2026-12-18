@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, finalize, forkJoin, map, Observable, of, switchMap, timeout } from 'rxjs';
+import { catchError, finalize, forkJoin, map, Observable, of, timeout } from 'rxjs';
 import { accountScopeSuffix } from '../platform/session/account-scope';
 import { PrivateFollows } from '../accounts/private-follows';
 import { Status } from '../platform/api/models';
@@ -10,7 +10,7 @@ import { canonicalStatusKey } from '../accounts/anonymous/anonymous-feed-corpus'
 import { AnonymousProviderRef } from '../accounts/anonymous/anonymous-mastodon-provider';
 import { BlueskyApi } from '../connections/bluesky/bluesky-api';
 import { adaptFeedItem } from '../connections/bluesky/bluesky-adapter';
-import { FeedProvider } from '../connections/provider';
+import { FeedPage, FeedProvider, lastPage } from '../connections/provider';
 
 interface Cursor {
   follow: AnonymousFollow;
@@ -89,10 +89,10 @@ class PrivateAuthorFeed implements FeedProvider {
     this.queue = this.follows.map((follow) => ({ follow, next: null, exhausted: false }));
   }
 
-  fetchPage(): Observable<Status[]> {
-    if (accountScopeSuffix() !== this.scope) return of([]);
+  fetchPage(): Observable<FeedPage> {
+    if (accountScopeSuffix() !== this.scope) return of(lastPage());
     const batch = this.queue.splice(0, 4);
-    if (!batch.length) return of([]);
+    if (!batch.length) return of(lastPage());
     const before = batch.map((cursor) => ({ ...cursor }));
     let completed = false;
     return forkJoin(
@@ -107,9 +107,9 @@ class PrivateAuthorFeed implements FeedProvider {
         ),
       ),
     ).pipe(
-      switchMap((pages) => {
+      map((pages) => {
         completed = true;
-        if (accountScopeSuffix() !== this.scope) return of([]);
+        if (accountScopeSuffix() !== this.scope) return lastPage();
         this.queue.push(...batch.filter((cursor) => !cursor.exhausted));
         const posts = pages
           .flat()
@@ -121,7 +121,7 @@ class PrivateAuthorFeed implements FeedProvider {
           })
           .map((status) => ({ ...status, privateFollow: true }));
         // An empty batch is not the end if other followed accounts still have posts.
-        return posts.length ? of(posts.sort(byNewestFirst)) : this.fetchPage();
+        return { items: posts.sort(byNewestFirst), hasMore: this.queue.length > 0 };
       }),
       finalize(() => {
         // A round timeout must not silently consume partially read author pages.

@@ -63,7 +63,7 @@ describe('RssProvider', () => {
       ],
     });
     const provider = TestBed.inject(RssProvider);
-    expect(await firstValueFrom(provider.fetchPage())).toEqual([]);
+    expect(await firstValueFrom(provider.fetchPage())).toEqual({ items: [], hasMore: false });
     expect(fetchFeed).toHaveBeenCalledTimes(100);
     expect(fetchFeed.mock.calls.every((call) => call[1].cacheOnly)).toBe(true);
     expect(provider.errors()).toEqual([]);
@@ -104,7 +104,8 @@ describe('RssProvider', () => {
     subs.add('https://b.example/feed', 'B');
 
     provider.reset();
-    const page = await firstValueFrom(provider.fetchPage());
+    const { items: page, hasMore } = await firstValueFrom(provider.fetchPage());
+    expect(hasMore).toBe(false);
     expect(page.map((s) => s.created_at)).toEqual([
       '2026-07-14T00:00:00.000Z',
       '2026-07-13T23:00:00.000Z',
@@ -113,7 +114,7 @@ describe('RssProvider', () => {
     ]);
     expect(page.every((s) => s.provider === 'rss')).toBe(true);
 
-    expect(await firstValueFrom(provider.fetchPage())).toEqual([]);
+    expect(await firstValueFrom(provider.fetchPage())).toEqual({ items: [], hasMore: false });
   });
 
   it('excludes a feed that reads like an article site, not a timeline', async () => {
@@ -125,7 +126,7 @@ describe('RssProvider', () => {
     TestBed.inject(RssSubscriptions).add('https://news.example/feed', 'News');
 
     provider.reset();
-    expect(await firstValueFrom(provider.fetchPage())).toEqual([]);
+    expect(await firstValueFrom(provider.fetchPage())).toEqual({ items: [], hasMore: false });
   });
 
   it('tolerates a failing feed and records the error', async () => {
@@ -139,7 +140,8 @@ describe('RssProvider', () => {
     subs.add('https://bad.example/feed', 'Bad');
 
     provider.reset();
-    const page = await firstValueFrom(provider.fetchPage());
+    const { items: page, hasMore } = await firstValueFrom(provider.fetchPage());
+    expect(hasMore).toBe(false);
     expect(page).toHaveLength(2);
     expect(provider.errors()).toEqual(['Bad: no CORS for you']);
   });
@@ -259,7 +261,8 @@ describe('RssProvider', () => {
       TestBed.inject(RssSubscriptions).add('https://big.example/feed', 'Big');
 
       provider.reset();
-      const page = await firstValueFrom(provider.fetchPage());
+      const { items: page, hasMore } = await firstValueFrom(provider.fetchPage());
+      expect(hasMore).toBe(false);
 
       expect(page).toHaveLength(PER_FEED_ITEM_CAP);
     });
@@ -269,7 +272,8 @@ describe('RssProvider', () => {
       TestBed.inject(RssSubscriptions).add('https://big.example/feed', 'Big');
 
       provider.reset();
-      const page = await firstValueFrom(provider.fetchPage());
+      const { items: page, hasMore } = await firstValueFrom(provider.fetchPage());
+      expect(hasMore).toBe(false);
 
       // Newest first, and the oldest kept item is still newer than everything dropped.
       const times = page.map((s) => Date.parse(s.created_at));
@@ -297,7 +301,7 @@ describe('RssProvider', () => {
       TestBed.inject(RssSubscriptions).add('https://small.example/feed', 'Small');
 
       provider.reset();
-      expect(await firstValueFrom(provider.fetchPage())).toHaveLength(12);
+      expect((await firstValueFrom(provider.fetchPage())).items).toHaveLength(12);
     });
   });
   /**

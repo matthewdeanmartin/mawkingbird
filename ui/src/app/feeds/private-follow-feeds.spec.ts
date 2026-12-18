@@ -104,7 +104,7 @@ describe('PrivateFollowFeeds', () => {
     initial.forEach((r, i) =>
       r.flush(i === 0 ? Array.from({ length: 20 }, (_, n) => status(String(100 - n))) : []),
     );
-    expect(await first).toHaveLength(20);
+    expect((await first).items).toHaveLength(20);
     const second = firstValueFrom(feed.fetchPage());
     const requests = http.match((r) => r.url.includes('/statuses'));
     expect(requests.map((r) => r.request.url)).toEqual([
@@ -114,15 +114,18 @@ describe('PrivateFollowFeeds', () => {
     expect(requests[1].request.params.get('max_id')).toBe('81');
     requests[0].flush([status('fifth', '5')]);
     requests[1].flush([]);
-    expect((await second).map((p) => p.url)).toContain('https://social.example/@user5/fifth');
+    expect((await second).items.map((p) => p.url)).toContain('https://social.example/@user5/fifth');
   });
 
   it('does not treat four empty authors as the end of the private follow feed', async () => {
     for (let i = 1; i <= 5; i++) follow(String(i));
-    const pending = firstValueFrom(source().fetchPage());
+    const feed = source();
+    const empty = firstValueFrom(feed.fetchPage());
     http.match((r) => r.url.includes('/statuses')).forEach((r) => r.flush([]));
+    expect(await empty).toEqual({ items: [], hasMore: true });
+    const pending = firstValueFrom(feed.fetchPage());
     http.expectOne((r) => r.url.endsWith('/accounts/5/statuses')).flush([status('fifth', '5')]);
-    expect(await pending).toHaveLength(1);
+    expect((await pending).items).toHaveLength(1);
   });
 
   it('uses the public Bluesky author feed even with a Mastodon identity', async () => {
@@ -137,7 +140,7 @@ describe('PrivateFollowFeeds', () => {
     expect(request.request.params.get('actor')).toBe('did:plc:other');
     expect(request.request.headers.has('Authorization')).toBe(false);
     request.flush({ feed: [] });
-    expect(await pending).toEqual([]);
+    expect(await pending).toEqual({ items: [], hasMore: false });
   });
 
   it('discards in-flight results after switching identity', async () => {
@@ -146,7 +149,7 @@ describe('PrivateFollowFeeds', () => {
     const request = http.expectOne((r) => r.url.endsWith('/accounts/1/statuses'));
     TestBed.inject(Auth).setToken('different-account');
     request.flush([status('secret-interest')]);
-    expect(await pending).toEqual([]);
+    expect(await pending).toEqual({ items: [], hasMore: false });
   });
 
   it('omits Bluesky credentials even when that network has a linked account', async () => {
@@ -171,7 +174,7 @@ describe('PrivateFollowFeeds', () => {
     expect(request.request.headers.has('Authorization')).toBe(false);
     expect(request.request.withCredentials).toBe(false);
     request.flush({ feed: [] });
-    expect(await pending).toEqual([]);
+    expect(await pending).toEqual({ items: [], hasMore: false });
   });
 
   it('does not lose partially read pages when a round is cancelled', async () => {
@@ -188,7 +191,7 @@ describe('PrivateFollowFeeds', () => {
     expect(retry).toHaveLength(2);
     expect(retry[0].request.params.has('max_id')).toBe(false);
     retry.forEach((r) => r.flush([]));
-    expect(await next).toEqual([]);
+    expect(await next).toEqual({ items: [], hasMore: false });
   });
 
   it('continues to newer authors after an earlier batch crosses the Home time window', async () => {

@@ -1150,8 +1150,8 @@ describe('Home', () => {
         reset: vi.fn(),
         fetchPage: vi
           .fn()
-          .mockReturnValueOnce(of([tail]))
-          .mockReturnValue(of([])),
+          .mockReturnValueOnce(of({ items: [tail], hasMore: true }))
+          .mockReturnValue(of({ items: [], hasMore: false })),
       };
 
       if (local) {
@@ -1302,9 +1302,15 @@ describe('Home', () => {
       fetchPage: vi
         .fn()
         .mockReturnValueOnce(
-          of(Array.from({ length: 20 }, (_, i) => ({ ...makeStatus(`${id}${i}`), provider: id }))),
+          of({
+            items: Array.from({ length: 20 }, (_, i) => ({
+              ...makeStatus(`${id}${i}`),
+              provider: id,
+            })),
+            hasMore: true,
+          }),
         )
-        .mockReturnValue(of([])),
+        .mockReturnValue(of({ items: [], hasMore: false })),
     }));
 
     const fixture = TestBed.createComponent(Home);

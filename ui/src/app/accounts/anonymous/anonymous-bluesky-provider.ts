@@ -28,7 +28,7 @@ import { inject, Injectable, computed, signal } from '@angular/core';
 import { catchError, forkJoin, map, Observable, of } from 'rxjs';
 import { Auth } from '../../platform/session/auth';
 import { Status } from '../../platform/api/models';
-import { FeedProvider } from '../../connections/provider';
+import { FeedPage, FeedProvider, lastPage } from '../../connections/provider';
 import { adaptFeedItem } from '../../connections/bluesky/bluesky-adapter';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
@@ -94,6 +94,7 @@ export class AnonymousBlueskyProvider implements FeedProvider {
 
   readonly errors = signal<string[]>([]);
 
+  readonly unorderedPages = true;
   private cursors: AuthorCursor[] = [];
   private seen = new Set<string>();
 
@@ -108,10 +109,10 @@ export class AnonymousBlueskyProvider implements FeedProvider {
     }));
   }
 
-  fetchPage(): Observable<Status[]> {
+  fetchPage(): Observable<FeedPage> {
     const active = this.cursors.filter((c) => !c.exhausted).slice(0, FAN_OUT);
     if (!active.length) {
-      return of([]);
+      return of(lastPage());
     }
     return forkJoin(active.map((cursor) => this.fetchAuthor(cursor))).pipe(
       map((pages) => {
@@ -125,7 +126,10 @@ export class AnonymousBlueskyProvider implements FeedProvider {
           this.seen.add(status.id);
           return true;
         });
-        return fresh.sort((a, b) => b.created_at.localeCompare(a.created_at));
+        return {
+          items: fresh.sort((a, b) => b.created_at.localeCompare(a.created_at)),
+          hasMore: this.cursors.some((cursor) => !cursor.exhausted),
+        };
       }),
     );
   }
@@ -133,9 +137,11 @@ export class AnonymousBlueskyProvider implements FeedProvider {
   private fetchAuthor(cursor: AuthorCursor): Observable<Status[]> {
     return this.api.getAuthorFeed(cursor.did, cursor.cursor).pipe(
       map((timeline) => {
+        const previous = cursor.cursor;
         cursor.cursor = timeline.cursor ?? null;
         // No cursor, or an empty page, means this author has no more history.
-        cursor.exhausted = !timeline.cursor || !timeline.feed?.length;
+        cursor.exhausted =
+          !timeline.cursor || timeline.cursor === previous || !timeline.feed?.length;
         return (timeline.feed ?? []).map((item) => adaptFeedItem(item));
       }),
       catchError(() => {

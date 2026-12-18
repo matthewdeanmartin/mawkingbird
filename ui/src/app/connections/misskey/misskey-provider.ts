@@ -3,8 +3,7 @@ import { catchError, defer, forkJoin, from, map, Observable, of, throwError } fr
 import { scopedKey } from '../../platform/session/account-scope';
 import { Auth } from '../../platform/session/auth';
 import { HomeDiagnostics } from '../../feeds/home-diagnostics';
-import { Status } from '../../platform/api/models';
-import { FeedProvider } from '../provider';
+import { FeedPage, FeedProvider, lastPage } from '../provider';
 import { MisskeyApi, MisskeyApiError } from './misskey-api';
 import { isMisskeyVisitor, misskeyIdentity } from './misskey-identity-store';
 import { MkNote, MkTimeline } from './misskey-types';
@@ -86,6 +85,10 @@ export class MisskeyProvider implements FeedProvider {
   readonly timeline = signal<MkHomeTimeline>(readTimeline(this.auth.activeMisskeyKey()));
 
   private untilId: string | null = null;
+  get unorderedPages(): boolean {
+    return this.timeline() === 'following';
+  }
+
   private exhausted = false;
   private cursors: FollowCursor[] = [];
   private seen = new Set<string>();
@@ -112,10 +115,10 @@ export class MisskeyProvider implements FeedProvider {
       .map((follow) => ({ follow, untilId: null, exhausted: false }));
   }
 
-  fetchPage(): Observable<Status[]> {
+  fetchPage(): Observable<FeedPage> {
     const identity = misskeyIdentity(this.auth.activeMisskeyKey());
     if (this.exhausted || !identity) {
-      return of([]);
+      return of(lastPage());
     }
     const server = identity.profile.server;
     const timeline = this.timeline();
@@ -135,7 +138,10 @@ export class MisskeyProvider implements FeedProvider {
           notes: notes.length,
           exhausted: this.exhausted,
         });
-        return notes.filter((note) => !note.isHidden).map((note) => adaptMisskeyNote(note, server));
+        const items = notes
+          .filter((note) => !note.isHidden)
+          .map((note) => adaptMisskeyNote(note, server));
+        return { items, hasMore: !this.exhausted };
       }),
       catchError((err: unknown) => {
         this.exhausted = true;
@@ -154,11 +160,11 @@ export class MisskeyProvider implements FeedProvider {
    * `users/notes` on the server they were followed through, merged newest
    * first. One unreadable user is skipped and reported, never the whole page.
    */
-  private fetchFollowing(): Observable<Status[]> {
+  private fetchFollowing(): Observable<FeedPage> {
     const active = this.cursors.filter((cursor) => !cursor.exhausted).slice(0, FAN_OUT);
     if (!active.length) {
       this.exhausted = true;
-      return of([]);
+      return of(lastPage());
     }
     return defer(() =>
       forkJoin([
@@ -166,8 +172,8 @@ export class MisskeyProvider implements FeedProvider {
         from(import('./misskey-adapter')),
       ]),
     ).pipe(
-      map(([pages, { adaptMisskeyNote }]) =>
-        pages
+      map(([pages, { adaptMisskeyNote }]) => {
+        const items = pages
           .flatMap(({ server, notes }) =>
             notes
               .filter((note) => !note.isHidden && !this.seen.has(note.id))
@@ -176,8 +182,9 @@ export class MisskeyProvider implements FeedProvider {
                 return adaptMisskeyNote(note, server);
               }),
           )
-          .sort((a, b) => b.created_at.localeCompare(a.created_at)),
-      ),
+          .sort((a, b) => b.created_at.localeCompare(a.created_at));
+        return { items, hasMore: this.cursors.some((cursor) => !cursor.exhausted) };
+      }),
     );
   }
 

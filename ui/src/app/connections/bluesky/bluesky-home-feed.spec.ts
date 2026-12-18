@@ -7,6 +7,7 @@ import { HomeDiagnostics } from '../../feeds/home-diagnostics';
 import { ClientPrefs } from '../../platform/storage/client-prefs';
 import { seedBskyIdentity } from '../../testing/seed-storage';
 import { FeedAggregator } from '../../feeds/feed-aggregator';
+import { BlueskyModerationState } from './bluesky-moderation-state';
 import { BlueskyProvider } from './bluesky-provider';
 import { BlueskyOAuth } from './bluesky-oauth';
 import { BlueskySignInRequiredError } from './bluesky-auth-error';
@@ -55,6 +56,24 @@ describe('Bluesky-primary Home feed transport', () => {
     request.flush(timeline);
     expect((await result).map((s) => s.provider)).toEqual(['bluesky']);
     http.expectNone((r) => r.url.includes('/api/v1/timelines/home'));
+  });
+
+  it('continues past a whole page hidden by Following preferences', async () => {
+    const prefs = TestBed.inject(BlueskyModerationState);
+    prefs.readingPrefsLoaded.set(true);
+    prefs.homeFeedPrefs.update((value) => ({ ...value, hideReposts: true }));
+    const aggregator = TestBed.inject(FeedAggregator);
+    aggregator.reset();
+    const result = firstValueFrom(aggregator.nextPage());
+    http
+      .expectOne((r) => r.url.endsWith('getTimeline'))
+      .flush({
+        cursor: 'next',
+        feed: [{ ...timeline.feed[0], reason: { $type: 'app.bsky.feed.defs#reasonRepost' } }],
+      });
+    http.expectOne((r) => r.params.get('cursor') === 'next').flush(timeline);
+    expect((await result).map((s) => s.id)).toEqual(['bsky:' + timeline.feed[0].post.uri]);
+    expect(aggregator.hasMore()).toBe(false);
   });
 
   it('logs a failed refresh as a provider error and can recover on refresh', async () => {

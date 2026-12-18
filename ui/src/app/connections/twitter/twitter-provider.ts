@@ -13,7 +13,7 @@ import {
 } from 'rxjs';
 import { Status } from '../../platform/api/models';
 import { PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
-import { FeedProvider } from '../provider';
+import { FeedPage, FeedProvider, lastPage } from '../provider';
 import { TwitterFeed } from './twitter-feed';
 import { TwitterFollow, TwitterFollows } from './twitter-follows';
 import { TwitterSettings } from './twitter-settings';
@@ -187,17 +187,20 @@ export class TwitterProvider implements FeedProvider {
     });
   }
 
-  fetchPage(): Observable<Status[]> {
+  fetchPage(): Observable<FeedPage> {
     // One page, ever. See the class comment: the aggregator's paging loop is
     // free for other providers and billable here.
     if (this.exhausted) {
-      return of([]);
+      return of(lastPage());
     }
     this.exhausted = true;
     // Wait for the saved timelines before deciding what is "cold". Reading the
     // cache too early would classify every account as unfetched and spend the
     // cold-start budget re-buying tweets already on disk.
-    return from(this.feed.hydrated).pipe(switchMap(() => this.readPage()));
+    return from(this.feed.hydrated).pipe(
+      switchMap(() => this.readPage()),
+      map((items) => lastPage(items)),
+    );
   }
 
   private readPage(): Observable<Status[]> {

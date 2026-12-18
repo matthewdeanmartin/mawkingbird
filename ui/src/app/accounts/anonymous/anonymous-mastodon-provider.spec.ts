@@ -84,7 +84,7 @@ describe('AnonymousMastodonProvider', () => {
     const provider = TestBed.inject(AnonymousMastodonProvider);
     provider.reset();
     let home: Status[] | undefined;
-    provider.fetchPage().subscribe((items) => (home = items));
+    provider.fetchPage().subscribe(({ items }) => (home = items));
     expect(home).toEqual([]);
     provider.fetchPageStreaming().subscribe((items) => (home = items));
     expect(home).toEqual([]);
@@ -97,7 +97,7 @@ describe('AnonymousMastodonProvider', () => {
     httpMock.expectOne((r) => r.url.includes('/accounts/1/statuses')).flush([status(target)]);
     expect(listed).toHaveLength(1);
     lists.setExclusive(list.id, false);
-    provider.fetchPage().subscribe((items) => (home = items));
+    provider.fetchPage().subscribe(({ items }) => (home = items));
     httpMock.expectOne((r) => r.url.includes('/accounts/1/statuses')).flush([status(target)]);
     expect(home).toHaveLength(1);
     expect(follows.follows()).toHaveLength(1);
@@ -133,7 +133,7 @@ describe('AnonymousMastodonProvider', () => {
     provider.reset();
     let received: Status[] = [];
 
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
 
     const posts = httpMock.expectOne(
       'https://mastodon.social/api/v1/accounts/remote-copy/statuses?limit=20&exclude_replies=true',
@@ -159,7 +159,7 @@ describe('AnonymousMastodonProvider', () => {
     provider.reset();
     let received: Status[] = [];
 
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
 
     const lookup = httpMock.expectOne(
       (request) => request.url === 'https://mastodon.social/api/v2/search',
@@ -243,7 +243,7 @@ describe('AnonymousMastodonProvider', () => {
     provider.reset();
     let received: Status[] = [];
 
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
     httpMock
       .expectOne((request) => request.url.includes('/api/v1/accounts/a-copy/statuses'))
       .flush([status(account('alice', 'https://one.example', 'a-copy'))]);
@@ -268,7 +268,7 @@ describe('AnonymousMastodonProvider', () => {
     provider.reset();
     let received: Status[] = [];
 
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
     httpMock
       .expectOne((request) => request.url.includes('/api/v1/accounts/a-copy/statuses'))
       .flush([status(account('alice', 'https://one.example', 'a-copy'))]);
@@ -287,7 +287,7 @@ describe('AnonymousMastodonProvider', () => {
     // but does not immediately repeat Bob's doomed API + cross-origin RSS calls.
     provider.reset();
     received = [];
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
     httpMock
       .expectOne((request) => request.url.includes('/api/v1/accounts/a-copy/statuses'))
       .flush([status(account('alice', 'https://one.example', 'a-copy'), '11')]);
@@ -304,7 +304,7 @@ describe('AnonymousMastodonProvider', () => {
     provider.reset();
     let received: Status[] = [];
 
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
     httpMock
       .expectOne((request) => request.url.includes('/api/v1/accounts/remote-copy/statuses'))
       .flush(null, { status: 429, statusText: 'Limited' });
@@ -335,7 +335,7 @@ describe('AnonymousMastodonProvider', () => {
     provider.reset();
     let received: Status[] = [];
 
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
     const request = httpMock.expectOne(
       (candidate) => candidate.url === 'https://mastodon.social/api/v1/timelines/tag/cats',
     );
@@ -355,7 +355,7 @@ describe('AnonymousMastodonProvider', () => {
     provider.reset();
     let received: Status[] = [];
 
-    provider.fetchPage().subscribe((items) => (received = items));
+    provider.fetchPage().subscribe(({ items }) => (received = items));
 
     const recent = { ...status(target, 'recent'), created_at: new Date().toISOString() };
     const oldFollow = { ...status(target, 'old-follow'), created_at: '2000-01-01T00:00:00Z' };

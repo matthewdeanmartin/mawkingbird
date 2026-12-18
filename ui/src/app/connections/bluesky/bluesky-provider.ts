@@ -2,8 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { catchError, defer, map, Observable, of, throwError } from 'rxjs';
 import { HomeDiagnostics, httpErrorCode } from '../../feeds/home-diagnostics';
-import { Status } from '../../platform/api/models';
-import { FeedProvider } from '../provider';
+import { FeedPage, FeedProvider, lastPage } from '../provider';
 import { adaptFeedItem } from './bluesky-adapter';
 import { BlueskyApi } from './bluesky-api';
 import { BlueskySession } from './bluesky-session';
@@ -43,9 +42,9 @@ export class BlueskyProvider implements FeedProvider {
     if (!this.authenticationFailed()) this.errors.set([]);
   }
 
-  fetchPage(): Observable<Status[]> {
+  fetchPage(): Observable<FeedPage> {
     if (this.exhausted) {
-      return of([]);
+      return of(lastPage());
     }
     this.diagnostics.info('bluesky:page-start', {
       primary: this.session.isPrimaryIdentity,
@@ -78,7 +77,7 @@ export class BlueskyProvider implements FeedProvider {
               this.session.session()?.did,
             )
           : timeline.feed;
-        return items.map(adaptFeedItem);
+        return { items: items.map(adaptFeedItem), hasMore: !this.exhausted };
       }),
       catchError((err: unknown) => {
         this.exhausted = true;

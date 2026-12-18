@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { catchError, forkJoin, map, Observable, of, throwError, throwIfEmpty, timeout } from 'rxjs';
 import { Account, Status } from '../../platform/api/models';
-import { FeedProvider } from '../../connections/provider';
+import { FeedPage, FeedProvider, lastPage } from '../../connections/provider';
 import { commentAccount, feedAccount, feedToStatuses, itemToStatus } from './rss-adapter';
 import { qualifiesForHome } from './rss-home-eligibility';
 import { ParsedItem } from '../../../lib/rss/rss-parser';
@@ -77,14 +77,14 @@ export class RssProvider implements FeedProvider {
     this.errors.set([]);
   }
 
-  fetchPage(): Observable<Status[]> {
+  fetchPage(): Observable<FeedPage> {
     if (this.exhausted) {
-      return of([]);
+      return of(lastPage());
     }
     this.exhausted = true;
     const feeds = this.subs.enabledFeeds();
     if (!feeds.length) {
-      return of([]);
+      return of(lastPage());
     }
     const fetchedAt = new Date().toISOString();
     const failures: string[] = [];
@@ -120,7 +120,9 @@ export class RssProvider implements FeedProvider {
     ).pipe(
       map((perFeed) => {
         this.errors.set(failures);
-        return perFeed.flat().sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+        return lastPage(
+          perFeed.flat().sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)),
+        );
       }),
     );
   }
