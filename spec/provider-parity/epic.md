@@ -14,12 +14,13 @@ A developer adding a screen can ask what the reader can do with a post without k
 | [P2](sprint2.md) | Watch offers appropriate conversations and playable media | Verify P1 in canary |
 | [P3](sprint3.md) | Reopening posts preserves the issuing network and server | P2 scenarios |
 | [P4](sprint4.md) | Shared interaction decisions across surfaces | P3 references |
+| [P4.1](sprint4.1.md) | Browser journeys across Home, threads, Watch, Radio and Listen | P1–P4, before further refactoring |
 | [P5](sprint5.md) | Mastodon participates in common feed paging | P1 contract |
 | [P6](sprint6.md) | Twitter reads can change supplier without changing screens | P3 and P5 |
 | [P7](sprint7.md) | Measured Native browser feasibility decision | P6 for integration, isolated investigation can run earlier |
 | [P8](sprint8.md) | Opt-in, read-only Twitter in merged Home | Positive P7 decision |
 
-P1, P2 and P3 shipped to canary in `1b0f7f64a4`, `f675edce6b` and `558b2e8bf5`. P3 passed all four Actions jobs. P4 is implemented locally. P5–P8 are proposals. Each sprint needs its own authorization for Git operations. Include [Home latency and repeated More](sprint1.md#canary-feedback-2026-12-18) in the P5 baseline. Feed Doctor still needs a separate investigation.
+P1, P2 and P3 shipped to canary in `1b0f7f64a4`, `f675edce6b` and `558b2e8bf5`. P4 pushed as `d11a492b56` but exceeded the Lite budget. P4.1 includes the local fix and browser suite. Pause here before P5. Each sprint needs its own authorization for Git operations. Include [Home latency and repeated More](sprint1.md#canary-feedback-2026-12-18) in the P5 baseline. Feed Doctor still needs a separate investigation.
 
 ## Boundaries to preserve
 

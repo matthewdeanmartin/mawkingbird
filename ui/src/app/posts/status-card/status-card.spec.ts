@@ -2562,7 +2562,7 @@ describe('StatusCard', () => {
     expect(TestBed.inject(AnonymousBookmarks).bookmarks().length).toBe(1);
   });
 
-  it('offers Mastodon and Raindrop choices when the second provider is connected', () => {
+  it('offers Mastodon and Raindrop choices when the second provider is connected', async () => {
     localStorage.setItem(
       'mockingbird_raindrop_credentials',
       JSON.stringify({ clientId: 'client-id', clientSecret: 'client-secret' }),
@@ -2584,7 +2584,10 @@ describe('StatusCard', () => {
     );
 
     f.componentInstance.toggleBookmark(fakeEvent());
-    f.detectChanges();
+    await vi.waitFor(() => {
+      f.detectChanges();
+      expect(f.nativeElement.querySelector('app-bookmark-provider-dialog')).toBeTruthy();
+    });
 
     const text = (f.nativeElement as HTMLElement).textContent;
     expect(text).toContain('Where should this bookmark go?');

@@ -13,7 +13,7 @@ Run matched feed, thread and Watch scenarios with authorized, unlinked, anonymou
 
 ## Local implementation, 2026-12-18
 
-P3 passed all four Actions jobs. P4 remains local pending owner authorization.
+P4 pushed as `d11a492b56`. Integration and Native draft jobs passed. Client validation and canary stopped at the Lite budget. See [P4.1](sprint4.1.md) for the fix and the new browser gate.
 
 Use `connections/post-action-policy.ts` for the original post displayed on screen. Each decision describes the action or why it is unavailable. `actionCaps` adapts the answers for controls that need booleans. `PROVIDER_CAPS` describes network support. The older `AnonymousCapabilities.statusCaps` lacks post context and cannot establish permission to write.
 

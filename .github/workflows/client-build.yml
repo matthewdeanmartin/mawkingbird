@@ -37,6 +37,9 @@ jobs:
       - name: Check Lite mobile offline reading
         working-directory: ui
         run: npm run test:lite:browser
+      - name: Exercise full-client provider and media journeys
+        working-directory: ui
+        run: npm run test:journeys:browser
       - name: Check deployment contracts
         working-directory: ui
         run: |

@@ -1,5 +1,10 @@
 # Sprint 6 opening consolidation audit
 
+## Bookmark dialog loading, 2026-12-18
+
+StatusCard loads the existing bookmark-provider dialog on demand. Only
+line numbers moved. The scan still covers 2,278 files with 762 candidates.
+
 ## Provider actions, 2026-12-18
 
 StatusCard adds one shared Post Action link for the network that needs

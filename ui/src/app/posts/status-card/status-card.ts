@@ -190,10 +190,8 @@ import { CopyLinkDialog } from '../copy-link/copy-link-dialog';
 import { ShareComposeDialog } from '../share-dialog/share-compose-dialog';
 import { accountDeepLink, homeServerFor, postDeepLink, serverHost } from '../copy-link/deep-links';
 import { selectionWithin } from '../share-dialog/share-selection';
-import {
-  BookmarkChoice,
-  BookmarkProviderDialog,
-} from '../bookmark-provider-dialog/bookmark-provider-dialog';
+import type { BookmarkChoice } from '../bookmark-provider-dialog/bookmark-provider-dialog';
+import { BookmarkProviderDialog } from '../bookmark-provider-dialog/bookmark-provider-dialog';
 import { firstExternalLink, RaindropSession } from '../../connections/raindrop/raindrop-session';
 import { TranslatedText, translatedComputed } from '../../i18n/translated';
 import { Server } from '../../platform/http/server';
