@@ -1,0 +1,74 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'nonce-garden'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+/>
+<title>Local reader experiment</title>
+<style>
+  body {
+    font: 18px/1.5 system-ui;
+    max-width: 32rem;
+    margin: 3rem auto;
+    padding: 1rem;
+    color: #173633;
+  }
+  button {
+    color: white;
+    background: #126052;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0.6rem;
+    font: inherit;
+  }
+  article {
+    padding: 1rem 0;
+    border-bottom: 1px solid #ccd;
+  }
+</style>
+<main></main>
+<script nonce="garden">
+  const main = document.querySelector("main");
+  function render() {
+    main.replaceChildren();
+    main.dataset.viewer = localStorage.persona || "";
+    if (!main.dataset.viewer) {
+      main.innerHTML =
+        "<h1>Garden reader</h1><p>Local demonstration. No real account is used.</p><button>Sign in as Robin</button>";
+      main.querySelector("button").onclick = () => {
+        localStorage.persona = "robin";
+        render();
+      };
+      return;
+    }
+    const mode = location.search.slice(1);
+    if (mode === "verify") {
+      main.dataset.challenge = "true";
+      return;
+    }
+    if (mode === "drift") {
+      main.textContent = "Changed layout";
+      return;
+    }
+    main.dataset.layout = "garden";
+    const rows = [
+      "Robins in the rain",
+      "Sparrows <b>at dawn</b>",
+      "A heron",
+      "A heron",
+      "",
+      "Bad link",
+    ];
+    if (mode === "many") rows.push(...Array(100).fill("Swifts"));
+    rows.forEach((text, i) => {
+      const article = document.createElement("article");
+      const link = document.createElement("a");
+      link.href =
+        i === 5 ? "https://other.invalid/" : "/bird/" + (i === 3 ? 2 : i);
+      link.textContent = text;
+      article.append(link);
+      main.append(article);
+    });
+  }
+  render();
+</script>

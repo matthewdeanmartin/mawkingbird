@@ -478,3 +478,11 @@ Traced by hand when the manifest was refreshed: 23 tests removed by changes from
   reason: replaced
   now: src/app/posts/status-card/menu-budget.spec.ts :: post ••• menu budget opens grouped actions in Pseudonymity mode: your own post with a recording
   why: The ellipsis opens one grouped dialog directly.
+
+- test: tests/bridge.test.mjs :: only matching public and quiet public original posts are projected
+  reason: dead-code
+  why: The private mirror projection was removed. Cache validation now checks owner and protection independently.
+
+- test: tests/bridge.test.mjs :: one fixed host, no credentials or redirects, bounded responses and server cooldown
+  reason: dead-code
+  why: The private mirror HTTP client was withdrawn. A separate cache test still checks persistent cooldown across profiles.

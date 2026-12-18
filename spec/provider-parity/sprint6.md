@@ -35,8 +35,10 @@ No private persistence is enabled. Before accepting real observations, audit eve
 
 ### Next decision
 
-See [P7 proposal](sprint7.md#proposal-for-review). Keep the paid connector available until a replacement has passed its reliability and permissions gates. Preserve local subscriptions and offer a separate explicit deletion path for old credentials and stored posts at retirement.
+See [P7 decision](sprint7.md). Keep the paid connector available until a replacement has passed its reliability and permissions gates. Preserve local subscriptions and offer a separate explicit deletion path for old credentials and stored posts at retirement.
 
 ## Verification, 2026-12-18
 
 Passed 554 tests in 21 suites, scoped Angular lint, Prettier, design inventory, static checks and production root build (Lite 2,137.70 kB of 2,140 kB). All 12 browser journeys passed twice with no retries, including the strengthened queue test. Full CI, hosted browser rerun, integration and Native builds remain with Actions. No live or paid Twitter requests were used. Suggested commit message is `P6: Isolate Twitter reads, surface missing setup and verify Watch queue navigation`.
+
+Pushed as `52231769be`. All four hosted workflows passed, including client validation with the strengthened Watch queue journey, integration and canary deployment.
