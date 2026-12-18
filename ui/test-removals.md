@@ -26,6 +26,12 @@ Do not edit test-manifest.json or lib-test-manifest.json. A green local run upda
 them: new tests are accepted as they are, and explained removals leave. Commit the
 result. CI checks without writing. Entries stay as history, newest first.
 
+## 2026-12-18: Standalone fixture cleanup
+
+- test: sample the running Home client in Chromium
+  reason: dead-code
+  why: This standalone Playwright measurement collected a performance baseline for a deleted fixture harness.
+
 ## 2026-11-29: Existing locale test identities
 
 - test: src/app/app.routes.spec.ts :: application routes gives every translated language an index at its folder, in that language

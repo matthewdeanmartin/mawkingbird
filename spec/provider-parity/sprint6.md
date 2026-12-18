@@ -13,7 +13,7 @@ A pager can stop after one native page per round and still receive another call 
 
 ## Exit
 
-Run existing Twitter provider, settings, transport, thread and cache tests. Add a fake reader without API credentials, unsupported operations and late replies. Verify zero spend from repeated scrolling, unchanged cold-start budgets and no cross-reader cache access. No new supplier enabled. Give [P7](sprint7.md) a fixture and the narrowest useful host boundary.
+Run existing Twitter provider, settings, transport, thread and cache tests. Add a fake reader without API credentials, unsupported operations and late replies. Verify zero spend from repeated scrolling, unchanged cold-start budgets and no cross-reader cache access. No new supplier enabled.
 
 ## Implementation, 2026-12-18
 
@@ -31,11 +31,7 @@ P5 shipped to canary as `64fb22bbfe`. Hosted client validation stopped at the Wa
 
 Only the legacy binding can hydrate, update or delete handle-indexed IndexedDB entries and update shared follow metadata from timeline reads. A fixture session owns an in-memory map scoped by a new binding and injector for each supplier, viewer and sign-in. Use a new TwitterReads, TwitterFeed and TwitterProvider together. Never switch a binding in place. On disconnect call scope.close() before disposing the injector. This clears in-memory entries, ends pending subscriptions and blocks queued reads. Clearing private state leaves legacy follows and storage intact. Existing legacy clear and per-handle eviction stay available.
 
-No private persistence is enabled. Before accepting real observations, audit every secondary copy including merged Home snapshots, thread preloads, saved cards, diagnostics, export and media caches. Disconnect must also remove those copies and end the host profile. Do not enable the fixture binding as a real account switch.
-
-### Next decision
-
-See [P7 decision](sprint7.md). Keep the paid connector available until a replacement has passed its reliability and permissions gates. Preserve local subscriptions and offer a separate explicit deletion path for old credentials and stored posts at retirement.
+The fixture binding is in-memory only.
 
 ## Verification, 2026-12-18
 

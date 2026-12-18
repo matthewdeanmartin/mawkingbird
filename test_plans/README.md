@@ -17,7 +17,6 @@ its “Not run” labels are recorded status, not a fresh assessment.
 
 | Plan | Covers | Status |
 | --- | --- | --- |
-| [Private public account reader P8](provider-parity-p8.md) | Direct acquisition, freshness and offline Home | Awaiting direct transport |
 | [Watch parity P2](provider-parity-p2.md) | Source post layout, Bluesky quick replies, party modes and Native HLS fallback | Signed-out layout checked, account tests pending |
 | [Notifications, Chat and discovery](notification-chat-collections.md) | Translation, reply stars, collection lookup and profile RSS | Not run |
 | [Radio and Bluesky](radio-bluesky-ab.md) | Play in Radio and Save single on Bluesky posts, Bluesky sign-in, any YouTube link | Not run |
