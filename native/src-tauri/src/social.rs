@@ -53,6 +53,7 @@ fn entry(handle: &str) -> Result<crate::credential_store::Entry, Failure> {
             | "native-connector"
             | "native-rentry"
             | "native-hugo"
+            // Retired with built-in Twitter: kept so an upgrade can delete the old key.
             | "native-twitter"
     ) || id.len() != 43
         || !id
@@ -139,7 +140,6 @@ pub async fn forget_social_account(handle: String) -> Result<(), Failure> {
     if handle.starts_with("native-connector:")
         || handle.starts_with("native-rentry:")
         || handle.starts_with("native-hugo:")
-        || handle.starts_with("native-twitter:")
     {
         return Err(failure(
             "policy",

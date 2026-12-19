@@ -60,6 +60,7 @@
     "allow-hugo-forget",
     "allow-connector-connect",
     "allow-connector-request",
+    "allow-local-connector-call",
     "allow-connector-forget",
     "allow-shorten-link",
     "allow-rentry-request",

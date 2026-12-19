@@ -28,12 +28,12 @@ mod media_save;
 mod misskey;
 mod network;
 mod ocr;
+mod local_connector;
 mod public_mastodon;
 mod publishing;
 mod radio_catalogue;
 mod social;
 mod sponsorblock;
-mod twitter;
 mod updates;
 mod webmentions;
 mod wellness;
@@ -154,11 +154,9 @@ pub fn run() {
             connectors::connector_connect,
             connectors::connector_request,
             connectors::connector_forget,
+            local_connector::local_connector_call,
             publishing::shorten_link,
             publishing::rentry_request,
-            twitter::twitter_connect,
-            twitter::twitter_request,
-            twitter::twitter_forget,
             webmentions::webmention_discover,
             webmentions::webmention_send,
             public_mastodon::public_mastodon_get,

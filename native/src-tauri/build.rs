@@ -19,6 +19,7 @@ fn main() {
             "connector_connect",
             "connector_request",
             "connector_forget",
+            "local_connector_call",
             "shorten_link",
             "rentry_request",
             "public_mastodon_get",
