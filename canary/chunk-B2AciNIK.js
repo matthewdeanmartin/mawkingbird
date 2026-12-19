@@ -1,1 +1,0 @@
-import{n as i,r as p,t as c}from"./chunk-BI-cAcAo.js";import"./main-DAN4PNHR.js";export{p as shippedStarterKit};

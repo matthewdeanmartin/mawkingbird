@@ -1,1 +1,0 @@
-import{t as j}from"./chunk-BvN62Vit.js";import{Ps as D,do as S,ea as We}from"./main-DAN4PNHR.js";function k(){let e=D(We),s=D(j),u=D(S);return{usableMastodon:()=>e.isBlueskyPrimary?u.optedIn():!e.isMisskeyPrimary,usableBluesky:()=>s.linked()}}export{k as t};
