@@ -1,0 +1,1 @@
+import{n as i,r as p,t as c}from"./chunk-BGDGnML4.js";import"./main-SOTAFWYN.js";export{p as shippedStarterKit};
