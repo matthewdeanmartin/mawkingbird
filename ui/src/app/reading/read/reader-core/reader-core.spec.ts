@@ -535,10 +535,10 @@ describe('ReaderCore paging a post chain', () => {
     expect(measurements).toBeGreaterThan(0);
   });
 
-  it('names the configured Twitter mirror rather than calling Sotwe Nitter', () => {
+  it('links a connector post to its original site unchanged', () => {
     fixture.componentInstance.chain.set([
-      post('tweet', 300, {
-        provider: 'twitter',
+      post('cx:k1:p:1', 300, {
+        provider: 'connector',
         url: 'https://x.com/NASA/status/2095947707605266436',
       }),
     ]);
@@ -547,9 +547,7 @@ describe('ReaderCore paging a post chain', () => {
     const source = (fixture.nativeElement as HTMLElement).querySelector<HTMLAnchorElement>(
       '.reader-source a',
     );
-    expect(source?.textContent).toContain('www.sotwe.com');
-    expect(source?.textContent).not.toContain('Nitter');
-    expect(source?.href).toContain('sotwe.com/tweet/2095947707605266436');
+    expect(source?.href).toBe('https://x.com/NASA/status/2095947707605266436');
   });
 
   it('shows the whole chain in scroll mode, whatever the measurements say', () => {

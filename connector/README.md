@@ -15,7 +15,7 @@ make connector-example          # prints the address and a pairing token
 make connector-check TOKEN=...  # in another terminal
 ```
 
-Then in the Mawkingbird web app open Settings → Connections → Connectors, pair `http://127.0.0.1:7460` with the token, and the Fakefeed posts appear in Home. The desktop app does not support connectors yet.
+Then in Mawkingbird, on the web or the desktop app, open Settings → Connections → Connectors, pair `http://127.0.0.1:7460` with the token, and the Fakefeed posts appear in Home.
 
 ## Working on this module
 

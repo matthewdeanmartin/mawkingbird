@@ -280,8 +280,8 @@ export class ProfilePhotoView {
       case 'rss':
       case 'blog':
         return 'This is a blog post from a feed — reply on the original site.';
-      case 'twitter':
-        return 'Replies are not available for Twitter posts here.';
+      case 'connector':
+        return 'Replies are not available for these posts here.';
       case 'bluesky':
         return 'Replying to Bluesky posts is not supported from this view yet.';
       case 'paste':

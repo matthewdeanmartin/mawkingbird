@@ -1,5 +1,9 @@
 # Sprint 6 opening consolidation audit
 
+## Built-in Twitter removed, 2026-12-18
+
+The Twitter connection page and consent dialog are deleted. Home loses the Twitter setup and pause warnings (a connector error notice with a link replaces them), Profile loses the local follow and paid refresh controls, and StatusCard loses the Nitter link. Connector profiles and threads reuse existing Button and link patterns. The scan drops to 2,270 files and 761 candidates; the rest keep their dispositions.
+
 ## Generic connector pairing, 2026-12-18
 
 Settings → Connections → Connectors pairs a local connector. Its page uses Field/Control for the address and token, Button to pair, Notice for results, an Item List for paired connectors, and an embedded compact Toolbar per row for Show in Home (pressed), Check and Remove. The scan grows to 2,292 files and 763 candidates. Every other candidate keeps its disposition; two offsets move in edited files.

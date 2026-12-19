@@ -958,14 +958,6 @@ export const routes: Routes = [
                   ),
               },
               {
-                path: 'twitter',
-                title: 'Twitter',
-                loadComponent: () =>
-                  import('./settings/connections/twitter/connection-twitter').then(
-                    (m) => m.ConnectionTwitter,
-                  ),
-              },
-              {
                 path: 'mataroa',
                 title: 'Mataroa',
                 loadComponent: () =>

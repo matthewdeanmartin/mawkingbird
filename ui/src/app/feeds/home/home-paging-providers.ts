@@ -3,7 +3,7 @@ import { HomeSession } from '../home-session';
 import { ProviderRegistry } from '../../connections/provider-registry';
 import { BlueskyProvider } from '../../connections/bluesky/bluesky-provider';
 import { MisskeyProvider } from '../../connections/misskey/misskey-provider';
-import { TwitterProvider } from '../../connections/twitter/twitter-provider';
+import { ConnectorProvider } from '../../connections/connector/connector-provider';
 import { AnonymousMastodonProvider } from '../../accounts/anonymous/anonymous-mastodon-provider';
 import { AnonymousBlueskyProvider } from '../../accounts/anonymous/anonymous-bluesky-provider';
 import { RssProvider } from '../../reading/rss/rss-provider';
@@ -15,7 +15,7 @@ export const HOME_PAGING_PROVIDERS = [
   ProviderRegistry,
   BlueskyProvider,
   MisskeyProvider,
-  TwitterProvider,
+  ConnectorProvider,
   AnonymousMastodonProvider,
   AnonymousBlueskyProvider,
   RssProvider,

@@ -68,14 +68,10 @@ export function postRouteId(status: Status): string {
   if (note) return misskeyRoute(note);
   const bsky = blueskyPostRef(post);
   if (bsky) return 'bsky:' + bsky.uri;
-  if (post.provider === 'twitter') {
-    const tweet = (post.providerRef as { tweetId?: unknown } | undefined)?.tweetId;
-    if (typeof tweet === 'string' && /^\d+$/.test(tweet)) return 'twitter:' + tweet;
-  }
   return post.id;
 }
 
 /** A Mastodon id or legacy bare Misskey id still needs its issuing origin. */
 export function selfContainedPostId(id: string): boolean {
-  return id.startsWith('bsky:at://') || /^twitter:\d+$/.test(id) || !!parseMisskeyRoute(id);
+  return id.startsWith('bsky:at://') || id.startsWith('cx:') || !!parseMisskeyRoute(id);
 }

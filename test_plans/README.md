@@ -17,6 +17,7 @@ its “Not run” labels are recorded status, not a fresh assessment.
 
 | Plan | Covers | Status |
 | --- | --- | --- |
+| [Generic connector](generic-connector.md) | Pairing the example connector on web and Native, Home, thread, profile, failure, removal and the Twitter upgrade cleanup | Not run |
 | [Watch parity P2](provider-parity-p2.md) | Source post layout, Bluesky quick replies, party modes and Native HLS fallback | Signed-out layout checked, account tests pending |
 | [Notifications, Chat and discovery](notification-chat-collections.md) | Translation, reply stars, collection lookup and profile RSS | Not run |
 | [Radio and Bluesky](radio-bluesky-ab.md) | Play in Radio and Save single on Bluesky posts, Bluesky sign-in, any YouTube link | Not run |

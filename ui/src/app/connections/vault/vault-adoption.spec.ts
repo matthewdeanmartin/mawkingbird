@@ -8,7 +8,6 @@ import { OpenRouterSession } from '../openrouter/openrouter-session';
 import { GistSettings } from '../paste/gist-settings';
 import { RaindropSession } from '../raindrop/raindrop-session';
 import { ShortenerSettings } from '../shortener/shortener-settings';
-import { TwitterSettings } from '../twitter/twitter-settings';
 import { VaultAdoption } from './vault-adoption';
 
 describe('VaultAdoption', () => {
@@ -37,7 +36,6 @@ describe('VaultAdoption', () => {
           useValue: { reconcileVault: outcome('Link shorteners', 'merged') },
         },
         { provide: RaindropSession, useValue: { reconcileVault: outcome('Raindrop', 'skipped') } },
-        { provide: TwitterSettings, useValue: { reconcileVault: outcome('Twitter', 'stored') } },
         { provide: MataroaSettings, useValue: { reconcileVault: outcome('Mataroa', 'stored') } },
         {
           provide: HugoSettings,
@@ -70,14 +68,13 @@ describe('VaultAdoption', () => {
       'CORS proxy',
       'Link shorteners',
       'Raindrop',
-      'Twitter',
       'Mataroa',
       'Hugo',
       'GitHub',
       'GitHub Gist',
     ]);
     expect(result.restored).toEqual(['OpenRouter']);
-    expect(result.stored).toEqual(['Twitter', 'Mataroa']);
+    expect(result.stored).toEqual(['Mataroa']);
     expect(result.merged).toEqual(['Link shorteners']);
     expect(result.conflicts).toEqual([{ connector: 'GitHub', message: 'different keys' }]);
     expect(result.failed).toEqual([{ connector: 'Hugo', message: 'storage unavailable' }]);

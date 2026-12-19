@@ -72,12 +72,6 @@ export const VAULTED_KEYS: readonly VaultedKey[] = [
     note: 'A pasted test token. Belongs to the bookmark drawer, not to a persona.',
   },
   {
-    base: 'mockingbird_twitter_keys',
-    scope: 'browser',
-    connector: 'twitter',
-    note: 'Belongs to whoever pays for the API credits. Read-only, but a quota is money.',
-  },
-  {
     base: 'mockingbird_mataroa_connection',
     scope: 'account',
     connector: 'mataroa',
@@ -160,6 +154,16 @@ export const NOT_VAULTED: readonly { base: string; reason: string }[] = [
     base: 'mockingbird_misskey_identity_credentials',
     reason:
       'Same as mastodon_mock_token: a MiAuth token is the Misskey account itself, issued by an approval flow that is cheap to repeat on a new device. Unlike a Bluesky app password, nothing was hand-obtained that would otherwise have to be copied between devices.',
+  },
+  {
+    base: 'mockingbird_twitter_keys',
+    reason:
+      'Retired with built-in Twitter reading. retired-keys.ts deletes it at startup, so vaulting it would resurrect a credential the app is removing on every device.',
+  },
+  {
+    base: 'mockingbird_connectors',
+    reason:
+      'Pairing tokens for connectors on this computer. A connector listens on this machine only, so its address and token mean nothing on another device.',
   },
   {
     base: 'mockingbird_raindrop_credentials',

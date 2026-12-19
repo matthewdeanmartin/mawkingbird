@@ -25,6 +25,7 @@ import {
   PairedConnector,
 } from '../../../connections/connector/connector-store';
 import { CONNECTION_SCOPE_COPY } from '../connection-catalog';
+import { PLATFORM_LOCAL_CONNECTOR } from '../../../platform/http/platform-http';
 
 /** The protocol documentation, for people writing a connector. */
 export const CONNECTOR_DOCS_URL =
@@ -79,6 +80,7 @@ export const CONNECTOR_DOCS_URL =
 export class ConnectionConnector {
   protected store = inject(ConnectorStore);
   private transloco = inject(TranslocoService);
+  private native = inject(PLATFORM_LOCAL_CONNECTOR);
 
   protected readonly docsUrl = CONNECTOR_DOCS_URL;
   protected readonly scopeDetail = CONNECTION_SCOPE_COPY.browser.detail;
@@ -101,7 +103,7 @@ export class ConnectionConnector {
     this.busy.set(true);
     try {
       const token = this.token().trim();
-      const info = await fetchConnectorInfo({ url, token });
+      const info = await fetchConnectorInfo({ url, token }, this.native);
       this.store.pair(url, token, info);
       this.token.set('');
       this.notice.set(this.t('paired', { network: info.network }));
@@ -118,7 +120,7 @@ export class ConnectionConnector {
     this.error.set(null);
     this.busy.set(true);
     try {
-      const info = await fetchConnectorInfo(connector);
+      const info = await fetchConnectorInfo(connector, this.native);
       this.store.updateInfo(connector.key, info);
       this.notice.set(this.t('checked', { network: info.network }));
     } catch (err: unknown) {

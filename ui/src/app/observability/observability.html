@@ -628,55 +628,6 @@
   }
 
   @if (view() === 'dashboard') {
-    <!-- ============================ Twitter spend ================================= -->
-    <!-- The only connector in this app whose requests cost money, so it is the
-         only one whose request count is worth a section of its own. -->
-    @if (twitterUsage.total()) {
-      <section class="obs-section">
-        <div class="section-head">
-          <h2>{{ 'pages.observability.twitter.title' | transloco }}</h2>
-          <span class="muted small">{{ 'pages.observability.twitter.billed' | transloco }}</span>
-        </div>
-        <p class="muted small section-note">
-          {{ 'pages.observability.twitter.note' | transloco }}
-        </p>
-        <div class="tiles">
-          <div class="tile" [class.tile-bad]="twitterUsage.atHardLimit()">
-            <div class="tile-value">{{ twitterUsage.today().toLocaleString() }}</div>
-            <div class="tile-label muted">
-              {{ 'pages.observability.twitter.today' | transloco }}
-            </div>
-          </div>
-          <div class="tile">
-            <div class="tile-value">{{ twitterUsage.total().toLocaleString() }}</div>
-            <div class="tile-label muted">
-              {{ 'pages.observability.twitter.sinceConnecting' | transloco }}
-            </div>
-          </div>
-          <div class="tile">
-            <div class="tile-value">{{ twitterUsage.remainingToday().toLocaleString() }}</div>
-            <div class="tile-label muted">
-              {{ 'pages.observability.twitter.remaining' | transloco }}
-            </div>
-          </div>
-        </div>
-        @if (twitterUsage.atHardLimit()) {
-          <p class="muted small">
-            {{
-              'pages.observability.twitter.limitReached'
-                | transloco: { limit: twitterUsage.hardLimit() }
-            }}
-            <a routerLink="/settings/connections/twitter">{{
-              'pages.observability.twitter.connector' | transloco
-            }}</a
-            >.
-          </p>
-        }
-      </section>
-    }
-  }
-
-  @if (view() === 'dashboard') {
     <!-- ============================ Mawkingbird =========================== -->
     <!-- Mawkingbird's own services, kept out of the endpoint table above: that
          table describes a Mastodon instance, and these are a different API whose

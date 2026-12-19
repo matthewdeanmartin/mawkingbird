@@ -25,7 +25,7 @@ export function canonicalStatusKey(status: Status): string {
   const target = status.reblog ?? status;
   if (
     target.provider === 'bluesky' ||
-    target.provider === 'twitter' ||
+    target.provider === 'connector' ||
     target.provider === 'misskey'
   ) {
     return postRouteId(target);

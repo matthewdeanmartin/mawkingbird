@@ -33,7 +33,7 @@ This is client-side federation: the reader's client gathers posts from other net
 
 Work in pairs (C1+C2, C3+C4, C5+C6) and stop after each pair, per AGENTS.md.
 
-C1 and C2 were built on 2026-12-18 and are uncommitted. They wait on a push and a hand check against the example connector.
+C1 and C2 were pushed as `57bab098d9`, and Actions passed after re-running one flaky Lite browser test. C3, C4 and C5 were built on 2026-12-18 at the owner's request ("do next 3 sprints"). They are uncommitted in mawkingbird, mawkingbird_native and mawkingbird_twitter. Before pushing mawkingbird, run `make deploy-source` in mawkingbird_native so the `native/` mirror has `local_connector_call`. C6 is next.
 
 ## Boundaries to preserve
 

@@ -92,8 +92,6 @@ export function homeNetworkOf(provider: ProviderId | undefined): {
       return { target: 'fedi', intent: null };
     case 'bluesky':
       return { target: 'bsky', intent: 'bluesky' };
-    case 'twitter':
-      return { target: null, intent: 'twitter' };
     default:
       return { target: null, intent: null };
   }
@@ -120,4 +118,3 @@ export const POST_TARGET_LABEL_KEYS: Record<PostTarget, string> = {
 export function isFeedItem(status: Status): boolean {
   return status.id.startsWith('rss:') || (status.account.acct ?? '').startsWith('rss:');
 }
-

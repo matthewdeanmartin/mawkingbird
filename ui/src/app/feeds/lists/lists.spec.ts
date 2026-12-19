@@ -16,13 +16,10 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Collection, UserList } from '../../platform/api/models';
 import { Auth } from '../../platform/session/auth';
-import { scopeSuffixForToken } from '../../platform/session/account-scope';
 import { Account } from '../../platform/api/models';
 import { RssCache } from '../../reading/rss/rss-cache';
 import { RssFeedSub, RssSubscriptions } from '../../reading/rss/rss-subscriptions';
 import { Lists } from './lists';
-import { TwitterFollows } from '../../connections/twitter/twitter-follows';
-import { TwitterSettings } from '../../connections/twitter/twitter-settings';
 import { BlueskySession, BskySession } from '../../connections/bluesky/bluesky-session';
 
 /** Exposes Lists' protected signals for white-box testing. */
@@ -192,12 +189,10 @@ describe('Lists', () => {
     httpMock.expectOne('/api/v1/lists').flush([]);
   });
 
-  it('hides unconfigured Twitter and Bluesky categories even with saved Twitter follows', () => {
-    TestBed.inject(TwitterFollows).add({ username: 'NASA', displayName: 'NASA' });
+  it('hides unconfigured Bluesky categories', () => {
     const fixture = setUp();
     httpMock.expectOne('/api/v1/lists').flush([]);
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).not.toContain('Twitter accounts');
     expect(fixture.nativeElement.textContent).not.toContain('Bluesky');
     httpMock.expectNone((r) => r.url.includes('app.bsky.unspecced.getPopularFeedGenerators'));
   });
@@ -205,10 +200,6 @@ describe('Lists', () => {
   it('offers categories when the current account’s connectors are configured', () => {
     const fixture = setUp();
     httpMock.expectOne('/api/v1/lists').flush([]);
-    const twitter = TestBed.inject(TwitterSettings);
-    twitter.setKey('twitterapi-io', 'test-key');
-    twitter.activate('twitterapi-io');
-    TestBed.inject(TwitterFollows).add({ username: 'NASA', displayName: 'NASA' });
     TestBed.inject(BlueskySession).session.set({
       did: 'did:plc:current',
       handle: 'current.bsky.social',
@@ -217,36 +208,7 @@ describe('Lists', () => {
       refreshJwt: 'test-refresh',
     } as BskySession);
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Twitter accounts');
     expect(fixture.nativeElement.textContent).toContain('Bluesky feeds');
-  });
-
-  it('hides Twitter with a shared key but no follows for this account', () => {
-    localStorage.setItem(
-      `mockingbird_twitter_follows${scopeSuffixForToken('other-account')}`,
-      JSON.stringify([{ username: 'NASA', displayName: 'NASA', enabled: true, addedAt: 1 }]),
-    );
-    TestBed.inject(Auth).setToken('current-account');
-    const twitter = TestBed.inject(TwitterSettings);
-    twitter.setKey('twitterapi-io', 'test-key');
-    twitter.activate('twitterapi-io');
-    const fixture = setUp();
-    httpMock.expectOne('/api/v1/lists').flush([]);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).not.toContain('Twitter accounts');
-
-    const follows = TestBed.inject(TwitterFollows);
-    follows.add({ username: 'NASA', displayName: 'NASA' });
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Twitter accounts');
-
-    // Disabled follows remain manageable in Feeds.
-    follows.setEnabled('NASA', false);
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('Twitter accounts');
-    follows.remove('NASA');
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).not.toContain('Twitter accounts');
   });
 
   it('removes only the current user from a featured collection using its membership id', async () => {
@@ -424,18 +386,6 @@ describe('Lists', () => {
 
     expect(internals(fixture).section()).toBe('all');
     expect(newListInput(fixture)).not.toBeNull();
-  });
-
-  it('keeps Twitter accounts off the tags-only route', () => {
-    routeOnly = 'tags';
-    TestBed.inject(TwitterFollows).add({ username: 'NASA', displayName: 'NASA' });
-    const fixture = TestBed.createComponent(Lists);
-    fixture.detectChanges();
-    httpMock.expectOne('/api/v1/followed_tags').flush([]);
-    httpMock.expectOne('/api/v1/featured_tags').flush([]);
-    fixture.detectChanges();
-
-    expect((fixture.nativeElement as HTMLElement).textContent).not.toContain('Twitter accounts');
   });
 
   // ------------------------------------------------------------------ RSS

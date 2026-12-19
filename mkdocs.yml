@@ -110,7 +110,7 @@ nav:
           - Connections: connections/index.md
           - Add, switch, or remove an account: connections/accounts.md
           - Control how long connections stay saved: connections/credentials.md
-          - Read public Twitter accounts: connections/twitter.md
+          - Read other networks with a connector: connections/connectors.md
           - Connect GitHub: connections/github.md
           - Save bookmarks to Raindrop.io: connections/raindrop.md
           - Connect Dropbox: connections/dropbox.md

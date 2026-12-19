@@ -116,8 +116,8 @@ describe('WatchQueue', () => {
     expect(restored.items().map((entry) => entry.title)).toEqual(['clip0', 'clip2']);
     expect(restored.has(queueKey(other))).toBe(true);
     expect(queueKey({ ...params, post: '1' })).not.toBe(queueKey({ ...other, post: '1' }));
-    expect(queueKey({ ...params, post: 'twitter:123' })).toBe(
-      queueKey({ ...other, post: 'twitter:123' }),
+    expect(queueKey({ ...params, post: 'cx:k1:p:123' })).toBe(
+      queueKey({ ...other, post: 'cx:k1:p:123' }),
     );
   });
 

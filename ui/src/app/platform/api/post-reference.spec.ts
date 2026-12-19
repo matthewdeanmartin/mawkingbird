@@ -59,15 +59,15 @@ describe('portable post references', () => {
     ).toBe(post.id);
   });
 
-  it('uses stable tweet ids even if a user changes handle', () => {
+  it('keys connector posts by id even if a user changes handle', () => {
     const post = {
-      provider: 'twitter',
-      id: 'twitter:123',
-      providerRef: { tweetId: '123' },
-      url: 'https://x.com/a/status/123',
+      provider: 'connector',
+      id: 'cx:k1:p:123',
+      providerRef: { connector: 'k1', badge: 'N', postId: '123', accountId: '1' },
+      url: 'https://n.example/a/123',
     } as Status;
     expect(canonicalStatusKey(post)).toBe(
-      canonicalStatusKey({ ...post, url: 'https://x.com/b/status/123' }),
+      canonicalStatusKey({ ...post, url: 'https://n.example/b/123' }),
     );
   });
 });

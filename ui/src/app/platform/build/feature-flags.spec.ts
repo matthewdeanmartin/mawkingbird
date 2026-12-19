@@ -106,13 +106,13 @@ describe('FeatureFlags', () => {
   it('explains a turned-off connector, and says so differently for canary-only', () => {
     const flags = new FeatureFlags();
 
-    flags.setState('connector-twitter', 'off');
-    expect(flags.disabledReason('connector-twitter')).toBe('Disabled by a feature flag.');
+    flags.setState('connector-generic', 'off');
+    expect(flags.disabledReason('connector-generic')).toBe('Disabled by a feature flag.');
 
     // Canary-only on a production build is still off, but for a reason worth
     // distinguishing: it is coming, rather than broken.
-    flags.setState('connector-twitter', 'canary');
-    expect(flags.disabledReason('connector-twitter')).toContain('canary build first');
+    flags.setState('connector-generic', 'canary');
+    expect(flags.disabledReason('connector-generic')).toContain('canary build first');
   });
 });
 

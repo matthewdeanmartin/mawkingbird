@@ -38,7 +38,7 @@ the UI agree.
 | Saving files | Generated exports now use the desktop save dialog (32 MiB limit) | Implemented for 0.3.0; OS-dialog acceptance pending |
 | Live updates | Mastodon streaming WebSocket | CSP |
 | Bluesky account | Server-synced drafts, thread/quote controls and starter-pack management remain unsupported. Preferences, bookmarks, lists, list mutes/blocks, thread mutes and atomic replace-post are implemented. | `bluesky.rs` `operation()`: NSIDs and `repo` collections |
-| Local connectors | `POST http://127.0.0.1:<port>/mawkingbird.connector.v1.ConnectorService/*` to a paired connector. The `connector-generic` flag is unavailable in Native until the host forwards these calls (spec/generic-connector/sprint3.md). | No command yet |
+| Local connectors | `POST http://127.0.0.1:<port>/mawkingbird.connector.v1.ConnectorService/*` to a paired connector. Forwarded by `local_connector_call` in the private host: paired loopback origin, the five methods, JSON body ≤ 64 KiB, response ≤ 8 MiB, no proxy or redirects. The generated `native/` awaits source deployment. | `local_connector.rs` |
 | Bluesky proxied services | Direct and group chat, reports, moderation inbox, feed feedback | `blueskyFetch` refuses the `atproto-proxy` header; login lacks `transition:chat.bsky` |
 | Bluesky contacts, video | All | NSIDs; `video.bsky.app` is another host |
 | Public Mastodon reads | Boosters/favouriters and bounded opaque account/post IDs are now permitted | Implemented for 0.3.0; real-server acceptance pending |

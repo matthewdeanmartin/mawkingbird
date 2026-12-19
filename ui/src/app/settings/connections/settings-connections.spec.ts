@@ -8,7 +8,6 @@ import { GitHubSession } from '../../connections/github/github-session';
 import { CredentialLifetimeStore } from '../../connections/credential-lifetime';
 import { CorsProxySettings } from '../../connections/cors-proxy/cors-proxy-settings';
 import { ShortenerSettings } from '../../connections/shortener/shortener-settings';
-import { TwitterSettings } from '../../connections/twitter/twitter-settings';
 import { MataroaSettings } from '../../connections/mataroa/mataroa-settings';
 import { GistSettings } from '../../connections/paste/gist-settings';
 import { CONNECTION_CATALOG } from './connection-catalog';
@@ -289,16 +288,14 @@ describe('SettingsConnections (catalog)', () => {
     // Dropbox, plus the CORS proxy, whose API key is billable and ages out on
     // the same policy as the pasted tokens, plus the link-shortener keys (which
     // can create and delete links on a domain the user publishes under), plus
-    // the Twitter data-service key (which spends a prepaid
-    // credit balance), plus the Hugo repo's write token, plus the gist token
+    // the Hugo repo's write token, plus the gist token
     // (which can rewrite and delete gists on the account).
     const governed = govern.mock.calls[0][0];
-    expect(governed).toHaveLength(10);
+    expect(governed).toHaveLength(9);
     // Asserted by identity, not just by count: a bare length check passes just
     // as happily when a connector is swapped for the wrong one.
     expect(governed).toContain(TestBed.inject(CorsProxySettings));
     expect(governed).toContain(TestBed.inject(ShortenerSettings));
-    expect(governed).toContain(TestBed.inject(TwitterSettings));
     expect(governed).toContain(TestBed.inject(MataroaSettings));
     expect(governed).toContain(TestBed.inject(GistSettings));
     expect(enforceAll).toHaveBeenCalled();

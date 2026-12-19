@@ -15,8 +15,6 @@ import { Thread } from './thread';
 import { FollowState } from '../../accounts/follow-state';
 import { anonymousStatusRouteRef } from '../../accounts/anonymous/anonymous-route-ref';
 import { settleRssCache } from '../../testing/settle-rss-cache';
-import { TwitterApi } from '../../connections/twitter/twitter-api';
-import { TwitterFeed } from '../../connections/twitter/twitter-feed';
 
 interface ThreadInternals {
   status: WritableSignal<Status | null>;
@@ -660,22 +658,16 @@ describe('Thread', () => {
     return fixture.componentInstance as unknown as { chatPartner: () => unknown };
   }
 
-  it('does not offer "open in chat" for an account that exists only on Twitter', async () => {
+  it('does not offer "open in chat" for an account that exists only behind a connector', () => {
+    const fixture = setUpWithId('1');
+    httpMock.expectOne('/api/v1/statuses/1').flush(makeStatus('1'));
+    httpMock.expectOne('/api/v1/statuses/1/context').flush(makeContext());
     const post: Status = {
-      ...makeStatus('twitter:2083317461269598348'),
-      provider: 'twitter',
-      url: 'https://x.com/NASA/status/2083317461269598348',
+      ...makeStatus('cx:k1:p:2083'),
+      provider: 'connector',
+      url: 'https://x.com/NASA/status/2083',
     };
-    TestBed.overrideProvider(TwitterFeed, {
-      useValue: { hydrated: Promise.resolve(), findCached: () => post },
-    });
-    TestBed.overrideProvider(TwitterApi, {
-      useValue: {
-        getReplies: () => of({ statuses: [], cursor: null, hasMore: false, skipped: 0 }),
-      },
-    });
-    const fixture = setUpWithId('twitter:2083317461269598348');
-    await fixture.whenStable();
+    internals(fixture).status.set(post);
     fixture.detectChanges();
 
     expect(internalsWithChat(fixture).chatPartner()).toBeNull();

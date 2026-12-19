@@ -9,7 +9,6 @@ import { OpenRouterSession } from '../openrouter/openrouter-session';
 import { GistSettings } from '../paste/gist-settings';
 import { RaindropSession } from '../raindrop/raindrop-session';
 import { ShortenerSettings } from '../shortener/shortener-settings';
-import { TwitterSettings } from '../twitter/twitter-settings';
 import type { VaultReconcileOutcome } from './vault-reconcile';
 
 export interface VaultAdoptionResult {
@@ -26,7 +25,6 @@ export class VaultAdoption {
   private corsProxy = inject(CorsProxySettings);
   private shorteners = inject(ShortenerSettings);
   private raindrop = inject(RaindropSession);
-  private twitter = inject(TwitterSettings);
   private mataroa = inject(MataroaSettings);
   private hugo = inject(HugoSettings);
   private github = inject(GitHubSession);
@@ -43,7 +41,6 @@ export class VaultAdoption {
       ['CORS proxy', () => this.corsProxy.reconcileVault()],
       ['Link shorteners', () => this.shorteners.reconcileVault()],
       ['Raindrop', () => this.raindrop.reconcileVault()],
-      ['Twitter', () => this.twitter.reconcileVault()],
       ['Mataroa', () => this.mataroa.reconcileVault()],
       ['Hugo', () => this.hugo.reconcileVault()],
       ['GitHub', () => this.github.reconcileVault()],

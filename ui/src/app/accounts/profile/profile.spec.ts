@@ -20,7 +20,6 @@ import { RssProvider } from '../../reading/rss/rss-provider';
 import { AnonymousTags } from '../anonymous/anonymous-tags';
 import { AnonymousHomeFeedCache } from '../anonymous/anonymous-home-feed-cache';
 import { RssSubscriptions } from '../../reading/rss/rss-subscriptions';
-import { TwitterFollows } from '../../connections/twitter/twitter-follows';
 import { scopedKey } from '../../platform/session/account-scope';
 import { ProfileContentState } from './profile-content-filters';
 
@@ -124,7 +123,7 @@ describe('self profile local actions', () => {
     return fixture;
   }
 
-  it.each(['mastodon', 'isBluesky', 'isMisskey', 'isRss', 'isTwitter'] as const)(
+  it.each(['mastodon', 'isBluesky', 'isMisskey', 'isRss', 'isConnector'] as const)(
     'uses the same header Back control for %s, including loading and failure',
     (platform) => {
       const fixture = setUp(true);
@@ -269,11 +268,9 @@ describe('self profile local actions', () => {
     const follows = TestBed.inject(AnonymousFollows);
     const tags = TestBed.inject(AnonymousTags);
     const rss = TestBed.inject(RssSubscriptions);
-    const twitter = TestBed.inject(TwitterFollows);
     follows.follow(friend, 'https://example.social');
     tags.follow('birds');
     rss.add('https://example.com/feed', 'Feed');
-    twitter.add({ username: 'friend', displayName: 'Friend' });
     const invalidate = vi.spyOn(TestBed.inject(AnonymousHomeFeedCache), 'invalidate');
     fixture.detectChanges();
     const buttons = [
@@ -282,7 +279,6 @@ describe('self profile local actions', () => {
     buttons[0].click();
     await Promise.resolve();
     expect(follows.count()).toBe(0);
-    expect(twitter.follows()).toEqual([]);
     expect(JSON.parse(localStorage.getItem('mockingbird_anonymous_follows')!).follows).toEqual([]);
     expect(tags.count()).toBe(1);
     expect(rss.feeds()).toHaveLength(1);

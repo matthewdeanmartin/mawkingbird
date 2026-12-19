@@ -1,8 +1,7 @@
-import { computed, effect, inject, Injectable, signal, untracked } from '@angular/core';
+import { computed, effect, inject, Injectable, Injector, signal, untracked } from '@angular/core';
 import {
   catchError,
   finalize,
-  filter,
   from,
   map,
   Observable,
@@ -25,8 +24,6 @@ import { BlueskyModerationState } from '../../connections/bluesky/bluesky-modera
 import { RssProvider } from '../rss/rss-provider';
 import { MisskeyApi } from '../../connections/misskey/misskey-api';
 import { misskeyIdentity } from '../../connections/misskey/misskey-identity-store';
-import { TwitterReads } from '../../connections/twitter/twitter-reader';
-import { TwitterFeed } from '../../connections/twitter/twitter-feed';
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
 import {
   AnonymousPublicRef,
@@ -65,7 +62,7 @@ const RESOLVE_TIMEOUT_MS = 15_000;
  *
  * Each instance loads one thing. It is provided per-component, so navigating
  * between two documents does not leave the first one's descendants attached to
- * the second. Where a provider has its own cache (Twitter's feed cache, the RSS
+ * the second. Where a provider has its own cache (the RSS
  * item store) this goes through it, so opening a post that was just on screen
  * does not pay for it twice.
  */
@@ -94,26 +91,13 @@ export class ThreadLoader {
     effect(() => {
       const read = this.activeRead();
       if (!read || read.viewer === this.viewer(read.id)) return;
-      untracked(() => {
-        // A viewer change cannot authorize a second paid lookup.
-        if (read.id.startsWith('twitter:')) {
-          this.destroy();
-          this.activeRead.set({ id: read.id, viewer: this.viewer(read.id) });
-          this.status.set(null);
-          this.descendants.set([]);
-          this.loading.set(false);
-          this.loadError.set('pages.thread.error.twitterUnavailable');
-        } else {
-          this.load(read.id);
-        }
-      });
+      untracked(() => this.load(read.id));
     });
   }
   private bskyPrefs = inject(BlueskyModerationState);
   private misskey = inject(MisskeyApi);
   private rss = inject(RssProvider);
-  private twitterReads = inject(TwitterReads);
-  private twitterFeed = inject(TwitterFeed);
+  private injector = inject(Injector);
   private anonymousPublic = inject(AnonymousPublicApi);
   private anonymousBookmarks = inject(AnonymousBookmarks);
   private eliza = inject(ElizaService);
@@ -150,11 +134,11 @@ export class ThreadLoader {
   /** True once a declared RSS comment feed came back empty or failed to load. */
   readonly rssCommentsUnavailable = signal(false);
 
-  /** True when this thread is a tweet and its replies. */
-  readonly isTwitter = signal(false);
+  /** True when this thread is one post from a paired connector. */
+  readonly isConnector = signal(false);
 
-  /** Why the X replies could not be loaded, if they could not. */
-  readonly twitterError = signal<string | null>(null);
+  /** Why the connector post could not be loaded, if it could not. */
+  readonly connectorError = signal<string | null>(null);
 
   readonly isAnonymousPublic = signal(false);
   readonly publicContextUnavailable = signal(false);
@@ -175,8 +159,8 @@ export class ThreadLoader {
   /**
    * Re-reads the focus post's replies, for a page that keeps a thread open as
    * a live conversation (Watch's party chat). Null where that is not possible
-   * or not free: local, pasted and RSS threads have nothing new to fetch, and
-   * Twitter replies are paid per request, so they are never polled.
+   * or not free: local, pasted, RSS and connector threads have nothing new to
+   * fetch.
    */
   private repliesSource: (() => Observable<Status[]>) | null = null;
   private refreshingReplies = false;
@@ -267,8 +251,8 @@ export class ThreadLoader {
     this.descendants.set([]);
     this.isRss.set(false);
     this.rssFeedUrl.set(null);
-    this.isTwitter.set(false);
-    this.twitterError.set(null);
+    this.isConnector.set(false);
+    this.connectorError.set(null);
     this.isAnonymousPublic.set(false);
     this.isMessageStatus.set(false);
     this.publicContextUnavailable.set(false);
@@ -300,9 +284,8 @@ export class ThreadLoader {
       this.loadRss(id);
       return;
     }
-    if (id.startsWith('twitter:')) {
-      this.activeRead.set({ id, viewer: this.viewer(id) });
-      this.loadTwitter(id.slice('twitter:'.length));
+    if (id.startsWith('cx:')) {
+      this.loadConnector(id);
       return;
     }
     if (isElizaId(id) || id.startsWith('local:')) {
@@ -576,77 +559,30 @@ export class ThreadLoader {
   }
 
   /**
-   * A tweet and its direct replies.
-   *
-   * Costs **one** request, for the replies. The focus post itself comes out of
-   * the feed cache — the reader was looking at it a moment ago — so clicking
-   * into a thread does not pay twice for something already on screen.
-   *
-   * Deliberately no ancestors. Walking to the conversation root costs one
-   * request per level with the depth unknowable in advance, which is the
-   * unbounded chain the spec warns about (§6.10).
+   * One post from a paired connector. Protocol version 1 has no replies, so
+   * the thread is the post alone; the page links to the original for the
+   * conversation.
    */
-  private loadTwitter(tweetId: string): void {
-    this.isTwitter.set(true);
-    this.publicOriginalUrl.set(/^\d+$/.test(tweetId) ? `https://x.com/i/status/${tweetId}` : null);
-    this.ancestors.set([]);
-    this.descendants.set([]);
-    // Wait for the saved timelines to load before deciding to pay. On a reload
-    // this is the difference between the post being already in hand and buying
-    // it again.
-    const read = this.activeRead();
+  private loadConnector(id: string): void {
+    this.isConnector.set(true);
     this.sub.add(
-      from(this.twitterFeed.hydrated)
-        .pipe(filter(() => !!read && this.viewer(read.id) === read.viewer))
-        .subscribe(() => this.showTwitterPost(tweetId)),
-    );
-  }
-
-  private showTwitterPost(tweetId: string): void {
-    const cached = this.twitterFeed.findCached(`twitter:${tweetId}`);
-    if (cached) {
-      this.status.set(cached);
-      this.loading.set(false);
-    } else {
-      // Genuinely not held: a link to a post from an account nobody here
-      // follows. One request, paid only on this path.
-      this.sub.add(
-        this.twitterReads.getPost(tweetId).subscribe({
-          next: (status) => {
-            this.status.set(status);
-            this.loading.set(false);
-          },
-          error: (error: unknown) => {
-            this.twitterError.set(
-              error instanceof Error
-                ? error.message
-                : this.transloco.translate('pages.thread.twitter.loadPost'),
-            );
-            // With no post to hang the Twitter note on, say so where the page
-            // looks for a failure, next to the link to the original.
-            this.loadError.set('pages.thread.error.twitterUnavailable');
-            this.loading.set(false);
-          },
-        }),
-      );
-    }
-
-    if (!this.twitterReads.hasReplies) return;
-    this.sub.add(
-      this.twitterReads.getReplies(tweetId).subscribe({
-        next: (page) => {
-          this.descendants.set(page.statuses);
-          // A cold load (reload, shared link) has no cached focus post. The
-          // replies carry `inReplyToId` but not the parent itself, so rather
-          // than spend a second request the page shows the replies under a note.
+      from(
+        import('../../connections/connector/connector-post').then((m) =>
+          m.readConnectorPost(this.injector, id),
+        ),
+      ).subscribe({
+        next: (status) => {
+          this.status.set(status);
+          this.publicOriginalUrl.set(status.url);
           this.loading.set(false);
         },
         error: (error: unknown) => {
-          this.twitterError.set(
+          this.connectorError.set(
             error instanceof Error
               ? error.message
-              : this.transloco.translate('pages.thread.twitter.loadReplies'),
+              : this.transloco.translate('pages.thread.connector.loadPost'),
           );
+          this.loadError.set('pages.thread.error.connectorUnavailable');
           this.loading.set(false);
         },
       }),

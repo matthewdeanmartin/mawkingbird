@@ -11,7 +11,6 @@ import { OpenRouterSession } from '../openrouter/openrouter-session';
 import { GistSettings } from '../paste/gist-settings';
 import { RaindropSession } from '../raindrop/raindrop-session';
 import { ShortenerSettings } from '../shortener/shortener-settings';
-import { TwitterSettings } from '../twitter/twitter-settings';
 import { VaultAdoption } from './vault-adoption';
 import { VaultBridge } from './vault-bridge';
 
@@ -52,10 +51,6 @@ describe('connection vault across devices', () => {
         JSON.stringify({ dub: { key: 'dub-desktop', connectedAt: NOW } }),
       ],
       ['mockingbird_raindrop_token', 'raindrop-desktop'],
-      [
-        'mockingbird_twitter_keys',
-        JSON.stringify({ 'twitterapi-io': { key: 'twitter-desktop', connectedAt: NOW } }),
-      ],
       [
         'mockingbird_mataroa_connection',
         JSON.stringify({
@@ -127,7 +122,6 @@ describe('connection vault across devices', () => {
       'CORS proxy',
       'Link shorteners',
       'Raindrop',
-      'Twitter',
       'Mataroa',
       'Hugo',
       'GitHub',
@@ -141,7 +135,6 @@ describe('connection vault across devices', () => {
     });
     expect(TestBed.inject(ShortenerSettings).resolve()?.auth?.value).toBe('Bearer dub-desktop');
     expect(TestBed.inject(RaindropSession).accessToken()).toBe('raindrop-desktop');
-    expect(TestBed.inject(TwitterSettings).resolve()?.auth.value).toBe('twitter-desktop');
     expect(TestBed.inject(MataroaSettings).resolve()?.apiKey).toBe('mataroa-desktop');
     expect(TestBed.inject(HugoSettings).connected()).toBe(true);
     expect(TestBed.inject(HugoSettings).slug()).toBe('alice/notes');
@@ -153,48 +146,44 @@ describe('connection vault across devices', () => {
 
     // Legacy keyed maps are upgraded with the inferred single provider, so a
     // third empty device receives enough state to be usable too.
-    expect(JSON.parse(writes.get('mockingbird_twitter_keys')!)).toMatchObject({
-      v: 1,
-      active: 'twitterapi-io',
-    });
     expect(JSON.parse(writes.get('mockingbird_shortener_keys')!)).toMatchObject({
       v: 1,
       active: 'dub',
     });
   });
 
-  it('lets a local Twitter connection fill an empty encrypted copy', async () => {
-    remote.delete('mockingbird_twitter_keys');
-    const twitter = TestBed.inject(TwitterSettings);
-    twitter.setKey('twitterapi-io', 'phone-key');
-    twitter.activate('twitterapi-io');
+  it('lets a local link shortener connection fill an empty encrypted copy', async () => {
+    remote.delete('mockingbird_shortener_keys');
+    const shortener = TestBed.inject(ShortenerSettings);
+    shortener.setKey('dub', 'phone-key');
+    shortener.activate('dub');
     // Simulate a vault that was still empty when reconciliation started; the
     // eager mirror from setKey is deliberately not what this test exercises.
-    remote.delete('mockingbird_twitter_keys');
+    remote.delete('mockingbird_shortener_keys');
     writes.clear();
 
-    await expect(twitter.reconcileVault()).resolves.toEqual({ kind: 'stored' });
-    expect(JSON.parse(writes.get('mockingbird_twitter_keys')!)).toMatchObject({
+    await expect(shortener.reconcileVault()).resolves.toEqual({ kind: 'stored' });
+    expect(JSON.parse(writes.get('mockingbird_shortener_keys')!)).toMatchObject({
       v: 1,
-      active: 'twitterapi-io',
-      keys: { 'twitterapi-io': { key: 'phone-key' } },
+      active: 'dub',
+      keys: { dub: { key: 'phone-key' } },
     });
   });
 
   it('does not choose between different non-empty keys for one provider', async () => {
     localStorage.setItem(
-      'mockingbird_twitter_keys',
-      JSON.stringify({ 'twitterapi-io': { key: 'phone-key', connectedAt: NOW + 1 } }),
+      'mockingbird_shortener_keys',
+      JSON.stringify({ dub: { key: 'phone-key', connectedAt: NOW + 1 } }),
     );
-    localStorage.setItem('mockingbird_twitter', JSON.stringify({ active: 'twitterapi-io' }));
-    const twitter = TestBed.inject(TwitterSettings);
+    localStorage.setItem('mockingbird_shortener', JSON.stringify({ active: 'dub' }));
+    const shortener = TestBed.inject(ShortenerSettings);
     writes.clear();
 
-    await expect(twitter.reconcileVault()).resolves.toMatchObject({ kind: 'conflict' });
-    expect(twitter.resolve()?.auth.value).toBe('phone-key');
-    expect(JSON.parse(remote.get('mockingbird_twitter_keys')!)).toMatchObject({
-      'twitterapi-io': { key: 'twitter-desktop' },
+    await expect(shortener.reconcileVault()).resolves.toMatchObject({ kind: 'conflict' });
+    expect(shortener.resolve()?.auth?.value).toBe('Bearer phone-key');
+    expect(JSON.parse(remote.get('mockingbird_shortener_keys')!)).toMatchObject({
+      dub: { key: 'dub-desktop' },
     });
-    expect(writes.has('mockingbird_twitter_keys')).toBe(false);
+    expect(writes.has('mockingbird_shortener_keys')).toBe(false);
   });
 });

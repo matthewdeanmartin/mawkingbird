@@ -74,18 +74,20 @@ export const PLATFORM_SPONSORBLOCK = new InjectionToken<
 >('PLATFORM_SPONSORBLOCK', { providedIn: 'root', factory: () => null });
 
 import type { NativeConnectorTransport } from './connector-types';
-import type { NativeTwitterTransport } from './connector-types';
 import type { NativeWebmentionTransport } from './connector-types';
 export const PLATFORM_WEBMENTIONS = new InjectionToken<NativeWebmentionTransport | null>(
   'PLATFORM_WEBMENTIONS',
   { providedIn: 'root', factory: () => null },
 );
-export const PLATFORM_TWITTER = new InjectionToken<NativeTwitterTransport | null>(
-  'PLATFORM_TWITTER',
-  { providedIn: 'root', factory: () => null },
-);
 export const PLATFORM_CONNECTORS = new InjectionToken<NativeConnectorTransport | null>(
   'PLATFORM_CONNECTORS',
+  { providedIn: 'root', factory: () => null },
+);
+
+import type { NativeLocalConnectorCall } from './connector-types';
+/** Local connectors: the web build calls loopback with fetch; Native forwards through Rust. */
+export const PLATFORM_LOCAL_CONNECTOR = new InjectionToken<NativeLocalConnectorCall | null>(
+  'PLATFORM_LOCAL_CONNECTOR',
   { providedIn: 'root', factory: () => null },
 );
 

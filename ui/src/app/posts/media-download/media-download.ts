@@ -93,11 +93,11 @@ export function hasDownloadableMedia(status: Status): boolean {
 
 type Source = Pick<DownloadItem, 'type' | 'candidates'>;
 
-const SCRAPED = new Set<ProviderId>(['rss', 'twitter', 'blog']);
+const SCRAPED = new Set<ProviderId>(['rss', 'blog']);
 
 function sources(status: Status): Source[] {
   const attachments = (status.media_attachments ?? []).flatMap(fromAttachment);
-  // RSS and Twitter posts carry pictures in their bodies, not as attachments.
+  // RSS posts carry pictures in their bodies, not as attachments.
   // Elsewhere the scrape would only add link-preview images, which aren't the
   // post's own media.
   if (attachments.length || !SCRAPED.has(status.provider ?? 'mastodon')) return attachments;

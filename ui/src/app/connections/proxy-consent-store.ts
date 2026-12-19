@@ -1,7 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 import { CorsProxyId } from './cors-proxy/cors-proxy-catalog';
 import { ShortenerId } from './shortener/shortener-provider';
-import { TwitterSourceId } from './twitter/twitter-source';
 
 /**
  * Records that the user knowingly agreed to send a connector's traffic through
@@ -29,15 +28,6 @@ import { TwitterSourceId } from './twitter/twitter-source';
  *   Someone may accept the risk for a throwaway T.LY token and refuse it for a
  *   key that spends money.
  *
- * ## Why the Twitter data services raised the stakes
- *
- * The shortener case disclosed a key that creates and deletes links. A Twitter data
- * service key **spends the user's credit balance**, and — because every lookup
- * goes through the proxy — the proxy operator also learns *every profile,
- * search and post the user reads*. That is a reading-history disclosure the
- * shortener case did not have, and the dialog must say so. See
- * {@link ProxyConsentSubject}.
- *
  * ## Storage migration
  *
  * The old key held the same records under the same `id:proxy` shape, so it is
@@ -49,7 +39,7 @@ const STORAGE_KEY = 'mockingbird_proxy_consent';
 const LEGACY_SHORTENER_KEY = 'mockingbird_shortener_proxy_consent';
 
 /** Anything that can hold a key and need a proxy to use it. */
-export type ProxyConsentSubjectId = ShortenerId | TwitterSourceId | 'mataroa';
+export type ProxyConsentSubjectId = ShortenerId | 'mataroa';
 
 export interface ProxyConsentRecord {
   /** The connector whose traffic is covered. */

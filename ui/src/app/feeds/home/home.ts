@@ -73,7 +73,7 @@ import {
 } from '../../accounts/anonymous/anonymous-feed-corpus';
 import { AnonymousBookmarks } from '../../accounts/anonymous/anonymous-bookmarks';
 import { AnonymousMastodonProvider } from '../../accounts/anonymous/anonymous-mastodon-provider';
-import { TwitterProvider } from '../../connections/twitter/twitter-provider';
+import { ConnectorProvider } from '../../connections/connector/connector-provider';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
 import { AnonymousHomeFeedCache } from '../../accounts/anonymous/anonymous-home-feed-cache';
@@ -237,7 +237,6 @@ const VIDEO_FILL_PAGES = 5;
 // i18n pages.home.feedEnd.retrySources: Retry feed sources
 // i18n pages.home.feedEnd.hiddenAtTop: {{count}} loaded posts are hidden by Boosts, Replies or Servers. You can change these filters at the top of the feed.
 // i18n pages.home.warnings.anonymousErrors.link: Review followed sources or retry the public API
-// i18n pages.home.twitterUnloaded.summary.one: {{count}} followed Twitter account has nothing saved yet, so it is not in this feed.
 // i18n pages.home.warnings.blueskyError: Bluesky could not load your feed. Retry the request. If your session has expired or access was revoked, sign in again.
 // i18n pages.home.warnings.blueskyError.link: Check Bluesky connection
 // i18n pages.home.warnings.blueskySignedOut: Bluesky signed this browser out, so your Bluesky posts can't load. Sign in again to bring them back.
@@ -272,11 +271,6 @@ const VIDEO_FILL_PAGES = 5;
 // i18n pages.home.warnings.blueskyError.dialogTitle: Sign in to Bluesky again?
 // i18n pages.home.warnings.blueskyError.dialogMessage: Your saved Bluesky session could not be used. Sign in again to restore access to your account. You do not need to log out.
 // i18n pages.home.warnings.blueskyError.signInFailed: Could not open Bluesky sign-in. Please try again.
-// i18n pages.home.twitterUnloaded.summary.other: {{count}} followed Twitter accounts have nothing saved yet, so they are not in this feed.
-// i18n pages.home.twitterUnloaded.loadLink.one: Load it on the Twitter connector ({{count}} request)
-// i18n pages.home.twitterUnloaded.loadLink.other: Load them on the Twitter connector ({{count}} requests)
-// i18n pages.home.warnings.twitterPaused.message: Paused for a few minutes so it stops retrying. Saved tweets are still shown.
-// i18n pages.home.warnings.twitterPaused.retry: Try again now
 // i18n pages.home.window.lastDay: the last day
 // i18n pages.home.window.lastWeek: the last week
 // i18n pages.home.feedSource.query: your home timeline
@@ -570,7 +564,7 @@ export class Home implements OnInit, OnDestroy {
   private anonymousCorpus = inject(AnonymousFeedCorpus);
   private anonymousBookmarks = inject(AnonymousBookmarks);
   protected anonymousProvider = inject(AnonymousMastodonProvider);
-  protected twitterProvider = inject(TwitterProvider);
+  protected connectorProvider = inject(ConnectorProvider);
   private anonymousHomeCache = inject(AnonymousHomeFeedCache);
   protected anonymousFollows = inject(AnonymousFollows);
   private anonymousLists = inject(AnonymousLists);
@@ -592,11 +586,6 @@ export class Home implements OnInit, OnDestroy {
   private noNewPostsTimer?: ReturnType<typeof setTimeout>;
   private refreshBaseline: Set<string> | null = null;
   private flags = inject(FeatureFlags);
-  protected readonly twitterSetupProblem = computed(() =>
-    this.flags.enabled('connector-twitter') && this.prefs.isProviderVisible('twitter')
-      ? this.twitterProvider.setupProblem()
-      : null,
-  );
 
   /** A draft opened from /drafts (?draft=<id>), handed to the composer. */
   protected openedDraft = toSignal(
@@ -1596,21 +1585,6 @@ export class Home implements OnInit, OnDestroy {
           this.mergeStatuses([adaptMisskeyNote(note, server)], 'newer'),
         );
       });
-  }
-
-  /**
-   * Close the Twitter circuit breaker and reload.
-   *
-   * The breaker exists so the app stops hammering a dead CORS proxy on its own.
-   * A person pressing this has information the app does not — they reconnected,
-   * or switched proxy — so their asking outranks the cooldown.
-   */
-  retryTwitter(): void {
-    this.diagnostics.info('user:twitter-retry', {
-      pausedUntil: this.twitterProvider.pausedUntil(),
-    });
-    this.twitterProvider.resume();
-    this.load(true);
   }
 
   protected refreshHome(): void {

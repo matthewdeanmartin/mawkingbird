@@ -113,15 +113,16 @@ describe('the manifest is pinned to the registry', () => {
     expect(vaultedKey('mockingbird_bsky_identity_credentials')?.scope).toBe('browser');
   });
 
-  it('vaults the eleven live credentials', () => {
+  it('vaults the ten live credentials', () => {
     // The roadmap named ten. `mockingbird_raindrop_credentials` was moved to
     // NOT_VAULTED when wiring the connector showed that nothing writes it —
     // `RaindropSession` only ever deletes it. Vaulting a key the app is trying
     // to forget would resurrect it on every device on the next read.
     //
     // Then the two Bluesky keys came the other way, out of NOT_VAULTED: nine
-    // plus two. See the entries for why that reversal was right.
-    expect(VAULTED_KEYS).toHaveLength(11);
+    // plus two. See the entries for why that reversal was right. The Twitter
+    // key left with built-in Twitter reading: ten.
+    expect(VAULTED_KEYS).toHaveLength(10);
     expect(isVaulted('mockingbird_openrouter_key')).toBe(true);
     expect(vaultedKey('mockingbird_openrouter_key')?.scope).toBe('browser');
     expect(vaultedKey('mockingbird_mataroa_connection')?.scope).toBe('account');

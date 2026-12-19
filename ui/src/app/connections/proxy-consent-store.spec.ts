@@ -13,32 +13,32 @@ describe('ProxyConsent', () => {
   });
 
   it('scopes a grant to both the connector and the proxy', () => {
-    consent.grant('twitterapi-io', 'corssh');
-    expect(consent.granted('twitterapi-io', 'corssh')).toBe(true);
+    consent.grant('mataroa', 'corssh');
+    expect(consent.granted('mataroa', 'corssh')).toBe(true);
     // A different proxy means a different company sees the key.
-    expect(consent.granted('twitterapi-io', 'allorigins')).toBe(false);
+    expect(consent.granted('mataroa', 'allorigins')).toBe(false);
     // A different connector means a different key with different powers.
     expect(consent.granted('dub', 'corssh')).toBe(false);
   });
 
   it('revokes one pairing without touching the others', () => {
-    consent.grant('twitterapi-io', 'corssh');
+    consent.grant('mataroa', 'corssh');
     consent.grant('dub', 'corssh');
-    consent.revoke('twitterapi-io', 'corssh');
-    expect(consent.granted('twitterapi-io', 'corssh')).toBe(false);
+    consent.revoke('mataroa', 'corssh');
+    expect(consent.granted('mataroa', 'corssh')).toBe(false);
     expect(consent.granted('dub', 'corssh')).toBe(true);
   });
 
   it('persists across instances', () => {
-    consent.grant('twitterapi-io', 'corssh');
-    expect(TestBed.inject(ProxyConsent).granted('twitterapi-io', 'corssh')).toBe(true);
+    consent.grant('mataroa', 'corssh');
+    expect(TestBed.inject(ProxyConsent).granted('mataroa', 'corssh')).toBe(true);
   });
 
   it('lists a connector own grants', () => {
-    consent.grant('twitterapi-io', 'corssh');
+    consent.grant('mataroa', 'corssh');
     consent.grant('dub', 'corsfix');
-    expect(consent.forSubject('twitterapi-io')).toHaveLength(1);
-    expect(consent.forSubject('twitterapi-io')[0].proxy).toBe('corssh');
+    expect(consent.forSubject('mataroa')).toHaveLength(1);
+    expect(consent.forSubject('mataroa')[0].proxy).toBe('corssh');
   });
 });
 
@@ -97,17 +97,17 @@ describe('ShortenerProxyConsent facade', () => {
 
   it('lists only shortener grants', () => {
     shortener.grant('dub', 'corssh');
-    store.grant('twitterapi-io', 'corssh');
+    store.grant('mataroa', 'corssh');
     expect(shortener.all().map((r) => r.subject)).toEqual(['dub']);
   });
 
-  it('revokeAll leaves the Twitter data consent alone', () => {
-    // Disconnecting the link shortener says nothing about the user's X
+  it("revokeAll leaves other connectors' consent alone", () => {
+    // Disconnecting the link shortener says nothing about the user's Mataroa
     // connection, and silently revoking it would be a surprise.
     shortener.grant('dub', 'corssh');
-    store.grant('twitterapi-io', 'corssh');
+    store.grant('mataroa', 'corssh');
     shortener.revokeAll();
-    expect(store.granted('twitterapi-io', 'corssh')).toBe(true);
+    expect(store.granted('mataroa', 'corssh')).toBe(true);
     expect(store.granted('dub', 'corssh')).toBe(false);
   });
 });

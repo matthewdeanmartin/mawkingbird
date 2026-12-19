@@ -24,7 +24,6 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TranslocoService } from '@jsverse/transloco';
 import { ClientPrefs } from '../../../platform/storage/client-prefs';
-import { nitterHost, toNitterUrl } from '../../../connections/twitter/nitter';
 import { serverKnowsStatus } from '../../../connections/provider';
 import { DocumentIdentity, ReaderLibrary } from '../reader-library';
 import { documentTitle, isDocument } from '../reader-document';
@@ -97,7 +96,6 @@ import { ReadingTools } from '../reading-tools';
 // i18n reader.core.by: by {{author}}
 // i18n reader.core.postCount: {{count}} posts
 // i18n reader.core.resumedApproximately: Picking up roughly where you left off — this article has a different number of pages than last time.
-// i18n reader.core.readOn.twitterMirror: Read on {{host}}
 // i18n reader.core.readOn.originalSite: Read on the original site
 // i18n reader.core.pageNavigation: Page navigation
 
@@ -976,28 +974,12 @@ export class ReaderCore {
    * reach", not "may this reader interact with it". A signed-out reader on an
    * ordinary Mastodon post cannot favourite it either, and does not need to be
    * sent off-site to read what is already on screen.
-   *
-   * Tweets go to the configured public mirror rather than x.com, matching the
-   * card toolbar — sending a reader to a login wall is the thing this app
-   * exists to avoid. Everything else keeps its own URL, because an RSS item's
-   * original site is the whole point of the link.
    */
   protected readonly originalLink = translatedComputed<{ url: string; label: string } | null>(
     () => {
       const post = this.root();
       if (!post || serverKnowsStatus(post.provider)) {
         return null;
-      }
-      if (post.provider === 'twitter') {
-        const url = toNitterUrl(post.url);
-        return url
-          ? {
-              url,
-              label: this.transloco.translate('reader.core.readOn.twitterMirror', {
-                host: nitterHost(),
-              }),
-            }
-          : null;
       }
       return post.url
         ? { url: post.url, label: this.transloco.translate('reader.core.readOn.originalSite') }

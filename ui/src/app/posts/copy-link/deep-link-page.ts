@@ -139,10 +139,10 @@ export class DeepLinkPage implements OnInit {
         const user = param('user');
         const id = param('id');
         if (!isTwitterHandle(user) || (id && !/^\d+$/.test(id))) return null;
-        this.setOriginal(
-          id ? `https://twitter.com/${user}/status/${id}` : `https://twitter.com/${user}`,
-        );
-        return id ? ['/statuses', `twitter:${id}`] : ['/accounts', `twitter:@${user}`];
+        // Links shared before built-in Twitter reading was removed: nothing to
+        // open here any more, so offer the post where it lives.
+        this.setOriginal(id ? `https://x.com/${user}/status/${id}` : `https://x.com/${user}`);
+        return null;
       }
       case 'foreign':
         // Nothing here to open: say so, and offer the page where it lives.

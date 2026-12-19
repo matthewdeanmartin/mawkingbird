@@ -332,14 +332,6 @@ describe('ShareDialog', () => {
     const bluesky = open('', blueskyPost()).nativeElement as HTMLElement;
     expect(postButtons(bluesky)).not.toContain('Bluesky');
     expect(intentButtons(bluesky)).not.toContain('Bluesky');
-    // A tweet: no Twitter hand-off.
-    const tweet = open('', {
-      ...status(),
-      id: 'twitter:1',
-      provider: 'twitter',
-      url: 'https://twitter.com/a/status/1',
-    }).nativeElement as HTMLElement;
-    expect(intentButtons(tweet)).not.toContain('Twitter');
   });
 
   it('offers the other network: a Bluesky post can go to your Mastodon account', () => {

@@ -271,8 +271,7 @@ export class CommandBar {
     const order = new Map<ProviderId, number>([
       ['bluesky', 0],
       ['rss', 1],
-      ['twitter', 2],
-      ['connector', 3],
+      ['connector', 2],
     ]);
     const providers: { id: ProviderId; label: string; badge: string }[] = this.registry
       .linked()

@@ -49,8 +49,6 @@ import { SERVER_FEEDS, ServerFeedDef } from './server-feeds';
 import { RssCache } from '../../reading/rss/rss-cache';
 import { PER_FEED_ITEM_CAP } from '../../reading/rss/rss-provider';
 import { RssFeedSub, RssSubscriptions } from '../../reading/rss/rss-subscriptions';
-import { TwitterSettings } from '../../connections/twitter/twitter-settings';
-import { TwitterFollows } from '../../connections/twitter/twitter-follows';
 import { BlueskyFeedEntry, BlueskyFeeds } from '../../connections/bluesky/bluesky-feeds';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { describeHttpError, PageDiagnostics } from '../../platform/diagnostics/page-diagnostics';
@@ -77,8 +75,8 @@ type FeedFilter = 'all' | 'lists' | 'tags';
  * One kind of feed on this page.
  *
  * The page grew from "your lists" into a hub for a dozen unrelated kinds —
- * lists, saved searches, server feeds, hashtags, collections, endorsements, RSS,
- * Twitter — stacked in one scroll. The picker above the page narrows to one kind
+ * lists, saved searches, server feeds, hashtags, collections, endorsements and
+ * RSS — stacked in one scroll. The picker above the page narrows to one kind
  * at a time; `all` keeps the full stack and stays the default.
  *
  * Distinct from {@link FeedFilter}, which is the coarse route-level split behind
@@ -193,11 +191,6 @@ import { MisskeyFeedSections } from './misskey-feed-sections';
 // i18n pages.lists.rss.inHomeSuffix: in Home
 // i18n pages.lists.rss.viaProxy: · via proxy
 // i18n pages.lists.rss.off: · off
-// i18n pages.lists.twitter.heading: Twitter accounts
-// i18n pages.lists.twitter.off: · off
-// i18n pages.lists.twitter.settingsLink: settings
-// i18n pages.lists.twitter.manageHint.a: Follow or unfollow accounts in
-// i18n pages.lists.twitter.manageHint.b: . Opening one costs a request unless it was loaded in the last few minutes.
 // i18n pages.lists.bsky.heading: Bluesky feeds
 // i18n pages.lists.bsky.loading: Loading your Bluesky feeds…
 // i18n pages.lists.bsky.pinnedHeading: 📌 Pinned on Bluesky
@@ -269,11 +262,6 @@ export class Lists implements OnInit {
   protected saved = inject(SavedSearches);
   private rssSubs = inject(RssSubscriptions);
   private videoSubs = inject(VideoSubscriptions);
-  private twitterFollowStore = inject(TwitterFollows);
-  private twitterSettings = inject(TwitterSettings);
-  protected twitterAvailable = computed(
-    () => this.twitterSettings.usable() && this.twitterFollowStore.follows().length > 0,
-  );
   private rssCache = inject(RssCache);
   private diagnostics = inject(PageDiagnostics);
   private route = inject(ActivatedRoute);
@@ -413,9 +401,7 @@ export class Lists implements OnInit {
   }
 
   protected readonly sectionOptions = computed(() =>
-    FEED_SECTIONS.filter((section) =>
-      section.id === 'twitter' ? this.twitterAvailable() : this.readsNetwork(section.network),
-    ),
+    FEED_SECTIONS.filter((section) => this.readsNetwork(section.network)),
   );
 
   /**
@@ -551,8 +537,6 @@ export class Lists implements OnInit {
         return this.rssFeeds().length;
       case 'videos':
         return this.videoSubs.feeds().length;
-      case 'twitter':
-        return this.twitterFollows().length;
       case 'bsky-pinned':
         return this.bskySession.linked() ? this.bskyPinned().length : null;
       case 'bsky-feeds':
@@ -593,8 +577,6 @@ export class Lists implements OnInit {
   protected rssFeeds = this.rssSubs.feeds;
   /** How many items of one feed reach Home, so a big feed can say it is trimmed. */
   protected readonly perFeedCap = PER_FEED_ITEM_CAP;
-  /** Locally-followed Twitter accounts. Empty (and the section hidden) unless set up. */
-  protected twitterFollows = this.twitterFollowStore.follows;
 
   protected lists = signal<UserList[]>([]);
   protected loading = signal(true);

@@ -5,7 +5,6 @@ import { FeedProvider } from './provider';
 import { RssProvider } from '../reading/rss/rss-provider';
 import { AnonymousBlueskyProvider } from '../accounts/anonymous/anonymous-bluesky-provider';
 import { AnonymousMastodonProvider } from '../accounts/anonymous/anonymous-mastodon-provider';
-import { TwitterProvider } from './twitter/twitter-provider';
 import { ConnectorProvider } from './connector/connector-provider';
 import { FeatureFlagId, FeatureFlags } from '../platform/build/feature-flags';
 
@@ -25,7 +24,6 @@ const PROVIDER_FLAGS: Record<string, FeatureFlagId> = {
   bluesky: 'connector-bluesky',
   misskey: 'misskey',
   rss: 'connector-rss',
-  twitter: 'connector-twitter',
   connector: 'connector-generic',
 };
 
@@ -40,7 +38,6 @@ export class ProviderRegistry {
   private rss = inject(RssProvider);
   private anonymousMastodon = inject(AnonymousMastodonProvider);
   private anonymousBluesky = inject(AnonymousBlueskyProvider);
-  private twitter = inject(TwitterProvider);
   private connector = inject(ConnectorProvider);
   private featureFlags = inject(FeatureFlags);
 
@@ -54,7 +51,6 @@ export class ProviderRegistry {
     // Linked only while a Misskey identity is the active account.
     this.misskey,
     this.rss,
-    this.twitter,
     // Paired local connectors; nothing is sent until one is paired.
     this.connector,
   ];

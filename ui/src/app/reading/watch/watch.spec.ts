@@ -107,7 +107,7 @@ describe('Watch post access and reveal gates', () => {
     publicOriginalUrl: ReturnType<typeof signal<string | null>>;
     publicContextUnavailable: ReturnType<typeof signal<boolean>>;
     isAnonymousPublic: ReturnType<typeof signal<boolean>>;
-    isTwitter: ReturnType<typeof signal<boolean>>;
+    isConnector: ReturnType<typeof signal<boolean>>;
     isRss: ReturnType<typeof signal<boolean>>;
     isMessageStatus: ReturnType<typeof signal<boolean>>;
     refreshReplies: ReturnType<typeof vi.fn>;
@@ -152,7 +152,7 @@ describe('Watch post access and reveal gates', () => {
       publicOriginalUrl: signal<string | null>(null),
       publicContextUnavailable: signal(false),
       isAnonymousPublic: signal(false),
-      isTwitter: signal(false),
+      isConnector: signal(false),
       isRss: signal(false),
       isMessageStatus: signal(false),
       refreshReplies: vi.fn(),

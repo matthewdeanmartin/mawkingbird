@@ -734,8 +734,7 @@
   <!-- Provider warnings live below the feed, not above it.
 
        Every one of these is reactive and can turn on mid-session: the anonymous
-       provider records errors as pages come in, and the Twitter connector's
-       `unloaded()` / `errorSummary()` change as it resolves saved accounts.
+       and connector providers record errors as pages come in.
        Above the list, that made them arrive *behind* the reader — a block of
        text inserting itself above the post being read and pushing it down.
 
@@ -822,50 +821,14 @@
     />
   }
 
-  <!-- Twitter posts are shown from the saved copy, so Home never spends on its
-       own. When some followed accounts have nothing saved yet, say so and price
-       the fix rather than quietly leaving them out of the feed. -->
-  @if (twitterSetupProblem(); as problem) {
+  @if (connectorProvider.errors().length) {
     <aside class="muted feed-warning" role="status">
-      <div>{{ problem }}</div>
-      <a routerLink="/settings/connections/twitter">{{
-        'pages.observability.twitter.connector' | transloco
-      }}</a>
-    </aside>
-  } @else if (twitterProvider.unloaded(); as pending) {
-    <aside class="muted feed-warning" role="status">
-      <div>
-        {{
-          (pending === 1
-            ? 'pages.home.twitterUnloaded.summary.one'
-            : 'pages.home.twitterUnloaded.summary.other'
-          ) | transloco: { count: pending }
-        }}
-      </div>
-      <a routerLink="/settings/connections/twitter">
-        {{
-          (pending === 1
-            ? 'pages.home.twitterUnloaded.loadLink.one'
-            : 'pages.home.twitterUnloaded.loadLink.other'
-          ) | transloco: { count: pending }
-        }}
-      </a>
-    </aside>
-  }
-  <!-- One line, not one per account. When the free CORS proxies refuse together
-       every followed account reports the same failure, and printing all of them
-       buried the feed under identical text. -->
-  @if (twitterProvider.errorSummary(); as summary) {
-    <aside class="muted feed-warning" role="status">
-      <div>{{ summary }}</div>
-      @if (twitterProvider.paused()) {
-        <div>
-          {{ 'pages.home.warnings.twitterPaused.message' | transloco }}
-          <button type="button" class="linklike" (click)="retryTwitter()">
-            {{ 'pages.home.warnings.twitterPaused.retry' | transloco }}
-          </button>
-        </div>
+      @for (warning of connectorProvider.errors(); track warning) {
+        <div>{{ warning }}</div>
       }
+      <a routerLink="/settings/connections/connectors">{{
+        'settings.connections.title' | transloco
+      }}</a>
     </aside>
   }
 }

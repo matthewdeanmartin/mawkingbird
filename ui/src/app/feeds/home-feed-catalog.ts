@@ -31,8 +31,6 @@ import { RssProvider } from '../reading/rss/rss-provider';
 import { feedToStatuses } from '../reading/rss/rss-adapter';
 import { VideoSubscriptions, videoFeedUrl } from '../reading/videos/video-subscriptions';
 import { YoutubeFeeds } from '../reading/videos/youtube-feeds';
-import { TwitterFollows } from '../connections/twitter/twitter-follows';
-import { TwitterFeed } from '../connections/twitter/twitter-feed';
 import { MastodonServers } from '../discovery/mastodon-servers';
 import { OtherServerFeeds } from './other-server-feeds';
 
@@ -63,8 +61,6 @@ export class HomeFeedCatalog {
   private rssProvider = inject(RssProvider);
   private videos = inject(VideoSubscriptions);
   private youtube = inject(YoutubeFeeds);
-  private twitter = inject(TwitterFollows);
-  private tweets = inject(TwitterFeed);
   private servers = inject(MastodonServers);
   private remote = inject(OtherServerFeeds);
 
@@ -122,8 +118,6 @@ export class HomeFeedCatalog {
         return this.rss.feeds().map((f) => choice(f.url, f.title || f.url));
       case 'videos':
         return this.videos.feeds().map((f) => choice(f.id, f.title));
-      case 'twitter':
-        return this.twitter.follows().map((f) => choice(f.username, '@' + f.username));
       // Misskey feeds are not favourite-feed sources (yet).
       case 'mk-timelines':
       case 'mk-antennas':
@@ -227,10 +221,6 @@ export class HomeFeedCatalog {
             map((f) => feedToStatuses(videoFeedUrl(id), f, new Date().toISOString())),
           ),
         );
-      case 'twitter': {
-        const follow = this.twitter.follows().find((f) => f.username === id);
-        return once(follow ? this.tweets.timeline(follow) : of([]));
-      }
       case 'server':
       case 'other-servers': {
         const split = id.lastIndexOf('/');

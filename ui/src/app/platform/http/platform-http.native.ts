@@ -174,7 +174,6 @@ async function nativeSponsorBlock(prefix: string): Promise<string> {
 }
 
 import type { NativeConnectorTransport } from './connector-types';
-import type { NativeTwitterTransport } from './connector-types';
 import type { NativeWebmentionTransport } from './connector-types';
 export const PLATFORM_WEBMENTIONS = new InjectionToken<NativeWebmentionTransport | null>(
   'PLATFORM_WEBMENTIONS',
@@ -184,18 +183,6 @@ export const PLATFORM_WEBMENTIONS = new InjectionToken<NativeWebmentionTransport
       discover: (url) => connectorInvoke('webmention_discover', { url }),
       send: (endpoint, source, targetUrl) =>
         connectorInvoke('webmention_send', { endpoint, source, targetUrl }),
-    }),
-  },
-);
-export const PLATFORM_TWITTER = new InjectionToken<NativeTwitterTransport | null>(
-  'PLATFORM_TWITTER',
-  {
-    providedIn: 'root',
-    factory: () => ({
-      connect: (token, previous) =>
-        connectorInvoke('twitter_connect', { token, previous: previous ?? null }),
-      request: (handle, url) => connectorInvoke('twitter_request', { handle, url }),
-      forget: (handle) => connectorInvoke('twitter_forget', { handle }),
     }),
   },
 );
@@ -233,6 +220,16 @@ async function connectorInvoke<T>(command: string, args: object): Promise<T> {
     throw new Error(message, { cause: error });
   }
 }
+
+import type { NativeLocalConnectorCall } from './connector-types';
+/** Local connectors: the webview cannot reach loopback, so Rust forwards each call. */
+export const PLATFORM_LOCAL_CONNECTOR = new InjectionToken<NativeLocalConnectorCall | null>(
+  'PLATFORM_LOCAL_CONNECTOR',
+  {
+    providedIn: 'root',
+    factory: () => (input) => invokeSocial('local_connector_call', input),
+  },
+);
 
 /** Local publishing uses Rust and never a remote CORS relay. */
 export const PLATFORM_LOCAL_PUBLISHING = new InjectionToken<boolean>('PLATFORM_LOCAL_PUBLISHING', {

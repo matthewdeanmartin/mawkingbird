@@ -64,7 +64,7 @@ export const STORAGE_KEY_NOTES: Readonly<Record<string, string>> = {
   mockingbird_cors_proxy_key:
     'CORS proxy API key, plus the header name a custom proxy wants it in. Billable on a paid plan, so it is retention-governed like the other pasted tokens. Unscoped: the subscription belongs to the human, not to one persona. Split out of mockingbird_cors_proxy so the proxy choice itself stays exportable.',
   mockingbird_twitter_keys:
-    "API keys for the Twitter read services (per service, each with its own retention stamp). Billable on a paid plan and able to read on the user's behalf, so it is treated exactly like the other pasted tokens. Unscoped: the subscription belongs to the human, not to one persona.",
+    "Retired with built-in Twitter reading (2026-12); deleted at startup by retired-keys.ts. Formerly: API keys for the Twitter read services (per service, each with its own retention stamp). Billable on a paid plan and able to read on the user's behalf, so it is treated exactly like the other pasted tokens. Unscoped: the subscription belongs to the human, not to one persona.",
   mockingbird_shortener_keys:
     'API keys for the link shorteners (Dub, Short.io, T.LY), one per service, each with its own retention stamp. A key here can create, re-point and delete links on a domain the user publishes under, so it is treated exactly like the other pasted tokens. Unscoped: the subscription belongs to the human, not to one persona. Split out of mockingbird_shortener so the service choice stays exportable.',
   mockingbird_inbox_seen_v1:
@@ -140,11 +140,11 @@ export const STORAGE_KEY_NOTES: Readonly<Record<string, string>> = {
   mockingbird_shortener:
     'Which link shortener is active, and the short domain configured for each. Not secret — the keys live in mockingbird_shortener_keys — but a branded domain names the user, which is rather the point of one.',
   mockingbird_twitter:
-    'Which Twitter read service is selected, and the cached verdict on whether it can be reached from a browser at all. Not secret — the keys live in mockingbird_twitter_keys — but naming the service you read through is a disclosure, same reasoning as mockingbird_cors_proxy.',
+    'Retired with built-in Twitter reading (2026-12); deleted at startup by retired-keys.ts. Formerly: Which Twitter read service is selected, and the cached verdict on whether it can be reached from a browser at all. Not secret — the keys live in mockingbird_twitter_keys — but naming the service you read through is a disclosure, same reasoning as mockingbird_cors_proxy.',
   mockingbird_twitter_follows:
-    'Which Twitter accounts are followed into the timeline. A follow list: not a credential, and squarely the kind of thing that should never reach a published gist.',
+    'Retired with built-in Twitter reading (2026-12); deleted at startup by retired-keys.ts. Formerly: Which Twitter accounts are followed into the timeline. A follow list: not a credential, and squarely the kind of thing that should never reach a published gist.',
   mockingbird_nitter_host:
-    'The Nitter instance used for Twitter reads, replaceable when one dies. Private rather than setting for the same reason as mastodon_mock_server: a niche instance names where the reader goes.',
+    'Retired with built-in Twitter reading (2026-12); deleted at startup by retired-keys.ts. Formerly: The Nitter instance used for Twitter reads, replaceable when one dies. Private rather than setting for the same reason as mastodon_mock_server: a niche instance names where the reader goes.',
   mockingbird_trusted_accounts:
     'Accounts the reader marked as trusted, and the trust level each was given. A judgement about named people — closer to mockingbird_local_moderation than to a preference, and the kind of list that reads very differently out of context.',
   mockingbird_proxy_consent:
@@ -261,7 +261,7 @@ export const STORAGE_KEY_NOTES: Readonly<Record<string, string>> = {
   mockingbird_feed_capability_v1:
     'Which feeds (local/federated timelines, the three trends endpoints) each host actually serves, so we stop linking to feeds that answer 404 or 422 there. Keyed by host and by whether we held a token, because those answers genuinely differ. Refetchable, 24h TTL, records no content.',
   mockingbird_twitter_usage:
-    "Daily Twitter request counts against the reader's own budget, bucketed by local calendar day. Counters only — resetting them loses nothing but the day's tally.",
+    "Retired with built-in Twitter reading (2026-12); deleted at startup by retired-keys.ts. Formerly: Daily Twitter request counts against the reader's own budget, bucketed by local calendar day. Counters only — resetting them loses nothing but the day's tally.",
   mockingbird_article_quota:
     "Daily counts of reader article fetches by free/Plus tier and successful expansions against the free limit, bucketed by local calendar day, plus a lifetime total of articles opened that survives the daily reset. Counters and a date only — resetting them loses today's tally and this browser's running total, not any record of what was read.",
   mockingbird_reading_tally_unsent:

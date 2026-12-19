@@ -26,19 +26,9 @@ function post(provider: Status['provider'], id: string): Status {
     id,
     provider,
     account: {
-      id:
-        provider === 'bluesky'
-          ? 'bsky:did:plc:alice'
-          : provider === 'twitter'
-            ? 'twitter:@alice'
-            : '42',
+      id: provider === 'bluesky' ? 'bsky:did:plc:alice' : '42',
       username: 'alice',
-      acct:
-        provider === 'bluesky'
-          ? 'alice.bsky.social'
-          : provider === 'twitter'
-            ? 'alice'
-            : 'alice@far.example',
+      acct: provider === 'bluesky' ? 'alice.bsky.social' : 'alice@far.example',
     },
   } as Status;
 }
@@ -64,11 +54,10 @@ describe('shared deep links opened in a fresh browser', () => {
     ],
     ['Bluesky post', () => postDeepLink(post('bluesky', BSKY_ID), '')],
     ['Bluesky profile', () => accountDeepLink(post('bluesky', BSKY_ID).account, 'bluesky', null)],
-    ['Twitter post', () => postDeepLink(post('twitter', 'twitter:99'), '')],
-    [
-      'Twitter profile',
-      () => accountDeepLink(post('twitter', 'twitter:99').account, 'twitter', null),
-    ],
+    // Links shared before built-in Twitter reading was removed still land on
+    // their page, which now offers the original on x.com.
+    ['old Twitter post', (): string | null => 'https://mawkingbird.com/twitter/alice/status/99'],
+    ['old Twitter profile', (): string | null => 'https://mawkingbird.com/twitter/alice'],
   ] as const)('keeps a copied %s link on its destination instead of Home', (_name, makeLink) => {
     const link = makeLink();
     expect(link).toMatch(/^https:\/\/mawkingbird\.com\//);
@@ -157,7 +146,7 @@ describe('shared post retrieval without a recipient session', () => {
         ThreadLoader,
         provideHttpClient(withXhr()),
         provideHttpClientTesting(),
-        { provide: Auth, useValue: { lacksMastodonToken: true } },
+        { provide: Auth, useValue: { lacksMastodonToken: true, identityKey: () => 'anonymous' } },
         { provide: SearchServer, useValue: { active: () => false } },
       ],
     });

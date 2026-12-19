@@ -69,7 +69,6 @@ const PROVIDER_IDS: ProviderId[] = [
   'anonymous-mastodon',
   'bluesky',
   'rss',
-  'twitter',
   'connector',
   'paste',
 ];

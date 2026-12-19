@@ -313,39 +313,20 @@
           @if (mkActionError(); as error) {
             <p class="error" role="alert">{{ error }}</p>
           }
-        } @else if (isTwitter()) {
-          <!-- Follow is local storage only. There is deliberately no like, repost
-             or reply: those are Twitter mutations needing a Twitter login this app never
-             asks for. "Open on Twitter" is the honest alternative. -->
+        } @else if (isConnector()) {
+          <!-- A connector account is read-only: no follow, like, repost or reply. -->
           <div class="profile-buttons">
             <!-- Keep Back before the account actions, never between app navigation and
                  banner or in the profile tabs (which would overflow on narrow screens). -->
             <app-reading-back />
             @if (a.url) {
               <a class="btn btn-outline" [href]="a.url" target="_blank" rel="noopener noreferrer">
-                {{ 'pages.profile.actions.openOnTwitter' | transloco }}
+                {{ 'statusCard.openProfileOriginal' | transloco }}
               </a>
             }
-            <button
-              class="btn"
-              [class.btn-outline]="twitterFollowed()"
-              (click)="toggleTwitterFollow()"
-              [title]="
-                twitterFollowed()
-                  ? ('pages.profile.twitter.stopShowing' | transloco)
-                  : ('pages.profile.twitter.showOnFeeds' | transloco)
-              "
-            >
-              {{
-                (twitterFollowed()
-                  ? 'pages.profile.twitter.followingLocally'
-                  : 'pages.profile.twitter.followLocally'
-                ) | transloco
-              }}
-            </button>
           </div>
         } @else if (isBluesky()) {
-          <!-- A real follow, unlike the local-only Twitter and RSS buttons above:
+          <!-- A real follow, unlike the local-only RSS buttons above:
              the viewer holds a Bluesky session, so this writes a follow record
              and the other account is notified. -->
           <div class="profile-buttons">
@@ -873,10 +854,7 @@
       @if (featureError(); as error) {
         <div class="action-error" role="alert">{{ error }}</div>
       }
-      @if (twitterError(); as error) {
-        <!-- The account is real; only the fetch failed. Saying so beats the
-           page's "Account not found" fallback, which would send the reader to
-           check a handle that was never the problem. -->
+      @if (connectorError(); as error) {
         <div class="action-error" role="alert">{{ error }}</div>
       }
       @if (bskyError(); as error) {
@@ -888,22 +866,6 @@
           [name]="a.display_name || a.username"
           [followedTick]="bskyFollowedTick()"
         />
-      }
-      @if (twitterStale()) {
-        <!-- Saved posts are shown immediately and never refreshed on their own:
-           a fetch costs a billable request, and arriving on a page is not a
-           request for one. Say the copy is saved, and let the reader choose. -->
-        <div class="stale-notice">
-          <span>{{ 'pages.profile.twitter.savedPosts' | transloco }}</span>
-          <button type="button" (click)="refreshTwitter()" [disabled]="statusesLoading()">
-            {{
-              (statusesLoading()
-                ? 'pages.profile.twitter.refreshing'
-                : 'pages.profile.twitter.refresh'
-              ) | transloco
-            }}
-          </button>
-        </div>
       }
       @if (reportDone()) {
         <div class="report-done">
@@ -952,16 +914,16 @@
         </div>
       }
       <div class="stats muted">
-        <!-- A Twitter fetch that failed counted nothing; "0 posts" would claim it did. -->
+        <!-- A connector fetch that failed counted nothing; "0 posts" would claim it did. -->
         <!-- Wellness can hide the numbers; Following/Followers stay as plain
              buttons because the lists behind them are still worth opening. -->
-        @if (!(isTwitter() && twitterError()) && !wellness.hideProfileCounts()) {
+        @if (!(isConnector() && connectorError()) && !wellness.hideProfileCounts()) {
           <span
             ><strong>{{ a.statuses_count | humanCount }}</strong>
             {{ isRss() ? ('pages.profile.stats.items' | transloco) : words().posts }}</span
           >
         }
-        @if (!isRss() && !isTwitter() && !isMisskey()) {
+        @if (!isRss() && !isConnector() && !isMisskey()) {
           <button type="button" class="count-btn" (click)="setTab('following')">
             @if (!wellness.hideProfileCounts()) {
               <strong>{{
@@ -1093,10 +1055,10 @@
        (following, followers, collections, analytics) reads a Mastodon endpoint
        with an account id this server has never issued. The posts feed is the
        whole profile for now; the people browser arrives with its own sprint. -->
-    <!-- RSS and Twitter have no follow graph, collections or analytics, so they
+    <!-- RSS and connectors have no follow graph, collections or analytics, so they
        get a two-entry row rather than the full one: their pictures are still
        worth a wall, and scraping is how they get there. -->
-    @if ((isRss() || isTwitter()) && canShowMedia()) {
+    @if ((isRss() || isConnector()) && canShowMedia()) {
       <div
         class="profile-tabs"
         role="group"
@@ -1125,7 +1087,7 @@
       </div>
     }
 
-    @if (!isRss() && !isTwitter() && !isMisskey()) {
+    @if (!isRss() && !isConnector() && !isMisskey()) {
       <div
         class="profile-tabs"
         role="group"
@@ -1194,7 +1156,7 @@
     }
 
     @if (
-      !isRss() && !isTwitter() && !isMisskey() && (tab() === 'following' || tab() === 'followers')
+      !isRss() && !isConnector() && !isMisskey() && (tab() === 'following' || tab() === 'followers')
     ) {
       @if (tab() === 'followers' && canFindNewPeople()) {
         <app-new-people-panel [accountId]="a.id" />
@@ -1266,7 +1228,7 @@
       </section>
     }
 
-    @if (!isRss() && !isTwitter() && !isMisskey() && !isBluesky() && tab() === 'analytics') {
+    @if (!isRss() && !isConnector() && !isMisskey() && !isBluesky() && tab() === 'analytics') {
       <app-account-analytics [account]="a" [publicRef]="publicRef" />
     }
 
@@ -1303,7 +1265,7 @@
     @if (tab() === 'posts') {
       @if (
         !isRss() &&
-        !isTwitter() &&
+        !isConnector() &&
         !isMisskey() &&
         !isBluesky() &&
         auth.shouldOfferLogin &&
@@ -1329,7 +1291,7 @@
          three timeline toggles below are meaningless (there are no boosts,
          replies or pins on browser-local posts) but searching what you wrote
          still works. -->
-      @if (!isRss() && !isTwitter() && !isMisskey()) {
+      @if (!isRss() && !isConnector() && !isMisskey()) {
         <div
           class="profile-filters"
           role="group"
@@ -1544,16 +1506,15 @@
           } @empty {
             @if (tagged(); as tag) {
               <p class="muted center">{{ 'pages.profile.tagged.empty' | transloco: { tag } }}</p>
-            } @else if (isTwitter() && twitterError()) {
+            } @else if (isConnector() && connectorError()) {
               <!-- Nothing was filtered: the posts never arrived. Point at where they are. -->
-              <p class="muted center">
-                {{ 'pages.profile.twitter.postsElsewhere' | transloco }}
-                @if (a.url) {
+              @if (a.url) {
+                <p class="muted center">
                   <a [href]="a.url" target="_blank" rel="noopener noreferrer">{{
-                    'pages.profile.twitter.readOnX' | transloco
+                    'statusCard.openProfileOriginal' | transloco
                   }}</a>
-                }
-              </p>
+                </p>
+              }
             } @else if (!showPinned() || !pinnedStatuses().length) {
               <p class="muted center">{{ 'pages.profile.posts.noMatchesFilters' | transloco }}</p>
             }

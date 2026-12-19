@@ -17,7 +17,6 @@ import { OpenRouterSession } from '../../connections/openrouter/openrouter-sessi
 import { TranslationConnectors } from '../../translation/translation-connectors';
 import { CorsProxySettings } from '../../connections/cors-proxy/cors-proxy-settings';
 import { ShortenerSettings } from '../../connections/shortener/shortener-settings';
-import { TwitterSettings } from '../../connections/twitter/twitter-settings';
 import { ConnectorStore } from '../../connections/connector/connector-store';
 import { MataroaSettings } from '../../connections/mataroa/mataroa-settings';
 import { GistSettings } from '../../connections/paste/gist-settings';
@@ -141,7 +140,6 @@ export class SettingsConnections implements OnInit {
   private translators = inject(TranslationConnectors);
   private corsProxy = inject(CorsProxySettings);
   private shortener = inject(ShortenerSettings);
-  private twitter = inject(TwitterSettings);
   private connectors = inject(ConnectorStore);
   private mataroa = inject(MataroaSettings);
   private gist = inject(GistSettings);
@@ -323,19 +321,6 @@ export class SettingsConnections implements OnInit {
             connected: this.shortener.usable() || this.needsVaultFetch(entry),
             unavailableReason: null,
           };
-        case 'twitter':
-          // Deliberately the weakest claim on this page: a key is stored and a
-          // source is chosen. Unlike the others, that is genuinely not enough to
-          // work — these services need a header-forwarding CORS proxy and a
-          // consent on top — but the card is a directory entry, not a health
-          // check, and the connector's own page owns the five-stage setup state.
-          // Reporting "not connected" to someone who has pasted a valid key
-          // would send them looking for a key problem that does not exist.
-          return {
-            entry,
-            connected: this.twitter.usable() || this.needsVaultFetch(entry),
-            unavailableReason: null,
-          };
         case 'connectors':
           return { entry, connected: this.connectors.all().length > 0, unavailableReason: null };
         case 'mataroa':
@@ -441,10 +426,6 @@ export class SettingsConnections implements OnInit {
         const id = this.shortener.activeId();
         return id ? this.shortener.needsFetch().includes(id) : false;
       }
-      case 'twitter': {
-        const id = this.twitter.activeId();
-        return id ? this.twitter.needsFetch().includes(id) : false;
-      }
       case 'mataroa':
         return this.mataroa.needsFetch();
       case 'hugo':
@@ -472,7 +453,6 @@ export class SettingsConnections implements OnInit {
       this.openrouter,
       this.corsProxy,
       this.shortener,
-      this.twitter,
       this.mataroa,
       this.hugo,
       this.gist,

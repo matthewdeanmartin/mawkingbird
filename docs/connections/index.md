@@ -7,7 +7,7 @@ Open **Settings → Connections**. Each card says whether it is connected and wh
 ## Choose by what you want to do
 
 - Read and respond on another social network: [Mastodon](mastodon.md) or [Bluesky](bluesky.md).
-- Keep reading public Twitter accounts: [Twitter](twitter.md).
+- Read networks Mawkingbird does not support: [Connectors](connectors.md).
 - Save bookmarks elsewhere: [Raindrop.io](raindrop.md).
 - Find people you know from GitHub or read GitHub notices: [GitHub](github.md).
 - Browse files kept for Mawkingbird: [Dropbox](dropbox.md).

@@ -20,6 +20,8 @@ describe('connector adapter', () => {
       badge: 'Garden',
       postId: '900',
       accountId: '1',
+      canOpenPost: false,
+      canOpenAccount: false,
     });
   });
 

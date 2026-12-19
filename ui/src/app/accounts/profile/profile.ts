@@ -24,6 +24,7 @@ import {
   DestroyRef,
   effect,
   inject,
+  Injector,
   OnDestroy,
   OnInit,
   signal,
@@ -48,7 +49,6 @@ import {
   of,
   Subscription,
   switchMap,
-  tap,
 } from 'rxjs';
 import { Api } from '../../platform/api/api';
 import { accountRoutePath, parseAccountRoute } from '../account-route';
@@ -96,9 +96,6 @@ import { NewPeoplePanel } from '../new-people-panel/new-people-panel';
 import { AccountAnalytics } from '../account-analytics/account-analytics';
 import { RssProvider } from '../../reading/rss/rss-provider';
 import { RssSubscriptions } from '../../reading/rss/rss-subscriptions';
-import { TwitterReads } from '../../connections/twitter/twitter-reader';
-import { TwitterFeed } from '../../connections/twitter/twitter-feed';
-import { TwitterFollow, TwitterFollows } from '../../connections/twitter/twitter-follows';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
 import { MisskeyApi } from '../../connections/misskey/misskey-api';
 import {
@@ -159,9 +156,6 @@ type ProfileTab = 'posts' | 'media' | 'following' | 'followers' | 'collections' 
 // i18n pages.profile.actions.back: ← Back
 // i18n pages.profile.actions.backWord: Back
 // i18n pages.profile.actions.visitSite: ↗ Visit site
-// i18n pages.profile.actions.openOnTwitter: ↗ Open on Twitter
-// i18n pages.profile.twitter.postsElsewhere: Posts from X can't be shown here.
-// i18n pages.profile.twitter.readOnX: Read them on X
 // i18n pages.profile.actions.openOnBluesky: ↗ Open on Bluesky
 // i18n pages.profile.actions.openOnBskyApp: Open on bsky.app
 // i18n pages.profile.actions.openOn: Open on {{host}}
@@ -201,13 +195,6 @@ type ProfileTab = 'posts' | 'media' | 'following' | 'followers' | 'collections' 
 // i18n pages.profile.rss.unsubscribe: Unsubscribe
 // i18n pages.profile.rss.confirmUnsubscribe: Unsubscribe from {{feed}}? Saved articles and reading history will be kept.
 // i18n pages.profile.rss.subscribe: 📡 Subscribe
-// i18n pages.profile.twitter.stopShowing: Stop showing this account on your Feeds page
-// i18n pages.profile.twitter.showOnFeeds: Show this account on your Feeds page. Not a follow on Twitter — nobody is notified.
-// i18n pages.profile.twitter.followingLocally: 𝕏 Following locally
-// i18n pages.profile.twitter.followLocally: 𝕏 Follow locally
-// i18n pages.profile.twitter.savedPosts: Saved posts from an earlier visit.
-// i18n pages.profile.twitter.refreshing: Refreshing…
-// i18n pages.profile.twitter.refresh: Refresh (1 request)
 // i18n pages.profile.bluesky.following: 🦋 Following
 // i18n pages.profile.bluesky.follow: 🦋 Follow
 // i18n pages.profile.moderation.stopTrusting: Stop trusting account
@@ -295,8 +282,6 @@ type ProfileTab = 'posts' | 'media' | 'following' | 'followers' | 'collections' 
 // i18n pages.profile.errors.serverDoesNotKnow: {{server}} doesn’t know @{{handle}}.
 // i18n pages.profile.errors.profileLoadFailed: Could not load this profile.
 // i18n pages.profile.errors.thisServer: This server
-// i18n pages.profile.twitter.postsLoadFailed: Could not load posts for @{{handle}}.
-// i18n pages.profile.twitter.refreshFailed: Could not refresh @{{handle}}.
 // i18n pages.profile.misskey.signIn: Sign in with your Misskey account to view this profile.
 // i18n pages.profile.misskey.loadFailed: Could not load this Misskey profile.
 // i18n pages.profile.actions.openOnMisskey: Open on Misskey
@@ -379,7 +364,7 @@ export class Profile implements OnInit, OnDestroy {
   // i18n pages.profile.actions.openInRadio: Find their music
   protected radioHandle = computed(() => {
     const account = this.account();
-    if (!account || this.isRss() || this.isTwitter() || this.isBluesky() || this.isOpenRouter())
+    if (!account || this.isRss() || this.isConnector() || this.isBluesky() || this.isOpenRouter())
       return null;
     return radioAccount(qualifiedHandle(account))?.acct ?? null;
   });
@@ -431,11 +416,9 @@ export class Profile implements OnInit, OnDestroy {
   protected localFollowCount(kind: 'friends' | 'tags' | 'rss'): number {
     if (kind === 'rss') return this.rssSubs.feeds().length;
     if (kind === 'tags') return this.auth.isAnonymous ? this.anonymousTags.count() : 0;
-    return (
-      (this.auth.isAnonymous
-        ? this.anonymousFollows.count()
-        : (this.privateFollows.current()?.count() ?? 0)) + this.twitterFollows.follows().length
-    );
+    return this.auth.isAnonymous
+      ? this.anonymousFollows.count()
+      : (this.privateFollows.current()?.count() ?? 0);
   }
 
   protected async clearLocalFollows(kind: 'friends' | 'tags' | 'rss'): Promise<void> {
@@ -460,7 +443,6 @@ export class Profile implements OnInit, OnDestroy {
       else if (kind === 'friends') {
         const store = this.auth.isAnonymous ? this.anonymousFollows : this.privateFollows.current();
         store?.clear();
-        this.twitterFollows.clear();
       }
     } catch {
       this.localActionError.set(true);
@@ -475,7 +457,7 @@ export class Profile implements OnInit, OnDestroy {
       !!this.privateFollows.current() &&
       !this.isSelf() &&
       !this.isRss() &&
-      !this.isTwitter() &&
+      !this.isConnector() &&
       !this.isEliza()
     );
   }
@@ -514,9 +496,7 @@ export class Profile implements OnInit, OnDestroy {
   private server = inject(Server);
   private searchServer = inject(SearchServer);
   private rss = inject(RssProvider);
-  private twitterFollows = inject(TwitterFollows);
-  private twitterFeed = inject(TwitterFeed);
-  private twitterReads = inject(TwitterReads);
+  private injector = inject(Injector);
   private rssSubs = inject(RssSubscriptions);
   private bskyApi = inject(BlueskyApi);
   private bskyGraph = inject(BlueskyGraph);
@@ -528,8 +508,8 @@ export class Profile implements OnInit, OnDestroy {
 
   /** True when this "profile" is a synthetic RSS feed (id `rss:<feedUrl>`). */
   protected isRss = signal(false);
-  /** True when this profile is a Twitter account (id `twitter:@<handle>`). */
-  protected isTwitter = signal(false);
+  /** True when this profile is a connector account (id `cx:<key>:u:<id>`). */
+  protected isConnector = signal(false);
   /**
    * A Misskey user (`mk:<userId>`), read through the reader's own Misskey
    * server. Read-only until Sprint M2: no follow, no graph tabs, no analytics.
@@ -639,23 +619,8 @@ export class Profile implements OnInit, OnDestroy {
       },
     });
   }
-  /** The handle behind a Twitter profile, for the follow toggle. */
-  private twitterHandle = signal<string | null>(null);
-  /** Why this Twitter profile's posts could not be loaded, if they could not. */
-  protected twitterError = signal<string | null>(null);
-  /**
-   * Whether the posts on screen came off disk rather than the network.
-   *
-   * Shown rather than silently refetched: a refetch costs a billable request,
-   * and nobody asked for one by navigating here. The reader gets the saved
-   * posts immediately plus a Refresh button, and decides for themselves.
-   */
-  protected twitterStale = signal(false);
-  /** Whether the viewer follows this Twitter account locally. */
-  protected twitterFollowed = computed(() => {
-    const handle = this.twitterHandle();
-    return !!handle && this.twitterFollows.has(handle);
-  });
+  /** Why this connector profile could not be loaded, if it could not. */
+  protected connectorError = signal<string | null>(null);
   /** True when this profile is a Bluesky account (id `bsky:<did>`). */
   protected isBluesky = signal(false);
   /** The DID behind a Bluesky profile, for the follow toggle and paging. */
@@ -690,7 +655,7 @@ export class Profile implements OnInit, OnDestroy {
   /**
    * Follow/unfollow on Bluesky.
    *
-   * A real network write, unlike the Twitter and RSS buttons next to it — the
+   * A real network write, unlike the RSS buttons next to it — the
    * viewer holds a Bluesky session, so this is an actual follow that the other
    * account will see. The relationship is merged rather than replaced because
    * the response cannot report `followed_by`, which the header shows.
@@ -769,7 +734,7 @@ export class Profile implements OnInit, OnDestroy {
     const did = this.bskyDid();
     if (this.isBluesky() && did) return `https://bsky.app/profile/${encodeURIComponent(did)}/rss`;
     const link = this.homeServerLink();
-    if (!link || this.isTwitter()) return null;
+    if (!link || this.isConnector()) return null;
     // Misskey's RSS route accepts a local username, not a remote profile alias.
     if (this.isMisskey() && this.mkTarget()?.host) return null;
     const url = new URL(link.url);
@@ -886,7 +851,7 @@ export class Profile implements OnInit, OnDestroy {
    * Whether this profile can have a media tab at all.
    *
    * Every provider here can carry pictures one way or another — Mastodon and
-   * Bluesky through attachments, RSS and Twitter through scraped bodies — so the
+   * Bluesky through attachments, RSS through scraped bodies — so the
    * tab shows for all of them and says "No pictures yet" when there are none.
    * Only the synthetic correspondents (Eliza, OpenRouter) are excluded: they are
    * conversation partners with no media at all, and a permanently empty tab on
@@ -990,7 +955,7 @@ export class Profile implements OnInit, OnDestroy {
 
   /** Only Mastodon-shaped sources answer `only_media`. */
   private supportsOnlyMedia(): boolean {
-    return !this.isRss() && !this.isTwitter() && !this.isBluesky();
+    return !this.isRss() && !this.isConnector() && !this.isBluesky();
   }
 
   /**
@@ -1198,7 +1163,7 @@ export class Profile implements OnInit, OnDestroy {
     () =>
       !!this.account() &&
       !this.isRss() &&
-      !this.isTwitter() &&
+      !this.isConnector() &&
       !this.isMisskey() &&
       !this.isBluesky() &&
       !this.isEliza() &&
@@ -1358,7 +1323,7 @@ export class Profile implements OnInit, OnDestroy {
       // wrong is worse than slow, so when both are present the handle decides
       // and the id is only a hint that it agreed.
       //
-      // Only for plain numeric ids: `bsky:`, `rss:`, `twitter:@`, `eliza:self`
+      // Only for plain numeric ids: `bsky:`, `rss:`, `cx:`, `eliza:self`
       // and the base64 anonymous refs are each owned by their own loader inside
       // `load`, and none of them is a Mastodon account a lookup could resolve.
       if (handle && (ref || !this.hasSyntheticPrefix(id))) {
@@ -1377,7 +1342,7 @@ export class Profile implements OnInit, OnDestroy {
       if (tagged !== this.tagged()) {
         this.tagged.set(tagged);
         const id = this.publicProfileRef?.id ?? this.account()?.id;
-        if (id && !this.isBluesky() && !this.isMisskey() && !this.isRss() && !this.isTwitter()) {
+        if (id && !this.isBluesky() && !this.isMisskey() && !this.isRss() && !this.isConnector()) {
           this.loadStatuses(id);
         }
       }
@@ -1441,7 +1406,7 @@ export class Profile implements OnInit, OnDestroy {
       id.startsWith('rss:') ||
       id.startsWith('bsky:') ||
       id.startsWith('mk:') ||
-      id.startsWith('twitter:@') ||
+      id.startsWith('cx:') ||
       id.startsWith('anonymous-account.') ||
       isElizaId(id) ||
       isOpenRouterId(id) ||
@@ -1528,13 +1493,12 @@ export class Profile implements OnInit, OnDestroy {
     this.showCopyAccount.set(false);
     this.collections.set([]);
     this.rssFeedUrl.set(null);
-    this.isTwitter.set(false);
+    this.isConnector.set(false);
     this.isMisskey.set(false);
     this.mkUntil = null;
     this.mkRelation.set(null);
     this.mkActionError.set(null);
-    this.twitterHandle.set(null);
-    this.twitterError.set(null);
+    this.connectorError.set(null);
     this.isBluesky.set(false);
     this.bskyDid.set(null);
     this.bskyError.set(null);
@@ -1583,8 +1547,8 @@ export class Profile implements OnInit, OnDestroy {
       this.loadMisskey(id.slice('mk:'.length));
       return;
     }
-    if (id.startsWith('twitter:@')) {
-      this.loadTwitter(id);
+    if (id.startsWith('cx:')) {
+      this.loadConnector(id);
       return;
     }
     if (isElizaId(id)) {
@@ -1810,26 +1774,6 @@ export class Profile implements OnInit, OnDestroy {
    * timeline. No relationships, pinned, or featured — those are Mastodon-only.
    * Feeds have no pagination, so the whole feed loads at once (exhausted).
    */
-  /**
-   * A Twitter account as a profile: their posts, read through the configured data
-   * service.
-   *
-   * Reuses this page rather than adding a screen of its own, exactly like the
-   * RSS branch above — the whole architecture rests on foreign content becoming
-   * ordinary `Status` objects, so a Twitter profile should need no special rendering.
-   *
-   * Two differences from every other profile here, both from the same cause
-   * (there is no signed-in X user):
-   *
-   * - No relationships, pinned posts or featured tags. Those need an account.
-   * - Loading costs money, so it is capped at one page and marked exhausted.
-   *   Infinite scroll on a billed API is a way to spend a balance by accident.
-   *
-   * The profile itself is not fetched: the follow record already holds the
-   * display name and avatar, and the posts carry the author. That saves one
-   * billable request per visit for an account you already follow. Only an
-   * *unfollowed* handle needs the lookup.
-   */
   /** A Misskey user's profile and first page of notes, read as the active Misskey identity. */
   private loadMisskey(userId: string): void {
     this.isMisskey.set(true);
@@ -1938,146 +1882,38 @@ export class Profile implements OnInit, OnDestroy {
     return id.startsWith('mk:') ? id.slice('mk:'.length) : null;
   }
 
-  private loadTwitter(id: string): void {
-    this.isTwitter.set(true);
-    const handle = id.slice('twitter:@'.length);
-    this.twitterHandle.set(handle);
+  /**
+   * A connector account: GetAccount plus its first page of posts. One page
+   * only; the connector's own network is one click away for the rest.
+   */
+  private loadConnector(id: string): void {
+    this.isConnector.set(true);
     this.statuses.set([]);
     this.pinnedStatuses.set([]);
     this.featured.set([]);
     this.statusesLoading.set(true);
-    // One page only; see the note above.
     this.exhausted.set(true);
     const seq = ++this.loadSeq;
-
-    const follow = this.twitterFollows.find(handle);
-    const known: Observable<TwitterFollow> = follow
-      ? of(follow)
-      : this.twitterReads.getProfile(handle).pipe(
-          map((account): TwitterFollow => ({
-            username: account.username,
-            displayName: account.display_name,
-            avatar: account.avatar,
-            addedAt: Date.now(),
-            enabled: true,
-          })),
-          tap((resolved: TwitterFollow) => {
-            if (seq === this.loadSeq) {
-              this.account.set(twitterPlaceholderAccount(resolved));
-            }
-          }),
-        );
-
-    this.statusLoadSub = known
-      .pipe(switchMap((resolved) => this.twitterFeed.timeline(resolved)))
-      .subscribe({
-        next: (statuses) => {
-          if (seq !== this.loadSeq) {
-            return;
-          }
-          // The author object off a real post beats anything synthesized: it
-          // carries the live follower counts and bio.
-          const authored = statuses.find(
-            (status) => status.account.username.toLowerCase() === handle.toLowerCase(),
-          );
-          this.account.set(
-            authored?.account ??
-              this.account() ??
-              twitterPlaceholderAccount(follow ?? fallbackFollow(handle)),
-          );
-          this.statuses.set(statuses);
-          this.twitterStale.set(this.twitterFeed.isStale(handle));
-          this.loading.set(false);
-          this.statusesLoading.set(false);
-          this.diagnostics.info('Profile', 'twitter:loaded', {
-            handle,
-            posts: statuses.length,
-            stale: this.twitterStale(),
-          });
-        },
-        error: (error: unknown) => {
-          if (seq !== this.loadSeq) {
-            return;
-          }
-          this.diagnostics.error('Profile', 'twitter:load-failed', error, { handle });
-          // Show the account with its posts missing, and say why — rather than
-          // letting the page fall through to "Account not found", which is a
-          // different and wrong claim. A rate limit, an expired key or a dead
-          // proxy all mean "we could not fetch the posts"; none of them mean the
-          // account does not exist, and sending someone to check the handle they
-          // typed is the least useful thing the page could do.
-          this.account.set(
-            this.account() ?? twitterPlaceholderAccount(follow ?? fallbackFollow(handle)),
-          );
-          this.twitterError.set(
-            error instanceof Error
-              ? error.message
-              : this.transloco.translate<string>('pages.profile.twitter.postsLoadFailed', {
-                  handle,
-                }),
-          );
-          this.loading.set(false);
-          this.statusesLoading.set(false);
-        },
-      });
-  }
-
-  /**
-   * Fetch this Twitter account's posts again, at the cost of one request.
-   *
-   * The only path that spends money on this page. Deliberately a button rather
-   * than anything automatic — see {@link twitterStale}.
-   */
-  protected refreshTwitter(): void {
-    const handle = this.twitterHandle();
-    if (!handle || this.statusesLoading()) {
-      return;
-    }
-    this.twitterError.set(null);
-    this.statusesLoading.set(true);
-    const follow = this.twitterFollows.find(handle) ?? fallbackFollow(handle);
-    const seq = ++this.loadSeq;
-    this.statusLoadSub?.unsubscribe();
-    this.statusLoadSub = this.twitterFeed.timeline(follow, true).subscribe({
-      next: (statuses) => {
-        if (seq !== this.loadSeq) {
-          return;
-        }
+    this.statusLoadSub = from(
+      import('../../connections/connector/connector-post').then((m) =>
+        m.readConnectorProfile(this.injector, id),
+      ),
+    ).subscribe({
+      next: ({ account, statuses }) => {
+        if (seq !== this.loadSeq) return;
+        this.account.set(account);
         this.statuses.set(statuses);
-        this.twitterStale.set(false);
+        this.loading.set(false);
         this.statusesLoading.set(false);
       },
       error: (error: unknown) => {
-        if (seq !== this.loadSeq) {
-          return;
-        }
-        // The saved posts stay on screen. A failed refresh should cost the
-        // reader the update, not the copy they were already reading.
-        this.twitterError.set(
-          error instanceof Error
-            ? error.message
-            : this.transloco.translate<string>('pages.profile.twitter.refreshFailed', { handle }),
-        );
+        if (seq !== this.loadSeq) return;
+        this.diagnostics.error('Profile', 'connector:load-failed', error);
+        // The client's messages name the cause (unreachable, refused token…).
+        this.connectorError.set(error instanceof Error ? error.message : String(error));
+        this.loading.set(false);
         this.statusesLoading.set(false);
       },
-    });
-  }
-
-  /** Follow or unfollow this Twitter account locally. Costs nothing either way. */
-  protected toggleTwitterFollow(): void {
-    const handle = this.twitterHandle();
-    const account = this.account();
-    if (!handle) {
-      return;
-    }
-    if (this.twitterFollows.has(handle)) {
-      this.twitterFollows.remove(handle);
-      return;
-    }
-    this.twitterFollows.add({
-      username: handle,
-      displayName: account?.display_name ?? handle,
-      avatar: account?.avatar,
     });
   }
 
@@ -2087,7 +1923,7 @@ export class Profile implements OnInit, OnDestroy {
    * Two calls, deliberately. `getProfile` is the only thing that carries the bio,
    * banner, counts *and* `viewer.following` — the last of which is what the follow
    * button needs and what nothing else can supply on a cold load. The author feed
-   * is a separate cursor-paged endpoint, so unlike the Twitter branch above this
+   * is a separate cursor-paged endpoint, so unlike the connector branch above this
    * one supports "load more" properly.
    *
    * The actor is addressed by the DID from the route rather than the handle:
@@ -2437,7 +2273,13 @@ export class Profile implements OnInit, OnDestroy {
   private async searchOnServer(criteria: ProfileSearchCriteria): Promise<Status[]> {
     const account = this.account();
     const handle = account ? qualifiedHandle(account) : null;
-    if (!handle || this.auth.isAnonymous || this.isBluesky() || this.isRss() || this.isTwitter()) {
+    if (
+      !handle ||
+      this.auth.isAnonymous ||
+      this.isBluesky() ||
+      this.isRss() ||
+      this.isConnector()
+    ) {
       return [];
     }
     const q = serverQuery(handle, criteria);
@@ -2944,7 +2786,7 @@ export class Profile implements OnInit, OnDestroy {
     return (
       this.capabilities.canManageRelationships &&
       !this.isRss() &&
-      !this.isTwitter() &&
+      !this.isConnector() &&
       !this.isBluesky()
     );
   }
@@ -3201,7 +3043,7 @@ export class Profile implements OnInit, OnDestroy {
       !this.isSelf() &&
       !this.isBluesky() &&
       !this.isMisskey() &&
-      !this.isTwitter() &&
+      !this.isConnector() &&
       !this.isRss() &&
       !this.isEliza() &&
       !this.isOpenRouter() &&
@@ -3220,45 +3062,6 @@ export class Profile implements OnInit, OnDestroy {
     this.showReport.set(false);
     this.reportDone.set(true);
   }
-}
-
-/**
- * A minimal `Account` for a Twitter profile we know the handle of but have not yet
- * seen a post from.
- *
- * Used only as a placeholder while the timeline loads, and replaced by the real
- * author object as soon as one post arrives — that one carries live follower
- * counts and the bio, which this cannot. It exists so the page has a name and
- * avatar to render immediately instead of flashing "Account not found".
- */
-function twitterPlaceholderAccount(follow: {
-  username: string;
-  displayName: string;
-  avatar?: string;
-}): Account {
-  return {
-    id: `twitter:@${follow.username}`,
-    username: follow.username,
-    acct: `${follow.username}@x.com`,
-    display_name: follow.displayName || follow.username,
-    note: '',
-    url: `https://x.com/${follow.username}`,
-    avatar: follow.avatar ?? '',
-    avatar_static: follow.avatar ?? '',
-    header: '',
-    header_static: '',
-    followers_count: 0,
-    following_count: 0,
-    statuses_count: 0,
-    bot: false,
-    locked: false,
-    fields: [],
-  };
-}
-
-/** The bare minimum needed to fetch a handle nobody follows yet. */
-function fallbackFollow(handle: string) {
-  return { username: handle, displayName: handle, addedAt: Date.now(), enabled: true };
 }
 
 /** A `?tagged=` value as Mastodon wants it: no `#`, or null when absent. */

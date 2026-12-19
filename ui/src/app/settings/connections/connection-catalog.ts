@@ -36,7 +36,6 @@ export type ConnectionId =
   | 'apertium'
   | 'cors-proxy'
   | 'link-shortener'
-  | 'twitter'
   | 'connectors'
   | 'mataroa'
   | 'blogger'
@@ -108,7 +107,6 @@ export const CONNECTION_SCOPE_COPY: Record<ConnectionScope, ConnectionScopeCopy>
 export const CONNECTION_FLAGS: Record<ConnectionId, FeatureFlagId> = {
   mastodon: 'connector-mastodon',
   bluesky: 'connector-bluesky',
-  twitter: 'connector-twitter',
   connectors: 'connector-generic',
   mataroa: 'connector-mataroa',
   blogger: 'connector-blogger',
@@ -147,11 +145,6 @@ export const CONNECTION_FLAGS: Record<ConnectionId, FeatureFlagId> = {
 // i18n settings.connections.catalog.connectors.pitch: Read posts from other networks through a connector on your computer.
 // i18n settings.connections.catalog.connectors.enables.home: Posts from a paired connector appear in Home
 // i18n settings.connections.catalog.connectors.enables.any: Any network someone has written a connector for
-// i18n settings.connections.catalog.twitter.label: Twitter
-// i18n settings.connections.catalog.twitter.pitch: Read public tweets, so the friends who never left stay in your reading.
-// i18n settings.connections.catalog.twitter.enables.follow: Follow public Twitter accounts and read their posts here
-// i18n settings.connections.catalog.twitter.enables.readOnly: Read-only: no Twitter login, and nothing you do is sent to Twitter
-// i18n settings.connections.catalog.twitter.enables.credentials: Needs your own API key and a CORS proxy
 // i18n settings.connections.catalog.mataroa.label: Blog (Mataroa)
 // i18n settings.connections.catalog.mataroa.pitch: Your Mataroa blog, published from the composer.
 // i18n settings.connections.catalog.mataroa.enables.publish: Publish Markdown posts from the Blog composer target
@@ -270,21 +263,7 @@ export const CONNECTION_CATALOG: readonly ConnectionCatalogEntry[] = [
       'settings.connections.catalog.bluesky.enables.dms',
     ],
   },
-  {
-    id: 'twitter',
-    label: 'settings.connections.catalog.twitter.label',
-    emoji: '🐦',
-    pitch: 'settings.connections.catalog.twitter.pitch',
-    // The key belongs to whoever pays for the API credits, not to a persona —
-    // same reasoning as OpenRouter and the CORS proxy. See TwitterSettings. The
-    // *follows* built on top of it are account-scoped; the key is not.
-    scope: 'browser',
-    enables: [
-      'settings.connections.catalog.twitter.enables.follow',
-      'settings.connections.catalog.twitter.enables.readOnly',
-      'settings.connections.catalog.twitter.enables.credentials',
-    ],
-  },
+
   {
     id: 'connectors',
     label: 'settings.connections.catalog.connectors.label',

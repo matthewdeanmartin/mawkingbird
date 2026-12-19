@@ -61,7 +61,7 @@ describe('PostActionPolicy', () => {
   });
   it('does not present an unsupported action as a login problem', () => {
     auth.enterAnonymous();
-    for (const provider of ['rss', 'paste', 'twitter', 'blog'] as const) {
+    for (const provider of ['rss', 'paste', 'connector', 'blog'] as const) {
       expect(policy.forPost({ ...post, provider })).toEqual({
         reply: 'unsupported',
         favourite: 'unsupported',

@@ -14,7 +14,6 @@ export type FeatureFlagId =
   | 'misskey'
   | 'connector-mastodon'
   | 'connector-bluesky'
-  | 'connector-twitter'
   | 'connector-mataroa'
   | 'connector-blogger'
   | 'connector-hugo'
@@ -92,8 +91,6 @@ interface StoredFeatureFlags {
 // i18n flags.connectorBluesky.description: Bluesky posts in your timeline, replies and likes, and Bluesky DMs in Chat.
 // i18n flags.misskey.label: Misskey
 // i18n flags.misskey.description: Sign in with a Misskey account: read its timelines, post notes, react, and follow people.
-// i18n flags.connectorTwitter.label: Twitter
-// i18n flags.connectorTwitter.description: Following and reading public Twitter accounts through a scraper service.
 // i18n flags.connectorMataroa.label: Blog (Mataroa)
 // i18n flags.connectorMataroa.description: Publishing blog posts and optionally including them on your profile.
 // i18n flags.connectorBlogger.label: Blog (Blogger)
@@ -195,13 +192,7 @@ export const FEATURE_FLAGS: readonly FeatureFlagDefinition[] = [
     defaultState: 'production',
     group: 'connectors',
   },
-  {
-    id: 'connector-twitter',
-    labelKey: 'flags.connectorTwitter.label',
-    descriptionKey: 'flags.connectorTwitter.description',
-    defaultState: 'production',
-    group: 'connectors',
-  },
+
   {
     id: 'connector-mataroa',
     labelKey: 'flags.connectorMataroa.label',
@@ -454,14 +445,7 @@ export function isFeatureAvailableInBuild(
 ): boolean {
   return (
     policy.hostedServices ||
-    !(
-      id === 'mawkingbird-plus' ||
-      id.startsWith('proxy-') ||
-      id === 'connector-cors-proxy' ||
-      // Native cannot reach a local connector until the host forwards it
-      // (spec/generic-connector/sprint3.md, spec/native-transport-gaps.md).
-      id === 'connector-generic'
-    )
+    !(id === 'mawkingbird-plus' || id.startsWith('proxy-') || id === 'connector-cors-proxy')
   );
 }
 

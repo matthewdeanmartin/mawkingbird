@@ -26,6 +26,1150 @@ Do not edit test-manifest.json or lib-test-manifest.json. A green local run upda
 them: new tests are accepted as they are, and explained removals leave. Commit the
 result. CI checks without writing. Entries stay as history, newest first.
 
+## 2026-12-18: Built-in Twitter removed (generic connector C4)
+
+- test: src/app/connections/twitter/nitter.spec.ts :: the configured instance defaults when nothing is set
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: the configured instance normalizes a pasted URL down to a host
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: the configured instance restores the default when cleared
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: the configured instance uses a chosen instance
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl drops Twitter’s query when the mirror rewrites the path
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl handles a missing URL
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl keeps Twitter’s own shape on a mirror that mirrors it
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl leaves a non-X link alone
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl preserves query and fragment where the path carries over
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl returns a malformed URL unchanged rather than throwing
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl rewrites a profile URL
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl rewrites the legacy and www hosts too: https://mobile.twitter.com/NASA/status/1
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl rewrites the legacy and www hosts too: https://twitter.com/NASA/status/1
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl rewrites the legacy and www hosts too: https://www.twitter.com/NASA/status/1
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl rewrites the legacy and www hosts too: https://www.x.com/NASA/status/1
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/nitter.spec.ts :: toNitterUrl spells a tweet the way the configured mirror spells it
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-api.spec.ts :: parseBalance adds paid and bonus credits, since either one buys requests
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-api.spec.ts :: parseBalance reads the measured live shape
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-api.spec.ts :: parseBalance returns null rather than inventing a zero balance
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-api.spec.ts :: parseBalance tolerates either field being absent
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-api.spec.ts :: stripAt accepts a handle however it was typed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-api.spec.ts :: timelinePagesRemaining converts credits into the unit a reader can act on
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-api.spec.ts :: timelinePagesRemaining rounds down, so it never promises a refresh that cannot be afforded
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-cache.spec.ts :: TwitterCache does not throw when a write cannot be persisted
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-cache.spec.ts :: TwitterCache does not throw when evicting or clearing without storage
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-cache.spec.ts :: TwitterCache loads nothing rather than failing when storage is unavailable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-cache.spec.ts :: TwitterCache reports no entries when storage is unavailable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-cache.spec.ts :: TwitterCache retention drops entries past the retention window on load
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-cache.spec.ts :: TwitterCache retention keeps an entry that is stale but still within retention
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: looksCorsBlocked is true only for the opaque status 0
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: providerErrorInBody accepts a real success envelope
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: providerErrorInBody detects the real AllOrigins failure shape
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: providerErrorInBody ignores non-object bodies rather than throwing
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: providerErrorInBody maps a credit exhaustion message
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: providerErrorInBody maps a not-found message
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: providerErrorInBody treats a non-success status as a failure even with no error field
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError blames the data service when the 429 carries a provider message
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError blames the proxy for a 5xx on the proxy leg
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError blames the proxy on a bare proxied 429, and says nothing was spent
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError blames the proxy, by name, when the proxy leg dies
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError honours Retry-After on a 429
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError ignores an unparseable Retry-After rather than waiting NaN
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 400 to BAD_REQUEST
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 401 to INVALID_API_KEY
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 402 to INSUFFICIENT_CREDITS
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 404 to USER_NOT_FOUND
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 408 to TIMEOUT
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 429 to RATE_LIMITED
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 500 to PROVIDER_UNAVAILABLE
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError maps HTTP 504 to TIMEOUT
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError mentions header-stripping on a proxied 401
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError names all three possibilities for a silent 403
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError passes an existing TwitterApiError through unchanged
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError prefers the body-level reason for an ambiguous 403
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError reads a throttling 403 as throttling, not as a missing key
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: toTwitterApiError reports a direct status 0 as needing a proxy, without guessing a cause
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification BAD_REQUEST is not retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification INSUFFICIENT_CREDITS is not retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification INVALID_API_KEY is not retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification NETWORK_ERROR is retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification PROVIDER_UNAVAILABLE is retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification RATE_LIMITED is retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification TIMEOUT is retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-errors.spec.ts :: transient classification USER_NOT_FOUND is not retryable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed cost estimates counts everything when forced
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed cost estimates counts only what would actually go to the network
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed evict forces the next read to refetch
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed persistence across reloads does not refetch a restored entry just because it is older than the TTL
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed persistence across reloads finds a restored post for the thread page
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed persistence across reloads lets an explicit refresh replace a restored entry
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed persistence across reloads says a restored copy is a saved one rather than passing it off as current
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed persistence across reloads serves restored posts without a request
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed persistence across reloads waits for the disk read before deciding to spend anything
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed persistence across reloads writes a successful fetch to the store
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed profile details are banked from fetches that happen anyway does not take the id from someone else post
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed profile details are banked from fetches that happen anyway records the numeric id off an authored post
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed refreshMany costs nothing for accounts already cached
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed refreshMany issues requests one at a time, not in parallel
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed refreshMany keeps going past one dead handle
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed refreshMany loads every account
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed refreshMany stops the batch on a rate limit rather than paying for certain failures
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed refreshMany stops when the daily limit is hit mid-batch
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed rotation picks the accounts most worth paying for does not reorder the array it was given
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed rotation picks the accounts most worth paying for never returns more than asked for, or more than exist
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed rotation picks the accounts most worth paying for puts never-fetched accounts first
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed rotation picks the accounts most worth paying for returns the stalest first
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed the cache exists to save money, not milliseconds does not re-bill a handle that just failed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed the cache exists to save money, not milliseconds lets an explicit refresh retry a failed handle
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed the cache exists to save money, not milliseconds refetches once the entry is stale
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed the cache exists to save money, not milliseconds refetches when the user explicitly asks
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed the cache exists to save money, not milliseconds serves a second read without a request
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-feed.spec.ts :: TwitterFeed the cache exists to save money, not milliseconds serves stale content rather than nothing when a refresh fails
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows caps at the provider followings page size, so a bulk import maps cleanly
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows caps the list and says how to make room
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows disables an account without forgetting it
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows follows an account and persists it
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows recordProfile banks the stable numeric id from a fetch that was happening anyway
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows recordProfile does not write when nothing changed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows recordProfile ignores an account that is not followed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows recordProfile keeps the existing name when the update has none
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows resolves a namespaced account id back to a follow
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows storage robustness drops entries that are not follows
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows storage robustness survives a corrupt blob
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows storage robustness truncates a list longer than the cap
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows treats handles case-insensitively, as X does
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-follows.spec.ts :: TwitterFollows unfollows regardless of the case typed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport checks one account at a time rather than firing them together
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport excludes accounts silent longer than the cutoff
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport excludes never-posted and protected accounts for free
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport follows only the kept accounts, and counts duplicates honestly
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport keeps an account whose check failed rather than dropping it
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport lets a candidate be put back by hand
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport reports a failure instead of a half-built list
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport slows down when the service says so, instead of assuming a fixed pace
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport stops after the requested number of accounts
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: TwitterImport stops between accounts and keeps what was already decided
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: followPasted counts duplicates and junk separately from successes
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: followPasted does not blame a repeated handle on bad input
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: followPasted follows everything valid without spending a request
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: parseHandles accepts whatever separator the paste happened to use
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: parseHandles drops duplicates case-insensitively, keeping the first spelling
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: parseHandles ignores words that cannot be handles
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: parseHandles returns nothing for empty or whitespace input
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: parseHandles takes the handle out of a pasted profile link
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: toCandidate accepts userName too, since the API uses both spellings
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: toCandidate drops an entry with no id, which could never be checked or followed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-import.spec.ts :: toCandidate reads the snake_case followings shape
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer backs off when the service refuses, and says so
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer caps an absurd Retry-After rather than stalling for an hour
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer does not snap straight back to full speed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer eases back up after a clean streak
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer ignores failures that are not rate limits
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer never waits longer than the ceiling, however many refusals
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer obeys Retry-After over its own guess
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer reset forgets everything learned, for a fresh batch
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer starts fast rather than assuming the slowest plan
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-pacer.spec.ts :: TwitterPacer uses a remaining-quota header when one ever appears
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider fetches at most the cold-start budget when nothing is saved
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider is not linked without follows, however good the key is
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider issues cold-start fetches one at a time
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider keeps the feed when one followed account fails
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider never refetches an account that has something saved, however old
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider reports exhausted after one page, so the aggregator stops asking
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider serves saved tweets without spending anything
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider sorts the merged page newest first
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-provider.spec.ts :: TwitterProvider starts cold reads together when Mawkingbird can batch them
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings applies a prefix for a Bearer-style source
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings builds the auth header the source documents
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings discards a source id it no longer ships
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings is unusable until both a source and a key are present
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings keeps keys per source so switching back is cheap
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings never exposes the key through a public accessor
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings persists across instances
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings survives a corrupt config blob
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings survives a corrupt key blob
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: TwitterSettings treats an empty key as a removal
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: direct reachability verdict is cleared by forget, so reconnecting re-tests
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: direct reachability verdict outlives a key rotation, being a fact about the service not the key
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: direct reachability verdict persists across instances
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: direct reachability verdict starts untested and records what the probe observed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: twitter source catalog exposes every API host for the credential-host guard
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: twitter source catalog offers only sources with a working adapter
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-settings.spec.ts :: twitter source catalog records the auth header that forces the preflight
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport HTTP 200 is not success passes a genuine success envelope through
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport HTTP 200 is not success throws on an error body delivered under a 200
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport probeDirect calls the API host with no proxy, so the user can watch it fail
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport probeDirect reports false when the body carries an error under a 200
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport probeDirect reports true if the service ever starts answering browsers
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport refusing to spend money before it can succeed refuses when no key is stored, rather than firing a billable 401
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport refusing to spend money before it can succeed reports that no proxy is configured, distinctly from missing consent
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport refusing to spend money before it can succeed sends nothing at all when no proxy is configured
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport refusing to spend money before it can succeed sends nothing when a proxy exists but consent has not been given
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport retry policy does not retry a rejected key
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport retry policy does not retry an out-of-credits response
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport the daily spending limit counts a request at send time, not on success
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport the daily spending limit counts the direct probe too
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport the daily spending limit refuses without sending once the hard limit is reached
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport the proxied request carries both credentials and never calls the API directly
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport the proxied request encodes the target URL exactly once
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: TwitterTransport the proxied request refuses TwitterAPI.io through Mawkingbird without sending a request
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: buildUrl encodes advanced-search syntax once
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: buildUrl joins the path to the base URL
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: buildUrl keeps large numeric ids as strings
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-transport.spec.ts :: buildUrl omits empty and undefined parameters
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage counts requests against both today and the running total
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage limits clamps a soft limit above the hard one rather than storing nonsense
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage limits keeps limits when the counters are reset
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage limits lets the limits be raised
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage limits refuses a whole fan-out that would not fit
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage limits refuses a zero or negative limit
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage limits refuses at the hard limit
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage limits warns at the soft limit without blocking
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage persists across instances
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage records no information about what was requested
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage starts at zero
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage storage robustness ignores a blob missing its counters
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage storage robustness survives a corrupt blob
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage the daily boundary does not enforce yesterday exhausted limit into today
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage the daily boundary rolls over at local midnight, keeping the lifetime total
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitter-usage.spec.ts :: TwitterUsage the daily boundary uses the local day, not UTC
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: identity guards are permissive about everything but identity accepts a profile with only a handle
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: identity guards are permissive about everything but identity rejects a numeric id, which would mean it had been through a JS number
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: identity guards are permissive about everything but identity rejects a profile with neither id nor handle
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: identity guards are permissive about everything but identity requires a post to have an id and an author
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parsePostsResponse raises PROVIDER_CHANGED when tweets is missing
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parsePostsResponse reads the batch endpoint shape, which nests differently again
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parsePostsResponse returns an empty list for a post that no longer exists
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse accepts tweets at the top level, as tweet/replies sends them
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse drops one malformed post instead of failing the page
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse handles an empty replies list
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse handles an empty timeline as an empty page, not an error
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse raises PROVIDER_CHANGED when tweets is not an array
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse reads pagination from the top level, not from data
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse returns every valid post
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseTimelineResponse treats an empty cursor as no more pages
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseUserResponse accepts the captured live response
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseUserResponse does not put the response body into the error
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseUserResponse names the missing field so a bug report is actionable
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseUserResponse raises PROVIDER_CHANGED, not a TypeError, when data is gone
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/guards.spec.ts :: parseUserResponse rejects a non-object body
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: id namespacing cannot collide with a Mastodon id
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: media maps a photo to an image attachment with its alt text
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: media maps an animated gif to gifv
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: media picks the highest-bitrate mp4, not the HLS playlist
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: normalizeTimestamp parses the ISO format profiles use, microseconds and all
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: normalizeTimestamp parses the legacy format posts use
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: normalizeTimestamp returns null rather than substituting now
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent does not mangle text containing emoji
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent drops the trailing media link, which duplicates the attachment
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent escapes HTML in post text
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent expands a t.co link to its real destination
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent leaves an email address alone rather than reading @domain as a mention
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent links #hashtags
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent links @mentions to x.com
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: renderContent renders blank lines as paragraphs and single ones as breaks
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: retweets become reblogs does not duplicate the text as "RT @user: ..."
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: retweets become reblogs nests the original post as reblog
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: retweets become reblogs stops recursing at depth 2
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: the captured fixture still covers what these tests need has the variants the suite depends on
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toAccount expands the t.co website link rather than showing the shortener
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toAccount namespaces the id and marks the domain in acct
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toAccount preserves the verification type, not just a blue tick
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toAccount reads the field names the API actually uses
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toAccount survives a profile with nothing but a handle
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toStatus builds a permalink when the provider sends neither url field
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toStatus keeps ids as strings, never numbers
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toStatus leaves an unreadable date unreadable rather than forging epoch
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toStatus prefers the provider url when it sends one
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toStatus reports no interaction state, because there is no signed-in X user
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/connections/twitter/twitterapi-io/normalizers.spec.ts :: toStatus tags the provider so cards can gate interactions
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter declining consent explains that the connector simply cannot work without it
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter disconnect removes the key and any proxy consent
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter honesty about what this connector is explains that following here is local and not a follow on Twitter
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter honesty about what this connector is says up front that it is read-only and needs a key and a proxy
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter honesty about what this connector is states the cost of pressing Test before it is pressed
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the proxy section says the connector will not work when no proxy is configured
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the proxy section surfaces a proxy domain-registration requirement as a setup step
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the saved-key note separates the retention date from the sentence before it
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the setup checklist asks for a proxy once the direct attempt has been seen to fail
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the setup checklist asks for a test once a key exists
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the setup checklist asks for consent once a usable proxy is configured
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the setup checklist starts by asking for a key
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter the setup checklist warns when the chosen proxy cannot carry a key
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/settings/connections/twitter/connection-twitter.spec.ts :: ConnectionTwitter uses shared standalone actions while leaving the specialized provider picker separate
+  reason: dead-code
+  why: Built-in Twitter reading (TwitterAPI.io supplier, settings, follows, cache, Nitter links) was removed in favour of local connectors, owner decision 2026-12-18 (spec/generic-connector/sprint4.md).
+
+- test: src/app/accounts/profile/profile.spec.ts :: self profile local actions uses the same header Back control for isTwitter, including loading and failure
+  reason: renamed
+  now: src/app/accounts/profile/profile.spec.ts :: self profile local actions uses the same header Back control for isConnector, including loading and failure
+  why: Connector accounts took over the read-only foreign profile that Twitter used.
+
+- test: src/app/connections/proxy-consent-store.spec.ts :: ShortenerProxyConsent facade revokeAll leaves the Twitter data consent alone
+  reason: renamed
+  now: src/app/connections/proxy-consent-store.spec.ts :: ShortenerProxyConsent facade revokeAll leaves other connectors' consent alone
+  why: The Twitter consent subject is gone; Mataroa is the other subject now.
+
+- test: src/app/connections/vault/vault-cross-device.spec.ts :: connection vault across devices lets a local Twitter connection fill an empty encrypted copy
+  reason: replaced
+  now: src/app/connections/vault/vault-cross-device.spec.ts :: connection vault across devices lets a local link shortener connection fill an empty encrypted copy
+  why: Same keyed-map vault behaviour, exercised through the link shortener now that the Twitter key is retired (owner, 2026-12-18).
+
+- test: src/app/connections/vault/vault-manifest.spec.ts :: the manifest is pinned to the registry vaults the eleven live credentials
+  reason: renamed
+  now: src/app/connections/vault/vault-manifest.spec.ts :: the manifest is pinned to the registry vaults the ten live credentials
+  why: The Twitter key left the vault with built-in Twitter reading.
+
+- test: src/app/design-system/consent-adoption.spec.ts :: Consent dialog adoption preserves disclosure and explicit consent for {"twitter":true,"own":false,"credential":true}
+  reason: dead-code
+  why: The Twitter consent dialog was deleted with built-in Twitter reading.
+
+- test: src/app/design-system/consent-adoption.spec.ts :: Consent dialog adoption preserves disclosure and explicit consent for {"twitter":true,"own":true,"credential":true}
+  reason: dead-code
+  why: The Twitter consent dialog was deleted with built-in Twitter reading.
+
+- test: src/app/feeds/lists/lists.spec.ts :: Lists hides Twitter with a shared key but no follows for this account
+  reason: dead-code
+  why: The Twitter accounts section of Feeds was removed with built-in Twitter reading.
+
+- test: src/app/feeds/lists/lists.spec.ts :: Lists hides unconfigured Twitter and Bluesky categories even with saved Twitter follows
+  reason: renamed
+  now: src/app/feeds/lists/lists.spec.ts :: Lists hides unconfigured Bluesky categories
+  why: Only the Bluesky half still exists.
+
+- test: src/app/feeds/lists/lists.spec.ts :: Lists keeps Twitter accounts off the tags-only route
+  reason: dead-code
+  why: The Twitter accounts section of Feeds was removed with built-in Twitter reading.
+
+- test: src/app/posts/copy-link/deep-link-page.spec.ts :: DeepLinkPage opens tweets and Twitter accounts by their global ids
+  reason: replaced
+  now: src/app/posts/copy-link/deep-link-page.spec.ts :: DeepLinkPage offers old Twitter links their original on x.com
+  why: Old /twitter/ links now offer the post on x.com, since the app no longer reads Twitter (owner, 2026-12-18).
+
+- test: src/app/posts/copy-link/deep-links.spec.ts :: deep links mirrors twitter.com for tweets and accounts
+  reason: replaced
+  now: src/app/posts/copy-link/deep-links.spec.ts :: deep links offers no link for connector posts and accounts, which only this browser can open
+  why: The app no longer creates Twitter deep links; connector ids are local to one browser.
+
+- test: src/app/posts/copy-link/shared-deep-link-journeys.spec.ts :: shared deep links opened in a fresh browser keeps a copied Twitter post link on its destination instead of Home
+  reason: renamed
+  now: src/app/posts/copy-link/shared-deep-link-journeys.spec.ts :: shared deep links opened in a fresh browser keeps a copied old Twitter post link on its destination instead of Home
+  why: Twitter links are no longer generated, so the case is a literal old link.
+
+- test: src/app/posts/copy-link/shared-deep-link-journeys.spec.ts :: shared deep links opened in a fresh browser keeps a copied Twitter profile link on its destination instead of Home
+  reason: renamed
+  now: src/app/posts/copy-link/shared-deep-link-journeys.spec.ts :: shared deep links opened in a fresh browser keeps a copied old Twitter profile link on its destination instead of Home
+  why: Twitter links are no longer generated, so the case is a literal old link.
+
+- test: src/app/posts/status-card/status-card.spec.ts :: StatusCard offers AI translation on a tweet, since the server cannot translate it
+  reason: renamed
+  now: src/app/posts/status-card/status-card.spec.ts :: StatusCard offers AI translation on a connector post, since the server cannot translate it
+  why: Connector posts are the client-side-only provider now.
+
+- test: src/app/posts/status-card/status-card.spec.ts :: StatusCard toggleBookmark: keeps a tweet local instead of 404ing the home server
+  reason: renamed
+  now: src/app/posts/status-card/status-card.spec.ts :: StatusCard toggleBookmark: keeps a connector post local instead of 404ing the home server
+  why: Connector posts are the client-side-only provider now.
+
+- test: src/app/reading/read/reader-core/reader-core.spec.ts :: ReaderCore paging a post chain names the configured Twitter mirror rather than calling Sotwe Nitter
+  reason: replaced
+  now: src/app/reading/read/reader-core/reader-core.spec.ts :: ReaderCore paging a post chain links a connector post to its original site unchanged
+  why: Links are no longer rewritten to a Nitter mirror; x.com stays x.com (owner, 2026-12-18).
+
+- test: src/app/reading/read/thread-loader.spec.ts :: ThreadLoader refreshing replies never polls Twitter, whose replies are paid per request
+  reason: renamed
+  now: src/app/reading/read/thread-loader.spec.ts :: ThreadLoader refreshing replies never polls a connector thread, which has no replies to fetch
+  why: Connector threads took over the single-post thread that Twitter used.
+
+- test: src/app/reading/thread/thread.spec.ts :: Thread does not offer "open in chat" for an account that exists only on Twitter
+  reason: renamed
+  now: src/app/reading/thread/thread.spec.ts :: Thread does not offer "open in chat" for an account that exists only behind a connector
+  why: Connector accounts are the foreign-only accounts now.
+
 ## 2026-12-18: Standalone fixture cleanup
 
 - test: sample the running Home client in Chromium

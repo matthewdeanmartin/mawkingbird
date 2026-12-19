@@ -13,7 +13,6 @@ export type ProviderId =
   | 'rss'
   | 'paste'
   | 'blog'
-  | 'twitter'
   // A paired local connector (connections/connector/, connector/PROTOCOL.md).
   | 'connector';
 

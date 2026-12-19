@@ -17,7 +17,6 @@ export type FeedSection =
   | 'endorsements'
   | 'rss'
   | 'videos'
-  | 'twitter'
   | 'bsky-pinned'
   | 'bsky-feeds'
   | 'bsky-lists'
@@ -55,7 +54,6 @@ export const FEED_SECTIONS: readonly { id: FeedSection; key: string; network: Fe
   { id: 'endorsements', key: 'pages.lists.endorsements.heading', network: 'mastodon' },
   { id: 'rss', key: 'pages.lists.rss.heading', network: 'any' },
   { id: 'videos', key: 'videos.title', network: 'any' },
-  { id: 'twitter', key: 'pages.lists.twitter.heading', network: 'any' },
   // Pinned is its own section rather than a sort order, because that is what
   // pinning means upstream: promoted to a top-level tab, not merged into a
   // stream. An entry appears here or under its kind, never both.

@@ -31,6 +31,12 @@ const LEGACY_KEYS = new Set([
   'mockingbird_raindrop_credentials',
   // Retired when checkout return-to-task handling was removed.
   'mockingbird_plus_return',
+  // Retired with built-in Twitter reading (2026-12); retired-keys.ts deletes them.
+  'mockingbird_twitter_keys',
+  'mockingbird_twitter',
+  'mockingbird_twitter_follows',
+  'mockingbird_nitter_host',
+  'mockingbird_twitter_usage',
 ]);
 
 /** Every non-spec .ts file under src/app. */

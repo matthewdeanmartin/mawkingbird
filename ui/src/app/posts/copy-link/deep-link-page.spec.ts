@@ -224,8 +224,9 @@ describe('DeepLinkPage', () => {
     );
   });
 
-  it('opens tweets and Twitter accounts by their global ids', async () => {
-    await open('twitter', { user: 'jack', id: '20' });
-    expect(navigate).toHaveBeenCalledWith(['/statuses', 'twitter:20'], { replaceUrl: true });
+  it('offers old Twitter links their original on x.com', async () => {
+    const el = await open('twitter', { user: 'jack', id: '20' });
+    expect(navigate).not.toHaveBeenCalled();
+    expect(el.querySelector('a')?.getAttribute('href')).toBe('https://x.com/jack/status/20');
   });
 });

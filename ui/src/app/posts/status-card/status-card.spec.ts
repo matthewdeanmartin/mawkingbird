@@ -2535,30 +2535,25 @@ describe('StatusCard', () => {
     confirmDelete.mockRestore();
   });
 
-  it('offers AI translation on a tweet, since the server cannot translate it', () => {
+  it('offers AI translation on a connector post, since the server cannot translate it', () => {
     // Translation for a read-only provider means "ask the autorouter". The
     // server button needs canUseServerActions and the AI button needed
-    // anonymous mode, so a signed-in reader looking at a tweet got *neither*
-    // — translate vanished rather than being merely unavailable.
-    const f = setUp(makeStatus({ id: 'twitter:1', provider: 'twitter' }));
+    // anonymous mode, so a signed-in reader got *neither* — translate vanished
+    // rather than being merely unavailable.
+    const f = setUp(makeStatus({ id: 'cx:k1:p:1', provider: 'connector' }));
     f.detectChanges();
     const el = f.nativeElement as HTMLElement;
     expect(el.querySelector("button[aria-label='Translate with AI']")).not.toBeNull();
-    // And never the server one: /api/v1/statuses/twitter:1/translate can only 404.
+    // And never the server one: /api/v1/statuses/cx:k1:p:1/translate can only 404.
     expect(el.querySelector("button[title='Translate']")).toBeNull();
   });
 
-  it('toggleBookmark: keeps a tweet local instead of 404ing the home server', () => {
-    // Signing in used to *break* this. `twitter:2083…` names nothing the home
-    // server has ever seen, so the call 404s and the bookmark is lost silently
-    // — while an anonymous reader bookmarking the same post got a working local
-    // one. Observed in a browser as
-    // `POST /api/v1/statuses/twitter:2083317461269598348/bookmark`.
-    const f = setUp(
-      makeStatus({ id: 'twitter:2083317461269598348', provider: 'twitter', bookmarked: false }),
-    );
+  it('toggleBookmark: keeps a connector post local instead of 404ing the home server', () => {
+    // A `cx:` id names nothing the home server has ever seen, so a server
+    // bookmark would 404 and the bookmark would be lost silently.
+    const f = setUp(makeStatus({ id: 'cx:k1:p:2083', provider: 'connector', bookmarked: false }));
     f.componentInstance.toggleBookmark(fakeEvent());
-    httpMock.expectNone('/api/v1/statuses/twitter:2083317461269598348/bookmark');
+    httpMock.expectNone('/api/v1/statuses/cx:k1:p:2083/bookmark');
     expect(TestBed.inject(AnonymousBookmarks).bookmarks().length).toBe(1);
   });
 

@@ -295,7 +295,7 @@ export class Watch {
       this.auth.kind() === 'mastodon' &&
       !this.auth.isAnonymous &&
       !this.loader.isAnonymousPublic() &&
-      !this.loader.isTwitter() &&
+      !this.loader.isConnector() &&
       !this.loader.isRss() &&
       !this.loader.isMessageStatus() &&
       (!status.provider || status.provider === 'mastodon') &&

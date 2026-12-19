@@ -1,0 +1,39 @@
+name: Connector protocol
+on:
+  pull_request:
+    paths:
+      - "connector/**"
+      - "ui/src/app/connections/connector/fixtures/**"
+      - ".github/workflows/connector.yml"
+  push:
+    branches: [main]
+    paths:
+      - "connector/**"
+      - "ui/src/app/connections/connector/fixtures/**"
+      - ".github/workflows/connector.yml"
+permissions:
+  contents: read
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    # buf compiles from source on the first run; later runs hit the Go cache.
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: connector
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v7.0.0
+        with:
+          go-version-file: connector/go.mod
+          cache-dependency-path: connector/go.sum
+      - name: Vet
+        run: go vet ./...
+      - name: Test (includes connector-check against the example and the UI fixture)
+        run: go test ./...
+      - name: Generated code is current
+        run: |
+          go run github.com/bufbuild/buf/cmd/buf@v1.76.0 generate
+          git diff --exit-code -- gen

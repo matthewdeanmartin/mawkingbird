@@ -3,6 +3,8 @@ import { Status } from '../../platform/api/models';
 import { FeedPage } from '../provider';
 import { ConnectorStore, PairedConnector } from './connector-store';
 import { readTimelinePage } from './connector-timeline';
+import { PLATFORM_LOCAL_CONNECTOR } from '../../platform/http/platform-http';
+import type { NativeLocalConnectorCall } from '../../platform/http/connector-types';
 
 /**
  * Pages every paired connector's timeline for one Home visit.
@@ -16,6 +18,7 @@ import { readTimelinePage } from './connector-timeline';
  */
 export class ConnectorPager {
   private store: ConnectorStore;
+  private native: NativeLocalConnectorCall | null;
   /** key → next cursor; '' is the first page; absent means done for this visit. */
   private cursors = new Map<string, string>();
   private started = false;
@@ -25,6 +28,7 @@ export class ConnectorPager {
     private errors: WritableSignal<string[]>,
   ) {
     this.store = injector.get(ConnectorStore);
+    this.native = injector.get(PLATFORM_LOCAL_CONNECTOR);
   }
 
   reset(): void {
@@ -52,7 +56,11 @@ export class ConnectorPager {
 
   private async readOne(connector: PairedConnector, failures: string[]): Promise<Status[]> {
     try {
-      const page = await readTimelinePage(connector, this.cursors.get(connector.key) ?? '');
+      const page = await readTimelinePage(
+        connector,
+        this.cursors.get(connector.key) ?? '',
+        this.native,
+      );
       if (page.next) this.cursors.set(connector.key, page.next);
       else this.cursors.delete(connector.key);
       return page.statuses;

@@ -19,6 +19,7 @@ export const CONNECTOR_ID_PREFIX = 'cx:';
 export interface AdaptContext {
   key: string;
   badge: string;
+  capabilities?: readonly string[];
 }
 
 export function connectorPostId(key: string, id: string): string {
@@ -199,6 +200,8 @@ export function toConnectorStatus(post: WirePost, ctx: AdaptContext, depth = 0):
       badge: ctx.badge,
       postId: id,
       accountId: str(post.author?.id, 200),
+      canOpenPost: ctx.capabilities?.includes('CAPABILITY_POST') === true,
+      canOpenAccount: ctx.capabilities?.includes('CAPABILITY_ACCOUNT') === true,
     } satisfies ConnectorRef,
     id: statusId,
     created_at: createdAt,

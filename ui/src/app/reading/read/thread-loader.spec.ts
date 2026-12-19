@@ -1,6 +1,5 @@
 import { signal } from '@angular/core';
-import { TwitterFeed } from '../../connections/twitter/twitter-feed';
-import { TwitterApi } from '../../connections/twitter/twitter-api';
+import { ConnectorStore } from '../../connections/connector/connector-store';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient, withXhr } from '@angular/common/http';
@@ -282,8 +281,8 @@ describe('ThreadLoader refreshing replies', () => {
     expect(loader.descendants().map((post) => post.id)).toEqual(['2']);
   });
 
-  it('never polls Twitter, whose replies are paid per request', () => {
-    loader.load('twitter:123');
+  it('never polls a connector thread, which has no replies to fetch', () => {
+    loader.load('cx:k1:p:123');
     loader.refreshReplies();
     expect(loader.canRefreshReplies).toBe(false);
     httpMock.expectNone((request) => request.url.endsWith('/context'));
@@ -491,51 +490,49 @@ describe('ThreadLoader when a shared post cannot be loaded', () => {
     return TestBed.inject(ThreadLoader);
   }
 
-  it('drops pending paid lookups when a thread is replaced before Twitter hydration', async () => {
-    let finish!: () => void;
-    const hydrated = new Promise<void>((resolve) => {
-      finish = resolve;
+  it('opens a connector post through GetPost and links its original', async () => {
+    localStorage.clear();
+    const loader = setUp([]);
+    const connector = TestBed.inject(ConnectorStore).pair('http://127.0.0.1:7460', 'tok', {
+      name: 'Garden',
+      network: 'Garden Club',
+      badge: 'Garden',
+      version: '1',
+      capabilities: ['CAPABILITY_POST'],
     });
-    const api = { getPost: vi.fn(), getReplies: vi.fn() };
-    const feed = { hydrated, findCached: vi.fn() };
-    const loader = setUp([
-      { provide: TwitterApi, useValue: api },
-      { provide: TwitterFeed, useValue: feed },
-    ]);
-    loader.load('twitter:123');
-    TestBed.inject(ThreadPreload).offer('next', {
-      status: localStatus('next'),
-      ancestors: [],
-      descendants: [],
+    const fetchSpy = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: async () =>
+        JSON.stringify({
+          post: {
+            id: '900',
+            url: 'https://garden.example/@alice/900',
+            author: { id: '1', handle: 'alice' },
+            createdAt: '2026-12-18T09:30:00Z',
+            text: 'First frost',
+          },
+        }),
     });
-    loader.load('next');
-    finish();
-    await hydrated;
-    expect(loader.status()?.id).toBe('next');
-    expect(feed.findCached).not.toHaveBeenCalled();
-    expect(api.getPost).not.toHaveBeenCalled();
-    expect(api.getReplies).not.toHaveBeenCalled();
+    vi.stubGlobal('fetch', fetchSpy);
+    try {
+      loader.load(`cx:${connector.key}:p:900`);
+      await vi.waitFor(() => expect(loader.status()?.id).toBe(`cx:${connector.key}:p:900`));
+      expect(loader.isConnector()).toBe(true);
+      expect(loader.publicOriginalUrl()).toBe('https://garden.example/@alice/900');
+      expect(String(fetchSpy.mock.calls[0][0])).toContain('/GetPost');
+    } finally {
+      vi.unstubAllGlobals();
+      localStorage.clear();
+    }
   });
 
-  it('does not buy a tweet when the viewer changes during hydration', async () => {
-    const identityKey = signal('first');
-    const api = { getPost: vi.fn(), getReplies: vi.fn() };
-    const feed = { hydrated: Promise.resolve(), findCached: vi.fn() };
-    const loader = setUp([
-      { provide: Auth, useValue: { identityKey } },
-      { provide: TwitterApi, useValue: api },
-      { provide: TwitterFeed, useValue: feed },
-    ]);
-    loader.load('twitter:123');
-    TestBed.tick();
-    identityKey.set('second');
-    TestBed.tick();
-    await feed.hydrated;
-    expect(loader.loading()).toBe(false);
-    expect(loader.loadError()).toBeTruthy();
-    expect(feed.findCached).not.toHaveBeenCalled();
-    expect(api.getPost).not.toHaveBeenCalled();
-    expect(api.getReplies).not.toHaveBeenCalled();
+  it('explains a connector post that is no longer paired', async () => {
+    const loader = setUp([]);
+    loader.load('cx:gone:p:900');
+    await vi.waitFor(() => expect(loader.loading()).toBe(false));
+    expect(loader.loadError()).toContain('could not be loaded here');
+    expect(loader.connectorError()).toContain('no longer paired');
   });
 
   it('cancels the old thread and reloads when a linked Bluesky DID changes', () => {

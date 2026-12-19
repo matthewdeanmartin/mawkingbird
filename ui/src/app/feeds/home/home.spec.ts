@@ -31,8 +31,7 @@ import { AnonymousHomeFeedCache } from '../../accounts/anonymous/anonymous-home-
 import { AnonymousMastodonProvider } from '../../accounts/anonymous/anonymous-mastodon-provider';
 import { JustMyServer } from '../just-my-server';
 import { AnonymousTags } from '../../accounts/anonymous/anonymous-tags';
-import { TwitterFollows } from '../../connections/twitter/twitter-follows';
-import { TwitterProvider } from '../../connections/twitter/twitter-provider';
+import { ConnectorProvider } from '../../connections/connector/connector-provider';
 import { BlueskyApi } from '../../connections/bluesky/bluesky-api';
 import { BlueskySession } from '../../connections/bluesky/bluesky-session';
 import { BlueskyProvider } from '../../connections/bluesky/bluesky-provider';
@@ -290,18 +289,6 @@ describe('Home', () => {
       }
     },
   );
-
-  it('offers setup when enabled Twitter follows have no key and respects a hidden feed', () => {
-    TestBed.inject(TwitterFollows).add({ username: 'reader', displayName: 'Reader' });
-    const fixture = setUp();
-    fixture.detectChanges();
-    const setup = () =>
-      fixture.nativeElement.querySelector('.feed-warning a[href="/settings/connections/twitter"]');
-    expect(setup()).not.toBeNull();
-    TestBed.inject(ClientPrefs).toggleProvider('twitter');
-    fixture.detectChanges();
-    expect(setup()).toBeNull();
-  });
 
   it('retains its pagination cursor when another Home visit loads newer posts', () => {
     const first = TestBed.createComponent(Home);
@@ -857,7 +844,7 @@ describe('Home', () => {
    * The cause was not scroll restoration. Home rendered reactive notices *above*
    * the feed list — the "Older posts are hidden" offer, driven by
    * `droppedByWindow()`, which the aggregator increments while paging, plus the
-   * anonymous and Twitter provider warnings. Any of them could turn on partway
+   * anonymous and connector provider warnings. Any of them could turn on partway
    * through a session, insert itself above the post being read, and push the
    * whole list down by its own height. The scroll offset never changed; the
    * content under it did.
@@ -894,14 +881,15 @@ describe('Home', () => {
     const before = above();
     expect(before.length).toBeGreaterThan(0);
 
-    // The Twitter connector resolves saved accounts asynchronously and can start
-    // reporting partway through a session — exactly the mid-read arrival that
-    // used to displace the feed.
-    fixture.debugElement.injector.get(TwitterProvider).unloaded.set(3);
+    // A connector can fail partway through a session — exactly the mid-read
+    // arrival that used to displace the feed.
+    fixture.debugElement.injector
+      .get(ConnectorProvider)
+      .errors.set(['Garden Club: Could not reach the connector.']);
     fixture.detectChanges();
 
     // The warning must render (it is not being suppressed, just relocated)…
-    expect(el.textContent).toContain('nothing');
+    expect(el.textContent).toContain('Could not reach the connector.');
     expect(el.querySelector('.feed-warning')).not.toBeNull();
     // …and it must render below the feed, leaving the region above untouched.
     expect(above()).toEqual(before);

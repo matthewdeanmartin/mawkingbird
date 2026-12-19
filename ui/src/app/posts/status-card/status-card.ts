@@ -160,7 +160,6 @@ import { SignInPrompt } from '../sign-in-prompt/sign-in-prompt';
 import { AnonymousCapabilities } from '../../accounts/anonymous/anonymous-capabilities';
 import { AnonymousBookmarks } from '../../accounts/anonymous/anonymous-bookmarks';
 import { PrivateLikeButton } from '../../accounts/private-like-button';
-import { nitterHost, toNitterUrl } from '../../connections/twitter/nitter';
 import { OriginUnresolvedError, StatusActions } from '../../connections/status-actions';
 import { ReportDialog } from '../../moderation/report-dialog/report-dialog';
 import { reconcileStatus, replaceStatus, StatusReplacement } from '../../feeds/reconcile-status';
@@ -271,7 +270,6 @@ const QUOTE_POLICIES = ['public', 'followers', 'nobody'] as const;
 // i18n statusCard.reactions: Reactions
 // i18n statusCard.favouritedBy: Favourited by
 // i18n statusCard.favouritedByCount: {{count}} Favourited by
-// i18n statusCard.openOnNitter: Open on {{host}}, a tracker-free front-end for Twitter
 // i18n statusCard.favourite: Favourite
 // i18n statusCard.undoFavourite: Undo favourite
 // i18n statusCard.likeFromBlogRecord: Remove this like from your blog record
@@ -2135,20 +2133,13 @@ export class StatusCard {
   /**
    * A provider that reports real engagement counts the viewer cannot act on.
    *
-   * X is the first of these and the reason this exists. Its posts carry genuine
-   * reply, repost and like counts — 244 likes, 77k views on a real NASA post —
-   * but no viewer of this app can add to them, because every write on Twitter needs an
-   * authenticated Twitter account this app deliberately never asks for.
-   *
-   * Before this, those numbers were invisible: the counts render under
-   * `caps.favourite`/`caps.reblog`, which are `false` for Twitter precisely *because*
-   * the actions are impossible. So the capability flag was doing two jobs —
-   * "can you press this" and "is there a number worth showing" — and the second
-   * answer was wrong. RSS and paste genuinely have nothing to show; X has a lot.
+   * The counts render under `caps.favourite`/`caps.reblog`, which are false
+   * where the actions are impossible. Those flags answer "can you press this";
+   * this answers "is there a number worth showing". RSS and paste genuinely
+   * have nothing to show; a connector's network often has a lot.
    */
   protected get readOnlyStats(): boolean {
     return (
-      this.display.provider === 'twitter' ||
       this.display.provider === 'bluesky' ||
       // Misskey: real counts, no actions until writing ships (M2).
       this.display.provider === 'misskey' ||
@@ -2156,22 +2147,6 @@ export class StatusCard {
       this.display.provider === 'connector' ||
       this.remoteMastodonReadOnly
     );
-  }
-
-  /**
-   * This post on Nitter, or null when it is not a tweet.
-   *
-   * Null rather than a fallback so the template can keep "↗ Open original" for
-   * every other foreign provider — an RSS item's original site is the whole
-   * point of the link, and there is nothing to rewrite it to.
-   */
-  /** The mirror's host, so the link names where it actually goes. */
-  protected get nitterLabel(): string {
-    return nitterHost();
-  }
-
-  protected get nitterLink(): string | null {
-    return this.display.provider === 'twitter' ? toNitterUrl(this.display.url) : null;
   }
 
   /**
@@ -2194,10 +2169,8 @@ export class StatusCard {
       // Misskey links retain the note's issuing server.
       provider === 'misskey' ||
       provider === 'rss' ||
-      // tweets open a thread view backed by `tweet/replies`. Costs one request
-      // per open, which is why the thread page shows the price and does not
-      // walk ancestors — see spec/ui/twitter_remaining_roadmap.md §2.
-      provider === 'twitter'
+      // A connector post opens alone through GetPost, when the connector has it.
+      (provider === 'connector' && connectorRef(this.display)?.canOpenPost === true)
     );
   }
 
@@ -2260,9 +2233,12 @@ export class StatusCard {
     if (this.display.provider === 'rss' && id.startsWith('rss:') && !id.includes('::')) {
       return ['/accounts', id];
     }
-    // Twitter accounts already have a working profile page (the Sprint 4 screen);
-    // nothing linked to it, which made avatars and display names dead text.
-    if (this.display.provider === 'twitter' && id.startsWith('twitter:@')) {
+    // Connector accounts open through GetAccount, when the connector has it.
+    if (
+      this.display.provider === 'connector' &&
+      id.startsWith('cx:') &&
+      connectorRef(this.display)?.canOpenAccount === true
+    ) {
       return ['/accounts', id];
     }
     // Misskey ids are `mk:<userId>`; the profile page reads them as the active Misskey identity.
@@ -2302,8 +2278,6 @@ export class StatusCard {
         return '🦋 Bluesky';
       case 'anonymous-mastodon':
         return '🐘 Mastodon';
-      case 'twitter':
-        return '🐦 Twitter';
       case 'blog':
         return '✍️ Blog';
       case 'connector':

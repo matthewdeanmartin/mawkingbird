@@ -38,6 +38,7 @@ import { PageTitleStrategy } from './shell/a11y/page-title-strategy';
 import { provideI18nForApp } from './i18n/i18n.config';
 import { AppInstall } from './shell/app-install/app-install';
 import { PLATFORM_HTTP_INTERCEPTORS } from './platform/http/platform-http';
+import { purgeRetiredData } from './platform/storage/retired-keys';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -51,6 +52,8 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => {
       inject(AppInstall);
     }),
+    // Deletes data left by removed features, such as the old Twitter API key.
+    provideAppInitializer(() => purgeRetiredData()),
     // Interface language. Dictionaries load at runtime from i18n/{lang}.json;
     // see i18n/i18n.config.ts for why this is not @angular/localize.
     provideI18nForApp(),

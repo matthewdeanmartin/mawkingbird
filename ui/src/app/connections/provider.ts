@@ -41,11 +41,6 @@ export const PROVIDER_CAPS: Record<ProviderId, ProviderCapabilities> = {
   rss: { reply: false, favourite: false, reblog: false },
   paste: { reply: false, favourite: false, reblog: false },
   blog: { reply: false, favourite: false, reblog: false },
-  // Read-only by construction, not by omission. Every write on Twitter needs an
-  // authenticated Twitter account, which this app deliberately never asks for — no
-  // password, no session cookie, no `auth_token`. Cards show "Open on Twitter ↗"
-  // where reply/boost/favourite would be, exactly like RSS.
-  twitter: { reply: false, favourite: false, reblog: false },
   // Protocol version 1 is read-only; writes arrive as new connector capabilities.
   connector: { reply: false, favourite: false, reblog: false },
 };
@@ -66,7 +61,6 @@ const CLIENT_SIDE_ONLY: ReadonlySet<ProviderId> = new Set<ProviderId>([
   // a Mastodon home server has seen; its translate and bookmark paths must not
   // go to `/api/v1/statuses`.
   'misskey',
-  'twitter',
   'rss',
   'paste',
   'blog',
@@ -82,7 +76,7 @@ const CLIENT_SIDE_ONLY: ReadonlySet<ProviderId> = new Set<ProviderId>([
  * "am I signed in" instead. Those coincide for Mastodon posts and diverge for
  * every provider listed above:
  *
- * - Bookmarking a tweet while signed in POSTed `twitter:2083…` to
+ * - Bookmarking a foreign post while signed in POSTed its prefixed id to
  *   `/api/v1/statuses/{id}/bookmark`, which 404s and loses the bookmark, while
  *   an anonymous reader bookmarking the same post got a working local one.
  * - Translation is worse: the server button needs `canUseServerActions` and the
@@ -114,7 +108,7 @@ export function serverKnowsStatus(provider: ProviderId | undefined): boolean {
  * Excludes `paste` and `blog`: those are the user's *own* content, and
  * recording that you liked your own writing is not a thing worth a commit.
  */
-const POSSE_ONLY: ReadonlySet<ProviderId> = new Set<ProviderId>(['rss', 'twitter']);
+const POSSE_ONLY: ReadonlySet<ProviderId> = new Set<ProviderId>(['rss']);
 
 /**
  * Whether this provider supports record-only interactions.

@@ -146,19 +146,16 @@
     <app-bsky-reply [replyTo]="s" (posted)="onReply($event, s.id)" />
   } @else if (isLocal(s)) {
     <app-local-compose [inReplyTo]="s.id" (posted)="onReply($event, s.id)" />
-  } @else if (isTwitter()) {
-    <!-- No composer: replying on Twitter needs an authenticated Twitter account, which
-         this app never asks for. Ancestors are not fetched either (one
-         request per level, unknown depth), so the mirror is how a reader reaches
-         the rest of the conversation — and it costs nothing. -->
-    @if (twitterError(); as error) {
+  } @else if (isConnector()) {
+    <!-- Connector protocol version 1 is read-only and has no replies. -->
+    @if (connectorError(); as error) {
       <p class="muted center">{{ error }}</p>
     }
-    @if (nitterThreadUrl(); as url) {
+    @if (connectorOriginalUrl(); as url) {
       <p class="muted center">
-        {{ 'pages.thread.twitter.repliesOnly' | transloco }}
+        {{ 'pages.thread.connector.note' | transloco }}
         <a [href]="url" target="_blank" rel="noopener noreferrer">
-          {{ 'pages.thread.twitter.readConversation' | transloco: { host: nitterLabel } }} ↗
+          {{ 'pages.thread.connector.readConversation' | transloco }} ↗
         </a>
       </p>
     }

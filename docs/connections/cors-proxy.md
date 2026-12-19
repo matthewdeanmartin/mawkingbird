@@ -53,4 +53,4 @@ run. Mawkingbird doesn't provide proxy software for this; securing a proxy is up
 to whoever runs it. Copies of Mawkingbird hosted somewhere other than
 mawkingbird.com can't use the Mawkingbird proxy.
 
-Related: [Read public Twitter accounts](twitter.md) and [Connect a Mataroa blog](mataroa.md).
+Related: [Connect a Mataroa blog](mataroa.md).

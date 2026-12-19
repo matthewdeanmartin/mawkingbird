@@ -11,6 +11,10 @@ export interface ConnectorRef {
   badge: string;
   postId: string;
   accountId: string;
+  /** The connector can open this post on its own page (CAPABILITY_POST). */
+  canOpenPost?: boolean;
+  /** The connector can open its author's profile (CAPABILITY_ACCOUNT). */
+  canOpenAccount?: boolean;
 }
 
 /** The ConnectorRef on a status, or null when it is not a connector post. */

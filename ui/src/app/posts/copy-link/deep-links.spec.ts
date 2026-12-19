@@ -42,7 +42,7 @@ describe('deep links', () => {
       expect(postAnalyticsDeepLink(status(), 'https://home.example')).toBe(
         'https://mawkingbird.com/home.example/@alice@home.example/111/analytics',
       );
-      expect(postAnalyticsDeepLink(status({ provider: 'twitter' }), 'https://home.example')).toBe(
+      expect(postAnalyticsDeepLink(status({ provider: 'connector' }), 'https://home.example')).toBe(
         null,
       );
       expect(postAnalyticsDeepLink(status(), '')).toBeNull();
@@ -93,16 +93,14 @@ describe('deep links', () => {
     );
   });
 
-  it('mirrors twitter.com for tweets and accounts', () => {
-    const tweet = status({
-      provider: 'twitter',
-      id: 'twitter:1234567890',
-      account: account({ id: 'twitter:@jack', acct: 'jack' }),
+  it('offers no link for connector posts and accounts, which only this browser can open', () => {
+    const post = status({
+      provider: 'connector',
+      id: 'cx:k1:p:1234567890',
+      account: account({ id: 'cx:k1:u:1', acct: 'jack@n.example' }),
     });
-    expect(postDeepLink(tweet, '')).toBe('https://mawkingbird.com/twitter/jack/status/1234567890');
-    expect(accountDeepLink(tweet.account, 'twitter', null)).toBe(
-      'https://mawkingbird.com/twitter/jack',
-    );
+    expect(postDeepLink(post, '')).toBeNull();
+    expect(accountDeepLink(post.account, 'connector', null)).toBeNull();
   });
 
   it('offers no post link for posts nobody else could resolve', () => {

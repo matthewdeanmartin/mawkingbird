@@ -84,7 +84,7 @@ describe('StatusActions', () => {
     const actions = TestBed.inject(StatusActions);
     for (const post of [
       bskyStatus(),
-      makeStatus({ provider: 'twitter' }),
+      makeStatus({ provider: 'connector' }),
       makeStatus({ provider: 'rss' }),
       makeStatus({
         provider: 'anonymous-mastodon',

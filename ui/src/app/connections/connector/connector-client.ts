@@ -5,6 +5,7 @@ import {
   WireInfo,
 } from './connector-types';
 import type { ConnectorInfo } from './connector-store';
+import type { NativeLocalConnectorCall } from '../../platform/http/connector-types';
 
 const SERVICE = 'mawkingbird.connector.v1.ConnectorService';
 const TIMEOUT_MS = 15_000;
@@ -61,25 +62,50 @@ const CODES: Record<string, ConnectorFailure> = {
   deadline_exceeded: 'timeout',
 };
 
-/**
- * One Connect unary call over JSON: `POST <url>/<service>/<method>`.
- *
- * Plain `fetch`, not HttpClient: no app interceptor should see this request,
- * and the connector's token must never pick up a Mastodon bearer on the way.
- */
-export async function callConnector<T>(
+/** Rust's failure kinds for `local_connector_call`, as this client's classes. */
+const NATIVE_KINDS: Record<string, ConnectorFailure> = {
+  timeout: 'timeout',
+  network: 'unreachable',
+  busy: 'unavailable',
+  policy: 'protocol',
+  protocol: 'protocol',
+};
+
+/** Status and body of one call, from fetch on the web or Rust in Native. */
+async function send(
   target: ConnectorTarget,
   method: ConnectorMethod,
   body: object,
-  signal?: AbortSignal,
-): Promise<T> {
+  native: NativeLocalConnectorCall | null | undefined,
+): Promise<{ ok: boolean; status: number; text: string }> {
+  if (native) {
+    try {
+      const reply = await native({
+        url: target.url,
+        token: target.token,
+        method,
+        body: JSON.stringify(body),
+      });
+      return {
+        ok: reply.status >= 200 && reply.status < 300,
+        status: reply.status,
+        text: reply.body,
+      };
+    } catch (error: unknown) {
+      const kind = (error as { kind?: unknown } | null)?.kind;
+      const failure = (typeof kind === 'string' && NATIVE_KINDS[kind]) || 'unreachable';
+      throw new ConnectorError(
+        failure,
+        failure === 'timeout'
+          ? 'The connector took too long to answer.'
+          : 'Could not reach the connector.',
+      );
+    }
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  const onAbort = () => controller.abort();
-  signal?.addEventListener('abort', onAbort, { once: true });
-  let response: Response;
   try {
-    response = await fetch(`${target.url}/${SERVICE}/${method}`, {
+    const response = await fetch(`${target.url}/${SERVICE}/${method}`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${target.token}`,
@@ -93,17 +119,33 @@ export async function callConnector<T>(
       redirect: 'error',
       cache: 'no-store',
     });
+    return { ok: response.ok, status: response.status, text: await response.text() };
   } catch {
-    if (controller.signal.aborted && !signal?.aborted) {
+    if (controller.signal.aborted) {
       throw new ConnectorError('timeout', 'The connector took too long to answer.');
     }
     throw new ConnectorError('unreachable', 'Could not reach the connector.');
   } finally {
     clearTimeout(timer);
-    signal?.removeEventListener('abort', onAbort);
   }
+}
 
-  const text = await response.text();
+/**
+ * One Connect unary call over JSON: `POST <url>/<service>/<method>`.
+ *
+ * On the web this is plain `fetch`, not HttpClient: no app interceptor should
+ * see this request, and the connector's token must never pick up a Mastodon
+ * bearer on the way. In Native, `native` (PLATFORM_LOCAL_CONNECTOR) forwards
+ * the same call through Rust, because the webview cannot reach loopback.
+ */
+export async function callConnector<T>(
+  target: ConnectorTarget,
+  method: ConnectorMethod,
+  body: object,
+  native?: NativeLocalConnectorCall | null,
+): Promise<T> {
+  const response = await send(target, method, body, native);
+  const text = response.text;
   if (text.length > MAX_BODY_BYTES) {
     throw new ConnectorError('protocol', 'The connector sent too much data.');
   }
@@ -133,8 +175,11 @@ export async function callConnector<T>(
 }
 
 /** GetInfo, validated into what the store keeps. */
-export async function fetchConnectorInfo(target: ConnectorTarget): Promise<ConnectorInfo> {
-  const info = await callConnector<WireInfo>(target, 'GetInfo', {});
+export async function fetchConnectorInfo(
+  target: ConnectorTarget,
+  native?: NativeLocalConnectorCall | null,
+): Promise<ConnectorInfo> {
+  const info = await callConnector<WireInfo>(target, 'GetInfo', {}, native);
   if (info.protocolVersion !== CONNECTOR_PROTOCOL_VERSION) {
     throw new ConnectorError(
       'version',

@@ -1181,24 +1181,7 @@
           </button>
         }
         @if (foreign) {
-          @if (nitterLink; as nitter) {
-            <!-- tweets point at a mirror rather than x.com: no trackers, no
-                 login wall, and clicking through to Twitter is the habit this
-                 connector exists to avoid. The instance is configurable because
-                 the mirror ecosystem is unstable, so the label names the host
-                 actually configured rather than hardcoding one that may not be
-                 where the link goes. -->
-            <a
-              mbPostAction
-              class="action open-original"
-              [href]="nitter"
-              target="_blank"
-              rel="noopener noreferrer"
-              [title]="'statusCard.openOnNitter' | transloco: { host: nitterLabel }"
-            >
-              <span aria-hidden="true">↗</span> <span mbPostActionLabel>{{ nitterLabel }}</span>
-            </a>
-          } @else if (display.url) {
+          @if (display.url) {
             <!-- Guarded on the url. Bound straight to `display.url`, a post
                  without one rendered `href=""` — which is not an inert link, it
                  is a link to the current page, so clicking it silently reloaded

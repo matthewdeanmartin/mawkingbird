@@ -28,7 +28,6 @@ export const DEEP_LINK_ORIGIN = 'https://mawkingbird.com';
 const BSKY_POST_ID =
   /^bsky:at:\/\/(did:[a-z]+:[A-Za-z0-9._:%-]+)\/app\.bsky\.feed\.post\/([A-Za-z0-9._~:-]+)$/;
 const BSKY_ACCOUNT_ID = /^bsky:(did:[a-z]+:[A-Za-z0-9._:%-]+)$/;
-const TWITTER_POST_ID = /^twitter:(\d+)$/;
 const TWITTER_HANDLE = /^[A-Za-z0-9_]{1,15}$/;
 const HOSTNAME =
   /^(?=.{4,253}$)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+(?::\d{1,5})?$/i;
@@ -106,11 +105,6 @@ export function postDeepLink(status: Status, viewerServer: string): string | nul
       const match = BSKY_POST_ID.exec(postRouteId(status));
       return match ? `${DEEP_LINK_ORIGIN}/bsky/profile/${match[1]}/post/${match[2]}` : null;
     }
-    case 'twitter': {
-      const match = TWITTER_POST_ID.exec(postRouteId(status));
-      const user = twitterHandle(status.account);
-      return match && user ? `${DEEP_LINK_ORIGIN}/twitter/${user}/status/${match[1]}` : null;
-    }
     default:
       // RSS items and local practice posts have no public
       // address another reader could resolve.
@@ -132,10 +126,6 @@ export function accountDeepLink(
       const match = BSKY_ACCOUNT_ID.exec(account.id ?? '');
       return match ? `${DEEP_LINK_ORIGIN}/bsky/profile/${match[1]}` : null;
     }
-    case 'twitter': {
-      const user = twitterHandle(account);
-      return user ? `${DEEP_LINK_ORIGIN}/twitter/${user}` : null;
-    }
     case 'mastodon':
     case 'anonymous-mastodon':
     case 'misskey': {
@@ -155,15 +145,7 @@ export function accountDeepLink(
 export function profileDeepLink(account: Account): string | null {
   const id = account.id ?? '';
   if (id.startsWith('bsky:')) return accountDeepLink(account, 'bluesky', null);
-  if (id.startsWith('twitter:')) return accountDeepLink(account, 'twitter', null);
   return accountDeepLink(account, 'mastodon', serverHost(account.url));
-}
-
-function twitterHandle(account: Account): string | null {
-  const id = account.id ?? '';
-  const fromId = id.startsWith('twitter:@') ? id.slice('twitter:@'.length) : '';
-  const handle = fromId || (account.acct ?? '').replace(/^@/, '');
-  return TWITTER_HANDLE.test(handle) ? handle : null;
 }
 
 // --- Query-string post addresses (Watch, Listen) --------------------------------
@@ -311,7 +293,7 @@ export function accountHandleLinkMatcher(segments: UrlSegment[]): UrlMatchResult
   return { consumed: segments, posParams: { acct: new UrlSegment(only.path.slice(1), {}) } };
 }
 
-/** True for a Twitter handle a `/twitter/<user>` link may carry. */
+/** True for a Twitter handle an old `/twitter/<user>` link may carry. */
 export function isTwitterHandle(value: string): boolean {
   return TWITTER_HANDLE.test(value);
 }

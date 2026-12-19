@@ -25,7 +25,6 @@ import {
 import { EndpointDoc, endpointDoc } from './api-docs';
 import { CorsProxySettings } from '../connections/cors-proxy/cors-proxy-settings';
 import { CorsProxyUsageStore } from '../connections/cors-proxy/cors-proxy-usage';
-import { TwitterUsage } from '../connections/twitter/twitter-usage';
 import { RssSubscriptions } from '../reading/rss/rss-subscriptions';
 import { StorageReport, formatBytes, inspectLocalStorage } from './local-storage-inspector';
 import { RouteLog, RouteStat, formatDuration } from './route-log';
@@ -241,14 +240,6 @@ type RouteSortKey = 'visits' | 'time';
 // i18n pages.observability.cors.feeds: feeds set to use it
 // i18n pages.observability.cors.reset: Reset counters
 // i18n pages.observability.cors.none: Nothing has been sent through a CORS proxy.
-// i18n pages.observability.twitter.title: Twitter data requests
-// i18n pages.observability.twitter.billed: billed per request
-// i18n pages.observability.twitter.note: Every request to the Twitter data service uses credits you paid for. Only counts are recorded.
-// i18n pages.observability.twitter.today: today
-// i18n pages.observability.twitter.sinceConnecting: since connecting
-// i18n pages.observability.twitter.remaining: left before the daily limit
-// i18n pages.observability.twitter.limitReached: Today's limit of {{limit}} has been reached. It resets at midnight; the limit itself is on the
-// i18n pages.observability.twitter.connector: Twitter connector page
 // i18n pages.observability.mawkingbird.title: Mawkingbird services
 // i18n pages.observability.mawkingbird.reset: Reset counters
 // i18n pages.observability.mawkingbird.note: Calls to Mawkingbird's own services: signing in, syncing settings and the CORS proxy. Only counts are recorded, no addresses.
@@ -350,8 +341,6 @@ export class Observability {
   private metrics = inject(ApiMetrics);
   private routeLog = inject(RouteLog);
   private proxyUsageStore = inject(CorsProxyUsageStore);
-  /** Twitter spend, for the section that exists because these requests cost money. */
-  protected twitterUsage = inject(TwitterUsage);
   private proxySettings = inject(CorsProxySettings);
   private rssSubs = inject(RssSubscriptions);
   private diagnosticLog = inject(DiagnosticLog);

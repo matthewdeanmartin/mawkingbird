@@ -319,8 +319,7 @@
     @if (!saved.count()) {
       <p class="muted center small">
         {{ 'pages.lists.savedSearches.emptyPrefix' | transloco }}
-        <a routerLink="/search">{{ 'pages.lists.savedSearches.emptyLink' | transloco }}</a
-        >.
+        <a routerLink="/search">{{ 'pages.lists.savedSearches.emptyLink' | transloco }}</a>.
       </p>
     } @else {
       @for (s of saved.all(); track s.id) {
@@ -742,8 +741,7 @@
     @if (!rssFeeds().length) {
       <p class="muted center small">
         {{ 'pages.lists.rss.emptyPrefix' | transloco }}
-        <a routerLink="/settings/rss">{{ 'pages.lists.rss.settingsLink' | transloco }}</a
-        >.
+        <a routerLink="/settings/rss">{{ 'pages.lists.rss.settingsLink' | transloco }}</a>.
       </p>
     } @else {
       @for (f of rssFeeds(); track f.url) {
@@ -793,8 +791,7 @@
       }
       <p class="muted center small">
         {{ 'pages.lists.rss.manageFeedsPrefix' | transloco }}
-        <a routerLink="/settings/rss">{{ 'pages.lists.rss.settingsLink' | transloco }}</a
-        >.
+        <a routerLink="/settings/rss">{{ 'pages.lists.rss.settingsLink' | transloco }}</a>.
       </p>
     }
   }
@@ -802,37 +799,6 @@
   @if (shows('lists') && showsSection('videos')) {
     <div class="section-head">{{ 'videos.title' | transloco }}</div>
     <div class="section-note"><app-video-subscriptions-panel /></div>
-  }
-
-  <!-- Twitter accounts, like RSS, live entirely in this browser. Shown only once the
-     connector is set up: an empty section advertising a connector that needs an
-     API key and a CORS proxy would be noise on everyone else's Feeds page. -->
-  @if (shows('lists') && twitterAvailable() && twitterFollows().length && showsSection('twitter')) {
-    <div class="section-head">{{ 'pages.lists.twitter.heading' | transloco }}</div>
-    @for (f of twitterFollows(); track f.username) {
-      <a
-        (click)="rememberFeed($event)"
-        class="list-row"
-        [routerLink]="['/accounts', 'twitter:@' + f.username]"
-      >
-        <span>
-          {{ f.displayName || f.username }}
-          <span class="muted small">
-            · &#64;{{ f.username }}
-            @if (!f.enabled) {
-              {{ 'pages.lists.twitter.off' | transloco }}
-            }
-          </span>
-        </span>
-      </a>
-    }
-    <p class="muted center small">
-      {{ 'pages.lists.twitter.manageHint.a' | transloco }}
-      <a routerLink="/settings/connections/twitter">{{
-        'pages.lists.twitter.settingsLink' | transloco
-      }}</a
-      >{{ 'pages.lists.twitter.manageHint.b' | transloco }}
-    </p>
   }
 
   <!-- Bluesky's saved feeds and lists. Three sections, because "pinned" is a

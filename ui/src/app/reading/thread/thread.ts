@@ -34,7 +34,6 @@ import { PostActionPolicy } from '../../connections/post-action-policy';
 import { postRouteId } from '../../platform/api/post-reference';
 import { MisskeyCompose } from '../../connections/misskey/misskey-compose';
 import { RssProvider } from '../rss/rss-provider';
-import { nitterHost, toNitterUrl } from '../../connections/twitter/nitter';
 import { Subscription } from 'rxjs';
 import { AnonymousPublicApi } from '../../accounts/anonymous/anonymous-public-api';
 import { AnonymousBookmarks } from '../../accounts/anonymous/anonymous-bookmarks';
@@ -71,19 +70,18 @@ import { keepPortableAddress } from '../../posts/copy-link/portable-address';
 // i18n pages.thread.chat.unavailableTitle: Chat is only available for a two-person thread (you and one other)
 // i18n pages.thread.anonymous.contextUnavailable: This server did not make the surrounding conversation available anonymously. The post is still readable below.
 // i18n pages.thread.anonymous.openOriginal: Open the original
-// i18n pages.thread.twitter.repliesOnly: Replies only — Mawkingbird cannot post to Twitter.
-// i18n pages.thread.twitter.readConversation: Read the full conversation on {{host}}
+// i18n pages.thread.connector.note: Replies are not available here.
+// i18n pages.thread.connector.readConversation: Read the conversation on the original site
 // i18n pages.thread.error.openOriginal: Open the original post
 // i18n pages.thread.error.home: Go to your home feed
 // i18n pages.thread.error.notFound: Status not found.
 // i18n pages.thread.error.postNotOnServer: This post isn’t on the server you’re browsing. Post links only work on the server that hosts them.
 // i18n pages.thread.error.loadPost: Could not load this post.
 // i18n pages.thread.error.blueskyUnavailable: This Bluesky post could not be loaded here. It may have been deleted, or its author may limit who can see it.
-// i18n pages.thread.error.twitterUnavailable: This post could not be loaded here. It may still be on X.
+// i18n pages.thread.error.connectorUnavailable: This post could not be loaded here. It may still be on the original site.
 // i18n pages.thread.error.publicUnavailable: {{server}} did not return this post. It may have been deleted or made private, or the server may be down.
 // i18n pages.thread.error.misskeySignIn: Sign in with your Misskey account to read this post.
-// i18n pages.thread.twitter.loadPost: Could not load this post.
-// i18n pages.thread.twitter.loadReplies: Could not load replies.
+// i18n pages.thread.connector.loadPost: Could not load this post.
 // i18n pages.thread.origin.label: From {{server}} — not on your server yet
 // i18n pages.thread.replyGuys.folded: {{count}} replies from people you don't follow
 @Component({
@@ -161,25 +159,15 @@ export class Thread implements OnInit {
   protected publicOriginalUrl = this.loader.publicOriginalUrl;
   protected isRss = this.loader.isRss;
   protected rssFeedUrl = this.loader.rssFeedUrl;
-  protected isTwitter = this.loader.isTwitter;
-  protected twitterError = this.loader.twitterError;
+  protected isConnector = this.loader.isConnector;
+  protected connectorError = this.loader.connectorError;
   protected rssHasCommentFeed = this.loader.rssHasCommentFeed;
   protected rssCommentsUnavailable = this.loader.rssCommentsUnavailable;
 
-  /**
-   * The conversation on Nitter, when this is a Twitter thread.
-   *
-   * Ancestors are deliberately not fetched (one request per level, unknown
-   * depth), so this is how a reader reaches the rest of the conversation — and
-   * it is free, because it leaves the app.
-   */
-  /** The mirror's host, so the link names where it actually goes. */
-  protected nitterLabel = nitterHost();
-
-  protected nitterThreadUrl = computed(() => {
-    const status = this.status();
-    return this.isTwitter() && status ? toNitterUrl(status.url) : null;
-  });
+  /** The original post's page, for a connector thread. */
+  protected connectorOriginalUrl = computed(() =>
+    this.isConnector() ? (this.loader.status()?.url ?? null) : null,
+  );
 
   /** The whole thread in display order. */
   private thread = this.loader.thread;

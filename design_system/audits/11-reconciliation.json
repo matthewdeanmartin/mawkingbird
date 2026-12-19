@@ -1,4 +1,5 @@
 {
+  "twitterRemovalReview": "2026-12-18. Built-in Twitter removed: the Twitter connection page and consent dialog are deleted, and Home, Profile and StatusCard lose their Twitter-only controls (refresh, local follow, Nitter link, setup warnings). Scanned 2270 files; 761 candidates keep their dispositions.",
   "genericConnectorReview": "2026-12-18. Scanned 2292 files. One candidate added, connection-connector.html, on shared controls. All other candidate files retain their dispositions.",
   "twitterReaderReview": "2026-12-18. Home reuses its connector link. Scanned 2280 files. All 762 candidate files retain their dispositions.",
   "homePagingReview": "2026-12-18. The new Mastodon pager adds one scanned file and no controls. All 762 candidate files retain their dispositions.",
@@ -1174,11 +1175,6 @@
       "nextStep": "Review labels, checkbox/radio/select alignment and save/rollback behavior with associated CSS; adopt shared fields/settings controls in a bounded form batch."
     },
     {
-      "file": "ui/src/app/settings/connections/twitter/connection-twitter.html",
-      "disposition": "adopted scope",
-      "nextStep": "Specialized/publishing controls batch: Field/Control, Checkbox, RadioGroup and Disclosure replace native bespoke controls; Button/Notice/PageHeader/ContentLink own shared presentation. Preserve Twitter paid-request and import gates, Blogger sign-out versus forget, Hugo validation/POSSE opt-in, Mataroa consent rollback, and paste inspect-versus-activate semantics. Previews are memory-only; future controls stay on these contracts."
-    },
-    {
       "file": "ui/src/app/settings/content/settings-content.html",
       "disposition": "partial adoption",
       "nextStep": "Sprint 15 adopts all four trust levels as one radio group and both global checkboxes with linked hints. Named-account row actions, remove/revoke buttons, content metadata and initial server-preference read states remain backlog; preserve destructive confirmation and native server navigation."
@@ -1445,11 +1441,6 @@
     },
     {
       "file": "ui/src/app/connections/shortener/proxy-consent-dialog/proxy-consent-dialog.html",
-      "disposition": "adopted scope",
-      "nextStep": "Consent-dialog batch 2 adopts Dialog, Button, ContentLink and Notice. Preserve service-specific disclosures and existing accepted/cancelled outputs; Escape, backdrop and Close never grant consent. Retain distinct external-key, self-hosted and credential-free states with native focus/scrolling browser coverage."
-    },
-    {
-      "file": "ui/src/app/connections/twitter/twitter-consent-dialog/twitter-consent-dialog.html",
       "disposition": "adopted scope",
       "nextStep": "Consent-dialog batch 2 adopts Dialog, Button, ContentLink and Notice. Preserve service-specific disclosures and existing accepted/cancelled outputs; Escape, backdrop and Close never grant consent. Retain distinct external-key, self-hosted and credential-free states with native focus/scrolling browser coverage."
     },
