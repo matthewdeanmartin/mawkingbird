@@ -10,6 +10,7 @@ function status(over: Partial<Status> = {}): Status {
     content: '<p>Hello <strong>world</strong></p>',
     account: { acct: 'alice@dmv.community' },
     provider: 'mastodon',
+    visibility: 'public',
     ...over,
   } as Status;
 }
@@ -65,6 +66,29 @@ describe('PosseQueue', () => {
     // point at here, and a made-up URL would be a dead link forever.
     expect(queue.add('like', status({ url: null }))).toBeNull();
     expect(queue.count()).toBe(0);
+  });
+
+  it.each(['private', 'direct', 'something-new', undefined])(
+    'never queues a post whose visibility is %s',
+    (visibility) => {
+      const queue = TestBed.inject(PosseQueue);
+
+      expect(queue.add('like', status({ visibility }))).toBeNull();
+      expect(queue.count()).toBe(0);
+      expect(localStorage.getItem('mockingbird_posse_queue')).toBeNull();
+    },
+  );
+
+  it('never queues a boost that wraps a non-public post', () => {
+    const queue = TestBed.inject(PosseQueue);
+
+    expect(queue.add('repost', status({ reblog: status({ visibility: 'private' }) }))).toBeNull();
+  });
+
+  it('queues an unlisted post, which anyone can already open', () => {
+    expect(
+      TestBed.inject(PosseQueue).add('like', status({ visibility: 'unlisted' })),
+    ).not.toBeNull();
   });
 
   it('queues one record however many times you like the same post', () => {

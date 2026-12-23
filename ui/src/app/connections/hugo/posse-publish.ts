@@ -54,7 +54,6 @@ interface StoredInteraction {
   kind: string;
   target: string;
   targetAuthor: string;
-  targetExcerpt: string;
   text: string;
   provider: string;
   published: string;
@@ -129,7 +128,6 @@ export class PossePublish {
         kind: entry.kind,
         target: entry.targetUrl,
         targetAuthor: entry.targetAuthor,
-        targetExcerpt: entry.targetExcerpt,
         text: entry.text,
         provider: entry.provider,
         published: entry.queuedAt,

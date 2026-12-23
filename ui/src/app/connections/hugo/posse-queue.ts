@@ -42,6 +42,10 @@ export interface PosseEntry {
   targetUrl: string;
   /** Enough to render the queue without re-fetching anything. */
   targetAuthor: string;
+  /**
+   * For the queue page only. {@link PossePublish} never writes it to the repo:
+   * these are someone else's words, and git history would outlive their deletion.
+   */
   targetExcerpt: string;
   /** Reply text. Empty for likes and reposts. */
   text: string;
@@ -68,6 +72,18 @@ function load(key: string): PosseEntry[] {
   } catch {
     return [];
   }
+}
+
+/**
+ * Whether a post may be named in a public repository.
+ *
+ * An allowlist, so a missing or unfamiliar visibility counts as private.
+ * Liking a followers-only post must not publish its address or its author.
+ */
+export function isRecordable(status: Status): boolean {
+  return [status, status.reblog].every(
+    (post) => !post || post.visibility === 'public' || post.visibility === 'unlisted',
+  );
 }
 
 /** Plain text of a status body, trimmed for a one-line queue row. */
@@ -100,11 +116,15 @@ export class PosseQueue {
    *
    * Deduped on `kind + targetUrl`: liking, un-liking and re-liking a post
    * should leave exactly one record, not three. Returns the entry, or null when
-   * it was rejected — no usable target URL, a duplicate, or the queue is full.
+   * it was rejected — not a public post, no usable target URL, a duplicate, or
+   * the queue is full.
    * Callers deliberately ignore the result: a failure to queue must never
    * surface as a failure to like.
    */
   add(kind: PosseKind, status: Status, text = ''): PosseEntry | null {
+    if (!isRecordable(status)) {
+      return null;
+    }
     const targetUrl = status.url?.trim();
     if (!targetUrl) {
       // No canonical URL means nothing a record could point at. Inventing one

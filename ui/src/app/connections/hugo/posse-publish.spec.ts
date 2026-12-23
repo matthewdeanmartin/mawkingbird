@@ -24,6 +24,7 @@ function status(url: string): Status {
     content: '<p>Something worth keeping</p>',
     account: { acct: 'alice@dmv.community' },
     provider: 'mastodon',
+    visibility: 'public',
   } as Status;
 }
 
@@ -113,6 +114,17 @@ describe('PossePublish', () => {
     expect(sentRecords()).toHaveLength(3);
     expect(result.publishedIds).toHaveLength(3);
     expect(queue.count()).toBe(0);
+  });
+
+  it('never commits the text of the post being reacted to', async () => {
+    route(notFound);
+    const { publisher, queue } = setUp(['https://m.social/1']);
+    expect(queue.entries()[0].targetExcerpt).toBe('Something worth keeping');
+
+    await publisher.publishAll(TODAY);
+
+    expect(sentRecords()[0]).not.toHaveProperty('targetExcerpt');
+    expect(JSON.stringify(sentRecords())).not.toContain('Something worth keeping');
   });
 
   it('files interactions under the day they are published', async () => {
