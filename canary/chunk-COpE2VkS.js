@@ -1,0 +1,1 @@
+import{t}from"./chunk-BcQN1Jr0.js";import"./main-GHJ2KJOQ.js";export{t as YOUTUBER_DATA};

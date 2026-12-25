@@ -1,1 +1,0 @@
-import{Gs as Jo,Kc as ee}from"./main-ZC3LNXI2.js";var t=class n{component=Jo(null);static ɵfac=function(a){return new(a||n)};static ɵprov=ee({token:n,factory:n.ɵfac,providedIn:`root`})};export{t};
