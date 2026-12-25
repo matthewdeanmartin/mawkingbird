@@ -1,0 +1,1 @@
+function e(n){let t=n.acct?.replace(/^@/,``).trim();if(!t)return null;if(t.includes(`@`))return t;try{let r=new URL(n.url).host;return r?`${t}@${r}`:null}catch{return null}}function c(n,t=``){let r=(n.acct||n.username||``).replace(/^@/,``).trim();return!r||r.includes(`@`)||n.id?.includes(`:`)||n.id===`anonymous`?r:e({acct:r,url:n.url})??(t?`${r}@${t}`:r)}export{e as n,c as t};
