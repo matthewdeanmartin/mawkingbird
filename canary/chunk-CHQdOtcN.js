@@ -1,1 +1,0 @@
-import{a as w,i as T,n as N,r as S,t as I}from"./chunk-6G-JQOip.js";import"./chunk-iBk6G-FT.js";import"./main-OOQUKUN6.js";export{w as Outbox};
