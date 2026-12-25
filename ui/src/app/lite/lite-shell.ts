@@ -19,7 +19,7 @@ import { MediaPolicy } from '../platform/network/media-policy';
 import { OutboxSummary } from '../platform/offline/outbox-summary';
 import { LiteStore } from './lite-store';
 import { AccountSwitchDrafts } from '../publishing/compose/account-switch-drafts';
-import { qualifiedHandle } from '../accounts/account-handle';
+import { displayHandle } from '../accounts/account-handle';
 import { ScreenShare } from '../shell/screen-share/screen-share';
 import { LiteIdentity } from './lite-identity';
 import { Location } from '@angular/common';
@@ -302,9 +302,7 @@ export class LiteShell {
   private readonly identity = inject(LiteIdentity);
   protected readonly handle = computed(() => {
     const account = this.identity.account();
-    return !this.share.enabled() && account
-      ? '@' + (this.auth.isBlueskyPrimary ? account.acct : qualifiedHandle(account) || account.acct)
-      : '';
+    return !this.share.enabled() && account ? '@' + displayHandle(account) : '';
   });
   protected restored(event: PageTransitionEvent): void {
     // Browser Back may restore an entire earlier document, including its old account signals.

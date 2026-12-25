@@ -8,6 +8,7 @@ import {
 } from '../../accounts/account-data';
 import { Auth } from '../../platform/session/auth';
 import { ConfirmDialog } from '../../shell/confirm-dialog/confirm-dialog';
+import { displayHandle } from '../../accounts/account-handle';
 import { Account } from '../../platform/api/models';
 import { AnonymousAccount } from '../../accounts/anonymous/anonymous-account';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -177,9 +178,9 @@ export class SettingsAccounts {
   }
 
   protected handle(row: StoredAccount): string {
-    const acct = row.account?.acct;
-    const host = row.server.replace(/^https?:\/\//, '') || 'this server';
-    return acct ? `@${acct}` : host;
+    const host = row.server.replace(/^https?:\/\//, '');
+    const handle = row.account ? displayHandle(row.account, host) : '';
+    return handle ? `@${handle}` : host || 'this server';
   }
 
   /**

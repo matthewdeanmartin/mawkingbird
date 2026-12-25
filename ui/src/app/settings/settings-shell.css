@@ -66,6 +66,7 @@
 
 .side-acct {
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .settings-nav {

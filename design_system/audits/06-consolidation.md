@@ -4009,3 +4009,7 @@ Watch opens the existing Bluesky reply composer in MbDialog and reserves the she
 ## Notifications, Chat and collections, 2026-12-06
 
 Languages adds a checkbox for external translation of private messages. Collections links to curator search, and profiles link directly to RSS. Notifications uses the existing post action for Undo star and Undo like.
+
+## Server name in handles, 2026-12-19
+
+Reviewed inventory refresh. Handles in the account menu, account picker, profile and settings now include the server, and Public profile and Account settings gain a plain-text Server row. Line shifts only; no controls changed.

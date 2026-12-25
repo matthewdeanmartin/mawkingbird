@@ -3,6 +3,7 @@ import { ReadingHistory } from './reading-history';
 import { ReadingOutlet } from './reading-outlet';
 import { accountScopeSuffix } from '../platform/session/account-scope';
 import { BlueskyModeration } from '../connections/bluesky/bluesky-moderation';
+import { displayHandle } from '../accounts/account-handle';
 import { accountProfilePath } from '../accounts/account-route';
 import { MbContentState } from '../design-system/content-state/content-state';
 import { MbButton } from '../design-system/button/button';
@@ -57,6 +58,7 @@ import { WellnessTime } from '../wellness/wellness-time';
 import {
   ACCOUNT_FILTER_THRESHOLD,
   AccountSwitcher,
+  accountChoiceHandle,
   accountLabel,
   filterAccountChoices,
 } from '../accounts/account-switcher';
@@ -963,6 +965,16 @@ export class Shell implements OnInit, AccountSwitcher {
           },
         });
     }
+  }
+
+  /** The signed-in server's name, for the menus a phone has instead of the right rail. */
+  protected readonly serverHost = computed(
+    () => this.readingServer.baseUrl().replace(/^https?:\/\//, '') || location.host,
+  );
+  protected readonly choiceHandle = accountChoiceHandle;
+
+  protected currentHandle(account: Account): string {
+    return displayHandle(account, this.readingServer.baseUrl().replace(/^https?:\/\//, ''));
   }
 
   protected accountName(account: Account | null): string {

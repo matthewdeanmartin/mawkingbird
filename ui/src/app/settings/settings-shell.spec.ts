@@ -86,6 +86,20 @@ describe('SettingsShell', () => {
     expect(previous?.textContent?.trim()).toBe('Advanced');
   });
 
+  it('shows your full handle, server included', () => {
+    const auth = TestBed.inject(Auth);
+    auth.setToken('signed-in-token');
+    auth.account.set({
+      id: '1',
+      username: 'alice',
+      acct: 'alice',
+      url: 'https://a.social/@alice',
+    } as never);
+    const fixture = TestBed.createComponent(SettingsShell);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.side-acct').textContent).toBe('@alice@a.social');
+  });
+
   it('places Notifications only under Content', () => {
     const fixture = TestBed.createComponent(SettingsShell);
     fixture.detectChanges();

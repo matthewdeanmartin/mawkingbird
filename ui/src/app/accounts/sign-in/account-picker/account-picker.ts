@@ -10,11 +10,14 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   AccountSwitcher,
+  accountChoiceHandle,
   accountChoiceHost,
   accountLabel,
   filterAccountChoices,
 } from '../../account-switcher';
+import { displayHandle } from '../../account-handle';
 import { ScreenShare } from '../../../shell/screen-share/screen-share';
+import { Account } from '../../../platform/api/models';
 import { AccountChoice, Auth } from '../../../platform/session/auth';
 import { MbButton } from '../../../design-system/button/button';
 import { MbField, MbControl } from '../../../design-system/field/field';
@@ -79,6 +82,8 @@ export class AccountPicker implements OnInit {
 
   protected readonly label = accountLabel;
   protected readonly host = accountChoiceHost;
+  protected readonly handle = accountChoiceHandle;
+  protected readonly currentHandle = (account: Account) => displayHandle(account);
   protected readonly query = signal('');
   private readonly screenShare = inject(ScreenShare);
   /** Not pseudonymous accounts while screen sharing. */

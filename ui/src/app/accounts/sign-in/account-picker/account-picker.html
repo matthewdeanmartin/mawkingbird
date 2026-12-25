@@ -15,7 +15,7 @@
       />
       <span class="picker-name">
         <span class="picker-display">{{ label(acc) }}</span>
-        <small class="muted">&#64;{{ acc.username }}</small>
+        <small class="muted">&#64;{{ currentHandle(acc) }}</small>
         @if (replyCounts.currentKey(); as key) {
           @if (replyCounts.label(key); as count) {
             <small class="muted reply-count">{{
@@ -66,8 +66,8 @@
                       : ('accountPicker.unavailable' | transloco))
                 }}
               </span>
-              @if (s.account?.username) {
-                <small class="muted">&#64;{{ s.account?.username }}</small>
+              @if (handle(s); as fullHandle) {
+                <small class="muted">&#64;{{ fullHandle }}</small>
               }
               <small class="muted picker-server">
                 {{ 'accountPicker.kind.' + s.kind | transloco }} ·

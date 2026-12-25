@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Api } from '../../platform/api/api';
+import { displayHandle } from '../../accounts/account-handle';
 import { Server } from '../../platform/http/server';
 import { TranslocoPipe } from '@jsverse/transloco';
 
@@ -40,6 +41,8 @@ export class SettingsAccount implements OnInit {
   protected readonly passwordChangeUrl = `${this.server.baseUrl()}/auth/edit`;
   protected readonly instanceHost = this.server.baseUrl().replace(/^https?:\/\//, '');
 
+  protected readonly serverName = this.instanceHost || location.host;
+
   protected acct = signal('');
   protected currentPassword = signal('');
   protected newPassword = signal('');
@@ -50,7 +53,7 @@ export class SettingsAccount implements OnInit {
 
   ngOnInit(): void {
     this.api.verifyCredentials().subscribe((acc) => {
-      this.acct.set(acc.acct);
+      this.acct.set(displayHandle(acc, this.instanceHost));
     });
   }
 

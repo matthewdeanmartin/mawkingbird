@@ -27,6 +27,14 @@
 @if (!auth.isMisskeyPrimary) {
   <form class="spage-body" (ngSubmit)="saveProfile()">
     <div class="ssection">
+      @if (!auth.isForeignPrimary && !auth.isAnonymous) {
+        <div class="srow">
+          <span class="slabel">{{ 'settings.nav.server' | transloco }}</span>
+          <div class="scontrol">
+            <strong class="server-name">{{ serverName() }}</strong>
+          </div>
+        </div>
+      }
       <div class="srow">
         <span class="slabel">{{ 'settings.profile.displayName' | transloco }}</span>
         <div class="scontrol">

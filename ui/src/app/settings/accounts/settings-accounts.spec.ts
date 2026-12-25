@@ -92,6 +92,17 @@ describe('SettingsAccounts', () => {
     expect(fixture.nativeElement.querySelector('.page-head p')).toBeNull();
   });
 
+  it('shows which server each same-named account is on', () => {
+    const fixture = setUp();
+    const handle = (server: string) =>
+      (fixture.componentInstance as unknown as { handle(row: unknown): string }).handle({
+        server,
+        account: { id: '1', username: 'johndoe', acct: 'johndoe', url: '' },
+      });
+    expect(handle('https://a.social')).toBe('@johndoe@a.social');
+    expect(handle('https://b.social')).toBe('@johndoe@b.social');
+  });
+
   it('marks the signed-in account and reports each account’s data size', () => {
     seedTwoAccounts();
     const rows = internals(setUp()).accounts();

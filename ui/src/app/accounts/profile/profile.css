@@ -439,6 +439,7 @@ h2 {
 
 .acct {
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .note {

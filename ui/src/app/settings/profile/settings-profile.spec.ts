@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Account, AccountField } from '../../platform/api/models';
 import { Auth } from '../../platform/session/auth';
 import { seedBskyIdentity } from '../../testing/seed-storage';
+import { Server } from '../../platform/http/server';
 import { SettingsProfile } from './settings-profile';
 import { By } from '@angular/platform-browser';
 import { ProfileLinkDialog } from './profile-link-dialog';
@@ -106,6 +107,13 @@ describe('SettingsProfile', () => {
     expect(c.displayName()).toBe('Alice');
     expect(c.note()).toBe('source note');
     expect(c.fields()).toEqual([{ name: 'Web', value: 'example.com' }]);
+  });
+
+  it('names your server', () => {
+    const fixture = setUp();
+    TestBed.inject(Server).baseUrl.set('https://a.social');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.server-name')?.textContent).toBe('a.social');
   });
 
   it('counts complete emoji in the bio editor and preserves oversized content for editing', async () => {

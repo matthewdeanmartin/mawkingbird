@@ -21,6 +21,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Account, Relationship } from '../../platform/api/models';
+import { displayHandle } from '../account-handle';
 import { homeServerLink } from '../home-server-link';
 import { Api } from '../../platform/api/api';
 import { Auth } from '../../platform/session/auth';
@@ -227,15 +228,7 @@ export class AccountHoverCard {
   readonly account = input.required<Account>();
   readonly embedded = input(false, { transform: booleanAttribute });
   readonly inline = input(false, { transform: booleanAttribute });
-  protected fullHandle = computed(() => {
-    const account = this.account();
-    if (account.acct.includes('@') || account.id.startsWith('bsky:')) return account.acct;
-    try {
-      return account.acct + '@' + new URL(account.url).hostname;
-    } catch {
-      return account.acct;
-    }
-  });
+  protected fullHandle = computed(() => displayHandle(this.account()));
   protected profileRoute = computed(() =>
     accountRoutePath({
       id: this.account().id,

@@ -835,7 +835,7 @@
              Judged from the Posts tab only: other tabs load a filtered subset. -->
         <app-bot-signals [account]="a" [posts]="tab() === 'posts' ? statuses() : []" />
       </h2>
-      <div class="acct muted">&#64;{{ a.acct }}</div>
+      <div class="acct muted">&#64;{{ displayHandle(a) }}</div>
       @if (canEditNote() && relationship()?.note; as note) {
         <!-- Only the viewer sees this: Mastodon keeps account notes private to their author. -->
         <section class="private-note" [attr.aria-label]="'pages.profile.note.label' | transloco">

@@ -13,6 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom, map, of, switchMap } from 'rxjs';
 import { Api } from '../../platform/api/api';
+import { Server } from '../../platform/http/server';
 import { Auth } from '../../platform/session/auth';
 import { AccountField } from '../../platform/api/models';
 import { AnonymousAccount } from '../../accounts/anonymous/anonymous-account';
@@ -110,6 +111,10 @@ function realImage(url: string | null | undefined): string {
 export class SettingsProfile implements OnInit {
   private pseudonymity = inject(Pseudonymity);
   private api = inject(Api);
+  private server = inject(Server);
+  protected readonly serverName = computed(
+    () => this.server.baseUrl().replace(/^https?:\/\//, '') || location.host,
+  );
   protected auth = inject(Auth);
   protected anonymous = inject(AnonymousAccount);
   private diagnostics = inject(PageDiagnostics);

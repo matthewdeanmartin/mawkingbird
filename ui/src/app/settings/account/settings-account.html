@@ -6,6 +6,12 @@
 <form class="spage-body" (ngSubmit)="changePassword()">
   <div class="ssection">
     <div class="srow">
+      <span class="slabel">{{ 'settings.nav.server' | transloco }}</span>
+      <div class="scontrol">
+        <strong class="server-name">{{ serverName }}</strong>
+      </div>
+    </div>
+    <div class="srow">
       <span class="slabel">{{ 'settings.account.username' | transloco }}</span>
       <div class="scontrol">
         <strong>&#64;{{ acct() }}</strong>

@@ -4,6 +4,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { WritableSignal } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { Server } from '../../platform/http/server';
 import { SettingsAccount } from './settings-account';
 
 /** Exposes SettingsAccount's protected signals for white-box testing. */
@@ -44,6 +45,20 @@ describe('SettingsAccount', () => {
   it('loads the account handle from verify_credentials', () => {
     const fixture = setUp();
     expect(internals(fixture).acct()).toBe('alice');
+  });
+
+  it('names the server and shows the full handle', () => {
+    TestBed.inject(Server).setBaseUrl('https://a.social');
+    const fixture = TestBed.createComponent(SettingsAccount);
+    fixture.detectChanges();
+    httpMock
+      .expectOne('/api/v1/accounts/verify_credentials')
+      .flush({ id: '1', acct: 'alice', url: 'https://a.social/@alice' });
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.server-name')?.textContent).toBe('a.social');
+    expect(el.textContent).toContain('@alice@a.social');
+    TestBed.inject(Server).setBaseUrl('');
   });
 
   it('rejects a mismatched password confirmation without any request', () => {

@@ -262,6 +262,10 @@
   cursor: pointer;
 }
 
+.my-server small {
+  display: block;
+}
+
 .menu-panel a.admin-link {
   color: #e0245e;
 }
@@ -405,7 +409,9 @@
 }
 
 .menu-current-name small,
-.switch-name small {
+.switch-name small,
+.my-server small {
+  overflow-wrap: anywhere;
   font-weight: 400;
   font-size: 12px;
 }

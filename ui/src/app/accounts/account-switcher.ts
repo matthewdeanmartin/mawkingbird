@@ -1,4 +1,4 @@
-import { qualifiedHandle } from './account-handle';
+import { displayHandle, qualifiedHandle } from './account-handle';
 import { AccountChoice } from '../platform/session/auth';
 import { Account } from '../platform/api/models';
 
@@ -29,6 +29,11 @@ export function accountLabel(account: Account | null): string {
 /** The instance host a choice belongs to, without the scheme ("" for this server). */
 export function accountChoiceHost(choice: AccountChoice): string {
   return choice.server.replace(/^https?:\/\//, '').replace(/\/+$/, '');
+}
+
+/** A saved choice's handle including its server, or "" when its details are missing. */
+export function accountChoiceHandle(choice: AccountChoice): string {
+  return choice.account ? displayHandle(choice.account, accountChoiceHost(choice)) : '';
 }
 
 /**

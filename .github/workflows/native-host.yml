@@ -30,12 +30,12 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install release Rust toolchain
         run: rustup toolchain install 1.100.1 --profile minimal && rustup default 1.100.1
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: native/src-tauri -> target
       - name: Prepare frontend fixture for host tests
@@ -44,7 +44,7 @@ jobs:
           printf '<!doctype html><title>Host tests</title>' > native/.frontend/browser/index.html
       - name: Run locked Windows host tests
         run: cargo test --locked --manifest-path native/src-tauri/Cargo.toml
-      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Exercise provider transports against the published mock and local fixtures
         run: >-
           uv run --python 3.13 --isolated --no-project --no-config

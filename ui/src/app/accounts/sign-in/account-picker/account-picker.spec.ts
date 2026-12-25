@@ -72,7 +72,7 @@ describe('AccountPicker', () => {
     const { el } = render();
     expect(el.querySelector('.picker-current')?.textContent).toContain('@flyscifiguy');
     expect(el.querySelectorAll('.picker-row')).toHaveLength(3);
-    expect(el.querySelector('.picker-row')?.textContent).toContain('mastodon.social');
+    expect(el.querySelector('.picker-row')?.textContent).toContain('@everybodhi@mastodon.social');
     expect(el.querySelector('.picker-current')?.textContent).toContain('0');
     expect([...el.querySelectorAll('.picker-row')][1].textContent).toContain('3');
     expect(replyCounts.refresh).toHaveBeenCalled();

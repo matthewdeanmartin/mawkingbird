@@ -252,6 +252,22 @@ describe('Shell account switching', () => {
     drainRailRequests();
   });
 
+  it('tells same-named accounts apart by server in the account menu', () => {
+    const fixture = createShell();
+    auth.sessions.update((sessions) =>
+      sessions.map((session) =>
+        session.token === 'social-token'
+          ? { ...session, account: { id: '2', username: 'arty', acct: 'arty' } as never }
+          : session,
+      ),
+    );
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.menu-current small')?.textContent).toBe('@arty@mastodon.art');
+    expect(el.querySelector('.switch-name small')?.textContent).toBe('@arty@mastodon.social');
+    drainRailRequests();
+  });
+
   it('only uses the unavailable label when a saved profile has no name or handle', () => {
     const fixture = createShell();
     fixture.detectChanges();
@@ -733,7 +749,7 @@ describe('Shell account switching', () => {
       'Invites',
       'Tools…',
       'Even more…',
-      'My server',
+      'My server mastodon.art',
       'Site News',
       'Help',
       // This test build is not canary, and has the mock server's tooling.
@@ -860,6 +876,7 @@ describe('Shell app-mode nav', () => {
   }
 
   it('keeps the … menu to its agreed rows, for Anonymous (locked; see the signed-in case)', () => {
+    TestBed.inject(Server).baseUrl.set('https://mastodon.social');
     const panel = render().nativeElement.querySelector(
       'details.more-menu .menu-panel',
     ) as HTMLElement;
@@ -874,7 +891,7 @@ describe('Shell app-mode nav', () => {
       'Invites',
       'Tools…',
       'Even more…',
-      'My server',
+      'My server mastodon.social',
       'Site News',
       'Help',
       // This test build is not canary, and has the mock server's tooling.

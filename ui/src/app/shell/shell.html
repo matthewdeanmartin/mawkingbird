@@ -421,7 +421,10 @@
               <!-- The server card lives in the right rail, which a phone never shows.
                    Below Even more, above Site News (owner, 2026-11-26). -->
               @if (!auth.isForeignPrimary) {
-                <a routerLink="/server">{{ 'shell.menu.myServer' | transloco }}</a>
+                <a routerLink="/server" class="my-server">
+                  {{ 'shell.menu.myServer' | transloco }}
+                  <small class="muted">{{ serverHost() }}</small>
+                </a>
               }
 
               <!-- Reading: Site News and Help. ("Docs" next to "Help" read as the same
@@ -483,7 +486,7 @@
                   />
                   <span class="menu-current-name">
                     {{ accountName(acc) }}
-                    <small class="muted">&#64;{{ acc.username }}</small>
+                    <small class="muted">&#64;{{ currentHandle(acc) }}</small>
                     @if (replyCounts.currentKey(); as key) {
                       @if (replyCounts.label(key); as count) {
                         <small class="muted reply-count">{{
@@ -538,8 +541,8 @@
                                 ? ('shell.account.anonymous' | transloco)
                                 : ('shell.account.unavailable' | transloco))
                           }}
-                          @if (s.account?.username) {
-                            <small class="muted">&#64;{{ s.account?.username }}</small>
+                          @if (choiceHandle(s); as handle) {
+                            <small class="muted">&#64;{{ handle }}</small>
                           }
                           @if (replyCounts.hasAccount(s.key)) {
                             @if (replyCounts.label(s.key); as count) {

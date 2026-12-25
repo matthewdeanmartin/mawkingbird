@@ -9,8 +9,7 @@ import {
 import { Location } from '@angular/common';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AccountReplyCounts } from '../accounts/account-reply-counts';
-import { qualifiedHandle } from '../accounts/account-handle';
-import { accountChoiceHost } from '../accounts/account-switcher';
+import { accountChoiceHandle, accountChoiceHost } from '../accounts/account-switcher';
 import { MbButton } from '../design-system/button/button';
 import { AccountChoice, Auth } from '../platform/session/auth';
 import { ScreenShare } from '../shell/screen-share/screen-share';
@@ -60,11 +59,7 @@ export class LiteAccounts {
     this.share.shown(this.auth.otherSessions()).filter((c) => c.kind !== 'anonymous'),
   );
   protected handle(choice: AccountChoice): string {
-    const a = choice.account;
-    if (choice.kind === 'bluesky' && a) return a.acct;
-    return a
-      ? qualifiedHandle(a) || [a.acct, accountChoiceHost(choice)].filter(Boolean).join('@')
-      : accountChoiceHost(choice);
+    return accountChoiceHandle(choice) || accountChoiceHost(choice);
   }
   protected choose(choice: AccountChoice): void {
     if (this.switching()) return;

@@ -40,9 +40,7 @@
 
 .picker-display,
 .picker-name small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .picker-name .reply-count {

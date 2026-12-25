@@ -35,3 +35,25 @@ export function qualifiedHandle(account: Pick<Account, 'acct' | 'url'>): string 
     return null;
   }
 }
+
+/**
+ * The handle to show a person, without the leading "@".
+ *
+ * Mastodon sends accounts on your own server as a bare username, so printing
+ * `acct` hides the server for exactly one server: yours. Someone who is
+ * "johndoe" on three servers then can't tell their accounts apart.
+ *
+ * Every non-Mastodon id here carries a `network:` prefix and its adapter has
+ * already built the complete handle (a Bluesky handle has no separate host), so
+ * those pass through. `host` covers saved accounts with no profile URL.
+ */
+export function displayHandle(
+  account: Pick<Account, 'id' | 'username' | 'acct' | 'url'>,
+  host = '',
+): string {
+  const acct = (account.acct || account.username || '').replace(/^@/, '').trim();
+  if (!acct || acct.includes('@') || account.id?.includes(':') || account.id === 'anonymous') {
+    return acct;
+  }
+  return qualifiedHandle({ acct, url: account.url }) ?? (host ? `${acct}@${host}` : acct);
+}

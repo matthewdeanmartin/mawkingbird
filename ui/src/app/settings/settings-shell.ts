@@ -1,4 +1,5 @@
 import { AccountName } from '../accounts/account-name';
+import { displayHandle } from '../accounts/account-handle';
 import { accountProfilePath } from '../accounts/account-route';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -198,6 +199,7 @@ const NAV_GROUPS: SettingsNavGroup[] = [
 })
 export class SettingsShell {
   protected readonly accountProfilePath = accountProfilePath;
+  protected readonly displayHandle = displayHandle;
   protected auth = inject(Auth);
   protected readonly drawerOpen = signal(false);
   protected readonly phone = signal(false);

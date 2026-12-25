@@ -54,7 +54,7 @@ import { Api } from '../../platform/api/api';
 import { accountRoutePath, parseAccountRoute } from '../account-route';
 import { radioAccount } from '../../reading/radio-links';
 import { MbMenuItem } from '../../design-system/menu/menu-item';
-import { qualifiedHandle } from '../account-handle';
+import { displayHandle, qualifiedHandle } from '../account-handle';
 import { Server } from '../../platform/http/server';
 import { SearchServer } from '../../platform/http/search-server';
 import { Terminology } from '../../i18n/terminology';
@@ -361,6 +361,7 @@ export class Profile implements OnInit, OnDestroy {
   /** Post count and speed from a `?slideshow=1&posts=10&speed=3` deep link. */
   protected slideshowOptions = signal<SlideshowOptions | null>(null);
   protected readonly qualifiedHandle = qualifiedHandle;
+  protected readonly displayHandle = displayHandle;
   // i18n pages.profile.actions.openInRadio: Find their music
   protected radioHandle = computed(() => {
     const account = this.account();
