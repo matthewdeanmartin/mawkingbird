@@ -51,7 +51,6 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'anchore/sbom-action@v0.24.2'
         - 'astral-sh/setup-uv@v10.4.2'
-        - 'swatinem/rust-cache@v2.9.3'
     '.github/workflows/workflow-lint.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-go@v7.1.0'
